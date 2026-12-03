@@ -193,6 +193,29 @@
     filterStatusGroup: document.getElementById('filter-status-group'),
     recordsPracticeWeakBtn: document.getElementById('records-practice-weak-btn'),
     recordsList: document.getElementById('records-list'),
+
+    helpOpenBtn: document.getElementById('help-open-btn'),
+    helpModal: document.getElementById('help-modal'),
+    helpCloseBtn: document.getElementById('help-close-btn'),
+
+    autosaveBanner: document.getElementById('autosave-banner'),
+    autosaveBannerDetail: document.getElementById('autosave-banner-detail'),
+    autosaveResumeBtn: document.getElementById('autosave-resume-btn'),
+    autosaveDiscardBtn: document.getElementById('autosave-discard-btn'),
+
+    quizTimerWrap: document.getElementById('quiz-timer-wrap'),
+    quizTimerText: document.getElementById('quiz-timer-text'),
+    quizTimerFill: document.getElementById('quiz-timer-fill'),
+
+    quizBossStage: document.getElementById('quiz-boss-stage'),
+    quizBossSvg: document.getElementById('quiz-boss-svg'),
+    quizBossName: document.getElementById('quiz-boss-name'),
+    bossAppearOverlay: document.getElementById('boss-appear-overlay'),
+    bossAppearName: document.getElementById('boss-appear-name'),
+
+    reviveOverlay: document.getElementById('revive-overlay'),
+    revivePenaltyText: document.getElementById('revive-penalty-text'),
+    reviveContinueBtn: document.getElementById('revive-continue-btn'),
   };
 
   // =========================================================================
@@ -260,7 +283,323 @@
     }
   }
 
+  // =========================================================================
+  // Boss Profiles (Dedicated Boss Graphics for 10th Question — Task #13)
+  // =========================================================================
+
+  const BOSS_PROFILES = {
+    cave: {
+      name: '深淵の魔竜《アビス・ドラゴン》',
+      svg: '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bCave" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs><path d="M8 46 L22 22 L32 34 L48 34 L58 22 L72 46 L58 42 L48 56 L32 56 L22 42 Z" fill="url(#bCave)" stroke="#fde047" stroke-width="2.2"/><path d="M26 24 L20 10 L33 19 M54 24 L60 10 L47 19" fill="#facc15" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="40" r="4" fill="#fef08a"/><circle cx="48" cy="40" r="4" fill="#fef08a"/><circle cx="32" cy="40" r="1.8" fill="#7f1d1d"/><circle cx="48" cy="40" r="1.8" fill="#7f1d1d"/><path d="M32 50 L36 54 L40 50 L44 54 L48 50" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    },
+    tower: {
+      name: '禁呪の大賢者《アーク・グリモワール》',
+      svg: '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="44" r="24" fill="#312e81" stroke="#c084fc" stroke-width="2.5"/><path d="M18 34 L40 6 L62 34 Z" fill="#581c87" stroke="#fde047" stroke-width="2"/><ellipse cx="40" cy="34" rx="24" ry="5" fill="#7e22ce" stroke="#fde047" stroke-width="1.5"/><circle cx="33" cy="44" r="3.6" fill="#38bdf8"/><circle cx="47" cy="44" r="3.6" fill="#38bdf8"/><path d="M30 56 Q40 64 50 56" fill="none" stroke="#e9d5ff" stroke-width="2.4" stroke-linecap="round"/><polygon points="40,14 42,20 48,20 43,24 45,30 40,26 35,30 37,24 32,20 38,20" fill="#fde047"/></svg>',
+    },
+    field: {
+      name: '漆黒の魔獣王《フェンリル・キング》',
+      svg: '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M16 20 L28 32 L40 24 L52 32 L64 20 L62 52 L40 68 L18 52 Z" fill="#1e293b" stroke="#f97316" stroke-width="2.4"/><path d="M22 36 L34 40 L26 46 Z M58 36 L46 40 L54 46 Z" fill="#fb923c"/><circle cx="31" cy="41" r="2.2" fill="#fef08a"/><circle cx="49" cy="41" r="2.2" fill="#fef08a"/><path d="M30 54 L35 60 L40 53 L45 60 L50 54" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M34 16 L40 10 L46 16" fill="none" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    },
+    castle: {
+      name: 'エイゴ魔王《ロード・オブ・スペル》',
+      svg: '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M20 26 L26 12 L34 22 L40 8 L46 22 L54 12 L60 26 Z" fill="#facc15" stroke="#fff" stroke-width="1.6"/><path d="M18 30 Q40 22 62 30 L58 64 Q40 72 22 64 Z" fill="#4c1d95" stroke="#f43f5e" stroke-width="2.4"/><path d="M28 42 L37 45 L29 48 Z M52 42 L43 45 L51 48 Z" fill="#fb7185"/><path d="M31 56 Q40 50 49 56" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    },
+    school: {
+      name: '悪魔の英語教頭《デビル・ディレクター》',
+      svg: '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M24 24 C16 14 20 8 28 14 M56 24 C64 14 60 8 52 14" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="42" r="22" fill="#3b0764" stroke="#f43f5e" stroke-width="2.4"/><rect x="24" y="35" width="13" height="9" rx="2.5" fill="#fef08a" stroke="#fff" stroke-width="1.6"/><rect x="43" y="35" width="13" height="9" rx="2.5" fill="#fef08a" stroke="#fff" stroke-width="1.6"/><line x1="37" y1="39" x2="43" y2="39" stroke="#fff" stroke-width="2"/><polygon points="40,58 35,70 40,74 45,70" fill="#ef4444"/><path d="M32 52 Q40 57 48 52" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+    },
+  };
+
+  function isBossQuestion(sess) {
+    return Boolean(
+      sess &&
+        sess.recordHistory !== false &&
+        sess.questions.length === QUESTIONS_PER_SET &&
+        sess.currentIndex === sess.questions.length - 1
+    );
+  }
+
+  function getBossProfile(sess) {
+    const type =
+      sess && sess.dungeonState && sess.dungeonState.dungeon && sess.dungeonState.dungeon.type;
+    return BOSS_PROFILES[type] || BOSS_PROFILES.cave;
+  }
+
+  let bossAppearTimer = null;
+  function showBossAppearOverlay(bossName) {
+    if (!els.bossAppearOverlay) return;
+    if (bossAppearTimer) global.clearTimeout(bossAppearTimer);
+    if (els.bossAppearName) els.bossAppearName.textContent = bossName;
+    els.bossAppearOverlay.hidden = false;
+    bossAppearTimer = global.setTimeout(() => {
+      els.bossAppearOverlay.hidden = true;
+    }, 1850);
+  }
+
+  // =========================================================================
+  // Question Countdown Timer (Task #7: 20s / 60s / 60s / 180s)
+  // =========================================================================
+
+  let questionTimerInterval = null;
+  let questionTimerState = {
+    totalSec: 0,
+    remainingMs: 0,
+    lastTickAt: 0,
+    lastWholeSec: -1,
+    paused: false,
+  };
+
+  function getTimeLimitSeconds(q, inputMode) {
+    const isWord = Boolean(q && q.patternId && q.patternId.includes('word'));
+    if (inputMode === 'typing') {
+      return isWord ? 60 : 180;
+    }
+    return isWord ? 20 : 60;
+  }
+
+  function formatTimerSeconds(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    if (s >= 60) {
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `⏱ ${m}:${String(rem).padStart(2, '0')}`;
+    }
+    return `⏱ ${s}秒`;
+  }
+
+  function stopQuestionTimer() {
+    if (questionTimerInterval) {
+      global.clearInterval(questionTimerInterval);
+      questionTimerInterval = null;
+    }
+    questionTimerState.paused = false;
+  }
+
+  function renderQuestionTimerUi() {
+    if (!els.quizTimerWrap) return;
+    const totalMs = Math.max(1000, questionTimerState.totalSec * 1000);
+    const remSec = Math.max(0, questionTimerState.remainingMs / 1000);
+    const pct = Math.max(0, Math.min(100, (questionTimerState.remainingMs / totalMs) * 100));
+    if (els.quizTimerText) els.quizTimerText.textContent = formatTimerSeconds(remSec);
+    if (els.quizTimerFill) els.quizTimerFill.style.width = `${pct}%`;
+    els.quizTimerWrap.classList.toggle('is-danger', remSec <= 3);
+    els.quizTimerWrap.classList.toggle('is-warning', remSec > 3 && remSec <= 10);
+  }
+
+  function startQuestionTimer(seconds) {
+    stopQuestionTimer();
+    if (!els.quizTimerWrap) return;
+    questionTimerState = {
+      totalSec: seconds,
+      remainingMs: seconds * 1000,
+      lastTickAt: Date.now(),
+      lastWholeSec: seconds,
+      paused: false,
+    };
+    els.quizTimerWrap.hidden = false;
+    renderQuestionTimerUi();
+    questionTimerInterval = global.setInterval(() => {
+      if (questionTimerState.paused || !state.session || state.session.answered || state.view !== 'quiz') {
+        questionTimerState.lastTickAt = Date.now();
+        return;
+      }
+      const now = Date.now();
+      const dt = Math.max(0, now - questionTimerState.lastTickAt);
+      questionTimerState.lastTickAt = now;
+      questionTimerState.remainingMs = Math.max(0, questionTimerState.remainingMs - dt);
+      renderQuestionTimerUi();
+
+      const whole = Math.ceil(questionTimerState.remainingMs / 1000);
+      if (whole !== questionTimerState.lastWholeSec) {
+        questionTimerState.lastWholeSec = whole;
+        if (whole > 0 && whole <= 3) {
+          playTimerTickSound();
+        }
+      }
+
+      if (questionTimerState.remainingMs <= 0) {
+        stopQuestionTimer();
+        submitAnswer(false, '', -1, { isTimeout: true });
+      }
+    }, 100);
+  }
+
+  function pauseQuestionTimer() {
+    questionTimerState.paused = true;
+  }
+
+  function resumeQuestionTimer() {
+    if (!state.session || state.session.answered) return;
+    questionTimerState.lastTickAt = Date.now();
+    questionTimerState.paused = false;
+  }
+
+  // =========================================================================
+  // Autosave & Resume (Task #15)
+  // =========================================================================
+
+  function saveCurrentAutosave() {
+    const sess = state.session;
+    if (!sess || !Array.isArray(sess.questions) || sess.questions.length === 0) return;
+    Storage.saveAutosave({
+      v: 1,
+      savedAt: Date.now(),
+      questionKeys: sess.questions.map((q) => q.key),
+      currentIndex: sess.currentIndex,
+      answered: Boolean(sess.answered),
+      questionInputModes: sess.questionInputModes,
+      isMixedInputMode: Boolean(sess.isMixedInputMode),
+      studyMode: sess.studyMode,
+      recordHistory: sess.recordHistory !== false,
+      totalGainedExp: sess.totalGainedExp || 0,
+      dungeonState: sess.dungeonState || state.dungeonState || null,
+      buffs: state.buffs,
+      results: sess.results.map((r) => ({
+        key: r.question.key,
+        isCorrect: Boolean(r.isCorrect),
+        userAnswer: r.userAnswer || '',
+        gainedExp: r.gainedExp || 0,
+        damageTaken: r.damageTaken || 0,
+      })),
+    });
+  }
+
+  function renderAutosaveBanner() {
+    if (!els.autosaveBanner) return;
+    const savedRun = Storage.loadAutosave();
+    if (!savedRun || !Array.isArray(savedRun.questionKeys) || savedRun.questionKeys.length === 0) {
+      els.autosaveBanner.hidden = true;
+      return;
+    }
+    const nextIdx = savedRun.answered ? savedRun.currentIndex + 1 : savedRun.currentIndex;
+    if (nextIdx >= savedRun.questionKeys.length) {
+      Storage.clearAutosave();
+      els.autosaveBanner.hidden = true;
+      return;
+    }
+    const dState = savedRun.dungeonState;
+    const dungeonText =
+      dState && dState.dungeon
+        ? `🗺️ ${dState.dungeon.name}（${dState.floorLabel}）`
+        : 'ダンジョン探索中';
+    if (els.autosaveBannerDetail) {
+      els.autosaveBannerDetail.textContent = `${dungeonText} — ${nextIdx + 1} / ${savedRun.questionKeys.length}問目`;
+    }
+    els.autosaveBanner.hidden = false;
+  }
+
+  function resumeFromAutosave() {
+    const savedRun = Storage.loadAutosave();
+    if (!savedRun || !Array.isArray(savedRun.questionKeys) || savedRun.questionKeys.length === 0) {
+      renderAutosaveBanner();
+      return;
+    }
+    const allQuestions = Grading.buildQuestionPool(
+      CHAPTERS,
+      CHAPTERS.map((c) => c.id),
+      Grading.PATTERN_ORDER
+    );
+    const qMap = new Map(allQuestions.map((q) => [q.key, q]));
+    const restoredQuestions = savedRun.questionKeys.map((k) => qMap.get(k)).filter(Boolean);
+    if (restoredQuestions.length !== savedRun.questionKeys.length) {
+      Storage.clearAutosave();
+      renderAutosaveBanner();
+      return;
+    }
+
+    const restoredResults = Array.isArray(savedRun.results)
+      ? savedRun.results
+          .map((r) => {
+            const q = qMap.get(r.key);
+            return q
+              ? {
+                  question: q,
+                  isCorrect: Boolean(r.isCorrect),
+                  userAnswer: r.userAnswer || '',
+                  gainedExp: r.gainedExp || 0,
+                  damageTaken: r.damageTaken || 0,
+                }
+              : null;
+          })
+          .filter(Boolean)
+      : [];
+
+    if (savedRun.buffs && savedRun.buffs.overdrive && savedRun.buffs.darkAegis) {
+      state.buffs = {
+        overdrive: {
+          active: Boolean(savedRun.buffs.overdrive.active),
+          guaranteedLeft: Number(savedRun.buffs.overdrive.guaranteedLeft) || 0,
+        },
+        darkAegis: {
+          active: Boolean(savedRun.buffs.darkAegis.active),
+          guaranteedLeft: Number(savedRun.buffs.darkAegis.guaranteedLeft) || 0,
+        },
+      };
+    }
+
+    const resumeIndex = savedRun.answered ? savedRun.currentIndex + 1 : savedRun.currentIndex;
+    state.dungeonState = savedRun.dungeonState || null;
+    state.session = {
+      questions: restoredQuestions,
+      currentIndex: Math.min(resumeIndex, restoredQuestions.length - 1),
+      answered: false,
+      currentChoices: [],
+      results: restoredResults,
+      questionInputModes:
+        Array.isArray(savedRun.questionInputModes) &&
+        savedRun.questionInputModes.length === restoredQuestions.length
+          ? savedRun.questionInputModes
+          : restoredQuestions.map(() => 'choice'),
+      isMixedInputMode: Boolean(savedRun.isMixedInputMode),
+      inputMode: 'choice',
+      studyMode: savedRun.studyMode || 'normal',
+      recordHistory: savedRun.recordHistory !== false,
+      totalGainedExp: savedRun.totalGainedExp || 0,
+      dungeonState: state.dungeonState,
+    };
+
+    if (resumeIndex >= restoredQuestions.length) {
+      renderResultView();
+    } else {
+      switchView('quiz');
+      renderCurrentQuestion();
+    }
+  }
+
+  // =========================================================================
+  // Revive Overlay (Task #6) & Help Modal (Task #3)
+  // =========================================================================
+
+  function showReviveOverlay(penaltyRes) {
+    if (!els.reviveOverlay) return;
+    if (els.revivePenaltyText) {
+      const lost = penaltyRes ? penaltyRes.lost : 0;
+      const lvText =
+        penaltyRes && penaltyRes.leveledDown
+          ? `（Lv.${penaltyRes.before.level} → Lv.${penaltyRes.after.level}）`
+          : '';
+      els.revivePenaltyText.textContent = `復活の代償：累計 EXP -${lost}${lvText}`;
+    }
+    els.reviveOverlay.hidden = false;
+    playReviveSound();
+  }
+
+  function closeReviveOverlay() {
+    if (els.reviveOverlay) els.reviveOverlay.hidden = true;
+  }
+
+  function openHelpModal() {
+    if (els.helpModal) els.helpModal.hidden = false;
+  }
+
+  function closeHelpModal() {
+    if (els.helpModal) els.helpModal.hidden = true;
+  }
+
   function switchView(viewName) {
+    if (viewName !== 'quiz') {
+      stopQuestionTimer();
+    }
     state.view = viewName;
     els.viewSetup.hidden = viewName !== 'setup';
     els.viewQuiz.hidden = viewName !== 'quiz';
@@ -417,6 +756,7 @@
   }
 
   function renderSetupView() {
+    renderAutosaveBanner();
     renderLevelCard();
 
     // Sample notice
@@ -634,7 +974,8 @@
     els.quizFlagBtn.classList.toggle('is-flagged', flagged);
     els.quizFlagBtn.setAttribute('aria-pressed', String(flagged));
     els.quizFlagBtn.title = flagged ? 'フラグを外す' : 'この問題にフラグを立てる';
-    els.quizFlagBtn.innerHTML = `<span class="flag-icon" aria-hidden="true">${flagged ? '⚑' : '⚐'}</span><span class="flag-label">${flagged ? 'フラグ済み' : 'フラグ'}</span>`;
+    els.quizFlagBtn.setAttribute('aria-label', flagged ? 'フラグ済み（タップで解除）' : 'フラグを立てる');
+    els.quizFlagBtn.innerHTML = `<span class="flag-icon" aria-hidden="true">${flagged ? '⚑' : '⚐'}</span>`;
   }
 
   function renderFlagToggleButtonHtml(key) {
@@ -732,6 +1073,7 @@
   function closeItemDropdown() {
     if (els.quizItemDropdown) els.quizItemDropdown.hidden = true;
     if (els.quizItemToggleBtn) els.quizItemToggleBtn.setAttribute('aria-expanded', 'false');
+    resumeQuestionTimer();
   }
 
   function toggleItemDropdown() {
@@ -739,6 +1081,11 @@
     const willOpen = els.quizItemDropdown.hidden;
     els.quizItemDropdown.hidden = !willOpen;
     els.quizItemToggleBtn.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) {
+      pauseQuestionTimer();
+    } else {
+      resumeQuestionTimer();
+    }
   }
 
   function renderQuizItemDeck() {
@@ -875,6 +1222,34 @@
     }
 
     renderQuizItemDeck();
+
+    // Boss Battle (10th question — Task #13)
+    const isBoss = isBossQuestion(sess);
+    if (els.quizCard) {
+      els.quizCard.classList.toggle('is-boss-battle', isBoss);
+    }
+    if (els.quizBossStage) {
+      els.quizBossStage.classList.remove('is-defeated', 'is-attacking');
+      if (isBoss) {
+        const boss = getBossProfile(sess);
+        if (els.quizBossSvg) els.quizBossSvg.innerHTML = boss.svg;
+        if (els.quizBossName) els.quizBossName.textContent = boss.name;
+        els.quizBossStage.hidden = false;
+        if (!sess.bossIntroShown) {
+          sess.bossIntroShown = true;
+          playBossAppearSound();
+          showBossAppearOverlay(boss.name);
+        }
+      } else {
+        els.quizBossStage.hidden = true;
+      }
+    }
+
+    // Start countdown timer for all question types (Task #7)
+    startQuestionTimer(getTimeLimitSeconds(q, sess.inputMode));
+
+    // Autosave current progress (Task #15)
+    saveCurrentAutosave();
 
     // 和訳問題（英語が出題される問題）は問題が開いた時に自動で英語を読み上げる
     if (state.soundEnabled && q.pattern.promptLang === 'en' && q.en) {
@@ -1164,6 +1539,74 @@
     });
   }
 
+  function playTimerTickSound() {
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(980, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    });
+  }
+
+  function playBossAppearSound() {
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const seq = [
+        { freq: 146.83, start: 0, dur: 0.28, peak: 0.34, type: 'sawtooth' },
+        { freq: 138.59, start: 0.24, dur: 0.32, peak: 0.36, type: 'sawtooth' },
+        { freq: 110.0, start: 0.5, dur: 0.65, peak: 0.42, type: 'sawtooth' },
+        { freq: 220.0, start: 0.5, dur: 0.65, peak: 0.22, type: 'triangle' },
+      ];
+      seq.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = n.type;
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.03);
+      });
+    });
+  }
+
+  function playReviveSound() {
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const notes = [
+        { freq: 392.0, start: 0, dur: 0.22, peak: 0.22 },
+        { freq: 493.88, start: 0.1, dur: 0.24, peak: 0.24 },
+        { freq: 587.33, start: 0.2, dur: 0.26, peak: 0.26 },
+        { freq: 783.99, start: 0.32, dur: 0.45, peak: 0.3 },
+        { freq: 1046.5, start: 0.46, dur: 0.65, peak: 0.32 },
+      ];
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.03);
+      });
+    });
+  }
+
   let judgeTimer = null;
   let levelUpTimer = null;
 
@@ -1297,6 +1740,12 @@
     } else if (itemId === 'spell_rewrite') {
       sess.inputMode = 'choice';
       renderChoiceButtons(q, sess);
+      const newLimit = getTimeLimitSeconds(q, 'choice');
+      if (questionTimerState.remainingMs > newLimit * 1000) {
+        questionTimerState.totalSec = newLimit;
+        questionTimerState.remainingMs = newLimit * 1000;
+        renderQuestionTimerUi();
+      }
       if (els.quizModePill) {
         const modeLabel =
           sess.recordHistory === false
@@ -1319,14 +1768,62 @@
       renderQuizStatusBar();
       showEffectToast('✨ 創世の完全秘薬！ HPが全回復した！');
     } else if (itemId === 'dark_warp') {
+      // Task #8: ノーダメージ・記録なしで回避メッセージ＋正解＋英語読み上げを表示し、「次の問題へ」で進む
+      stopQuestionTimer();
+      clearQuestionItemTimers();
+      sess.answered = true;
       playWarpSound();
-      showEffectToast('🌀 漆黒の次元転移！ノーダメージでスキップした！');
-      if (sess.currentIndex < sess.questions.length - 1) {
-        sess.currentIndex += 1;
-        renderCurrentQuestion();
+      showEffectToast('🌀 漆黒の次元転移！ノーダメージで回避した！');
+
+      if (sess.inputMode === 'choice') {
+        els.quizChoicesArea.querySelectorAll('.choice-btn').forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('is-flash-eliminated');
+          if (sess.currentChoices[idx] === q.answer) {
+            btn.classList.add('is-correct');
+          } else {
+            btn.classList.add('is-dimmed');
+          }
+        });
       } else {
-        renderResultView();
+        els.quizTypingInput.disabled = true;
+        els.quizTypingSubmit.disabled = true;
+        if (els.quizSkipBtn) els.quizSkipBtn.disabled = true;
       }
+
+      els.quizProgressFill.style.width = `${((sess.currentIndex + 1) / sess.questions.length) * 100}%`;
+      els.quizFeedbackPanel.hidden = false;
+      els.quizFeedbackPanel.classList.remove('is-correct', 'is-wrong');
+      els.feedbackBadge.textContent = '🌀 次元転移で回避！（ノーダメージ・記録なし）';
+      els.feedbackYourAnswerRow.hidden = true;
+      els.feedbackCorrectAnswer.textContent = q.answer;
+      if (q.altAnswers && q.altAnswers.length > 0) {
+        els.feedbackAltRow.hidden = false;
+        els.feedbackAltAnswers.textContent = q.altAnswers.join(' / ');
+      } else {
+        els.feedbackAltRow.hidden = true;
+      }
+      if (q.note) {
+        els.feedbackNote.hidden = false;
+        els.feedbackNote.textContent = `ポイント：${q.note}`;
+      } else {
+        els.feedbackNote.hidden = true;
+      }
+      els.feedbackOverrideBtn.hidden = true;
+
+      const isLast = sess.currentIndex === sess.questions.length - 1;
+      els.quizNextBtn.textContent = '→';
+      els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
+      els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
+      els.quizNextBtn.focus();
+
+      if (state.soundEnabled && q.en) {
+        global.setTimeout(() => {
+          Grading.speakEnglish(q.en);
+        }, 480);
+      }
+      renderQuizItemDeck();
+      saveCurrentAutosave();
       return;
     } else if (itemId === 'overdrive') {
       state.buffs.overdrive = { active: true, guaranteedLeft: 2 };
@@ -1341,6 +1838,7 @@
     }
 
     renderQuizItemDeck();
+    saveCurrentAutosave();
   }
 
   function advanceBuffsAfterQuestion() {
@@ -1402,12 +1900,13 @@
         if (isCorrect && expInfo && expInfo.total > 0) {
           const tags = [];
           if (expInfo.weakBonus > 0) tags.push(`苦手克服 +${expInfo.weakBonus}`);
+          if (expInfo.bossApplied) tags.push('👑BOSS×2!');
           if (expInfo.overdriveApplied) tags.push('EXP×2!');
           els.judgeExpBadge.textContent =
             tags.length > 0 ? `+${expInfo.total} EXP（${tags.join('・')}）` : `+${expInfo.total} EXP`;
           els.judgeExpBadge.classList.toggle(
             'has-bonus',
-            expInfo.weakBonus > 0 || Boolean(expInfo.overdriveApplied)
+            expInfo.weakBonus > 0 || Boolean(expInfo.overdriveApplied) || Boolean(expInfo.bossApplied)
           );
           els.judgeExpBadge.hidden = false;
         } else if (!isCorrect && blockedByAegis) {
@@ -1416,7 +1915,7 @@
           els.judgeExpBadge.hidden = false;
         } else if (!isCorrect && dmgInfo) {
           const critText = dmgInfo.damage >= 3 ? '（大ダメージ！）' : '';
-          const reviveText = hpResult && hpResult.revived ? ' → 全回復で復活！' : '';
+          const reviveText = hpResult && hpResult.revived ? ' → 復活！' : '';
           els.judgeExpBadge.textContent = `-${dmgInfo.damage} HP${critText}${reviveText}`;
           els.judgeExpBadge.classList.add('is-damage');
           els.judgeExpBadge.hidden = false;
@@ -1447,13 +1946,16 @@
     els.quizSoundBtn.classList.toggle('is-muted', !state.soundEnabled);
   }
 
-  function submitAnswer(isCorrect, userAnswer, chosenIndex) {
+  function submitAnswer(isCorrect, userAnswer, chosenIndex, submitOpts) {
     const sess = state.session;
     if (!sess || sess.answered) return;
 
+    const isTimeout = Boolean(submitOpts && submitOpts.isTimeout);
+    stopQuestionTimer();
     clearQuestionItemTimers();
     sess.answered = true;
     const q = sess.questions[sess.currentIndex];
+    const isBoss = isBossQuestion(sess);
     const statsBefore = Storage.getStats(q.key);
     const updatedHistory =
       sess.recordHistory !== false
@@ -1467,9 +1969,17 @@
     let dmgInfo = null;
     let hpResult = null;
     let blockedByAegis = false;
+    let revivePenaltyRes = null;
 
     if (isCorrect) {
       expInfo = Grading.calculateQuestionExp(q, sess.inputMode, statsBefore.isWeak);
+      if (isBoss) {
+        expInfo = {
+          ...expInfo,
+          total: expInfo.total * 2,
+          bossApplied: true,
+        };
+      }
       if (hadOverdrive) {
         expInfo = {
           ...expInfo,
@@ -1498,6 +2008,17 @@
     } else {
       dmgInfo = Grading.calculateQuestionDamage(q, sess.inputMode, statsBefore);
       hpResult = Storage.applyDamage(dmgInfo.damage);
+      if (hpResult && hpResult.revived) {
+        // Task #6: 復活時に累計EXPを300減少（下限0）
+        revivePenaltyRes = Storage.deductExp(300);
+      }
+    }
+
+    // ボス撃破／攻撃アニメーション（Task #13）
+    if (isBoss && els.quizBossStage) {
+      els.quizBossStage.classList.remove('is-defeated', 'is-attacking');
+      void els.quizBossStage.offsetWidth;
+      els.quizBossStage.classList.add(isCorrect ? 'is-defeated' : 'is-attacking');
     }
 
     // 最低2問継続 → 3問目以降は70%継続の抽選
@@ -1515,8 +2036,14 @@
     renderQuizItemDeck();
     triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult, blockedByAegis });
 
+    if (revivePenaltyRes) {
+      global.setTimeout(() => {
+        showReviveOverlay(revivePenaltyRes);
+      }, 650);
+    }
+
     // 効果音のアタックが聞こえた直後（480ms後）に英語を自動読み上げして競合を防ぐ
-    if (state.soundEnabled && q.pattern.answerLang === 'en' && q.en) {
+    if (state.soundEnabled && (q.pattern.answerLang === 'en' || isTimeout) && q.en) {
       global.setTimeout(() => {
         Grading.speakEnglish(q.en);
       }, 480);
@@ -1550,9 +2077,15 @@
     els.quizFeedbackPanel.hidden = false;
     els.quizFeedbackPanel.classList.toggle('is-correct', isCorrect);
     els.quizFeedbackPanel.classList.toggle('is-wrong', !isCorrect);
-    els.feedbackBadge.textContent = isCorrect ? '○ 正解！' : '× 不正解';
+    els.feedbackBadge.textContent = isCorrect
+      ? isBoss
+        ? '👑 BOSS 撃破！正解！'
+        : '○ 正解！'
+      : isTimeout
+      ? '⏰ タイムアップ！（不正解）'
+      : '× 不正解';
 
-    if (sess.inputMode === 'typing') {
+    if (sess.inputMode === 'typing' && !isTimeout) {
       els.feedbackYourAnswerRow.hidden = false;
       els.feedbackYourAnswer.textContent = userAnswer ? userAnswer : '（未入力・スキップ）';
     } else {
@@ -1575,8 +2108,9 @@
       els.feedbackNote.hidden = true;
     }
 
-    // 日本語の文字入力で不正解になった場合、言い回しの違いを自己採点できるボタンを表示
+    // 日本語の文字入力で不正解になった場合、言い回しの違いを自己採点できるボタンを表示（時間切れ時は非表示）
     const canSelfGrade =
+      !isTimeout &&
       sess.inputMode === 'typing' &&
       !isCorrect &&
       q.pattern.answerLang === 'ja' &&
@@ -1588,6 +2122,8 @@
     els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
     els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
     els.quizNextBtn.focus();
+
+    saveCurrentAutosave();
   }
 
   function handleOverrideCorrect() {
@@ -1608,6 +2144,7 @@
     els.quizFeedbackPanel.classList.add('is-correct');
     els.feedbackBadge.textContent = '○ 正解にしました（自己採点）';
     els.feedbackOverrideBtn.hidden = true;
+    saveCurrentAutosave();
   }
 
   function advanceQuiz() {
@@ -1630,6 +2167,7 @@
     const sess = state.session;
     if (!sess) return;
 
+    Storage.clearAutosave();
     switchView('result');
 
     const total = sess.results.length;
@@ -2208,6 +2746,37 @@
       },
       { passive: true }
     );
+  });
+
+  // Help Modal, Autosave & Revive Overlay Listeners
+  if (els.helpOpenBtn) {
+    els.helpOpenBtn.addEventListener('click', openHelpModal);
+  }
+  if (els.helpCloseBtn) {
+    els.helpCloseBtn.addEventListener('click', closeHelpModal);
+  }
+  if (els.helpModal) {
+    els.helpModal.addEventListener('click', (e) => {
+      if (e.target === els.helpModal) closeHelpModal();
+    });
+  }
+  if (els.autosaveResumeBtn) {
+    els.autosaveResumeBtn.addEventListener('click', resumeFromAutosave);
+  }
+  if (els.autosaveDiscardBtn) {
+    els.autosaveDiscardBtn.addEventListener('click', () => {
+      Storage.clearAutosave();
+      renderAutosaveBanner();
+    });
+  }
+  if (els.reviveContinueBtn) {
+    els.reviveContinueBtn.addEventListener('click', closeReviveOverlay);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeHelpModal();
+      closeReviveOverlay();
+    }
   });
 
   // =========================================================================

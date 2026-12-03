@@ -268,6 +268,21 @@
     };
   }
 
+  function deductExp(amount) {
+    const delta = Math.max(0, Math.floor(Number(amount) || 0));
+    const before = getLevelInfo(getTotalExp());
+    const nextExp = Math.max(0, before.totalExp - delta);
+    const lost = before.totalExp - nextExp;
+    persistExp(nextExp);
+    const after = getLevelInfo(getTotalExp());
+    return {
+      lost,
+      before,
+      after,
+      leveledDown: after.level < before.level,
+    };
+  }
+
   const HP_STORAGE_KEY = 'eigo_quest_hp_v1';
   const MAX_HP = 10;
   let hpCache = null;
@@ -527,6 +542,36 @@
     return { dropped: true, item: picked, count: next, maxStock: MAX_ITEM_STOCK };
   }
 
+  const AUTOSAVE_STORAGE_KEY = 'eigo_quest_autosave_v1';
+
+  function saveAutosave(payload) {
+    if (!payload) return;
+    try {
+      global.localStorage.setItem(AUTOSAVE_STORAGE_KEY, JSON.stringify(payload));
+    } catch (_err) {
+      // ignore
+    }
+  }
+
+  function loadAutosave() {
+    try {
+      const raw = global.localStorage.getItem(AUTOSAVE_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function clearAutosave() {
+    try {
+      global.localStorage.removeItem(AUTOSAVE_STORAGE_KEY);
+    } catch (_err) {
+      // ignore
+    }
+  }
+
   function resetBattleRecord() {
     expCache = 0;
     try {
@@ -536,6 +581,7 @@
     }
     resetHp();
     resetItems();
+    clearAutosave();
     return getLevelInfo(0);
   }
 
@@ -564,6 +610,7 @@
     getTotalExp,
     getLevelInfo,
     addExp,
+    deductExp,
     resetExp,
     resetBattleRecord,
     getHp,
@@ -578,5 +625,8 @@
     rollItemDrop,
     loadSettings,
     saveSettings,
+    saveAutosave,
+    loadAutosave,
+    clearAutosave,
   };
 })(window);
