@@ -118,16 +118,6 @@
             </div>
           </div>
         </div>
-
-        <div class="limit-row">
-          <span class="control-label">1セットの出題数</span>
-          <div class="chip-group" role="radiogroup" aria-label="出題数" id="quiz-limit-group">
-            <button type="button" class="chip" data-limit="5" id="limit-5-btn">5問</button>
-            <button type="button" class="chip is-selected" data-limit="10" id="limit-10-btn">10問</button>
-            <button type="button" class="chip" data-limit="20" id="limit-20-btn">20問</button>
-            <button type="button" class="chip" data-limit="all" id="limit-all-btn">すべて</button>
-          </div>
-        </div>
       </section>
 
       <!-- Chapters Multi-select -->
@@ -211,7 +201,7 @@
           <div class="launch-hint" id="setup-match-hint">章とパターンを選択してください</div>
         </div>
         <button type="button" class="btn btn-primary btn-lg" id="start-quiz-btn">
-          問題をはじめる
+          ダンジョンへ出発
         </button>
       </div>
     </section>
@@ -219,7 +209,8 @@
     <!-- ==================== 2. QUIZ VIEW ==================== -->
     <section id="view-quiz" class="view" aria-labelledby="quiz-prompt" hidden>
       <div class="quiz-topbar">
-        <button type="button" class="btn btn-ghost btn-sm" id="quiz-quit-btn">← 設定にもどる</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="quiz-quit-btn">← 街に戻る</button>
+        <div class="quiz-dungeon-pill" id="quiz-dungeon-pill">🗺️ 冒険の洞窟（地下1階）</div>
         <div class="quiz-progress-meta">
           <button
             type="button"
@@ -392,14 +383,14 @@
             <p class="result-subtitle" id="result-subtitle">10問中 8問 正解しました</p>
             <div class="result-exp-row" id="result-exp-summary"></div>
             <div class="result-actions">
-              <button type="button" class="btn btn-accent" id="result-retry-wrong-btn" hidden>
-                間違えた問題だけ復習する
-              </button>
               <button type="button" class="btn btn-primary" id="result-retry-same-btn">
-                もう一度挑戦する
+                次のダンジョンへ進む
               </button>
               <button type="button" class="btn btn-outline" id="result-back-setup-btn">
-                設定にもどる
+                街に戻る
+              </button>
+              <button type="button" class="btn btn-accent" id="result-retry-wrong-btn" hidden>
+                間違えた問題だけ復習する
               </button>
             </div>
           </div>
@@ -543,6 +534,7 @@
   </footer>
 
   <script src="data/chapters.js"></script>
+  <script src="data/dungeons.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/grading.js"></script>
   <script src="js/app.js"></script>

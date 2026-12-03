@@ -25,6 +25,9 @@
     ? saved.selectedInputModes.filter((m) => m === 'choice' || m === 'typing')
     : ['choice', 'typing'];
 
+  const QUESTIONS_PER_SET = 10;
+  const DUNGEONS_API = window.EIGO_QUEST_DUNGEONS || null;
+
   const state = {
     view: 'setup',
     selectedChapterIds: new Set(
@@ -37,9 +40,6 @@
     selectedInputModes: new Set(
       initialInputModes.length > 0 ? initialInputModes : ['choice', 'typing']
     ),
-    quizLimit: ['5', '10', '20', 'all'].includes(String(saved.quizLimit))
-      ? String(saved.quizLimit)
-      : '10',
     includeFlagged: saved.includeFlagged !== undefined ? Boolean(saved.includeFlagged) : true,
     includeUnflagged: saved.includeUnflagged !== undefined ? Boolean(saved.includeUnflagged) : true,
     soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
@@ -47,6 +47,7 @@
       overdrive: { active: false, guaranteedLeft: 0 },
       darkAegis: { active: false, guaranteedLeft: 0 },
     },
+    dungeonState: null,
     session: null,
     recordsFilter: {
       chapterId: 'all',
@@ -62,7 +63,6 @@
       selectedPatternIds: Array.from(state.selectedPatternIds),
       studyMode: state.studyMode,
       selectedInputModes: Array.from(state.selectedInputModes),
-      quizLimit: state.quizLimit,
       includeFlagged: state.includeFlagged,
       includeUnflagged: state.includeUnflagged,
       soundEnabled: state.soundEnabled,
@@ -90,7 +90,6 @@
     setupWeakCount: document.getElementById('setup-weak-count'),
     inputChoiceBtn: document.getElementById('input-choice-btn'),
     inputTypingBtn: document.getElementById('input-typing-btn'),
-    quizLimitGroup: document.getElementById('quiz-limit-group'),
     chapterList: document.getElementById('chapter-list'),
     chaptersSelectAll: document.getElementById('chapters-select-all'),
     chaptersClearAll: document.getElementById('chapters-clear-all'),
@@ -116,6 +115,7 @@
 
     quizCard: document.getElementById('quiz-card'),
     quizQuitBtn: document.getElementById('quiz-quit-btn'),
+    quizDungeonPill: document.getElementById('quiz-dungeon-pill'),
     quizSoundBtn: document.getElementById('quiz-sound-btn'),
     quizCounter: document.getElementById('quiz-counter'),
     quizModePill: document.getElementById('quiz-mode-pill'),
@@ -439,13 +439,6 @@
     els.inputTypingBtn.classList.toggle('is-selected', typingOn);
     els.inputTypingBtn.setAttribute('aria-pressed', String(typingOn));
 
-    // Limit chips
-    els.quizLimitGroup.querySelectorAll('.chip').forEach((chip) => {
-      const selected = chip.dataset.limit === state.quizLimit;
-      chip.classList.toggle('is-selected', selected);
-      chip.setAttribute('aria-checked', String(selected));
-    });
-
     // Chapters grid
     els.chapterList.innerHTML = CHAPTERS.map((ch) => {
       const isSelected = state.selectedChapterIds.has(ch.id);
@@ -531,7 +524,7 @@
     els.setupWeakCount.classList.toggle('is-zero', weakPool.length === 0);
 
     const activePool = state.studyMode === 'weak' ? weakPool : pool;
-    const limitNum = state.quizLimit === 'all' ? activePool.length : Math.min(Number(state.quizLimit), activePool.length);
+    const limitNum = Math.min(QUESTIONS_PER_SET, activePool.length);
 
     if (state.selectedInputModes.size === 0) {
       els.setupMatchSummary.textContent = '出題候補：0問';
@@ -594,11 +587,22 @@
     } else {
       const pool = getSelectedPool();
       const source = studyMode === 'weak' ? getWeakQuestionsFromPool(pool) : Grading.shuffleArray(pool);
-      const count = state.quizLimit === 'all' ? source.length : Math.min(Number(state.quizLimit), source.length);
+      const count = Math.min(QUESTIONS_PER_SET, source.length);
       questions = source.slice(0, count);
     }
 
     if (questions.length === 0) return;
+
+    let dungeonState = null;
+    if (options && options.dungeonState) {
+      dungeonState = options.dungeonState;
+    } else if (overrideStudyMode === 'retry' && state.dungeonState) {
+      dungeonState = state.dungeonState;
+    } else if (DUNGEONS_API) {
+      const currentForAdvance = options && options.advanceDungeon ? state.dungeonState : null;
+      dungeonState = DUNGEONS_API.pickNextDungeonState(currentForAdvance);
+    }
+    state.dungeonState = dungeonState;
 
     const questionInputModes = questions.map((q) => {
       const eligible = getEligibleInputModesForPattern(q.pattern);
@@ -618,6 +622,7 @@
       studyMode,
       recordHistory,
       totalGainedExp: 0,
+      dungeonState,
     };
 
     switchView('quiz');
@@ -796,6 +801,16 @@
     sess.inputMode = sess.questionInputModes[sess.currentIndex];
 
     // Header & Progress
+    if (els.quizDungeonPill) {
+      const dState = sess.dungeonState || state.dungeonState;
+      if (dState && dState.dungeon) {
+        const retrySuffix = sess.recordHistory === false ? '・復習' : '';
+        els.quizDungeonPill.textContent = `🗺️ ${dState.dungeon.name}（${dState.floorLabel}${retrySuffix}）`;
+        els.quizDungeonPill.hidden = false;
+      } else {
+        els.quizDungeonPill.hidden = true;
+      }
+    }
     els.quizCounter.textContent = `${sess.currentIndex + 1} / ${total}`;
     if (els.quizModePill) {
       const modeLabel =
@@ -1636,7 +1651,12 @@
     }
 
     const noRecordSuffix = sess.recordHistory === false ? '（このやり直しは学習記録には反映されていません）' : '';
-    els.resultSubtitle.textContent = `${total}問中 ${correctCount}問 正解しました${noRecordSuffix}`;
+    const dState = sess.dungeonState || state.dungeonState;
+    const dungeonPrefix =
+      dState && dState.dungeon
+        ? `🗺️ ${dState.dungeon.name}（${dState.floorLabel}） クリア！ — `
+        : '';
+    els.resultSubtitle.textContent = `${dungeonPrefix}${total}問中 ${correctCount}問 正解しました${noRecordSuffix}`;
     if (els.resultExpSummary) {
       const lvInfo = Storage.getLevelInfo();
       const gained = sess.totalGainedExp || 0;
@@ -1842,15 +1862,6 @@
     });
   });
 
-  // Setup: Quiz limit
-  els.quizLimitGroup.addEventListener('click', (e) => {
-    const chip = e.target.closest('.chip');
-    if (!chip) return;
-    state.quizLimit = chip.dataset.limit;
-    persistSettings();
-    renderSetupView();
-  });
-
   // Setup: Chapters multi-select
   els.chapterList.addEventListener('click', (e) => {
     const card = e.target.closest('[data-chapter-id]');
@@ -2036,7 +2047,9 @@
     startQuizSession(wrongQuestions, 'retry', { recordHistory: false });
   });
 
-  els.resultRetrySameBtn.addEventListener('click', () => startQuizSession());
+  els.resultRetrySameBtn.addEventListener('click', () =>
+    startQuizSession(null, null, { advanceDungeon: true })
+  );
   els.resultBackSetupBtn.addEventListener('click', () => switchView('setup'));
 
   els.resultItemList.addEventListener('click', (e) => {
