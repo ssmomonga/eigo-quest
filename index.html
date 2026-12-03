@@ -41,9 +41,7 @@
         </div>
         <div class="level-card-sub">
           <div class="hp-gauge-wrap" aria-label="体力">
-            <span class="hp-label">HP</span>
             <div class="hp-hearts" id="setup-hp-hearts"></div>
-            <span class="hp-text" id="setup-hp-text">10 / 10</span>
           </div>
           <span class="level-total-exp" id="setup-total-exp">累計 0 EXP</span>
         </div>
@@ -233,7 +231,6 @@
             🔊 音ON
           </button>
           <span id="quiz-counter" class="quiz-counter">1 / 10</span>
-          <span id="quiz-mode-pill" class="meta-pill">通常・選択式</span>
         </div>
       </div>
 
@@ -245,9 +242,7 @@
           <div class="quiz-active-buffs" id="quiz-active-buffs"></div>
         </div>
         <div class="hp-gauge-wrap" aria-label="体力">
-          <span class="hp-label">HP</span>
           <div class="hp-hearts" id="quiz-hp-hearts"></div>
-          <span class="hp-text" id="quiz-hp-text">10 / 10</span>
         </div>
       </div>
 
@@ -259,7 +254,6 @@
         <div class="quiz-card-meta">
           <div class="quiz-tags">
             <span class="tag tag-chapter" id="quiz-chapter-tag">Unit 1</span>
-            <span class="tag tag-pattern" id="quiz-pattern-tag">英文の和訳</span>
             <span class="tag tag-pos" id="quiz-pos-tag" hidden>名詞</span>
           </div>
           <div class="quiz-meta-right">
@@ -281,7 +275,6 @@
         </div>
 
         <div class="quiz-prompt-area">
-          <p class="quiz-instruction" id="quiz-instruction">次の英文を日本語に訳しましょう</p>
           <div class="quiz-prompt-row">
             <h2 class="quiz-prompt" id="quiz-prompt">I am Ken.</h2>
             <button
@@ -313,13 +306,9 @@
               autocorrect="off"
               spellcheck="false"
             />
-            <button type="submit" class="btn btn-primary" id="quiz-typing-submit">
-              解答する
+            <button type="submit" class="btn btn-primary" id="quiz-typing-submit" aria-label="解答する" title="解答する">
+              →
             </button>
-          </div>
-          <div class="typing-helpers">
-            <span class="typing-hint-note">※ヒントはアイテム「グリモワ・フラッシュ」で使用できます</span>
-            <button type="button" class="text-btn text-btn-muted" id="quiz-skip-btn">わからない（答えを見る）</button>
           </div>
         </form>
 
@@ -362,8 +351,8 @@
             >
               自分の訳は合っていた（正解にする）
             </button>
-            <button type="button" class="btn btn-primary" id="quiz-next-btn">
-              次の問題へ →
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" aria-label="次の問題へ" title="次の問題へ">
+              →
             </button>
           </div>
         </div>

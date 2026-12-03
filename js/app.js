@@ -791,22 +791,24 @@
 
     // Header & Progress
     els.quizCounter.textContent = `${sess.currentIndex + 1} / ${total}`;
-    const modeLabel =
-      sess.recordHistory === false
-        ? '間違え直し（記録なし）'
-        : sess.studyMode === 'weak'
-        ? '苦手復習'
-        : '通常';
-    const currentInputLabel = sess.inputMode === 'typing' ? '文字入力式' : '選択式';
-    const inputLabel = sess.isMixedInputMode
-      ? `ランダム（${currentInputLabel}）`
-      : currentInputLabel;
-    els.quizModePill.textContent = `${modeLabel}・${inputLabel}`;
+    if (els.quizModePill) {
+      const modeLabel =
+        sess.recordHistory === false
+          ? '間違え直し（記録なし）'
+          : sess.studyMode === 'weak'
+          ? '苦手復習'
+          : '通常';
+      const currentInputLabel = sess.inputMode === 'typing' ? '文字入力式' : '選択式';
+      const inputLabel = sess.isMixedInputMode
+        ? `ランダム（${currentInputLabel}）`
+        : currentInputLabel;
+      els.quizModePill.textContent = `${modeLabel}・${inputLabel}`;
+    }
     els.quizProgressFill.style.width = `${(sess.currentIndex / total) * 100}%`;
 
     // Tags, Flag & History
     els.quizChapterTag.textContent = q.chapterCode;
-    els.quizPatternTag.textContent = q.pattern.label;
+    if (els.quizPatternTag) els.quizPatternTag.textContent = q.pattern.label;
     if (q.pos) {
       els.quizPosTag.textContent = q.pos;
       els.quizPosTag.hidden = false;
@@ -817,13 +819,15 @@
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(stats.history);
 
     // Instruction & Prompt
-    const instructionMap = {
-      en_to_ja_sentence: '次の英文を日本語に訳しましょう',
-      ja_to_en_sentence: '次の日本語を英語で表しましょう',
-      en_to_ja_word: '次の英単語の意味を答えましょう',
-      ja_to_en_word: '次の日本語にあたる英単語を答えましょう',
-    };
-    els.quizInstruction.textContent = instructionMap[q.patternId] || '';
+    if (els.quizInstruction) {
+      const instructionMap = {
+        en_to_ja_sentence: '次の英文を日本語に訳しましょう',
+        ja_to_en_sentence: '次の日本語を英語で表しましょう',
+        en_to_ja_word: '次の英単語の意味を答えましょう',
+        ja_to_en_word: '次の日本語にあたる英単語を答えましょう',
+      };
+      els.quizInstruction.textContent = instructionMap[q.patternId] || '';
+    }
     els.quizPrompt.textContent = q.prompt;
     els.quizSpeakPromptBtn.hidden = q.pattern.promptLang !== 'en';
 
@@ -841,7 +845,7 @@
       els.quizTypingInput.value = '';
       els.quizTypingInput.disabled = false;
       els.quizTypingSubmit.disabled = false;
-      els.quizSkipBtn.disabled = false;
+      if (els.quizSkipBtn) els.quizSkipBtn.disabled = false;
       els.quizTypingInput.placeholder =
         q.pattern.answerLang === 'en'
           ? '英語で入力してください（Enterで解答）'
@@ -1253,13 +1257,15 @@
     } else if (itemId === 'spell_rewrite') {
       sess.inputMode = 'choice';
       renderChoiceButtons(q, sess);
-      const modeLabel =
-        sess.recordHistory === false
-          ? '間違え直し（記録なし）'
-          : sess.studyMode === 'weak'
-          ? '苦手復習'
-          : '通常';
-      els.quizModePill.textContent = `${modeLabel}・選択式（改変）`;
+      if (els.quizModePill) {
+        const modeLabel =
+          sess.recordHistory === false
+            ? '間違え直し（記録なし）'
+            : sess.studyMode === 'weak'
+            ? '苦手復習'
+            : '通常';
+        els.quizModePill.textContent = `${modeLabel}・選択式（改変）`;
+      }
       playItemUseSound();
       showEffectToast('📖 スペル改変の禁書発動！4択に書き換えた！');
     } else if (itemId === 'heal_drop') {
@@ -1488,7 +1494,7 @@
     } else {
       els.quizTypingInput.disabled = true;
       els.quizTypingSubmit.disabled = true;
-      els.quizSkipBtn.disabled = true;
+      if (els.quizSkipBtn) els.quizSkipBtn.disabled = true;
     }
 
     // Show feedback
@@ -1529,7 +1535,9 @@
     els.feedbackOverrideBtn.hidden = !canSelfGrade;
 
     const isLast = sess.currentIndex === sess.questions.length - 1;
-    els.quizNextBtn.textContent = isLast ? '結果を見る →' : '次の問題へ →';
+    els.quizNextBtn.textContent = '→';
+    els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
+    els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
     els.quizNextBtn.focus();
   }
 
@@ -1937,10 +1945,12 @@
   }
 
   // Quiz: Skip (give up)
-  els.quizSkipBtn.addEventListener('click', () => {
-    if (!state.session || state.session.answered) return;
-    submitAnswer(false, '', -1);
-  });
+  if (els.quizSkipBtn) {
+    els.quizSkipBtn.addEventListener('click', () => {
+      if (!state.session || state.session.answered) return;
+      submitAnswer(false, '', -1);
+    });
+  }
 
   // Quiz: Self-grade override & Next
   els.feedbackOverrideBtn.addEventListener('click', handleOverrideCorrect);
