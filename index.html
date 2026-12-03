@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eigo Quest — 中1英語 教科書ワークアプリ</title>
+  <meta
+    name="description"
+    content="中学1年生の英語教科書をもとに、章ごと・出題パターンごとに選択式と文字入力式で練習できる学習アプリ。過去10回分の正誤記録と苦手問題の自動復習に対応。"
+  />
+  <meta name="theme-color" content="#1B62D6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Eigo Quest" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#setup" class="brand" id="nav-brand-link" aria-label="Eigo Quest ホーム">
+        <span class="brand-mark" aria-hidden="true">EQ</span>
+        <span class="brand-text">
+          <span class="brand-name">Eigo Quest</span>
+          <span class="brand-sub">中1英語ワーク</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="pwa-install-btn" hidden>
+          アプリを追加
+        </button>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <button type="button" class="nav-tab is-active" id="nav-tab-setup" data-nav="setup">
+            問題をとく
+          </button>
+          <button type="button" class="nav-tab" id="nav-tab-records" data-nav="records">
+            学習記録
+            <span class="nav-badge" id="nav-weak-badge" hidden>0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== 1. SETUP VIEW ==================== -->
+    <section id="view-setup" class="view is-active" aria-labelledby="setup-heading">
+      <div class="hero-intro">
+        <h1 id="setup-heading" class="page-title">今日の英語トレーニング</h1>
+        <p class="page-lead">
+          出題する章・パターン・解答形式を選んでスタートしましょう。各問題の過去10回分の正誤が自動で記録されます。
+        </p>
+        <div class="sample-notice" id="sample-data-notice" hidden>
+          <span class="sample-notice-tag">試験用データ</span>
+          <span>現在は中1英語の試験用問題（Unit 1〜6・全216問）を収録しています。後日、教科書の画像を入手したら <code>data/chapters.js</code> の内容をそのまま入れ替えられます。</span>
+        </div>
+      </div>
+
+      <!-- Mode & Input Format -->
+      <section class="panel" aria-labelledby="mode-section-title">
+        <div class="panel-header">
+          <h2 id="mode-section-title" class="panel-title">1. 学習モードと解答形式</h2>
+        </div>
+
+        <div class="mode-grid">
+          <div class="control-group">
+            <span class="control-label">出題モード</span>
+            <div class="segmented" role="radiogroup" aria-label="出題モード">
+              <button
+                type="button"
+                class="segmented-btn is-selected"
+                id="mode-normal-btn"
+                data-study-mode="normal"
+                role="radio"
+                aria-checked="true"
+              >
+                <span class="segmented-title">通常モード</span>
+                <span class="segmented-desc">選んだ範囲からランダムに出題</span>
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                id="mode-weak-btn"
+                data-study-mode="weak"
+                role="radio"
+                aria-checked="false"
+              >
+                <span class="segmented-title">
+                  苦手復習モード
+                  <span class="pill-count" id="setup-weak-count">0問</span>
+                </span>
+                <span class="segmented-desc">正答率70%未満・直近ミスの問題を優先</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">解答形式（複数選択可・両方でランダム）</span>
+            <div class="segmented" role="group" aria-label="解答形式">
+              <button
+                type="button"
+                class="segmented-btn select-card is-selected"
+                id="input-choice-btn"
+                data-input-mode="choice"
+                aria-pressed="true"
+              >
+                <div class="select-card-top">
+                  <span class="segmented-title">選択式（4択）</span>
+                  <span class="check-box" aria-hidden="true">✓</span>
+                </div>
+                <span class="segmented-desc">テンポよく確認・暗記に最適</span>
+              </button>
+              <button
+                type="button"
+                class="segmented-btn select-card"
+                id="input-typing-btn"
+                data-input-mode="typing"
+                aria-pressed="false"
+              >
+                <div class="select-card-top">
+                  <span class="segmented-title">文字入力式</span>
+                  <span class="check-box" aria-hidden="true">✓</span>
+                </div>
+                <span class="segmented-desc">スペルや語順をしっかり定着</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="limit-row">
+          <span class="control-label">1セットの出題数</span>
+          <div class="chip-group" role="radiogroup" aria-label="出題数" id="quiz-limit-group">
+            <button type="button" class="chip" data-limit="5" id="limit-5-btn">5問</button>
+            <button type="button" class="chip is-selected" data-limit="10" id="limit-10-btn">10問</button>
+            <button type="button" class="chip" data-limit="20" id="limit-20-btn">20問</button>
+            <button type="button" class="chip" data-limit="all" id="limit-all-btn">すべて</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapters Multi-select -->
+      <section class="panel" aria-labelledby="chapters-section-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="chapters-section-title" class="panel-title">2. 出題する章を選択</h2>
+            <p class="panel-subtitle">複数選択できます</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="text-btn" id="chapters-select-all">すべて選択</button>
+            <button type="button" class="text-btn" id="chapters-clear-all">解除</button>
+          </div>
+        </div>
+
+        <div class="chapter-grid" id="chapter-list"></div>
+      </section>
+
+      <!-- Patterns Multi-select -->
+      <section class="panel" aria-labelledby="patterns-section-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="patterns-section-title" class="panel-title">3. 出題パターンを選択</h2>
+            <p class="panel-subtitle">複数選択できます</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="text-btn" id="patterns-select-all">すべて選択</button>
+          </div>
+        </div>
+
+        <div class="pattern-grid" id="pattern-list"></div>
+      </section>
+
+      <!-- Flag Filter Multi-select -->
+      <section class="panel" aria-labelledby="flag-filter-section-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="flag-filter-section-title" class="panel-title">4. フラグの有無を選択</h2>
+            <p class="panel-subtitle">複数選択できます（デフォルトはすべてON）</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="text-btn" id="flag-filter-select-all">すべてON</button>
+          </div>
+        </div>
+
+        <div class="flag-filter-grid" id="flag-filter-list">
+          <button
+            type="button"
+            class="select-card is-selected"
+            id="setup-flag-on-btn"
+            data-flag-option="flagged"
+            aria-pressed="true"
+          >
+            <div class="select-card-top">
+              <span class="pattern-title">⚑ フラグあり</span>
+              <span class="check-box" aria-hidden="true">✓</span>
+            </div>
+            <span class="pattern-desc" id="setup-flag-on-count">該当：0問</span>
+          </button>
+
+          <button
+            type="button"
+            class="select-card is-selected"
+            id="setup-flag-off-btn"
+            data-flag-option="unflagged"
+            aria-pressed="true"
+          >
+            <div class="select-card-top">
+              <span class="pattern-title">⚐ フラグなし</span>
+              <span class="check-box" aria-hidden="true">✓</span>
+            </div>
+            <span class="pattern-desc" id="setup-flag-off-count">該当：0問</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Launch Bar -->
+      <div class="launch-bar" id="setup-launch-bar">
+        <div class="launch-summary">
+          <div class="launch-count" id="setup-match-summary">出題候補：0問</div>
+          <div class="launch-hint" id="setup-match-hint">章とパターンを選択してください</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="start-quiz-btn">
+          問題をはじめる
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="view" aria-labelledby="quiz-prompt" hidden>
+      <div class="quiz-topbar">
+        <button type="button" class="btn btn-ghost btn-sm" id="quiz-quit-btn">← 設定にもどる</button>
+        <div class="quiz-progress-meta">
+          <span id="quiz-counter" class="quiz-counter">1 / 10</span>
+          <span id="quiz-mode-pill" class="meta-pill">通常・選択式</span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <article class="quiz-card" id="quiz-card">
+        <div class="quiz-card-meta">
+          <div class="quiz-tags">
+            <span class="tag tag-chapter" id="quiz-chapter-tag">Unit 1</span>
+            <span class="tag tag-pattern" id="quiz-pattern-tag">英文の和訳</span>
+            <span class="tag tag-pos" id="quiz-pos-tag" hidden>名詞</span>
+          </div>
+          <div class="quiz-meta-right">
+            <button
+              type="button"
+              class="flag-btn"
+              id="quiz-flag-btn"
+              aria-pressed="false"
+              title="この問題にフラグを立てる"
+            >
+              <span class="flag-icon" aria-hidden="true">⚐</span>
+              <span class="flag-label">フラグ</span>
+            </button>
+            <div class="quiz-history-box" title="この問題の過去10回の正誤（右ほど新しい）">
+              <span class="history-label">過去10回</span>
+              <div class="history-strip" id="quiz-history-strip"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-prompt-area">
+          <p class="quiz-instruction" id="quiz-instruction">次の英文を日本語に訳しましょう</p>
+          <div class="quiz-prompt-row">
+            <h2 class="quiz-prompt" id="quiz-prompt">I am Ken.</h2>
+            <button
+              type="button"
+              class="icon-btn"
+              id="quiz-speak-prompt-btn"
+              title="英語を読み上げる"
+              aria-label="英語を読み上げる"
+              hidden
+            >
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Choice Area -->
+        <div class="choices-grid" id="quiz-choices-area" hidden></div>
+
+        <!-- Typing Area -->
+        <form class="typing-form" id="quiz-typing-form" hidden autocomplete="off">
+          <div class="typing-input-wrap">
+            <input
+              type="text"
+              id="quiz-typing-input"
+              class="typing-input"
+              placeholder="答えを入力してください"
+              aria-label="解答入力"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn btn-primary" id="quiz-typing-submit">
+              解答する
+            </button>
+          </div>
+          <div class="typing-helpers">
+            <button type="button" class="text-btn" id="quiz-hint-btn">ヒントを見る</button>
+            <button type="button" class="text-btn text-btn-muted" id="quiz-skip-btn">わからない（答えを見る）</button>
+          </div>
+          <p class="typing-hint-box" id="quiz-hint-box" hidden></p>
+        </form>
+
+        <!-- Feedback Area -->
+        <div class="feedback-panel" id="quiz-feedback-panel" hidden>
+          <div class="feedback-status-row">
+            <div class="feedback-badge" id="feedback-badge">正解</div>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              id="feedback-speak-btn"
+              title="英文を読み上げる"
+            >
+              🔊 発音を聞く
+            </button>
+          </div>
+
+          <div class="feedback-answer-block">
+            <div class="feedback-row" id="feedback-your-answer-row" hidden>
+              <span class="feedback-label">あなたの解答</span>
+              <span class="feedback-value" id="feedback-your-answer"></span>
+            </div>
+            <div class="feedback-row">
+              <span class="feedback-label">正解</span>
+              <span class="feedback-value is-strong" id="feedback-correct-answer"></span>
+            </div>
+            <div class="feedback-row" id="feedback-alt-row" hidden>
+              <span class="feedback-label">別解</span>
+              <span class="feedback-value feedback-muted" id="feedback-alt-answers"></span>
+            </div>
+            <p class="feedback-note" id="feedback-note" hidden></p>
+          </div>
+
+          <div class="feedback-actions">
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              id="feedback-override-btn"
+              hidden
+            >
+              自分の訳は合っていた（正解にする）
+            </button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn">
+              次の問題へ →
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 3. RESULT VIEW ==================== -->
+    <section id="view-result" class="view" aria-labelledby="result-heading" hidden>
+      <div class="result-hero panel">
+        <div class="result-score-wrap">
+          <div class="result-ring" id="result-ring">
+            <span class="result-percent" id="result-percent">80%</span>
+          </div>
+          <div class="result-summary-text">
+            <h2 id="result-heading" class="result-title">おつかれさまでした！</h2>
+            <p class="result-subtitle" id="result-subtitle">10問中 8問 正解しました</p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-accent" id="result-retry-wrong-btn" hidden>
+                間違えた問題だけ復習する
+              </button>
+              <button type="button" class="btn btn-primary" id="result-retry-same-btn">
+                もう一度挑戦する
+              </button>
+              <button type="button" class="btn btn-outline" id="result-back-setup-btn">
+                設定にもどる
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="result-list-heading">
+        <div class="panel-header">
+          <h3 id="result-list-heading" class="panel-title">今回の問題と過去10回の記録</h3>
+        </div>
+        <div class="result-list" id="result-item-list"></div>
+      </section>
+    </section>
+
+    <!-- ==================== 4. RECORDS VIEW ==================== -->
+    <section id="view-records" class="view" aria-labelledby="records-heading" hidden>
+      <div class="records-header">
+        <div>
+          <h1 id="records-heading" class="page-title">学習記録・問題一覧</h1>
+          <p class="page-lead">
+            各問題（単語・文章 × 出題パターン）ごとの過去10回分の正誤を確認できます。
+          </p>
+        </div>
+        <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-btn">
+          記録をすべてリセット
+        </button>
+      </div>
+
+      <div class="stats-strip" id="records-stats-strip">
+        <div class="stat-card">
+          <span class="stat-label">挑戦済み</span>
+          <strong class="stat-value" id="stat-attempted">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">直近10回の平均正答率</span>
+          <strong class="stat-value" id="stat-accuracy">—</strong>
+        </div>
+        <div class="stat-card is-weak">
+          <span class="stat-label">苦手問題</span>
+          <strong class="stat-value" id="stat-weak">0問</strong>
+        </div>
+        <div class="stat-card is-mastered">
+          <span class="stat-label">マスター済み</span>
+          <strong class="stat-value" id="stat-mastered">0問</strong>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="記録の絞り込み">
+        <div class="filters-bar">
+          <div class="filter-selects">
+            <label class="filter-field">
+              <span class="filter-label">章</span>
+              <select id="filter-chapter" class="select-input"></select>
+            </label>
+            <label class="filter-field">
+              <span class="filter-label">パターン</span>
+              <select id="filter-pattern" class="select-input"></select>
+            </label>
+            <label class="filter-field">
+              <span class="filter-label">フラグ</span>
+              <select id="filter-flag" class="select-input">
+                <option value="all">すべて</option>
+                <option value="flagged">フラグあり</option>
+                <option value="unflagged">フラグなし</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="filter-status-row">
+            <div class="chip-group" id="filter-status-group" role="radiogroup" aria-label="ステータス絞り込み">
+              <button type="button" class="chip is-selected" data-status="all" id="filter-status-all">すべて</button>
+              <button type="button" class="chip" data-status="weak" id="filter-status-weak">苦手のみ</button>
+              <button type="button" class="chip" data-status="unattempted" id="filter-status-unattempted">未挑戦</button>
+              <button type="button" class="chip" data-status="mastered" id="filter-status-mastered">マスター</button>
+            </div>
+
+            <button type="button" class="btn btn-accent btn-sm" id="records-practice-weak-btn" hidden>
+              絞り込んだ苦手を復習する
+            </button>
+          </div>
+        </div>
+
+        <div class="records-list" id="records-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Eigo Quest — 学習履歴はこのブラウザ（localStorage）に保存されます</span>
+    </div>
+  </footer>
+
+  <script src="data/chapters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/grading.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

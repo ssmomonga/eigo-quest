@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Eigo Quest">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#256EEB" />
+      <stop offset="100%" stop-color="#144EB8" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="34" y="34" width="444" height="444" rx="86" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="6" />
+  <path d="M366 34h54v96l-27-18-27 18V34z" fill="#F59E0B" />
+  <text
+    x="256"
+    y="302"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-size="214"
+    font-weight="800"
+    letter-spacing="-8"
+  >EQ</text>
+</svg>
