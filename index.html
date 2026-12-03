@@ -238,6 +238,15 @@
       <div class="quiz-topbar">
         <button type="button" class="btn btn-ghost btn-sm" id="quiz-quit-btn">← 設定にもどる</button>
         <div class="quiz-progress-meta">
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm sound-toggle-btn"
+            id="quiz-sound-btn"
+            aria-pressed="true"
+            title="効果音のON/OFF"
+          >
+            🔊 音ON
+          </button>
           <span id="quiz-counter" class="quiz-counter">1 / 10</span>
           <span id="quiz-mode-pill" class="meta-pill">通常・選択式</span>
         </div>
@@ -468,6 +477,11 @@
       </section>
     </section>
   </main>
+
+  <!-- Judge Feedback Overlay (○ / ×) -->
+  <div class="judge-overlay" id="judge-overlay" aria-hidden="true">
+    <div class="judge-mark" id="judge-mark"></div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">

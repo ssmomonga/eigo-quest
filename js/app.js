@@ -42,6 +42,7 @@
       : '10',
     includeFlagged: saved.includeFlagged !== undefined ? Boolean(saved.includeFlagged) : true,
     includeUnflagged: saved.includeUnflagged !== undefined ? Boolean(saved.includeUnflagged) : true,
+    soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
     session: null,
     recordsFilter: {
       chapterId: 'all',
@@ -60,6 +61,7 @@
       quizLimit: state.quizLimit,
       includeFlagged: state.includeFlagged,
       includeUnflagged: state.includeUnflagged,
+      soundEnabled: state.soundEnabled,
     });
   }
 
@@ -100,9 +102,13 @@
     setupMatchHint: document.getElementById('setup-match-hint'),
     startQuizBtn: document.getElementById('start-quiz-btn'),
 
+    quizCard: document.getElementById('quiz-card'),
     quizQuitBtn: document.getElementById('quiz-quit-btn'),
+    quizSoundBtn: document.getElementById('quiz-sound-btn'),
     quizCounter: document.getElementById('quiz-counter'),
     quizModePill: document.getElementById('quiz-mode-pill'),
+    judgeOverlay: document.getElementById('judge-overlay'),
+    judgeMark: document.getElementById('judge-mark'),
     quizProgressFill: document.getElementById('quiz-progress-fill'),
     quizChapterTag: document.getElementById('quiz-chapter-tag'),
     quizPatternTag: document.getElementById('quiz-pattern-tag'),
@@ -609,6 +615,141 @@
     }
   }
 
+  // =========================================================================
+  // Game Feedback: Sound Effects (Web Audio API) & ○ / × / Shake Animations
+  // =========================================================================
+
+  let audioCtx = null;
+
+  function getAudioContext() {
+    if (audioCtx) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+    const Ctx = global.AudioContext || global.webkitAudioContext;
+    if (!Ctx) return null;
+    try {
+      audioCtx = new Ctx();
+      return audioCtx;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function playCorrectSound() {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // クイズの「ピンポーン♪」（B5 → E6 の2音チャイム）
+    const notes = [
+      { freq: 987.77, start: 0, dur: 0.13, peak: 0.22 },
+      { freq: 1318.51, start: 0.11, dur: 0.44, peak: 0.25 },
+    ];
+
+    notes.forEach((n) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+      gain.gain.setValueAtTime(0.0001, now + n.start);
+      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.start);
+      osc.stop(now + n.start + n.dur + 0.02);
+    });
+  }
+
+  function playWrongSound() {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // クイズの「ブブー」（低め2連ブザー、ローパスフィルタで聞きやすく調整）
+    const bursts = [
+      { start: 0, dur: 0.13, freq: 155 },
+      { start: 0.17, dur: 0.24, freq: 130 },
+    ];
+
+    bursts.forEach((b) => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(b.freq, now + b.start);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(620, now + b.start);
+
+      gain.gain.setValueAtTime(0.0001, now + b.start);
+      gain.gain.linearRampToValueAtTime(0.22, now + b.start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + b.start + b.dur);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + b.start);
+      osc.stop(now + b.start + b.dur + 0.02);
+    });
+  }
+
+  let judgeTimer = null;
+
+  function triggerJudgeEffect(isCorrect) {
+    if (isCorrect) {
+      playCorrectSound();
+    } else {
+      playWrongSound();
+    }
+
+    // 1. 画面中央に大きな ○ / × を表示
+    if (els.judgeOverlay && els.judgeMark) {
+      if (judgeTimer) {
+        global.clearTimeout(judgeTimer);
+        judgeTimer = null;
+      }
+      els.judgeOverlay.classList.remove('is-visible', 'is-correct', 'is-wrong');
+      void els.judgeOverlay.offsetWidth;
+
+      if (isCorrect) {
+        els.judgeMark.innerHTML =
+          '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><circle cx="50" cy="50" r="36"/></svg>';
+        els.judgeOverlay.classList.add('is-correct', 'is-visible');
+      } else {
+        els.judgeMark.innerHTML =
+          '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></svg>';
+        els.judgeOverlay.classList.add('is-wrong', 'is-visible');
+      }
+
+      judgeTimer = global.setTimeout(() => {
+        els.judgeOverlay.classList.remove('is-visible');
+      }, 760);
+    }
+
+    // 2. 不正解時はカードを揺らす／正解時は軽く弾む
+    if (els.quizCard) {
+      els.quizCard.classList.remove('is-shaking', 'is-correct-pop');
+      void els.quizCard.offsetWidth;
+      els.quizCard.classList.add(isCorrect ? 'is-correct-pop' : 'is-shaking');
+    }
+  }
+
+  function updateSoundButton() {
+    if (!els.quizSoundBtn) return;
+    els.quizSoundBtn.textContent = state.soundEnabled ? '🔊 音ON' : '🔇 音OFF';
+    els.quizSoundBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+    els.quizSoundBtn.classList.toggle('is-muted', !state.soundEnabled);
+  }
+
   function submitAnswer(isCorrect, userAnswer, chosenIndex) {
     const sess = state.session;
     if (!sess || sess.answered) return;
@@ -625,6 +766,8 @@
       isCorrect,
       userAnswer,
     });
+
+    triggerJudgeEffect(isCorrect);
 
     // Update 10-slot history strip immediately
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);
@@ -1242,10 +1385,22 @@
     });
   }
 
+  if (els.quizSoundBtn) {
+    els.quizSoundBtn.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      persistSettings();
+      updateSoundButton();
+      if (state.soundEnabled) {
+        playCorrectSound();
+      }
+    });
+  }
+
   // =========================================================================
   // Initialize
   // =========================================================================
 
+  updateSoundButton();
   renderSetupView();
   updateGlobalWeakBadge();
 })(window);

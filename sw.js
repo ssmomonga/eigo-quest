@@ -5,7 +5,7 @@
  * これにより、GitHub Pages 上で教科書データを更新した際に最新の内容が自動で反映されつつ、
  * オフライン環境でもインストール済みPWAとして問題なく動作します。
  */
-const CACHE_NAME = 'eigo-quest-v1';
+const CACHE_NAME = 'eigo-quest-v2';
 
 const PRECACHE_ASSETS = [
   './',
