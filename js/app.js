@@ -101,6 +101,10 @@
     setupMatchSummary: document.getElementById('setup-match-summary'),
     setupMatchHint: document.getElementById('setup-match-hint'),
     startQuizBtn: document.getElementById('start-quiz-btn'),
+    setupLevelBadge: document.getElementById('setup-level-badge'),
+    setupTotalExp: document.getElementById('setup-total-exp'),
+    setupLevelNext: document.getElementById('setup-level-next'),
+    setupExpFill: document.getElementById('setup-exp-fill'),
 
     quizCard: document.getElementById('quiz-card'),
     quizQuitBtn: document.getElementById('quiz-quit-btn'),
@@ -109,6 +113,9 @@
     quizModePill: document.getElementById('quiz-mode-pill'),
     judgeOverlay: document.getElementById('judge-overlay'),
     judgeMark: document.getElementById('judge-mark'),
+    judgeExpBadge: document.getElementById('judge-exp-badge'),
+    levelupToast: document.getElementById('levelup-toast'),
+    levelupToastText: document.getElementById('levelup-toast-text'),
     quizProgressFill: document.getElementById('quiz-progress-fill'),
     quizChapterTag: document.getElementById('quiz-chapter-tag'),
     quizPatternTag: document.getElementById('quiz-pattern-tag'),
@@ -141,11 +148,13 @@
     resultPercent: document.getElementById('result-percent'),
     resultHeading: document.getElementById('result-heading'),
     resultSubtitle: document.getElementById('result-subtitle'),
+    resultExpSummary: document.getElementById('result-exp-summary'),
     resultRetryWrongBtn: document.getElementById('result-retry-wrong-btn'),
     resultRetrySameBtn: document.getElementById('result-retry-same-btn'),
     resultBackSetupBtn: document.getElementById('result-back-setup-btn'),
     resultItemList: document.getElementById('result-item-list'),
 
+    recordsResetLevelBtn: document.getElementById('records-reset-level-btn'),
     recordsResetBtn: document.getElementById('records-reset-btn'),
     statAttempted: document.getElementById('stat-attempted'),
     statAccuracy: document.getElementById('stat-accuracy'),
@@ -287,7 +296,27 @@
       .map((entry) => entry.q);
   }
 
+  function renderLevelCard() {
+    const info = Storage.getLevelInfo();
+    if (els.setupLevelBadge) {
+      els.setupLevelBadge.textContent = info.isMax ? `Lv.${info.level} MAX` : `Lv.${info.level}`;
+    }
+    if (els.setupTotalExp) {
+      els.setupTotalExp.textContent = `累計 ${info.totalExp} EXP`;
+    }
+    if (els.setupLevelNext) {
+      els.setupLevelNext.textContent = info.isMax
+        ? '最大レベル到達！'
+        : `次のLvまであと ${info.expToNext} EXP`;
+    }
+    if (els.setupExpFill) {
+      els.setupExpFill.style.width = `${info.progressPct}%`;
+    }
+  }
+
   function renderSetupView() {
+    renderLevelCard();
+
     // Sample notice
     const hasSample = CHAPTERS.some((c) => c.isSample);
     els.sampleDataNotice.hidden = !hasSample;
@@ -484,6 +513,7 @@
       inputMode: questionInputModes[0],
       studyMode,
       recordHistory,
+      totalGainedExp: 0,
     };
 
     switchView('quiz');
@@ -702,16 +732,63 @@
     });
   }
 
-  let judgeTimer = null;
+  function playLevelUpSound() {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
 
-  function triggerJudgeEffect(isCorrect) {
+    const now = ctx.currentTime + 0.12;
+    // レベルアップのファンファーレ（C5 → E5 → G5 → C6）
+    const notes = [
+      { freq: 523.25, start: 0, dur: 0.13, peak: 0.22 },
+      { freq: 659.25, start: 0.11, dur: 0.13, peak: 0.22 },
+      { freq: 783.99, start: 0.22, dur: 0.14, peak: 0.24 },
+      { freq: 1046.5, start: 0.35, dur: 0.55, peak: 0.28 },
+    ];
+
+    notes.forEach((n) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+      gain.gain.setValueAtTime(0.0001, now + n.start);
+      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.start);
+      osc.stop(now + n.start + n.dur + 0.02);
+    });
+  }
+
+  let judgeTimer = null;
+  let levelUpTimer = null;
+
+  function showLevelUpToast(fromLv, toLv) {
+    if (!els.levelupToast || !els.levelupToastText) return;
+    if (levelUpTimer) {
+      global.clearTimeout(levelUpTimer);
+      levelUpTimer = null;
+    }
+    els.levelupToastText.textContent = `Lv.${fromLv} → Lv.${toLv}`;
+    els.levelupToast.hidden = true;
+    void els.levelupToast.offsetWidth;
+    els.levelupToast.hidden = false;
+    levelUpTimer = global.setTimeout(() => {
+      els.levelupToast.hidden = true;
+    }, 2650);
+  }
+
+  function triggerJudgeEffect(isCorrect, expInfo) {
     if (isCorrect) {
       playCorrectSound();
     } else {
       playWrongSound();
     }
 
-    // 1. 画面中央に大きな ○ / × を表示
+    // 1. 画面中央に大きな ○ / × と獲得EXPを表示
     if (els.judgeOverlay && els.judgeMark) {
       if (judgeTimer) {
         global.clearTimeout(judgeTimer);
@@ -730,9 +807,22 @@
         els.judgeOverlay.classList.add('is-wrong', 'is-visible');
       }
 
+      if (els.judgeExpBadge) {
+        if (isCorrect && expInfo && expInfo.total > 0) {
+          els.judgeExpBadge.textContent =
+            expInfo.weakBonus > 0
+              ? `+${expInfo.total} EXP（苦手克服 +${expInfo.weakBonus}）`
+              : `+${expInfo.total} EXP`;
+          els.judgeExpBadge.classList.toggle('has-bonus', expInfo.weakBonus > 0);
+          els.judgeExpBadge.hidden = false;
+        } else {
+          els.judgeExpBadge.hidden = true;
+        }
+      }
+
       judgeTimer = global.setTimeout(() => {
         els.judgeOverlay.classList.remove('is-visible');
-      }, 760);
+      }, 780);
     }
 
     // 2. 不正解時はカードを揺らす／正解時は軽く弾む
@@ -756,18 +846,31 @@
 
     sess.answered = true;
     const q = sess.questions[sess.currentIndex];
+    const wasWeak = Storage.getStats(q.key).isWeak;
     const updatedHistory =
       sess.recordHistory !== false
         ? Storage.recordResult(q.key, isCorrect)
         : Storage.getHistory(q.key);
 
+    let expInfo = null;
+    if (isCorrect && sess.recordHistory !== false) {
+      expInfo = Grading.calculateQuestionExp(q, sess.inputMode, wasWeak);
+      const expResult = Storage.addExp(expInfo.total);
+      sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
+      if (expResult.leveledUp) {
+        playLevelUpSound();
+        showLevelUpToast(expResult.before.level, expResult.after.level);
+      }
+    }
+
     sess.results.push({
       question: q,
       isCorrect,
       userAnswer,
+      gainedExp: expInfo ? expInfo.total : 0,
     });
 
-    triggerJudgeEffect(isCorrect);
+    triggerJudgeEffect(isCorrect, expInfo);
 
     // Update 10-slot history strip immediately
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);
@@ -895,8 +998,17 @@
       els.resultHeading.textContent = 'おつかれさま！苦手問題から復習してみましょう';
     }
 
-    const noRecordSuffix = sess.recordHistory === false ? '（このやり直しは学習記録に反映されていません）' : '';
+    const noRecordSuffix = sess.recordHistory === false ? '（このやり直しは学習記録・EXPに反映されていません）' : '';
     els.resultSubtitle.textContent = `${total}問中 ${correctCount}問 正解しました${noRecordSuffix}`;
+    if (els.resultExpSummary) {
+      const lvInfo = Storage.getLevelInfo();
+      const gained = sess.totalGainedExp || 0;
+      const nextText = lvInfo.isMax ? '最大レベル到達！' : `次のLvまであと ${lvInfo.expToNext} EXP`;
+      els.resultExpSummary.innerHTML = `
+        <span class="result-exp-pill">獲得 +${gained} EXP</span>
+        <span>現在 Lv.${lvInfo.level}（${nextText}）</span>
+      `;
+    }
     els.resultRetryWrongBtn.hidden = wrongQuestions.length === 0;
     if (wrongQuestions.length > 0) {
       els.resultRetryWrongBtn.textContent = `間違えた ${wrongQuestions.length}問 だけ復習する（記録なし）`;
@@ -1326,9 +1438,20 @@
     }
   });
 
+  if (els.recordsResetLevelBtn) {
+    els.recordsResetLevelBtn.addEventListener('click', () => {
+      const ok = global.confirm(
+        '現在のLvと経験値を Lv.1（0 EXP）にリセットしますか？学習記録やフラグはそのまま残ります。'
+      );
+      if (!ok) return;
+      Storage.resetExp();
+      renderLevelCard();
+    });
+  }
+
   els.recordsResetBtn.addEventListener('click', () => {
     const ok = global.confirm(
-      'これまでの過去10回分の学習記録をすべて削除しますか？この操作は元に戻せません。'
+      'これまでの過去10回分の学習記録をすべて削除しますか？Lvや経験値はそのまま残ります。'
     );
     if (!ok) return;
     Storage.clearAllHistory();

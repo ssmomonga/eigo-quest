@@ -65,6 +65,20 @@
         </div>
       </div>
 
+      <!-- Level & EXP Status Card -->
+      <section class="level-card" id="setup-level-card" aria-label="レベルと経験値">
+        <div class="level-card-top">
+          <div class="level-badge-group">
+            <span class="level-pill" id="setup-level-badge">Lv.1</span>
+            <span class="level-total-exp" id="setup-total-exp">累計 0 EXP</span>
+          </div>
+          <span class="level-next-text" id="setup-level-next">次のLvまであと 10 EXP</span>
+        </div>
+        <div class="exp-bar-track" aria-hidden="true">
+          <div class="exp-bar-fill" id="setup-exp-fill" style="width: 0%"></div>
+        </div>
+      </section>
+
       <!-- Mode & Input Format -->
       <section class="panel" aria-labelledby="mode-section-title">
         <div class="panel-header">
@@ -382,6 +396,7 @@
           <div class="result-summary-text">
             <h2 id="result-heading" class="result-title">おつかれさまでした！</h2>
             <p class="result-subtitle" id="result-subtitle">10問中 8問 正解しました</p>
+            <div class="result-exp-row" id="result-exp-summary"></div>
             <div class="result-actions">
               <button type="button" class="btn btn-accent" id="result-retry-wrong-btn" hidden>
                 間違えた問題だけ復習する
@@ -414,9 +429,14 @@
             各問題（単語・文章 × 出題パターン）ごとの過去10回分の正誤を確認できます。
           </p>
         </div>
-        <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-btn">
-          記録をすべてリセット
-        </button>
+        <div class="records-header-actions">
+          <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-level-btn">
+            Lvをリセット
+          </button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-btn">
+            記録をすべてリセット
+          </button>
+        </div>
       </div>
 
       <div class="stats-strip" id="records-stats-strip">
@@ -478,9 +498,18 @@
     </section>
   </main>
 
-  <!-- Judge Feedback Overlay (○ / ×) -->
+  <!-- Judge Feedback Overlay (○ / × + EXP) -->
   <div class="judge-overlay" id="judge-overlay" aria-hidden="true">
-    <div class="judge-mark" id="judge-mark"></div>
+    <div class="judge-stack">
+      <div class="judge-mark" id="judge-mark"></div>
+      <div class="judge-exp-badge" id="judge-exp-badge" hidden></div>
+    </div>
+  </div>
+
+  <!-- LEVEL UP Celebration Toast -->
+  <div class="levelup-toast" id="levelup-toast" role="status" aria-live="polite" hidden>
+    <span class="levelup-kicker">LEVEL UP!</span>
+    <span class="levelup-value" id="levelup-toast-text">Lv.1 → Lv.2</span>
   </div>
 
   <footer class="site-footer">

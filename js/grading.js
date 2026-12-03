@@ -743,6 +743,25 @@
     }
   }
 
+  function calculateQuestionExp(question, inputMode, wasWeak) {
+    const mode = inputMode === 'typing' ? 'typing' : 'choice';
+    const baseTable = {
+      'en_to_ja_word:choice': 1,
+      'en_to_ja_sentence:choice': 2,
+      'ja_to_en_word:choice': 2,
+      'ja_to_en_word:typing': 3,
+      'ja_to_en_sentence:choice': 3,
+      'ja_to_en_sentence:typing': 4,
+    };
+    const base = baseTable[`${question.patternId}:${mode}`] || 1;
+    const weakBonus = wasWeak ? 2 : 0;
+    return {
+      base,
+      weakBonus,
+      total: base + weakBonus,
+    };
+  }
+
   global.EigoGrading = {
     PATTERNS,
     PATTERN_ORDER,
@@ -755,5 +774,6 @@
     generateChoices,
     buildHint,
     speakEnglish,
+    calculateQuestionExp,
   };
 })(window);

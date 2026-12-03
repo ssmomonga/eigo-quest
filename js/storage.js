@@ -167,9 +167,96 @@
     return setFlag(key, !isFlagged(key));
   }
 
+  const EXP_STORAGE_KEY = 'eigo_quest_xp_v1';
+  // Lv 1〜20 の累計必要経験値（index 0 = Lv1, index 19 = Lv20）
+  const LEVEL_THRESHOLDS = [
+    0, 10, 25, 45, 75, 115, 165, 230, 310, 405,
+    520, 655, 810, 990, 1195, 1425, 1685, 1975, 2300, 2660,
+  ];
+  let expCache = null;
+
+  function getTotalExp() {
+    if (expCache !== null) return expCache;
+    try {
+      const raw = global.localStorage.getItem(EXP_STORAGE_KEY);
+      const num = raw ? Number(raw) : 0;
+      expCache = Number.isFinite(num) && num >= 0 ? Math.floor(num) : 0;
+    } catch (_err) {
+      expCache = 0;
+    }
+    return expCache;
+  }
+
+  function persistExp(val) {
+    expCache = Math.max(0, Math.floor(Number(val) || 0));
+    try {
+      global.localStorage.setItem(EXP_STORAGE_KEY, String(expCache));
+    } catch (_err) {
+      // ignore
+    }
+  }
+
+  function getLevelInfo(expValue) {
+    const totalExp = expValue !== undefined ? Math.max(0, Math.floor(expValue)) : getTotalExp();
+    const maxLevel = LEVEL_THRESHOLDS.length;
+    let level = 1;
+    for (let i = maxLevel - 1; i >= 0; i -= 1) {
+      if (totalExp >= LEVEL_THRESHOLDS[i]) {
+        level = i + 1;
+        break;
+      }
+    }
+    const isMax = level >= maxLevel;
+    const currentFloor = LEVEL_THRESHOLDS[level - 1];
+    const nextCeiling = isMax ? LEVEL_THRESHOLDS[maxLevel - 1] : LEVEL_THRESHOLDS[level];
+    const expIntoLevel = totalExp - currentFloor;
+    const expNeededForNext = isMax ? 0 : nextCeiling - currentFloor;
+    const expToNext = isMax ? 0 : Math.max(0, nextCeiling - totalExp);
+    const progressPct = isMax
+      ? 100
+      : Math.min(100, Math.max(0, Math.round((expIntoLevel / expNeededForNext) * 100)));
+
+    return {
+      level,
+      maxLevel,
+      totalExp,
+      currentFloor,
+      nextCeiling,
+      expIntoLevel,
+      expNeededForNext,
+      expToNext,
+      progressPct,
+      isMax,
+    };
+  }
+
+  function addExp(amount) {
+    const delta = Math.max(0, Math.floor(Number(amount) || 0));
+    const before = getLevelInfo(getTotalExp());
+    persistExp(before.totalExp + delta);
+    const after = getLevelInfo(getTotalExp());
+    return {
+      gained: delta,
+      before,
+      after,
+      leveledUp: after.level > before.level,
+    };
+  }
+
+  function resetExp() {
+    expCache = 0;
+    try {
+      global.localStorage.removeItem(EXP_STORAGE_KEY);
+    } catch (_err) {
+      // ignore
+    }
+    return getLevelInfo(0);
+  }
+
   global.EigoStorage = {
     MAX_HISTORY_LENGTH,
     WEAK_ACCURACY_THRESHOLD,
+    LEVEL_THRESHOLDS,
     makeQuestionKey,
     getHistory,
     recordResult,
@@ -179,6 +266,10 @@
     isFlagged,
     setFlag,
     toggleFlag,
+    getTotalExp,
+    getLevelInfo,
+    addExp,
+    resetExp,
     loadSettings,
     saveSettings,
   };
