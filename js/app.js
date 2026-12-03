@@ -213,10 +213,10 @@
       if (i < history.length) {
         const ok = history[i];
         dots.push(
-          `<span class="h-dot ${ok ? 'is-ok' : 'is-ng'}" title="${i + 1}回目: ${ok ? '正解' : '不正解'}"></span>`
+          `<span class="h-dot ${ok ? 'is-ok' : 'is-ng'}" title="${i + 1}回目: ${ok ? '正解' : '不正解'}">${ok ? '○' : '●'}</span>`
         );
       } else {
-        dots.push('<span class="h-dot" title="未挑戦"></span>');
+        dots.push('<span class="h-dot" title="未挑戦">·</span>');
       }
     }
     return dots.join('');
@@ -854,6 +854,11 @@
     }
 
     renderQuizItemDeck();
+
+    // 和訳問題（英語が出題される問題）は問題が開いた時に自動で英語を読み上げる
+    if (state.soundEnabled && q.pattern.promptLang === 'en' && q.en) {
+      Grading.speakEnglish(q.en);
+    }
   }
 
   // =========================================================================
@@ -1400,8 +1405,10 @@
 
   function updateSoundButton() {
     if (!els.quizSoundBtn) return;
-    els.quizSoundBtn.textContent = state.soundEnabled ? '🔊 音ON' : '🔇 音OFF';
+    els.quizSoundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
     els.quizSoundBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+    els.quizSoundBtn.setAttribute('aria-label', state.soundEnabled ? '音声ON' : '音声OFF');
+    els.quizSoundBtn.title = state.soundEnabled ? '音声ON（タップでOFF）' : '音声OFF（タップでON）';
     els.quizSoundBtn.classList.toggle('is-muted', !state.soundEnabled);
   }
 
@@ -1472,6 +1479,13 @@
     renderQuizStatusBar();
     renderQuizItemDeck();
     triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult, blockedByAegis });
+
+    // 英訳問題（英語が答えの問題）は回答時に自動で英語を読み上げる
+    if (state.soundEnabled && q.pattern.answerLang === 'en' && q.en) {
+      global.setTimeout(() => {
+        Grading.speakEnglish(q.en);
+      }, 350);
+    }
 
     // Update 10-slot history strip immediately
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);

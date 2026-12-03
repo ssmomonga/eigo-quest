@@ -884,26 +884,24 @@ a:focus-visible {
 .history-strip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .h-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-  display: inline-block;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--border-strong);
 }
 
-.h-dot.is-ok {
-  background: var(--success);
-  border-color: var(--success);
-}
-
+.h-dot.is-ok,
 .h-dot.is-ng {
-  background: var(--danger);
-  border-color: var(--danger);
+  color: var(--ink-primary);
 }
 
 .quiz-prompt-area {

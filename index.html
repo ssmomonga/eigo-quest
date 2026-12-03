@@ -226,9 +226,10 @@
             class="btn btn-ghost btn-sm sound-toggle-btn"
             id="quiz-sound-btn"
             aria-pressed="true"
-            title="効果音のON/OFF"
+            aria-label="音声ON/OFF"
+            title="音声ON/OFF"
           >
-            🔊 音ON
+            🔊
           </button>
           <span id="quiz-counter" class="quiz-counter">1 / 10</span>
         </div>
@@ -267,8 +268,7 @@
               <span class="flag-icon" aria-hidden="true">⚐</span>
               <span class="flag-label">フラグ</span>
             </button>
-            <div class="quiz-history-box" title="この問題の過去10回の正誤（右ほど新しい）">
-              <span class="history-label">過去10回</span>
+            <div class="quiz-history-box" title="過去10回の正誤（○正解 / ●不正解・右ほど新しい）">
               <div class="history-strip" id="quiz-history-strip"></div>
             </div>
           </div>
@@ -359,10 +359,9 @@
       </article>
 
       <!-- Battle Item Deck -->
-      <section class="quiz-item-panel" id="quiz-item-panel" aria-label="アイテムを使う">
+      <section class="quiz-item-panel" id="quiz-item-panel" aria-label="アイテム">
         <div class="quiz-item-panel-header">
-          <span class="quiz-item-panel-title">🎒 アイテムを使う</span>
-          <span class="quiz-item-panel-rule" id="quiz-item-rule-hint">回答書き換えは1問につき1個まで・所持上限3個</span>
+          <span class="quiz-item-panel-title" title="アイテム" aria-label="アイテム">🎒</span>
         </div>
         <div class="quiz-item-groups" id="quiz-item-groups"></div>
       </section>
