@@ -70,12 +70,15 @@
         <div class="level-card-top">
           <div class="level-badge-group">
             <span class="level-pill" id="setup-level-badge">Lv.1</span>
-            <span class="level-total-exp" id="setup-total-exp">累計 0 EXP</span>
+            <span class="level-title-text" id="setup-level-title">呪文『ハロー』すら噛む無力な民</span>
           </div>
           <span class="level-next-text" id="setup-level-next">次のLvまであと 10 EXP</span>
         </div>
         <div class="exp-bar-track" aria-hidden="true">
           <div class="exp-bar-fill" id="setup-exp-fill" style="width: 0%"></div>
+        </div>
+        <div class="level-card-sub">
+          <span class="level-total-exp" id="setup-total-exp">累計 0 EXP</span>
         </div>
       </section>
 
@@ -508,8 +511,11 @@
 
   <!-- LEVEL UP Celebration Toast -->
   <div class="levelup-toast" id="levelup-toast" role="status" aria-live="polite" hidden>
-    <span class="levelup-kicker">LEVEL UP!</span>
-    <span class="levelup-value" id="levelup-toast-text">Lv.1 → Lv.2</span>
+    <div class="levelup-top-row">
+      <span class="levelup-kicker">LEVEL UP!</span>
+      <span class="levelup-value" id="levelup-toast-text">Lv.1 → Lv.2</span>
+    </div>
+    <div class="levelup-new-title" id="levelup-toast-title"></div>
   </div>
 
   <footer class="site-footer">

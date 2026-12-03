@@ -102,6 +102,7 @@
     setupMatchHint: document.getElementById('setup-match-hint'),
     startQuizBtn: document.getElementById('start-quiz-btn'),
     setupLevelBadge: document.getElementById('setup-level-badge'),
+    setupLevelTitle: document.getElementById('setup-level-title'),
     setupTotalExp: document.getElementById('setup-total-exp'),
     setupLevelNext: document.getElementById('setup-level-next'),
     setupExpFill: document.getElementById('setup-exp-fill'),
@@ -116,6 +117,7 @@
     judgeExpBadge: document.getElementById('judge-exp-badge'),
     levelupToast: document.getElementById('levelup-toast'),
     levelupToastText: document.getElementById('levelup-toast-text'),
+    levelupToastTitle: document.getElementById('levelup-toast-title'),
     quizProgressFill: document.getElementById('quiz-progress-fill'),
     quizChapterTag: document.getElementById('quiz-chapter-tag'),
     quizPatternTag: document.getElementById('quiz-pattern-tag'),
@@ -300,6 +302,9 @@
     const info = Storage.getLevelInfo();
     if (els.setupLevelBadge) {
       els.setupLevelBadge.textContent = info.isMax ? `Lv.${info.level} MAX` : `Lv.${info.level}`;
+    }
+    if (els.setupLevelTitle) {
+      els.setupLevelTitle.textContent = info.title;
     }
     if (els.setupTotalExp) {
       els.setupTotalExp.textContent = `累計 ${info.totalExp} EXP`;
@@ -766,19 +771,22 @@
   let judgeTimer = null;
   let levelUpTimer = null;
 
-  function showLevelUpToast(fromLv, toLv) {
+  function showLevelUpToast(fromLv, toLv, newTitle) {
     if (!els.levelupToast || !els.levelupToastText) return;
     if (levelUpTimer) {
       global.clearTimeout(levelUpTimer);
       levelUpTimer = null;
     }
     els.levelupToastText.textContent = `Lv.${fromLv} → Lv.${toLv}`;
+    if (els.levelupToastTitle) {
+      els.levelupToastTitle.textContent = newTitle ? `新称号「${newTitle}」` : '';
+    }
     els.levelupToast.hidden = true;
     void els.levelupToast.offsetWidth;
     els.levelupToast.hidden = false;
     levelUpTimer = global.setTimeout(() => {
       els.levelupToast.hidden = true;
-    }, 2650);
+    }, 3450);
   }
 
   function triggerJudgeEffect(isCorrect, expInfo) {
@@ -859,7 +867,7 @@
       sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
       if (expResult.leveledUp) {
         playLevelUpSound();
-        showLevelUpToast(expResult.before.level, expResult.after.level);
+        showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title);
       }
     }
 
@@ -1006,7 +1014,7 @@
       const nextText = lvInfo.isMax ? '最大レベル到達！' : `次のLvまであと ${lvInfo.expToNext} EXP`;
       els.resultExpSummary.innerHTML = `
         <span class="result-exp-pill">獲得 +${gained} EXP</span>
-        <span>現在 Lv.${lvInfo.level}（${nextText}）</span>
+        <span>現在 Lv.${lvInfo.level}「${escapeHtml(lvInfo.title)}」（${nextText}）</span>
       `;
     }
     els.resultRetryWrongBtn.hidden = wrongQuestions.length === 0;
