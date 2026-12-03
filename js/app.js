@@ -875,9 +875,6 @@
 
   function getAudioContext() {
     if (audioCtx) {
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
       return audioCtx;
     }
     const Ctx = global.AudioContext || global.webkitAudioContext;
@@ -890,237 +887,265 @@
     }
   }
 
-  function playCorrectSound() {
+  function withAudioCtx(fn) {
     if (!state.soundEnabled) return;
     const ctx = getAudioContext();
     if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx
+        .resume()
+        .then(() => {
+          fn(ctx);
+        })
+        .catch(() => {});
+    } else {
+      fn(ctx);
+    }
+  }
 
-    const now = ctx.currentTime;
-    // クイズの「ピンポーン♪」（B5 → E6 の2音チャイム）
-    const notes = [
-      { freq: 987.77, start: 0, dur: 0.13, peak: 0.22 },
-      { freq: 1318.51, start: 0.11, dur: 0.44, peak: 0.25 },
-    ];
+  function playCorrectSound() {
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      // クイズの「ピンポーン♪」（B5 → E6 の2音チャイム）
+      const notes = [
+        { freq: 987.77, start: 0, dur: 0.13, peak: 0.24 },
+        { freq: 1318.51, start: 0.11, dur: 0.44, peak: 0.28 },
+      ];
 
-    notes.forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
 
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
 
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
   function playDamageSound(isCritical) {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const dur = isCritical ? 0.36 : 0.26;
 
-    const now = ctx.currentTime;
-    // 敵から攻撃を受けたような打撃ノイズ＋低い衝撃音（ドスッ／ガツン！）
-    const noiseDur = isCritical ? 0.22 : 0.14;
-    const sampleCount = Math.floor(ctx.sampleRate * noiseDur);
-    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < sampleCount; i += 1) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.28));
-    }
+      // 1. 打撃ノイズ（バシッ！と聞こえる中高域アタック）
+      const noiseDur = isCritical ? 0.24 : 0.17;
+      const sampleCount = Math.floor(ctx.sampleRate * noiseDur);
+      const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < sampleCount; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.32));
+      }
 
-    const noiseSrc = ctx.createBufferSource();
-    noiseSrc.buffer = buffer;
-    const noiseFilter = ctx.createBiquadFilter();
-    noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.setValueAtTime(isCritical ? 780 : 1050, now);
-    noiseFilter.Q.setValueAtTime(0.9, now);
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = buffer;
+      const noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.setValueAtTime(isCritical ? 1100 : 1400, now);
+      noiseFilter.Q.setValueAtTime(0.8, now);
 
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.setValueAtTime(isCritical ? 0.42 : 0.3, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + noiseDur);
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(isCritical ? 0.48 : 0.38, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + noiseDur);
 
-    noiseSrc.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(ctx.destination);
-    noiseSrc.start(now);
+      noiseSrc.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      noiseSrc.start(now);
 
-    // 腹に響く低音パンチ（急降下ピッチ）
-    const thudOsc = ctx.createOscillator();
-    const thudGain = ctx.createGain();
-    thudOsc.type = 'triangle';
-    thudOsc.frequency.setValueAtTime(isCritical ? 145 : 175, now);
-    thudOsc.frequency.exponentialRampToValueAtTime(isCritical ? 30 : 42, now + (isCritical ? 0.26 : 0.18));
+      // 2. RPG被弾の重み（「ガツン！」と下がる鋸歯状波＋ローパス）
+      const crunchOsc = ctx.createOscillator();
+      const crunchFilter = ctx.createBiquadFilter();
+      const crunchGain = ctx.createGain();
+      crunchOsc.type = 'sawtooth';
+      crunchOsc.frequency.setValueAtTime(isCritical ? 220 : 260, now);
+      crunchOsc.frequency.exponentialRampToValueAtTime(isCritical ? 55 : 72, now + dur);
 
-    thudGain.gain.setValueAtTime(0.0001, now);
-    thudGain.gain.linearRampToValueAtTime(isCritical ? 0.42 : 0.3, now + 0.01);
-    thudGain.gain.exponentialRampToValueAtTime(0.0001, now + (isCritical ? 0.28 : 0.2));
+      crunchFilter.type = 'lowpass';
+      crunchFilter.frequency.setValueAtTime(1500, now);
+      crunchFilter.frequency.exponentialRampToValueAtTime(260, now + dur);
 
-    thudOsc.connect(thudGain);
-    thudGain.connect(ctx.destination);
-    thudOsc.start(now);
-    thudOsc.stop(now + (isCritical ? 0.3 : 0.22));
+      crunchGain.gain.setValueAtTime(0.0001, now);
+      crunchGain.gain.linearRampToValueAtTime(isCritical ? 0.38 : 0.3, now + 0.012);
+      crunchGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      crunchOsc.connect(crunchFilter);
+      crunchFilter.connect(crunchGain);
+      crunchGain.connect(ctx.destination);
+      crunchOsc.start(now);
+      crunchOsc.stop(now + dur + 0.02);
+
+      // 3. 低音の衝撃（ドスッ）
+      const thudOsc = ctx.createOscillator();
+      const thudGain = ctx.createGain();
+      thudOsc.type = 'triangle';
+      thudOsc.frequency.setValueAtTime(140, now);
+      thudOsc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+
+      thudGain.gain.setValueAtTime(0.0001, now);
+      thudGain.gain.linearRampToValueAtTime(isCritical ? 0.42 : 0.32, now + 0.01);
+      thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+      thudOsc.connect(thudGain);
+      thudGain.connect(ctx.destination);
+      thudOsc.start(now);
+      thudOsc.stop(now + 0.26);
+    });
   }
 
   function playShieldBlockSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-    // 結界で攻撃を弾く金属的な「キィン！」
-    [
-      { freq: 880, start: 0, dur: 0.16, peak: 0.2 },
-      { freq: 1480, start: 0.04, dur: 0.28, peak: 0.18 },
-    ].forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      // 結界で攻撃を弾く金属的な「キィン！」
+      [
+        { freq: 880, start: 0, dur: 0.16, peak: 0.22 },
+        { freq: 1480, start: 0.04, dur: 0.28, peak: 0.2 },
+      ].forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
   function playHealSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      const t = now + idx * 0.065;
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.18, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.24);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const t = now + idx * 0.065;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.24);
+      });
     });
   }
 
   function playItemUseSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [660, 990].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      const t = now + idx * 0.055;
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.18, t + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.18);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      [660, 990].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const t = now + idx * 0.055;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      });
     });
   }
 
   function playWarpSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(620, now);
-    osc.frequency.exponentialRampToValueAtTime(180, now + 0.12);
-    osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.32);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.12);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    });
   }
 
   function playDropSound(rarity) {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const seq =
-      rarity === 'rare'
-        ? [
-            { freq: 587.33, start: 0, dur: 0.11, peak: 0.2 },
-            { freq: 783.99, start: 0.09, dur: 0.11, peak: 0.22 },
-            { freq: 987.77, start: 0.18, dur: 0.12, peak: 0.24 },
-            { freq: 1174.66, start: 0.27, dur: 0.14, peak: 0.25 },
-            { freq: 1567.98, start: 0.38, dur: 0.55, peak: 0.28 },
-          ]
-        : rarity === 'uncommon'
-        ? [
-            { freq: 659.25, start: 0, dur: 0.12, peak: 0.18 },
-            { freq: 880, start: 0.09, dur: 0.14, peak: 0.2 },
-            { freq: 1318.51, start: 0.18, dur: 0.34, peak: 0.22 },
-          ]
-        : [
-            { freq: 783.99, start: 0, dur: 0.11, peak: 0.16 },
-            { freq: 1046.5, start: 0.09, dur: 0.24, peak: 0.18 },
-          ];
-    seq.forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = rarity === 'rare' ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const seq =
+        rarity === 'rare'
+          ? [
+              { freq: 587.33, start: 0, dur: 0.11, peak: 0.2 },
+              { freq: 783.99, start: 0.09, dur: 0.11, peak: 0.22 },
+              { freq: 987.77, start: 0.18, dur: 0.12, peak: 0.24 },
+              { freq: 1174.66, start: 0.27, dur: 0.14, peak: 0.25 },
+              { freq: 1567.98, start: 0.38, dur: 0.55, peak: 0.28 },
+            ]
+          : rarity === 'uncommon'
+          ? [
+              { freq: 659.25, start: 0, dur: 0.12, peak: 0.18 },
+              { freq: 880, start: 0.09, dur: 0.14, peak: 0.2 },
+              { freq: 1318.51, start: 0.18, dur: 0.34, peak: 0.22 },
+            ]
+          : [
+              { freq: 783.99, start: 0, dur: 0.11, peak: 0.16 },
+              { freq: 1046.5, start: 0.09, dur: 0.24, peak: 0.18 },
+            ];
+      seq.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = rarity === 'rare' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
   function playLevelUpSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime + 0.12;
+      // レベルアップのファンファーレ（C5 → E5 → G5 → C6）
+      const notes = [
+        { freq: 523.25, start: 0, dur: 0.13, peak: 0.22 },
+        { freq: 659.25, start: 0.11, dur: 0.13, peak: 0.22 },
+        { freq: 783.99, start: 0.22, dur: 0.14, peak: 0.24 },
+        { freq: 1046.5, start: 0.35, dur: 0.55, peak: 0.28 },
+      ];
 
-    const now = ctx.currentTime + 0.12;
-    // レベルアップのファンファーレ（C5 → E5 → G5 → C6）
-    const notes = [
-      { freq: 523.25, start: 0, dur: 0.13, peak: 0.22 },
-      { freq: 659.25, start: 0.11, dur: 0.13, peak: 0.22 },
-      { freq: 783.99, start: 0.22, dur: 0.14, peak: 0.24 },
-      { freq: 1046.5, start: 0.35, dur: 0.55, peak: 0.28 },
-    ];
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
 
-    notes.forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
 
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
@@ -1475,11 +1500,11 @@
     renderQuizItemDeck();
     triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult, blockedByAegis });
 
-    // 英訳問題（英語が答えの問題）は回答時に自動で英語を読み上げる
+    // 効果音のアタックが聞こえた直後（480ms後）に英語を自動読み上げして競合を防ぐ
     if (state.soundEnabled && q.pattern.answerLang === 'en' && q.en) {
       global.setTimeout(() => {
         Grading.speakEnglish(q.en);
-      }, 350);
+      }, 480);
     }
 
     // Update 10-slot history strip immediately
@@ -2156,6 +2181,21 @@
       }
     });
   }
+
+  // Pre-unlock AudioContext on user gesture so SE never drops on first answer
+  ['pointerdown', 'keydown'].forEach((evt) => {
+    document.addEventListener(
+      evt,
+      () => {
+        if (!state.soundEnabled) return;
+        const ctx = getAudioContext();
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      },
+      { passive: true }
+    );
+  });
 
   // =========================================================================
   // Initialize
