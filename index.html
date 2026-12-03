@@ -24,47 +24,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#setup" class="brand" id="nav-brand-link" aria-label="Eigo Quest ホーム">
-        <span class="brand-mark" aria-hidden="true">EQ</span>
-        <span class="brand-text">
-          <span class="brand-name">Eigo Quest</span>
-          <span class="brand-sub">中1英語ワーク</span>
-        </span>
-      </a>
-
-      <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="pwa-install-btn" hidden>
-          アプリを追加
-        </button>
-        <nav class="main-nav" aria-label="メインナビゲーション">
-          <button type="button" class="nav-tab is-active" id="nav-tab-setup" data-nav="setup">
-            問題をとく
-          </button>
-          <button type="button" class="nav-tab" id="nav-tab-records" data-nav="records">
-            学習記録
-            <span class="nav-badge" id="nav-weak-badge" hidden>0</span>
-          </button>
-        </nav>
-      </div>
-    </div>
-  </header>
-
   <main class="container main-content">
     <!-- ==================== 1. SETUP VIEW ==================== -->
-    <section id="view-setup" class="view is-active" aria-labelledby="setup-heading">
-      <div class="hero-intro">
-        <h1 id="setup-heading" class="page-title">今日の英語トレーニング</h1>
-        <p class="page-lead">
-          出題する章・パターン・解答形式を選んでスタートしましょう。各問題の過去10回分の正誤が自動で記録されます。
-        </p>
-        <div class="sample-notice" id="sample-data-notice" hidden>
-          <span class="sample-notice-tag">試験用データ</span>
-          <span>現在は中1英語の試験用問題（Unit 1〜6・全216問）を収録しています。後日、教科書の画像を入手したら <code>data/chapters.js</code> の内容をそのまま入れ替えられます。</span>
-        </div>
-      </div>
-
+    <section id="view-setup" class="view is-active" aria-label="問題設定">
       <!-- Level & EXP Status Card -->
       <section class="level-card" id="setup-level-card" aria-label="レベルと経験値">
         <div class="level-card-top">

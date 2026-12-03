@@ -244,6 +244,7 @@
   }
 
   function updateGlobalWeakBadge() {
+    if (!els.navWeakBadge) return;
     const all = getAllQuestions();
     let weakCount = 0;
     for (const q of all) {
@@ -264,8 +265,12 @@
     els.viewResult.hidden = viewName !== 'result';
     els.viewRecords.hidden = viewName !== 'records';
 
-    els.navTabSetup.classList.toggle('is-active', viewName === 'setup' || viewName === 'quiz' || viewName === 'result');
-    els.navTabRecords.classList.toggle('is-active', viewName === 'records');
+    if (els.navTabSetup) {
+      els.navTabSetup.classList.toggle('is-active', viewName === 'setup' || viewName === 'quiz' || viewName === 'result');
+    }
+    if (els.navTabRecords) {
+      els.navTabRecords.classList.toggle('is-active', viewName === 'records');
+    }
 
     if (viewName === 'setup') {
       renderSetupView();
@@ -413,8 +418,10 @@
     renderLevelCard();
 
     // Sample notice
-    const hasSample = CHAPTERS.some((c) => c.isSample);
-    els.sampleDataNotice.hidden = !hasSample;
+    if (els.sampleDataNotice) {
+      const hasSample = CHAPTERS.some((c) => c.isSample);
+      els.sampleDataNotice.hidden = !hasSample;
+    }
 
     // Mode buttons
     els.modeNormalBtn.classList.toggle('is-selected', state.studyMode === 'normal');
@@ -1756,13 +1763,19 @@
   // Event Listeners
   // =========================================================================
 
-  els.navBrandLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    switchView('setup');
-  });
+  if (els.navBrandLink) {
+    els.navBrandLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchView('setup');
+    });
+  }
 
-  els.navTabSetup.addEventListener('click', () => switchView('setup'));
-  els.navTabRecords.addEventListener('click', () => switchView('records'));
+  if (els.navTabSetup) {
+    els.navTabSetup.addEventListener('click', () => switchView('setup'));
+  }
+  if (els.navTabRecords) {
+    els.navTabRecords.addEventListener('click', () => switchView('records'));
+  }
 
   // Setup: Study mode
   [els.modeNormalBtn, els.modeWeakBtn].forEach((btn) => {
