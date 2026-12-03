@@ -762,6 +762,37 @@
     };
   }
 
+  function calculateQuestionDamage(question, inputMode, stats) {
+    const exp = calculateQuestionExp(question, inputMode, false);
+    const isEasy = exp.base <= 1; // 単語の和訳（選択式）など簡単な問題
+    const wasGoodRecord = Boolean(
+      stats && stats.attempts >= 2 && stats.accuracy !== null && stats.accuracy >= 0.8
+    );
+
+    const roll = Math.random();
+    let damage = 1;
+
+    if (isEasy && wasGoodRecord) {
+      // 簡単かつ得意だった問題のうっかりミス：基本3ダメージ（たまに2）
+      damage = roll < 0.75 ? 3 : 2;
+    } else if (isEasy || wasGoodRecord) {
+      // 簡単な問題 or 得意だった問題のミス：基本2ダメージ（たまに1か3）
+      if (roll < 0.2) damage = 1;
+      else if (roll < 0.8) damage = 2;
+      else damage = 3;
+    } else {
+      // 通常のミス：基本1ダメージ（低確率で痛恨の2）
+      damage = roll < 0.85 ? 1 : 2;
+    }
+
+    return {
+      damage,
+      isCritical: damage >= 3,
+      isEasy,
+      wasGoodRecord,
+    };
+  }
+
   global.EigoGrading = {
     PATTERNS,
     PATTERN_ORDER,
@@ -775,5 +806,6 @@
     buildHint,
     speakEnglish,
     calculateQuestionExp,
+    calculateQuestionDamage,
   };
 })(window);

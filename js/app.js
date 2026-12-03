@@ -106,12 +106,18 @@
     setupTotalExp: document.getElementById('setup-total-exp'),
     setupLevelNext: document.getElementById('setup-level-next'),
     setupExpFill: document.getElementById('setup-exp-fill'),
+    setupHpHearts: document.getElementById('setup-hp-hearts'),
+    setupHpText: document.getElementById('setup-hp-text'),
 
     quizCard: document.getElementById('quiz-card'),
     quizQuitBtn: document.getElementById('quiz-quit-btn'),
     quizSoundBtn: document.getElementById('quiz-sound-btn'),
     quizCounter: document.getElementById('quiz-counter'),
     quizModePill: document.getElementById('quiz-mode-pill'),
+    quizLevelBadge: document.getElementById('quiz-level-badge'),
+    quizLevelTitle: document.getElementById('quiz-level-title'),
+    quizHpHearts: document.getElementById('quiz-hp-hearts'),
+    quizHpText: document.getElementById('quiz-hp-text'),
     judgeOverlay: document.getElementById('judge-overlay'),
     judgeMark: document.getElementById('judge-mark'),
     judgeExpBadge: document.getElementById('judge-exp-badge'),
@@ -298,6 +304,31 @@
       .map((entry) => entry.q);
   }
 
+  function renderHeartsHtml(hp, maxHp) {
+    const heartFilled =
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    const heartEmpty =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    let html = '';
+    for (let i = 0; i < maxHp; i += 1) {
+      const filled = i < hp;
+      html += `<span class="hp-heart ${filled ? 'is-filled' : 'is-empty'}">${filled ? heartFilled : heartEmpty}</span>`;
+    }
+    return html;
+  }
+
+  function renderHpInto(heartsEl, textEl) {
+    const hp = Storage.getHp();
+    const maxHp = Storage.MAX_HP;
+    if (heartsEl) {
+      heartsEl.innerHTML = renderHeartsHtml(hp, maxHp);
+      heartsEl.classList.toggle('is-low', hp > 0 && hp <= 3);
+    }
+    if (textEl) {
+      textEl.textContent = `${hp} / ${maxHp}`;
+    }
+  }
+
   function renderLevelCard() {
     const info = Storage.getLevelInfo();
     if (els.setupLevelBadge) {
@@ -317,6 +348,18 @@
     if (els.setupExpFill) {
       els.setupExpFill.style.width = `${info.progressPct}%`;
     }
+    renderHpInto(els.setupHpHearts, els.setupHpText);
+  }
+
+  function renderQuizStatusBar() {
+    const info = Storage.getLevelInfo();
+    if (els.quizLevelBadge) {
+      els.quizLevelBadge.textContent = info.isMax ? `Lv.${info.level} MAX` : `Lv.${info.level}`;
+    }
+    if (els.quizLevelTitle) {
+      els.quizLevelTitle.textContent = info.title;
+    }
+    renderHpInto(els.quizHpHearts, els.quizHpText);
   }
 
   function renderSetupView() {
@@ -552,6 +595,8 @@
   function renderCurrentQuestion() {
     const sess = state.session;
     if (!sess) return;
+
+    renderQuizStatusBar();
 
     const q = sess.questions[sess.currentIndex];
     const total = sess.questions.length;
@@ -789,14 +834,18 @@
     }, 3450);
   }
 
-  function triggerJudgeEffect(isCorrect, expInfo) {
+  function triggerJudgeEffect(isCorrect, feedbackMeta) {
+    const expInfo = feedbackMeta && feedbackMeta.expInfo;
+    const dmgInfo = feedbackMeta && feedbackMeta.dmgInfo;
+    const hpResult = feedbackMeta && feedbackMeta.hpResult;
+
     if (isCorrect) {
       playCorrectSound();
     } else {
       playWrongSound();
     }
 
-    // 1. 画面中央に大きな ○ / × と獲得EXPを表示
+    // 1. 画面中央に大きな ○ / × と獲得EXP or ダメージを表示
     if (els.judgeOverlay && els.judgeMark) {
       if (judgeTimer) {
         global.clearTimeout(judgeTimer);
@@ -816,12 +865,19 @@
       }
 
       if (els.judgeExpBadge) {
+        els.judgeExpBadge.classList.remove('has-bonus', 'is-damage');
         if (isCorrect && expInfo && expInfo.total > 0) {
           els.judgeExpBadge.textContent =
             expInfo.weakBonus > 0
               ? `+${expInfo.total} EXP（苦手克服 +${expInfo.weakBonus}）`
               : `+${expInfo.total} EXP`;
           els.judgeExpBadge.classList.toggle('has-bonus', expInfo.weakBonus > 0);
+          els.judgeExpBadge.hidden = false;
+        } else if (!isCorrect && dmgInfo) {
+          const critText = dmgInfo.damage >= 3 ? '（大ダメージ！）' : '';
+          const reviveText = hpResult && hpResult.revived ? ' → 全回復で復活！' : '';
+          els.judgeExpBadge.textContent = `-${dmgInfo.damage} HP${critText}${reviveText}`;
+          els.judgeExpBadge.classList.add('is-damage');
           els.judgeExpBadge.hidden = false;
         } else {
           els.judgeExpBadge.hidden = true;
@@ -830,7 +886,7 @@
 
       judgeTimer = global.setTimeout(() => {
         els.judgeOverlay.classList.remove('is-visible');
-      }, 780);
+      }, 880);
     }
 
     // 2. 不正解時はカードを揺らす／正解時は軽く弾む
@@ -854,21 +910,28 @@
 
     sess.answered = true;
     const q = sess.questions[sess.currentIndex];
-    const wasWeak = Storage.getStats(q.key).isWeak;
+    const statsBefore = Storage.getStats(q.key);
     const updatedHistory =
       sess.recordHistory !== false
         ? Storage.recordResult(q.key, isCorrect)
         : Storage.getHistory(q.key);
 
+    // 「間違えた問題だけ復習（recordHistory: false）」でもEXP獲得＆HPダメージは発生させる
     let expInfo = null;
-    if (isCorrect && sess.recordHistory !== false) {
-      expInfo = Grading.calculateQuestionExp(q, sess.inputMode, wasWeak);
+    let dmgInfo = null;
+    let hpResult = null;
+
+    if (isCorrect) {
+      expInfo = Grading.calculateQuestionExp(q, sess.inputMode, statsBefore.isWeak);
       const expResult = Storage.addExp(expInfo.total);
       sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
       if (expResult.leveledUp) {
         playLevelUpSound();
         showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title);
       }
+    } else {
+      dmgInfo = Grading.calculateQuestionDamage(q, sess.inputMode, statsBefore);
+      hpResult = Storage.applyDamage(dmgInfo.damage);
     }
 
     sess.results.push({
@@ -876,9 +939,11 @@
       isCorrect,
       userAnswer,
       gainedExp: expInfo ? expInfo.total : 0,
+      damageTaken: dmgInfo ? dmgInfo.damage : 0,
     });
 
-    triggerJudgeEffect(isCorrect, expInfo);
+    renderQuizStatusBar();
+    triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult });
 
     // Update 10-slot history strip immediately
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);
@@ -1006,7 +1071,7 @@
       els.resultHeading.textContent = 'おつかれさま！苦手問題から復習してみましょう';
     }
 
-    const noRecordSuffix = sess.recordHistory === false ? '（このやり直しは学習記録・EXPに反映されていません）' : '';
+    const noRecordSuffix = sess.recordHistory === false ? '（このやり直しは学習記録には反映されていません）' : '';
     els.resultSubtitle.textContent = `${total}問中 ${correctCount}問 正解しました${noRecordSuffix}`;
     if (els.resultExpSummary) {
       const lvInfo = Storage.getLevelInfo();
@@ -1449,7 +1514,7 @@
   if (els.recordsResetLevelBtn) {
     els.recordsResetLevelBtn.addEventListener('click', () => {
       const ok = global.confirm(
-        '現在のLvと経験値を Lv.1（0 EXP）にリセットしますか？学習記録やフラグはそのまま残ります。'
+        '現在のLvと経験値を Lv.1（0 EXP）に、HPを 10/10 にリセットしますか？学習記録やフラグはそのまま残ります。'
       );
       if (!ok) return;
       Storage.resetExp();

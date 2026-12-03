@@ -268,6 +268,55 @@
     };
   }
 
+  const HP_STORAGE_KEY = 'eigo_quest_hp_v1';
+  const MAX_HP = 10;
+  let hpCache = null;
+
+  function getHp() {
+    if (hpCache !== null) return hpCache;
+    try {
+      const raw = global.localStorage.getItem(HP_STORAGE_KEY);
+      if (raw === null) {
+        hpCache = MAX_HP;
+      } else {
+        const num = Number(raw);
+        hpCache = Number.isFinite(num) ? Math.min(MAX_HP, Math.max(0, Math.floor(num))) : MAX_HP;
+      }
+    } catch (_err) {
+      hpCache = MAX_HP;
+    }
+    return hpCache;
+  }
+
+  function persistHp(val) {
+    hpCache = Math.min(MAX_HP, Math.max(0, Math.floor(Number(val) || 0)));
+    try {
+      global.localStorage.setItem(HP_STORAGE_KEY, String(hpCache));
+    } catch (_err) {
+      // ignore
+    }
+    return hpCache;
+  }
+
+  function resetHp() {
+    return persistHp(MAX_HP);
+  }
+
+  function applyDamage(amount) {
+    const dmg = Math.max(1, Math.min(3, Math.floor(Number(amount) || 1)));
+    const before = getHp();
+    const rawAfter = Math.max(0, before - dmg);
+    const revived = rawAfter <= 0;
+    const after = revived ? persistHp(MAX_HP) : persistHp(rawAfter);
+    return {
+      damage: dmg,
+      before,
+      after,
+      revived,
+      maxHp: MAX_HP,
+    };
+  }
+
   function resetExp() {
     expCache = 0;
     try {
@@ -275,6 +324,7 @@
     } catch (_err) {
       // ignore
     }
+    resetHp();
     return getLevelInfo(0);
   }
 
@@ -282,6 +332,8 @@
     MAX_HISTORY_LENGTH,
     WEAK_ACCURACY_THRESHOLD,
     LEVEL_THRESHOLDS,
+    LEVEL_TITLES,
+    MAX_HP,
     makeQuestionKey,
     getHistory,
     recordResult,
@@ -295,6 +347,9 @@
     getLevelInfo,
     addExp,
     resetExp,
+    getHp,
+    applyDamage,
+    resetHp,
     loadSettings,
     saveSettings,
   };

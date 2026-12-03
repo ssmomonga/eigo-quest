@@ -78,6 +78,11 @@
           <div class="exp-bar-fill" id="setup-exp-fill" style="width: 0%"></div>
         </div>
         <div class="level-card-sub">
+          <div class="hp-gauge-wrap" aria-label="体力">
+            <span class="hp-label">HP</span>
+            <div class="hp-hearts" id="setup-hp-hearts"></div>
+            <span class="hp-text" id="setup-hp-text">10 / 10</span>
+          </div>
           <span class="level-total-exp" id="setup-total-exp">累計 0 EXP</span>
         </div>
       </section>
@@ -266,6 +271,19 @@
           </button>
           <span id="quiz-counter" class="quiz-counter">1 / 10</span>
           <span id="quiz-mode-pill" class="meta-pill">通常・選択式</span>
+        </div>
+      </div>
+
+      <!-- Quiz Battle Status Bar (Lv, Title & HP) -->
+      <div class="quiz-status-bar" id="quiz-status-bar" aria-label="現在のステータス">
+        <div class="quiz-status-left">
+          <span class="level-pill level-pill-sm" id="quiz-level-badge">Lv.1</span>
+          <span class="quiz-level-title" id="quiz-level-title">呪文『ハロー』すら噛む無力な民</span>
+        </div>
+        <div class="hp-gauge-wrap" aria-label="体力">
+          <span class="hp-label">HP</span>
+          <div class="hp-hearts" id="quiz-hp-hearts"></div>
+          <span class="hp-text" id="quiz-hp-text">10 / 10</span>
         </div>
       </div>
 
