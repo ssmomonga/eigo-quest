@@ -25,6 +25,9 @@
     ? saved.selectedInputModes.filter((m) => m === 'choice' || m === 'typing')
     : ['choice', 'typing'];
 
+  const QUESTIONS_PER_SET = 10;
+  const DUNGEONS_API = window.EIGO_QUEST_DUNGEONS || null;
+
   const state = {
     view: 'setup',
     selectedChapterIds: new Set(
@@ -37,9 +40,6 @@
     selectedInputModes: new Set(
       initialInputModes.length > 0 ? initialInputModes : ['choice', 'typing']
     ),
-    quizLimit: ['5', '10', '20', 'all'].includes(String(saved.quizLimit))
-      ? String(saved.quizLimit)
-      : '10',
     includeFlagged: saved.includeFlagged !== undefined ? Boolean(saved.includeFlagged) : true,
     includeUnflagged: saved.includeUnflagged !== undefined ? Boolean(saved.includeUnflagged) : true,
     soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
@@ -47,6 +47,7 @@
       overdrive: { active: false, guaranteedLeft: 0 },
       darkAegis: { active: false, guaranteedLeft: 0 },
     },
+    dungeonState: null,
     session: null,
     recordsFilter: {
       chapterId: 'all',
@@ -62,7 +63,6 @@
       selectedPatternIds: Array.from(state.selectedPatternIds),
       studyMode: state.studyMode,
       selectedInputModes: Array.from(state.selectedInputModes),
-      quizLimit: state.quizLimit,
       includeFlagged: state.includeFlagged,
       includeUnflagged: state.includeUnflagged,
       soundEnabled: state.soundEnabled,
@@ -90,7 +90,6 @@
     setupWeakCount: document.getElementById('setup-weak-count'),
     inputChoiceBtn: document.getElementById('input-choice-btn'),
     inputTypingBtn: document.getElementById('input-typing-btn'),
-    quizLimitGroup: document.getElementById('quiz-limit-group'),
     chapterList: document.getElementById('chapter-list'),
     chaptersSelectAll: document.getElementById('chapters-select-all'),
     chaptersClearAll: document.getElementById('chapters-clear-all'),
@@ -116,6 +115,7 @@
 
     quizCard: document.getElementById('quiz-card'),
     quizQuitBtn: document.getElementById('quiz-quit-btn'),
+    quizDungeonPill: document.getElementById('quiz-dungeon-pill'),
     quizSoundBtn: document.getElementById('quiz-sound-btn'),
     quizCounter: document.getElementById('quiz-counter'),
     quizModePill: document.getElementById('quiz-mode-pill'),
@@ -124,8 +124,10 @@
     quizActiveBuffs: document.getElementById('quiz-active-buffs'),
     quizHpHearts: document.getElementById('quiz-hp-hearts'),
     quizHpText: document.getElementById('quiz-hp-text'),
+    quizItemToggleBtn: document.getElementById('quiz-item-toggle-btn'),
+    quizItemTotalBadge: document.getElementById('quiz-item-total-badge'),
+    quizItemDropdown: document.getElementById('quiz-item-dropdown'),
     quizItemGroups: document.getElementById('quiz-item-groups'),
-    quizItemRuleHint: document.getElementById('quiz-item-rule-hint'),
     judgeOverlay: document.getElementById('judge-overlay'),
     judgeMark: document.getElementById('judge-mark'),
     judgeExpBadge: document.getElementById('judge-exp-badge'),
@@ -213,10 +215,10 @@
       if (i < history.length) {
         const ok = history[i];
         dots.push(
-          `<span class="h-dot ${ok ? 'is-ok' : 'is-ng'}" title="${i + 1}回目: ${ok ? '正解' : '不正解'}"></span>`
+          `<span class="h-dot ${ok ? 'is-ok' : 'is-ng'}" title="${i + 1}回目: ${ok ? '正解' : '不正解'}">${ok ? '○' : '●'}</span>`
         );
       } else {
-        dots.push('<span class="h-dot" title="未挑戦"></span>');
+        dots.push('<span class="h-dot" title="未挑戦">·</span>');
       }
     }
     return dots.join('');
@@ -437,13 +439,6 @@
     els.inputTypingBtn.classList.toggle('is-selected', typingOn);
     els.inputTypingBtn.setAttribute('aria-pressed', String(typingOn));
 
-    // Limit chips
-    els.quizLimitGroup.querySelectorAll('.chip').forEach((chip) => {
-      const selected = chip.dataset.limit === state.quizLimit;
-      chip.classList.toggle('is-selected', selected);
-      chip.setAttribute('aria-checked', String(selected));
-    });
-
     // Chapters grid
     els.chapterList.innerHTML = CHAPTERS.map((ch) => {
       const isSelected = state.selectedChapterIds.has(ch.id);
@@ -529,7 +524,7 @@
     els.setupWeakCount.classList.toggle('is-zero', weakPool.length === 0);
 
     const activePool = state.studyMode === 'weak' ? weakPool : pool;
-    const limitNum = state.quizLimit === 'all' ? activePool.length : Math.min(Number(state.quizLimit), activePool.length);
+    const limitNum = Math.min(QUESTIONS_PER_SET, activePool.length);
 
     if (state.selectedInputModes.size === 0) {
       els.setupMatchSummary.textContent = '出題候補：0問';
@@ -592,11 +587,22 @@
     } else {
       const pool = getSelectedPool();
       const source = studyMode === 'weak' ? getWeakQuestionsFromPool(pool) : Grading.shuffleArray(pool);
-      const count = state.quizLimit === 'all' ? source.length : Math.min(Number(state.quizLimit), source.length);
+      const count = Math.min(QUESTIONS_PER_SET, source.length);
       questions = source.slice(0, count);
     }
 
     if (questions.length === 0) return;
+
+    let dungeonState = null;
+    if (options && options.dungeonState) {
+      dungeonState = options.dungeonState;
+    } else if (overrideStudyMode === 'retry' && state.dungeonState) {
+      dungeonState = state.dungeonState;
+    } else if (DUNGEONS_API) {
+      const currentForAdvance = options && options.advanceDungeon ? state.dungeonState : null;
+      dungeonState = DUNGEONS_API.pickNextDungeonState(currentForAdvance);
+    }
+    state.dungeonState = dungeonState;
 
     const questionInputModes = questions.map((q) => {
       const eligible = getEligibleInputModesForPattern(q.pattern);
@@ -616,6 +622,7 @@
       studyMode,
       recordHistory,
       totalGainedExp: 0,
+      dungeonState,
     };
 
     switchView('quiz');
@@ -722,52 +729,55 @@
     return true;
   }
 
+  function closeItemDropdown() {
+    if (els.quizItemDropdown) els.quizItemDropdown.hidden = true;
+    if (els.quizItemToggleBtn) els.quizItemToggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleItemDropdown() {
+    if (!els.quizItemDropdown || !els.quizItemToggleBtn) return;
+    const willOpen = els.quizItemDropdown.hidden;
+    els.quizItemDropdown.hidden = !willOpen;
+    els.quizItemToggleBtn.setAttribute('aria-expanded', String(willOpen));
+  }
+
   function renderQuizItemDeck() {
-    if (!els.quizItemGroups) return;
     const sess = state.session;
     if (!sess) return;
 
-    const categories = [
-      { id: 'rewrite', label: '✏️ 回答書き換え', note: sess.rewriteUsed ? '使用済み' : '1問1個まで' },
-      { id: 'heal', label: '💚 回復', note: `HP ${Storage.getHp()}/${Storage.MAX_HP}` },
-      { id: 'special', label: '⚡ 特殊効果', note: 'バトル補助' },
-    ];
+    const ownedDefs = Storage.ITEM_DEFS.filter((def) => Storage.getItemCount(def.id) > 0);
+    const totalCount = ownedDefs.reduce((sum, def) => sum + Storage.getItemCount(def.id), 0);
 
-    els.quizItemGroups.innerHTML = categories
-      .map((cat) => {
-        const itemsHtml = Storage.ITEM_DEFS.filter((d) => d.category === cat.id)
-          .map((def) => {
-            const count = Storage.getItemCount(def.id);
-            const usable = canUseItemNow(def, sess);
-            return `
-              <button
-                type="button"
-                class="item-use-btn is-rarity-${def.rarity}"
-                data-item-id="${def.id}"
-                title="${escapeHtml(def.fullName)}：${escapeHtml(def.shortDesc)}"
-                ${usable ? '' : 'disabled'}
-              >
-                <span class="item-use-main">
-                  <span class="item-use-icon" aria-hidden="true">${def.icon}</span>
-                  <span class="item-use-text">
-                    <span class="item-use-name">${escapeHtml(def.kanaName)}</span>
-                    <span class="item-use-desc">${escapeHtml(def.shortDesc)}</span>
-                  </span>
-                </span>
-                <span class="item-stock-badge">×${count}</span>
-              </button>
-            `;
-          })
-          .join('');
+    if (els.quizItemTotalBadge) {
+      els.quizItemTotalBadge.textContent = String(totalCount);
+    }
 
+    if (!els.quizItemGroups) return;
+    if (ownedDefs.length === 0) {
+      els.quizItemGroups.innerHTML = '<div class="quiz-item-empty">所持アイテムはありません</div>';
+      return;
+    }
+
+    els.quizItemGroups.innerHTML = ownedDefs
+      .map((def) => {
+        const count = Storage.getItemCount(def.id);
+        const usable = canUseItemNow(def, sess);
         return `
-          <div class="item-category-box">
-            <div class="item-category-label">
-              <span>${cat.label}</span>
-              <span>${cat.note}</span>
-            </div>
-            <div class="item-category-list">${itemsHtml}</div>
-          </div>
+          <button
+            type="button"
+            class="item-use-btn is-rarity-${def.rarity}"
+            data-item-id="${def.id}"
+            role="menuitem"
+            ${usable ? '' : 'disabled'}
+          >
+            <span class="item-use-main">
+              <span class="item-use-icon" aria-hidden="true">${def.icon}</span>
+              <span class="item-use-text">
+                <span class="item-use-name">${escapeHtml(def.kanaName)}</span>
+              </span>
+            </span>
+            <span class="item-stock-badge">×${count}</span>
+          </button>
         `;
       })
       .join('');
@@ -777,6 +787,7 @@
     const sess = state.session;
     if (!sess) return;
 
+    closeItemDropdown();
     clearQuestionItemTimers();
     renderQuizStatusBar();
 
@@ -790,6 +801,16 @@
     sess.inputMode = sess.questionInputModes[sess.currentIndex];
 
     // Header & Progress
+    if (els.quizDungeonPill) {
+      const dState = sess.dungeonState || state.dungeonState;
+      if (dState && dState.dungeon) {
+        const retrySuffix = sess.recordHistory === false ? '・復習' : '';
+        els.quizDungeonPill.textContent = `🗺️ ${dState.dungeon.name}（${dState.floorLabel}${retrySuffix}）`;
+        els.quizDungeonPill.hidden = false;
+      } else {
+        els.quizDungeonPill.hidden = true;
+      }
+    }
     els.quizCounter.textContent = `${sess.currentIndex + 1} / ${total}`;
     if (els.quizModePill) {
       const modeLabel =
@@ -854,6 +875,11 @@
     }
 
     renderQuizItemDeck();
+
+    // 和訳問題（英語が出題される問題）は問題が開いた時に自動で英語を読み上げる
+    if (state.soundEnabled && q.pattern.promptLang === 'en' && q.en) {
+      Grading.speakEnglish(q.en);
+    }
   }
 
   // =========================================================================
@@ -864,9 +890,6 @@
 
   function getAudioContext() {
     if (audioCtx) {
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
       return audioCtx;
     }
     const Ctx = global.AudioContext || global.webkitAudioContext;
@@ -879,237 +902,265 @@
     }
   }
 
-  function playCorrectSound() {
+  function withAudioCtx(fn) {
     if (!state.soundEnabled) return;
     const ctx = getAudioContext();
     if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx
+        .resume()
+        .then(() => {
+          fn(ctx);
+        })
+        .catch(() => {});
+    } else {
+      fn(ctx);
+    }
+  }
 
-    const now = ctx.currentTime;
-    // クイズの「ピンポーン♪」（B5 → E6 の2音チャイム）
-    const notes = [
-      { freq: 987.77, start: 0, dur: 0.13, peak: 0.22 },
-      { freq: 1318.51, start: 0.11, dur: 0.44, peak: 0.25 },
-    ];
+  function playCorrectSound() {
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      // クイズの「ピンポーン♪」（B5 → E6 の2音チャイム）
+      const notes = [
+        { freq: 987.77, start: 0, dur: 0.13, peak: 0.24 },
+        { freq: 1318.51, start: 0.11, dur: 0.44, peak: 0.28 },
+      ];
 
-    notes.forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
 
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
 
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
   function playDamageSound(isCritical) {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const dur = isCritical ? 0.36 : 0.26;
 
-    const now = ctx.currentTime;
-    // 敵から攻撃を受けたような打撃ノイズ＋低い衝撃音（ドスッ／ガツン！）
-    const noiseDur = isCritical ? 0.22 : 0.14;
-    const sampleCount = Math.floor(ctx.sampleRate * noiseDur);
-    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < sampleCount; i += 1) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.28));
-    }
+      // 1. 打撃ノイズ（バシッ！と聞こえる中高域アタック）
+      const noiseDur = isCritical ? 0.24 : 0.17;
+      const sampleCount = Math.floor(ctx.sampleRate * noiseDur);
+      const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < sampleCount; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.32));
+      }
 
-    const noiseSrc = ctx.createBufferSource();
-    noiseSrc.buffer = buffer;
-    const noiseFilter = ctx.createBiquadFilter();
-    noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.setValueAtTime(isCritical ? 780 : 1050, now);
-    noiseFilter.Q.setValueAtTime(0.9, now);
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = buffer;
+      const noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.setValueAtTime(isCritical ? 1100 : 1400, now);
+      noiseFilter.Q.setValueAtTime(0.8, now);
 
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.setValueAtTime(isCritical ? 0.42 : 0.3, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + noiseDur);
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(isCritical ? 0.48 : 0.38, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + noiseDur);
 
-    noiseSrc.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(ctx.destination);
-    noiseSrc.start(now);
+      noiseSrc.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      noiseSrc.start(now);
 
-    // 腹に響く低音パンチ（急降下ピッチ）
-    const thudOsc = ctx.createOscillator();
-    const thudGain = ctx.createGain();
-    thudOsc.type = 'triangle';
-    thudOsc.frequency.setValueAtTime(isCritical ? 145 : 175, now);
-    thudOsc.frequency.exponentialRampToValueAtTime(isCritical ? 30 : 42, now + (isCritical ? 0.26 : 0.18));
+      // 2. RPG被弾の重み（「ガツン！」と下がる鋸歯状波＋ローパス）
+      const crunchOsc = ctx.createOscillator();
+      const crunchFilter = ctx.createBiquadFilter();
+      const crunchGain = ctx.createGain();
+      crunchOsc.type = 'sawtooth';
+      crunchOsc.frequency.setValueAtTime(isCritical ? 220 : 260, now);
+      crunchOsc.frequency.exponentialRampToValueAtTime(isCritical ? 55 : 72, now + dur);
 
-    thudGain.gain.setValueAtTime(0.0001, now);
-    thudGain.gain.linearRampToValueAtTime(isCritical ? 0.42 : 0.3, now + 0.01);
-    thudGain.gain.exponentialRampToValueAtTime(0.0001, now + (isCritical ? 0.28 : 0.2));
+      crunchFilter.type = 'lowpass';
+      crunchFilter.frequency.setValueAtTime(1500, now);
+      crunchFilter.frequency.exponentialRampToValueAtTime(260, now + dur);
 
-    thudOsc.connect(thudGain);
-    thudGain.connect(ctx.destination);
-    thudOsc.start(now);
-    thudOsc.stop(now + (isCritical ? 0.3 : 0.22));
+      crunchGain.gain.setValueAtTime(0.0001, now);
+      crunchGain.gain.linearRampToValueAtTime(isCritical ? 0.38 : 0.3, now + 0.012);
+      crunchGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      crunchOsc.connect(crunchFilter);
+      crunchFilter.connect(crunchGain);
+      crunchGain.connect(ctx.destination);
+      crunchOsc.start(now);
+      crunchOsc.stop(now + dur + 0.02);
+
+      // 3. 低音の衝撃（ドスッ）
+      const thudOsc = ctx.createOscillator();
+      const thudGain = ctx.createGain();
+      thudOsc.type = 'triangle';
+      thudOsc.frequency.setValueAtTime(140, now);
+      thudOsc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+
+      thudGain.gain.setValueAtTime(0.0001, now);
+      thudGain.gain.linearRampToValueAtTime(isCritical ? 0.42 : 0.32, now + 0.01);
+      thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+      thudOsc.connect(thudGain);
+      thudGain.connect(ctx.destination);
+      thudOsc.start(now);
+      thudOsc.stop(now + 0.26);
+    });
   }
 
   function playShieldBlockSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-    // 結界で攻撃を弾く金属的な「キィン！」
-    [
-      { freq: 880, start: 0, dur: 0.16, peak: 0.2 },
-      { freq: 1480, start: 0.04, dur: 0.28, peak: 0.18 },
-    ].forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      // 結界で攻撃を弾く金属的な「キィン！」
+      [
+        { freq: 880, start: 0, dur: 0.16, peak: 0.22 },
+        { freq: 1480, start: 0.04, dur: 0.28, peak: 0.2 },
+      ].forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
   function playHealSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      const t = now + idx * 0.065;
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.18, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.24);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const t = now + idx * 0.065;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.24);
+      });
     });
   }
 
   function playItemUseSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [660, 990].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      const t = now + idx * 0.055;
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.18, t + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.18);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      [660, 990].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const t = now + idx * 0.055;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      });
     });
   }
 
   function playWarpSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(620, now);
-    osc.frequency.exponentialRampToValueAtTime(180, now + 0.12);
-    osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.32);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.12);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    });
   }
 
   function playDropSound(rarity) {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const seq =
-      rarity === 'rare'
-        ? [
-            { freq: 587.33, start: 0, dur: 0.11, peak: 0.2 },
-            { freq: 783.99, start: 0.09, dur: 0.11, peak: 0.22 },
-            { freq: 987.77, start: 0.18, dur: 0.12, peak: 0.24 },
-            { freq: 1174.66, start: 0.27, dur: 0.14, peak: 0.25 },
-            { freq: 1567.98, start: 0.38, dur: 0.55, peak: 0.28 },
-          ]
-        : rarity === 'uncommon'
-        ? [
-            { freq: 659.25, start: 0, dur: 0.12, peak: 0.18 },
-            { freq: 880, start: 0.09, dur: 0.14, peak: 0.2 },
-            { freq: 1318.51, start: 0.18, dur: 0.34, peak: 0.22 },
-          ]
-        : [
-            { freq: 783.99, start: 0, dur: 0.11, peak: 0.16 },
-            { freq: 1046.5, start: 0.09, dur: 0.24, peak: 0.18 },
-          ];
-    seq.forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = rarity === 'rare' ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime;
+      const seq =
+        rarity === 'rare'
+          ? [
+              { freq: 587.33, start: 0, dur: 0.11, peak: 0.2 },
+              { freq: 783.99, start: 0.09, dur: 0.11, peak: 0.22 },
+              { freq: 987.77, start: 0.18, dur: 0.12, peak: 0.24 },
+              { freq: 1174.66, start: 0.27, dur: 0.14, peak: 0.25 },
+              { freq: 1567.98, start: 0.38, dur: 0.55, peak: 0.28 },
+            ]
+          : rarity === 'uncommon'
+          ? [
+              { freq: 659.25, start: 0, dur: 0.12, peak: 0.18 },
+              { freq: 880, start: 0.09, dur: 0.14, peak: 0.2 },
+              { freq: 1318.51, start: 0.18, dur: 0.34, peak: 0.22 },
+            ]
+          : [
+              { freq: 783.99, start: 0, dur: 0.11, peak: 0.16 },
+              { freq: 1046.5, start: 0.09, dur: 0.24, peak: 0.18 },
+            ];
+      seq.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = rarity === 'rare' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
   function playLevelUpSound() {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
+    withAudioCtx((ctx) => {
+      const now = ctx.currentTime + 0.12;
+      // レベルアップのファンファーレ（C5 → E5 → G5 → C6）
+      const notes = [
+        { freq: 523.25, start: 0, dur: 0.13, peak: 0.22 },
+        { freq: 659.25, start: 0.11, dur: 0.13, peak: 0.22 },
+        { freq: 783.99, start: 0.22, dur: 0.14, peak: 0.24 },
+        { freq: 1046.5, start: 0.35, dur: 0.55, peak: 0.28 },
+      ];
 
-    const now = ctx.currentTime + 0.12;
-    // レベルアップのファンファーレ（C5 → E5 → G5 → C6）
-    const notes = [
-      { freq: 523.25, start: 0, dur: 0.13, peak: 0.22 },
-      { freq: 659.25, start: 0.11, dur: 0.13, peak: 0.22 },
-      { freq: 783.99, start: 0.22, dur: 0.14, peak: 0.24 },
-      { freq: 1046.5, start: 0.35, dur: 0.55, peak: 0.28 },
-    ];
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
 
-    notes.forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
 
-      gain.gain.setValueAtTime(0.0001, now + n.start);
-      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.02);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
     });
   }
 
@@ -1176,8 +1227,6 @@
     if (!els.hintFlashPopup || !els.hintFlashBody) return;
     clearQuestionItemTimers();
     els.hintFlashBody.textContent = hintText;
-    let remaining = 5;
-    if (els.hintFlashSec) els.hintFlashSec.textContent = `${remaining}秒`;
     if (els.hintFlashBarFill) {
       els.hintFlashBarFill.classList.remove('is-draining');
       void els.hintFlashBarFill.offsetWidth;
@@ -1185,18 +1234,7 @@
     }
     els.hintFlashPopup.hidden = false;
 
-    hintFlashInterval = global.setInterval(() => {
-      remaining -= 1;
-      if (remaining > 0 && els.hintFlashSec) {
-        els.hintFlashSec.textContent = `${remaining}秒`;
-      }
-    }, 1000);
-
     hintFlashTimer = global.setTimeout(() => {
-      if (hintFlashInterval) {
-        global.clearInterval(hintFlashInterval);
-        hintFlashInterval = null;
-      }
       els.hintFlashPopup.hidden = true;
     }, 5000);
   }
@@ -1227,12 +1265,14 @@
     const q = sess.questions[sess.currentIndex];
     if (!Storage.consumeItem(itemId)) return;
 
+    closeItemDropdown();
+
     if (def.category === 'rewrite') {
       sess.rewriteUsed = true;
     }
 
     if (itemId === 'delete_half') {
-      // 選択式の不正解2つを1秒間だけグレーアウト
+      // 選択式の不正解2つを一時的にグレーアウト
       const wrongBtns = [];
       els.quizChoicesArea.querySelectorAll('.choice-btn').forEach((btn, idx) => {
         if (sess.currentChoices[idx] !== q.answer) {
@@ -1242,7 +1282,7 @@
       const toHide = Grading.shuffleArray(wrongBtns).slice(0, 2);
       toHide.forEach((btn) => btn.classList.add('is-flash-eliminated'));
       playItemUseSound();
-      showEffectToast('👁️ 刹那の二択眼《デリート・ハーフ》発動！（1秒）');
+      showEffectToast('👁️ 刹那の二択眼《デリート・ハーフ》発動！不正解を2つ消した！');
       if (deleteHalfTimer) global.clearTimeout(deleteHalfTimer);
       deleteHalfTimer = global.setTimeout(() => {
         toHide.forEach((btn) => btn.classList.remove('is-flash-eliminated'));
@@ -1272,15 +1312,15 @@
       const res = Storage.healHp(3);
       playHealSound();
       renderQuizStatusBar();
-      showEffectToast(`🧪 蒼き生命の雫！ HP +${res.healed} 回復（${res.after}/${res.maxHp}）`);
+      showEffectToast(`🧪 蒼き生命の雫！ HPが ${res.healed} 回復した！`);
     } else if (itemId === 'genesis_elixir') {
-      const res = Storage.healHp(Storage.MAX_HP);
+      Storage.healHp(Storage.MAX_HP);
       playHealSound();
       renderQuizStatusBar();
-      showEffectToast(`✨ 創世の完全秘薬！ HPが全回復した！（${res.after}/${res.maxHp}）`);
+      showEffectToast('✨ 創世の完全秘薬！ HPが全回復した！');
     } else if (itemId === 'dark_warp') {
       playWarpSound();
-      showEffectToast('🌀 漆黒の次元転移！ノーダメージで回避！');
+      showEffectToast('🌀 漆黒の次元転移！ノーダメージでスキップした！');
       if (sess.currentIndex < sess.questions.length - 1) {
         sess.currentIndex += 1;
         renderCurrentQuestion();
@@ -1292,12 +1332,12 @@
       state.buffs.overdrive = { active: true, guaranteedLeft: 2 };
       playItemUseSound();
       renderQuizStatusBar();
-      showEffectToast('🔥 オーバードライブ発動！EXP2倍（最低2問継続）');
+      showEffectToast('🔥 オーバードライブ発動！獲得EXPが2倍になる！');
     } else if (itemId === 'dark_aegis') {
       state.buffs.darkAegis = { active: true, guaranteedLeft: 2 };
       playItemUseSound();
       renderQuizStatusBar();
-      showEffectToast('🛡️ ダーク・イージス発動！ダメージ無効（最低2問継続）');
+      showEffectToast('🛡️ ダーク・イージス発動！ダメージを無効化する！');
     }
 
     renderQuizItemDeck();
@@ -1400,8 +1440,10 @@
 
   function updateSoundButton() {
     if (!els.quizSoundBtn) return;
-    els.quizSoundBtn.textContent = state.soundEnabled ? '🔊 音ON' : '🔇 音OFF';
+    els.quizSoundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
     els.quizSoundBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+    els.quizSoundBtn.setAttribute('aria-label', state.soundEnabled ? '音声ON' : '音声OFF');
+    els.quizSoundBtn.title = state.soundEnabled ? '音声ON（タップでOFF）' : '音声OFF（タップでON）';
     els.quizSoundBtn.classList.toggle('is-muted', !state.soundEnabled);
   }
 
@@ -1472,6 +1514,13 @@
     renderQuizStatusBar();
     renderQuizItemDeck();
     triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult, blockedByAegis });
+
+    // 効果音のアタックが聞こえた直後（480ms後）に英語を自動読み上げして競合を防ぐ
+    if (state.soundEnabled && q.pattern.answerLang === 'en' && q.en) {
+      global.setTimeout(() => {
+        Grading.speakEnglish(q.en);
+      }, 480);
+    }
 
     // Update 10-slot history strip immediately
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);
@@ -1602,7 +1651,12 @@
     }
 
     const noRecordSuffix = sess.recordHistory === false ? '（このやり直しは学習記録には反映されていません）' : '';
-    els.resultSubtitle.textContent = `${total}問中 ${correctCount}問 正解しました${noRecordSuffix}`;
+    const dState = sess.dungeonState || state.dungeonState;
+    const dungeonPrefix =
+      dState && dState.dungeon
+        ? `🗺️ ${dState.dungeon.name}（${dState.floorLabel}） クリア！ — `
+        : '';
+    els.resultSubtitle.textContent = `${dungeonPrefix}${total}問中 ${correctCount}問 正解しました${noRecordSuffix}`;
     if (els.resultExpSummary) {
       const lvInfo = Storage.getLevelInfo();
       const gained = sess.totalGainedExp || 0;
@@ -1808,15 +1862,6 @@
     });
   });
 
-  // Setup: Quiz limit
-  els.quizLimitGroup.addEventListener('click', (e) => {
-    const chip = e.target.closest('.chip');
-    if (!chip) return;
-    state.quizLimit = chip.dataset.limit;
-    persistSettings();
-    renderSetupView();
-  });
-
   // Setup: Chapters multi-select
   els.chapterList.addEventListener('click', (e) => {
     const card = e.target.closest('[data-chapter-id]');
@@ -1935,7 +1980,14 @@
     submitAnswer(isCorrect, value, -1);
   });
 
-  // Quiz: Battle Item Deck click
+  // Quiz: Battle Item Dropdown toggle & click
+  if (els.quizItemToggleBtn) {
+    els.quizItemToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleItemDropdown();
+    });
+  }
+
   if (els.quizItemGroups) {
     els.quizItemGroups.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-item-id]');
@@ -1943,6 +1995,13 @@
       useBattleItem(btn.dataset.itemId);
     });
   }
+
+  document.addEventListener('click', (e) => {
+    if (!els.quizItemDropdown || els.quizItemDropdown.hidden) return;
+    if (!e.target.closest('.quiz-item-dropdown-wrap')) {
+      closeItemDropdown();
+    }
+  });
 
   // Quiz: Skip (give up)
   if (els.quizSkipBtn) {
@@ -1958,6 +2017,7 @@
 
   // Keyboard shortcuts during Quiz
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeItemDropdown();
     if (state.view !== 'quiz' || !state.session) return;
 
     if (!state.session.answered && state.session.inputMode === 'choice') {
@@ -1987,7 +2047,9 @@
     startQuizSession(wrongQuestions, 'retry', { recordHistory: false });
   });
 
-  els.resultRetrySameBtn.addEventListener('click', () => startQuizSession());
+  els.resultRetrySameBtn.addEventListener('click', () =>
+    startQuizSession(null, null, { advanceDungeon: true })
+  );
   els.resultBackSetupBtn.addEventListener('click', () => switchView('setup'));
 
   els.resultItemList.addEventListener('click', (e) => {
@@ -2132,6 +2194,21 @@
       }
     });
   }
+
+  // Pre-unlock AudioContext on user gesture so SE never drops on first answer
+  ['pointerdown', 'keydown'].forEach((evt) => {
+    document.addEventListener(
+      evt,
+      () => {
+        if (!state.soundEnabled) return;
+        const ctx = getAudioContext();
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      },
+      { passive: true }
+    );
+  });
 
   // =========================================================================
   // Initialize

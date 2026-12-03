@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Eigo Quest — 中1英語 教科書ワークアプリ</title>
   <meta
     name="description"
@@ -118,16 +118,6 @@
             </div>
           </div>
         </div>
-
-        <div class="limit-row">
-          <span class="control-label">1セットの出題数</span>
-          <div class="chip-group" role="radiogroup" aria-label="出題数" id="quiz-limit-group">
-            <button type="button" class="chip" data-limit="5" id="limit-5-btn">5問</button>
-            <button type="button" class="chip is-selected" data-limit="10" id="limit-10-btn">10問</button>
-            <button type="button" class="chip" data-limit="20" id="limit-20-btn">20問</button>
-            <button type="button" class="chip" data-limit="all" id="limit-all-btn">すべて</button>
-          </div>
-        </div>
       </section>
 
       <!-- Chapters Multi-select -->
@@ -211,7 +201,7 @@
           <div class="launch-hint" id="setup-match-hint">章とパターンを選択してください</div>
         </div>
         <button type="button" class="btn btn-primary btn-lg" id="start-quiz-btn">
-          問題をはじめる
+          ダンジョンへ出発
         </button>
       </div>
     </section>
@@ -219,16 +209,18 @@
     <!-- ==================== 2. QUIZ VIEW ==================== -->
     <section id="view-quiz" class="view" aria-labelledby="quiz-prompt" hidden>
       <div class="quiz-topbar">
-        <button type="button" class="btn btn-ghost btn-sm" id="quiz-quit-btn">← 設定にもどる</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="quiz-quit-btn">← 街に戻る</button>
+        <div class="quiz-dungeon-pill" id="quiz-dungeon-pill">🗺️ 冒険の洞窟（地下1階）</div>
         <div class="quiz-progress-meta">
           <button
             type="button"
             class="btn btn-ghost btn-sm sound-toggle-btn"
             id="quiz-sound-btn"
             aria-pressed="true"
-            title="効果音のON/OFF"
+            aria-label="音声ON/OFF"
+            title="音声ON/OFF"
           >
-            🔊 音ON
+            🔊
           </button>
           <span id="quiz-counter" class="quiz-counter">1 / 10</span>
         </div>
@@ -267,8 +259,7 @@
               <span class="flag-icon" aria-hidden="true">⚐</span>
               <span class="flag-label">フラグ</span>
             </button>
-            <div class="quiz-history-box" title="この問題の過去10回の正誤（右ほど新しい）">
-              <span class="history-label">過去10回</span>
+            <div class="quiz-history-box" title="過去10回の正誤（○正解 / ●不正解・右ほど新しい）">
               <div class="history-strip" id="quiz-history-strip"></div>
             </div>
           </div>
@@ -358,14 +349,26 @@
         </div>
       </article>
 
-      <!-- Battle Item Deck -->
-      <section class="quiz-item-panel" id="quiz-item-panel" aria-label="アイテムを使う">
-        <div class="quiz-item-panel-header">
-          <span class="quiz-item-panel-title">🎒 アイテムを使う</span>
-          <span class="quiz-item-panel-rule" id="quiz-item-rule-hint">回答書き換えは1問につき1個まで・所持上限3個</span>
+      <!-- Battle Item Dropdown -->
+      <div class="quiz-item-bar" id="quiz-item-panel">
+        <div class="quiz-item-dropdown-wrap">
+          <button
+            type="button"
+            class="btn btn-outline btn-sm quiz-item-toggle-btn"
+            id="quiz-item-toggle-btn"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            aria-controls="quiz-item-dropdown"
+          >
+            <span aria-hidden="true">🎒</span>
+            <span class="quiz-item-total-badge" id="quiz-item-total-badge">0</span>
+            <span class="quiz-item-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="quiz-item-dropdown" id="quiz-item-dropdown" role="menu" aria-label="所持アイテム" hidden>
+            <div class="quiz-item-groups" id="quiz-item-groups"></div>
+          </div>
         </div>
-        <div class="quiz-item-groups" id="quiz-item-groups"></div>
-      </section>
+      </div>
     </section>
 
     <!-- ==================== 3. RESULT VIEW ==================== -->
@@ -380,14 +383,14 @@
             <p class="result-subtitle" id="result-subtitle">10問中 8問 正解しました</p>
             <div class="result-exp-row" id="result-exp-summary"></div>
             <div class="result-actions">
-              <button type="button" class="btn btn-accent" id="result-retry-wrong-btn" hidden>
-                間違えた問題だけ復習する
-              </button>
               <button type="button" class="btn btn-primary" id="result-retry-same-btn">
-                もう一度挑戦する
+                次のダンジョンへ進む
               </button>
               <button type="button" class="btn btn-outline" id="result-back-setup-btn">
-                設定にもどる
+                街に戻る
+              </button>
+              <button type="button" class="btn btn-accent" id="result-retry-wrong-btn" hidden>
+                間違えた問題だけ復習する
               </button>
             </div>
           </div>
@@ -491,11 +494,10 @@
   <!-- Rare Drop Screen Flash -->
   <div class="rare-flash-overlay" id="rare-flash-overlay" aria-hidden="true"></div>
 
-  <!-- Grimoire Flash 5-second Hint Popup -->
+  <!-- Grimoire Flash Hint Popup -->
   <div class="hint-flash-popup" id="hint-flash-popup" role="status" aria-live="polite" hidden>
     <div class="hint-flash-header">
       <span class="hint-flash-title">📜 禁書の一閃《グリモワ・フラッシュ》</span>
-      <span class="hint-flash-sec" id="hint-flash-sec">5秒</span>
     </div>
     <div class="hint-flash-body" id="hint-flash-body"></div>
     <div class="hint-flash-bar-track"><div class="hint-flash-bar-fill" id="hint-flash-bar-fill"></div></div>
@@ -532,6 +534,7 @@
   </footer>
 
   <script src="data/chapters.js"></script>
+  <script src="data/dungeons.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/grading.js"></script>
   <script src="js/app.js"></script>
