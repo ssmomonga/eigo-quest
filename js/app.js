@@ -124,8 +124,10 @@
     quizActiveBuffs: document.getElementById('quiz-active-buffs'),
     quizHpHearts: document.getElementById('quiz-hp-hearts'),
     quizHpText: document.getElementById('quiz-hp-text'),
+    quizItemToggleBtn: document.getElementById('quiz-item-toggle-btn'),
+    quizItemTotalBadge: document.getElementById('quiz-item-total-badge'),
+    quizItemDropdown: document.getElementById('quiz-item-dropdown'),
     quizItemGroups: document.getElementById('quiz-item-groups'),
-    quizItemRuleHint: document.getElementById('quiz-item-rule-hint'),
     judgeOverlay: document.getElementById('judge-overlay'),
     judgeMark: document.getElementById('judge-mark'),
     judgeExpBadge: document.getElementById('judge-exp-badge'),
@@ -722,52 +724,55 @@
     return true;
   }
 
+  function closeItemDropdown() {
+    if (els.quizItemDropdown) els.quizItemDropdown.hidden = true;
+    if (els.quizItemToggleBtn) els.quizItemToggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleItemDropdown() {
+    if (!els.quizItemDropdown || !els.quizItemToggleBtn) return;
+    const willOpen = els.quizItemDropdown.hidden;
+    els.quizItemDropdown.hidden = !willOpen;
+    els.quizItemToggleBtn.setAttribute('aria-expanded', String(willOpen));
+  }
+
   function renderQuizItemDeck() {
-    if (!els.quizItemGroups) return;
     const sess = state.session;
     if (!sess) return;
 
-    const categories = [
-      { id: 'rewrite', label: '✏️ 回答書き換え', note: sess.rewriteUsed ? '使用済み' : '1問1個まで' },
-      { id: 'heal', label: '💚 回復', note: `HP ${Storage.getHp()}/${Storage.MAX_HP}` },
-      { id: 'special', label: '⚡ 特殊効果', note: 'バトル補助' },
-    ];
+    const ownedDefs = Storage.ITEM_DEFS.filter((def) => Storage.getItemCount(def.id) > 0);
+    const totalCount = ownedDefs.reduce((sum, def) => sum + Storage.getItemCount(def.id), 0);
 
-    els.quizItemGroups.innerHTML = categories
-      .map((cat) => {
-        const itemsHtml = Storage.ITEM_DEFS.filter((d) => d.category === cat.id)
-          .map((def) => {
-            const count = Storage.getItemCount(def.id);
-            const usable = canUseItemNow(def, sess);
-            return `
-              <button
-                type="button"
-                class="item-use-btn is-rarity-${def.rarity}"
-                data-item-id="${def.id}"
-                title="${escapeHtml(def.fullName)}：${escapeHtml(def.shortDesc)}"
-                ${usable ? '' : 'disabled'}
-              >
-                <span class="item-use-main">
-                  <span class="item-use-icon" aria-hidden="true">${def.icon}</span>
-                  <span class="item-use-text">
-                    <span class="item-use-name">${escapeHtml(def.kanaName)}</span>
-                    <span class="item-use-desc">${escapeHtml(def.shortDesc)}</span>
-                  </span>
-                </span>
-                <span class="item-stock-badge">×${count}</span>
-              </button>
-            `;
-          })
-          .join('');
+    if (els.quizItemTotalBadge) {
+      els.quizItemTotalBadge.textContent = String(totalCount);
+    }
 
+    if (!els.quizItemGroups) return;
+    if (ownedDefs.length === 0) {
+      els.quizItemGroups.innerHTML = '<div class="quiz-item-empty">所持アイテムはありません</div>';
+      return;
+    }
+
+    els.quizItemGroups.innerHTML = ownedDefs
+      .map((def) => {
+        const count = Storage.getItemCount(def.id);
+        const usable = canUseItemNow(def, sess);
         return `
-          <div class="item-category-box">
-            <div class="item-category-label">
-              <span>${cat.label}</span>
-              <span>${cat.note}</span>
-            </div>
-            <div class="item-category-list">${itemsHtml}</div>
-          </div>
+          <button
+            type="button"
+            class="item-use-btn is-rarity-${def.rarity}"
+            data-item-id="${def.id}"
+            role="menuitem"
+            ${usable ? '' : 'disabled'}
+          >
+            <span class="item-use-main">
+              <span class="item-use-icon" aria-hidden="true">${def.icon}</span>
+              <span class="item-use-text">
+                <span class="item-use-name">${escapeHtml(def.kanaName)}</span>
+              </span>
+            </span>
+            <span class="item-stock-badge">×${count}</span>
+          </button>
         `;
       })
       .join('');
@@ -777,6 +782,7 @@
     const sess = state.session;
     if (!sess) return;
 
+    closeItemDropdown();
     clearQuestionItemTimers();
     renderQuizStatusBar();
 
@@ -1181,8 +1187,6 @@
     if (!els.hintFlashPopup || !els.hintFlashBody) return;
     clearQuestionItemTimers();
     els.hintFlashBody.textContent = hintText;
-    let remaining = 5;
-    if (els.hintFlashSec) els.hintFlashSec.textContent = `${remaining}秒`;
     if (els.hintFlashBarFill) {
       els.hintFlashBarFill.classList.remove('is-draining');
       void els.hintFlashBarFill.offsetWidth;
@@ -1190,18 +1194,7 @@
     }
     els.hintFlashPopup.hidden = false;
 
-    hintFlashInterval = global.setInterval(() => {
-      remaining -= 1;
-      if (remaining > 0 && els.hintFlashSec) {
-        els.hintFlashSec.textContent = `${remaining}秒`;
-      }
-    }, 1000);
-
     hintFlashTimer = global.setTimeout(() => {
-      if (hintFlashInterval) {
-        global.clearInterval(hintFlashInterval);
-        hintFlashInterval = null;
-      }
       els.hintFlashPopup.hidden = true;
     }, 5000);
   }
@@ -1232,12 +1225,14 @@
     const q = sess.questions[sess.currentIndex];
     if (!Storage.consumeItem(itemId)) return;
 
+    closeItemDropdown();
+
     if (def.category === 'rewrite') {
       sess.rewriteUsed = true;
     }
 
     if (itemId === 'delete_half') {
-      // 選択式の不正解2つを1秒間だけグレーアウト
+      // 選択式の不正解2つを一時的にグレーアウト
       const wrongBtns = [];
       els.quizChoicesArea.querySelectorAll('.choice-btn').forEach((btn, idx) => {
         if (sess.currentChoices[idx] !== q.answer) {
@@ -1247,7 +1242,7 @@
       const toHide = Grading.shuffleArray(wrongBtns).slice(0, 2);
       toHide.forEach((btn) => btn.classList.add('is-flash-eliminated'));
       playItemUseSound();
-      showEffectToast('👁️ 刹那の二択眼《デリート・ハーフ》発動！（1秒）');
+      showEffectToast('👁️ 刹那の二択眼《デリート・ハーフ》発動！不正解を2つ消した！');
       if (deleteHalfTimer) global.clearTimeout(deleteHalfTimer);
       deleteHalfTimer = global.setTimeout(() => {
         toHide.forEach((btn) => btn.classList.remove('is-flash-eliminated'));
@@ -1277,15 +1272,15 @@
       const res = Storage.healHp(3);
       playHealSound();
       renderQuizStatusBar();
-      showEffectToast(`🧪 蒼き生命の雫！ HP +${res.healed} 回復（${res.after}/${res.maxHp}）`);
+      showEffectToast(`🧪 蒼き生命の雫！ HPが ${res.healed} 回復した！`);
     } else if (itemId === 'genesis_elixir') {
-      const res = Storage.healHp(Storage.MAX_HP);
+      Storage.healHp(Storage.MAX_HP);
       playHealSound();
       renderQuizStatusBar();
-      showEffectToast(`✨ 創世の完全秘薬！ HPが全回復した！（${res.after}/${res.maxHp}）`);
+      showEffectToast('✨ 創世の完全秘薬！ HPが全回復した！');
     } else if (itemId === 'dark_warp') {
       playWarpSound();
-      showEffectToast('🌀 漆黒の次元転移！ノーダメージで回避！');
+      showEffectToast('🌀 漆黒の次元転移！ノーダメージでスキップした！');
       if (sess.currentIndex < sess.questions.length - 1) {
         sess.currentIndex += 1;
         renderCurrentQuestion();
@@ -1297,12 +1292,12 @@
       state.buffs.overdrive = { active: true, guaranteedLeft: 2 };
       playItemUseSound();
       renderQuizStatusBar();
-      showEffectToast('🔥 オーバードライブ発動！EXP2倍（最低2問継続）');
+      showEffectToast('🔥 オーバードライブ発動！獲得EXPが2倍になる！');
     } else if (itemId === 'dark_aegis') {
       state.buffs.darkAegis = { active: true, guaranteedLeft: 2 };
       playItemUseSound();
       renderQuizStatusBar();
-      showEffectToast('🛡️ ダーク・イージス発動！ダメージ無効（最低2問継続）');
+      showEffectToast('🛡️ ダーク・イージス発動！ダメージを無効化する！');
     }
 
     renderQuizItemDeck();
@@ -1949,7 +1944,14 @@
     submitAnswer(isCorrect, value, -1);
   });
 
-  // Quiz: Battle Item Deck click
+  // Quiz: Battle Item Dropdown toggle & click
+  if (els.quizItemToggleBtn) {
+    els.quizItemToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleItemDropdown();
+    });
+  }
+
   if (els.quizItemGroups) {
     els.quizItemGroups.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-item-id]');
@@ -1957,6 +1959,13 @@
       useBattleItem(btn.dataset.itemId);
     });
   }
+
+  document.addEventListener('click', (e) => {
+    if (!els.quizItemDropdown || els.quizItemDropdown.hidden) return;
+    if (!e.target.closest('.quiz-item-dropdown-wrap')) {
+      closeItemDropdown();
+    }
+  });
 
   // Quiz: Skip (give up)
   if (els.quizSkipBtn) {
@@ -1972,6 +1981,7 @@
 
   // Keyboard shortcuts during Quiz
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeItemDropdown();
     if (state.view !== 'quiz' || !state.session) return;
 
     if (!state.session.answered && state.session.inputMode === 'choice') {

@@ -358,13 +358,26 @@
         </div>
       </article>
 
-      <!-- Battle Item Deck -->
-      <section class="quiz-item-panel" id="quiz-item-panel" aria-label="アイテム">
-        <div class="quiz-item-panel-header">
-          <span class="quiz-item-panel-title" title="アイテム" aria-label="アイテム">🎒</span>
+      <!-- Battle Item Dropdown -->
+      <div class="quiz-item-bar" id="quiz-item-panel">
+        <div class="quiz-item-dropdown-wrap">
+          <button
+            type="button"
+            class="btn btn-outline btn-sm quiz-item-toggle-btn"
+            id="quiz-item-toggle-btn"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            aria-controls="quiz-item-dropdown"
+          >
+            <span aria-hidden="true">🎒</span>
+            <span class="quiz-item-total-badge" id="quiz-item-total-badge">0</span>
+            <span class="quiz-item-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="quiz-item-dropdown" id="quiz-item-dropdown" role="menu" aria-label="所持アイテム" hidden>
+            <div class="quiz-item-groups" id="quiz-item-groups"></div>
+          </div>
         </div>
-        <div class="quiz-item-groups" id="quiz-item-groups"></div>
-      </section>
+      </div>
     </section>
 
     <!-- ==================== 3. RESULT VIEW ==================== -->
@@ -490,11 +503,10 @@
   <!-- Rare Drop Screen Flash -->
   <div class="rare-flash-overlay" id="rare-flash-overlay" aria-hidden="true"></div>
 
-  <!-- Grimoire Flash 5-second Hint Popup -->
+  <!-- Grimoire Flash Hint Popup -->
   <div class="hint-flash-popup" id="hint-flash-popup" role="status" aria-live="polite" hidden>
     <div class="hint-flash-header">
       <span class="hint-flash-title">📜 禁書の一閃《グリモワ・フラッシュ》</span>
-      <span class="hint-flash-sec" id="hint-flash-sec">5秒</span>
     </div>
     <div class="hint-flash-body" id="hint-flash-body"></div>
     <div class="hint-flash-bar-track"><div class="hint-flash-bar-fill" id="hint-flash-bar-fill"></div></div>
