@@ -23,9 +23,7 @@
 
   const initialInputModes = Array.isArray(saved.selectedInputModes)
     ? saved.selectedInputModes.filter((m) => m === 'choice' || m === 'typing')
-    : saved.inputMode === 'typing'
-    ? ['typing']
-    : ['choice'];
+    : ['choice', 'typing'];
 
   const state = {
     view: 'setup',
@@ -36,7 +34,9 @@
       initialPatterns.length > 0 ? initialPatterns : Grading.PATTERN_ORDER
     ),
     studyMode: saved.studyMode === 'weak' ? 'weak' : 'normal',
-    selectedInputModes: new Set(initialInputModes.length > 0 ? initialInputModes : ['choice']),
+    selectedInputModes: new Set(
+      initialInputModes.length > 0 ? initialInputModes : ['choice', 'typing']
+    ),
     quizLimit: ['5', '10', '20', 'all'].includes(String(saved.quizLimit))
       ? String(saved.quizLimit)
       : '10',
