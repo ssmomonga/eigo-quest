@@ -1936,5 +1936,496 @@ a:focus-visible {
   color: #fff;
 }
 
+.judge-exp-badge.is-blocked {
+  background: hsl(262, 68%, 50%);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Item System, Active Buffs, Drop Toasts & Flash Popups
+   ========================================================================== */
+
+.setup-item-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.setup-item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.setup-item-chip.is-empty {
+  opacity: 0.45;
+}
+
+.setup-item-chip.is-rare {
+  background: hsla(43, 96%, 52%, 0.16);
+  border-color: hsla(43, 96%, 45%, 0.45);
+  color: hsl(34, 86%, 32%);
+}
+
+.setup-item-chip.is-uncommon {
+  background: hsla(268, 72%, 56%, 0.12);
+  border-color: hsla(268, 72%, 56%, 0.35);
+  color: hsl(268, 62%, 38%);
+}
+
+.quiz-active-buffs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.buff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff;
+  animation: buffPulse 1800ms ease-in-out infinite;
+}
+
+.buff-pill.is-overdrive {
+  background: linear-gradient(135deg, hsl(24, 94%, 52%), hsl(8, 86%, 50%));
+  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.35);
+}
+
+.buff-pill.is-aegis {
+  background: linear-gradient(135deg, hsl(264, 72%, 52%), hsl(228, 76%, 50%));
+  box-shadow: 0 2px 10px rgba(109, 40, 217, 0.35);
+}
+
+@keyframes buffPulse {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.16);
+  }
+}
+
+.typing-hint-note {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* 1-second delete_half gray-out */
+.choice-btn.is-flash-eliminated {
+  opacity: 0.18 !important;
+  filter: grayscale(1);
+  background: var(--bg-subtle) !important;
+  border-style: dashed !important;
+  transition: opacity 140ms ease, filter 140ms ease;
+}
+
+/* Battle Item Deck */
+.quiz-item-panel {
+  margin-top: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-item-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.quiz-item-panel-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.quiz-item-panel-rule {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.quiz-item-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .quiz-item-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item-category-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.item-category-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.item-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-use-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 140ms ease, background 140ms ease, opacity 140ms ease;
+}
+
+.item-use-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.item-use-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.item-use-btn.is-rarity-uncommon:not(:disabled) {
+  border-color: hsla(268, 72%, 56%, 0.45);
+}
+
+.item-use-btn.is-rarity-rare:not(:disabled) {
+  border-color: hsla(43, 94%, 46%, 0.7);
+  background: linear-gradient(135deg, hsla(48, 100%, 96%, 0.9), hsla(40, 100%, 92%, 0.9));
+}
+
+.item-use-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.item-use-icon {
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.item-use-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.item-use-name {
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.item-use-desc {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+.item-stock-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.item-use-btn:disabled .item-stock-badge {
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+/* 5-second Grimoire Flash Hint Popup */
+.hint-flash-popup {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 118;
+  width: min(480px, calc(100vw - 28px));
+  background: linear-gradient(135deg, hsl(244, 52%, 18%), hsl(266, 56%, 24%));
+  color: #fff;
+  border: 2px solid hsla(268, 92%, 76%, 0.75);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px 12px;
+  box-shadow: 0 18px 44px rgba(24, 16, 62, 0.45);
+  pointer-events: none;
+  animation: hintPopupIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hintPopupIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.hint-flash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hint-flash-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: hsl(274, 96%, 84%);
+  letter-spacing: 0.02em;
+}
+
+.hint-flash-sec {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: hsla(0, 0%, 100%, 0.16);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint-flash-body {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.hint-flash-bar-track {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: hsla(0, 0%, 100%, 0.18);
+  overflow: hidden;
+}
+
+.hint-flash-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, hsl(278, 96%, 76%), hsl(194, 96%, 72%));
+  transform-origin: left center;
+}
+
+.hint-flash-bar-fill.is-draining {
+  animation: hintDrain 5000ms linear forwards;
+}
+
+@keyframes hintDrain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Item Drop Banner Toast (Common / Uncommon / Rare) */
+.drop-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  width: min(440px, calc(100vw - 28px));
+  border-radius: var(--radius-lg);
+  padding: 12px 18px;
+  color: #fff;
+  pointer-events: none;
+  animation: dropToastAnim 3100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.drop-toast.is-common {
+  background: linear-gradient(135deg, hsl(214, 68%, 42%), hsl(204, 72%, 34%));
+  border: 2px solid hsla(202, 92%, 78%, 0.65);
+  box-shadow: 0 12px 32px rgba(20, 62, 118, 0.35);
+}
+
+.drop-toast.is-uncommon {
+  background: linear-gradient(135deg, hsl(268, 66%, 44%), hsl(292, 62%, 38%));
+  border: 2px solid hsla(278, 96%, 80%, 0.8);
+  box-shadow: 0 14px 38px rgba(109, 40, 217, 0.45);
+}
+
+.drop-toast.is-rare {
+  background: linear-gradient(135deg, hsl(42, 96%, 48%), hsl(28, 94%, 44%), hsl(48, 96%, 52%));
+  border: 2px solid hsl(52, 100%, 84%);
+  box-shadow: 0 16px 46px rgba(217, 119, 6, 0.55);
+}
+
+.drop-toast-kicker {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  opacity: 0.92;
+  margin-bottom: 4px;
+}
+
+.drop-toast-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drop-toast-icon {
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+
+.drop-toast-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.drop-toast-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+@keyframes dropToastAnim {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.03);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.96);
+  }
+}
+
+.rare-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, hsla(48, 100%, 72%, 0.52), hsla(40, 100%, 50%, 0.12) 60%, transparent 100%);
+}
+
+.rare-flash-overlay.is-flashing {
+  animation: rareFlashAnim 750ms ease-out forwards;
+}
+
+@keyframes rareFlashAnim {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.effect-toast {
+  position: fixed;
+  top: 138px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 116;
+  max-width: calc(100vw - 32px);
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: hsla(222, 42%, 14%, 0.94);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+  pointer-events: none;
+  animation: effectToastAnim 2600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes effectToastAnim {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.94);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.96);
+  }
+}
+
+
 
 

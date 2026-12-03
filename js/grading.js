@@ -724,10 +724,13 @@
       return `${masked.join(' ')}（全${words.length}語）`;
     }
 
-    // 日本語のヒント: 先頭2文字と文字数
+    // 日本語のヒント: 先頭文字と文字数（あれば品詞・ポイントも添える）
     const clean = answer.replace(/[。！？]/g, '');
     const prefixLen = Math.min(2, Math.max(1, Math.floor(clean.length / 3)));
-    return `「${clean.slice(0, prefixLen)}…」で始まります（約${clean.length}文字）`;
+    const base = `「${clean.slice(0, prefixLen)}…」で始まります（約${clean.length}文字）`;
+    if (question.note) return `${base}／${question.note}`;
+    if (question.pos) return `品詞：${question.pos}／${base}`;
+    return base;
   }
 
   function speakEnglish(text) {

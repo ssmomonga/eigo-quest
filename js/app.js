@@ -43,6 +43,10 @@
     includeFlagged: saved.includeFlagged !== undefined ? Boolean(saved.includeFlagged) : true,
     includeUnflagged: saved.includeUnflagged !== undefined ? Boolean(saved.includeUnflagged) : true,
     soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
+    buffs: {
+      overdrive: { active: false, guaranteedLeft: 0 },
+      darkAegis: { active: false, guaranteedLeft: 0 },
+    },
     session: null,
     recordsFilter: {
       chapterId: 'all',
@@ -108,6 +112,7 @@
     setupExpFill: document.getElementById('setup-exp-fill'),
     setupHpHearts: document.getElementById('setup-hp-hearts'),
     setupHpText: document.getElementById('setup-hp-text'),
+    setupItemStrip: document.getElementById('setup-item-strip'),
 
     quizCard: document.getElementById('quiz-card'),
     quizQuitBtn: document.getElementById('quiz-quit-btn'),
@@ -116,11 +121,25 @@
     quizModePill: document.getElementById('quiz-mode-pill'),
     quizLevelBadge: document.getElementById('quiz-level-badge'),
     quizLevelTitle: document.getElementById('quiz-level-title'),
+    quizActiveBuffs: document.getElementById('quiz-active-buffs'),
     quizHpHearts: document.getElementById('quiz-hp-hearts'),
     quizHpText: document.getElementById('quiz-hp-text'),
+    quizItemGroups: document.getElementById('quiz-item-groups'),
+    quizItemRuleHint: document.getElementById('quiz-item-rule-hint'),
     judgeOverlay: document.getElementById('judge-overlay'),
     judgeMark: document.getElementById('judge-mark'),
     judgeExpBadge: document.getElementById('judge-exp-badge'),
+    rareFlashOverlay: document.getElementById('rare-flash-overlay'),
+    hintFlashPopup: document.getElementById('hint-flash-popup'),
+    hintFlashSec: document.getElementById('hint-flash-sec'),
+    hintFlashBody: document.getElementById('hint-flash-body'),
+    hintFlashBarFill: document.getElementById('hint-flash-bar-fill'),
+    dropToast: document.getElementById('drop-toast'),
+    dropToastKicker: document.getElementById('drop-toast-kicker'),
+    dropToastIcon: document.getElementById('drop-toast-icon'),
+    dropToastName: document.getElementById('drop-toast-name'),
+    dropToastSub: document.getElementById('drop-toast-sub'),
+    effectToast: document.getElementById('effect-toast'),
     levelupToast: document.getElementById('levelup-toast'),
     levelupToastText: document.getElementById('levelup-toast-text'),
     levelupToastTitle: document.getElementById('levelup-toast-title'),
@@ -137,9 +156,7 @@
     quizTypingForm: document.getElementById('quiz-typing-form'),
     quizTypingInput: document.getElementById('quiz-typing-input'),
     quizTypingSubmit: document.getElementById('quiz-typing-submit'),
-    quizHintBtn: document.getElementById('quiz-hint-btn'),
     quizSkipBtn: document.getElementById('quiz-skip-btn'),
-    quizHintBox: document.getElementById('quiz-hint-box'),
     quizFeedbackPanel: document.getElementById('quiz-feedback-panel'),
     feedbackBadge: document.getElementById('feedback-badge'),
     feedbackSpeakBtn: document.getElementById('feedback-speak-btn'),
@@ -329,6 +346,25 @@
     }
   }
 
+  function renderSetupItemStrip() {
+    if (!els.setupItemStrip) return;
+    const items = Storage.getItems();
+    const total = Object.values(items).reduce((s, n) => s + n, 0);
+    if (total === 0) {
+      els.setupItemStrip.innerHTML =
+        '<span class="setup-item-chip is-empty">🎒 所持アイテムなし（正解すると20%でドロップ！）</span>';
+      return;
+    }
+    els.setupItemStrip.innerHTML = Storage.ITEM_DEFS.filter((def) => (items[def.id] || 0) > 0)
+      .map((def) => {
+        const count = items[def.id] || 0;
+        const rarityCls =
+          def.rarity === 'rare' ? 'is-rare' : def.rarity === 'uncommon' ? 'is-uncommon' : '';
+        return `<span class="setup-item-chip ${rarityCls}" title="${escapeHtml(def.fullName)}：${escapeHtml(def.shortDesc)}">${def.icon} ${escapeHtml(def.kanaName)} ×${count}</span>`;
+      })
+      .join('');
+  }
+
   function renderLevelCard() {
     const info = Storage.getLevelInfo();
     if (els.setupLevelBadge) {
@@ -349,6 +385,7 @@
       els.setupExpFill.style.width = `${info.progressPct}%`;
     }
     renderHpInto(els.setupHpHearts, els.setupHpText);
+    renderSetupItemStrip();
   }
 
   function renderQuizStatusBar() {
@@ -358,6 +395,16 @@
     }
     if (els.quizLevelTitle) {
       els.quizLevelTitle.textContent = info.title;
+    }
+    if (els.quizActiveBuffs) {
+      const pills = [];
+      if (state.buffs.overdrive.active) {
+        pills.push('<span class="buff-pill is-overdrive">🔥 EXP×2</span>');
+      }
+      if (state.buffs.darkAegis.active) {
+        pills.push('<span class="buff-pill is-aegis">🛡️ 結界中</span>');
+      }
+      els.quizActiveBuffs.innerHTML = pills.join('');
     }
     renderHpInto(els.quizHpHearts, els.quizHpText);
   }
@@ -592,10 +639,138 @@
     `;
   }
 
+  let deleteHalfTimer = null;
+  let hintFlashTimer = null;
+  let hintFlashInterval = null;
+  let dropToastTimer = null;
+  let effectToastTimer = null;
+  let rareFlashTimer = null;
+
+  function clearQuestionItemTimers() {
+    if (deleteHalfTimer) {
+      global.clearTimeout(deleteHalfTimer);
+      deleteHalfTimer = null;
+    }
+    if (hintFlashTimer) {
+      global.clearTimeout(hintFlashTimer);
+      hintFlashTimer = null;
+    }
+    if (hintFlashInterval) {
+      global.clearInterval(hintFlashInterval);
+      hintFlashInterval = null;
+    }
+    if (els.hintFlashPopup) {
+      els.hintFlashPopup.hidden = true;
+    }
+  }
+
+  function renderChoiceButtons(q, sess) {
+    els.quizTypingForm.hidden = true;
+    els.quizTypingInput.value = '';
+    els.quizChoicesArea.hidden = false;
+
+    const choices = Grading.generateChoices(
+      q,
+      CHAPTERS,
+      Array.from(state.selectedChapterIds)
+    );
+    sess.currentChoices = choices;
+
+    els.quizChoicesArea.innerHTML = choices
+      .map(
+        (choiceText, idx) => `
+          <button
+            type="button"
+            class="choice-btn"
+            data-choice-index="${idx}"
+            id="choice-btn-${idx + 1}"
+          >
+            <span class="choice-key">${idx + 1}</span>
+            <span>${escapeHtml(choiceText)}</span>
+          </button>
+        `
+      )
+      .join('');
+  }
+
+  function canUseItemNow(def, sess) {
+    if (!sess) return false;
+    const count = Storage.getItemCount(def.id);
+    if (count <= 0) return false;
+
+    if (def.category === 'heal') {
+      return Storage.getHp() < Storage.MAX_HP;
+    }
+    // 回答書き換え・特殊効果は解答前のみ使用可能
+    if (sess.answered) return false;
+
+    if (def.category === 'rewrite') {
+      if (sess.rewriteUsed) return false;
+      if (def.id === 'delete_half') return sess.inputMode === 'choice';
+      if (def.id === 'spell_rewrite') return sess.inputMode === 'typing';
+      return true;
+    }
+    if (def.id === 'overdrive') return !state.buffs.overdrive.active;
+    if (def.id === 'dark_aegis') return !state.buffs.darkAegis.active;
+    return true;
+  }
+
+  function renderQuizItemDeck() {
+    if (!els.quizItemGroups) return;
+    const sess = state.session;
+    if (!sess) return;
+
+    const categories = [
+      { id: 'rewrite', label: '✏️ 回答書き換え', note: sess.rewriteUsed ? '使用済み' : '1問1個まで' },
+      { id: 'heal', label: '💚 回復', note: `HP ${Storage.getHp()}/${Storage.MAX_HP}` },
+      { id: 'special', label: '⚡ 特殊効果', note: 'バトル補助' },
+    ];
+
+    els.quizItemGroups.innerHTML = categories
+      .map((cat) => {
+        const itemsHtml = Storage.ITEM_DEFS.filter((d) => d.category === cat.id)
+          .map((def) => {
+            const count = Storage.getItemCount(def.id);
+            const usable = canUseItemNow(def, sess);
+            return `
+              <button
+                type="button"
+                class="item-use-btn is-rarity-${def.rarity}"
+                data-item-id="${def.id}"
+                title="${escapeHtml(def.fullName)}：${escapeHtml(def.shortDesc)}"
+                ${usable ? '' : 'disabled'}
+              >
+                <span class="item-use-main">
+                  <span class="item-use-icon" aria-hidden="true">${def.icon}</span>
+                  <span class="item-use-text">
+                    <span class="item-use-name">${escapeHtml(def.kanaName)}</span>
+                    <span class="item-use-desc">${escapeHtml(def.shortDesc)}</span>
+                  </span>
+                </span>
+                <span class="item-stock-badge">×${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="item-category-box">
+            <div class="item-category-label">
+              <span>${cat.label}</span>
+              <span>${cat.note}</span>
+            </div>
+            <div class="item-category-list">${itemsHtml}</div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
   function renderCurrentQuestion() {
     const sess = state.session;
     if (!sess) return;
 
+    clearQuestionItemTimers();
     renderQuizStatusBar();
 
     const q = sess.questions[sess.currentIndex];
@@ -603,6 +778,7 @@
     const stats = Storage.getStats(q.key);
 
     sess.answered = false;
+    sess.rewriteUsed = false;
     sess.currentChoices = [];
     sess.inputMode = sess.questionInputModes[sess.currentIndex];
 
@@ -647,37 +823,10 @@
     // Reset feedback
     els.quizFeedbackPanel.hidden = true;
     els.quizFeedbackPanel.classList.remove('is-correct', 'is-wrong');
-    els.quizHintBox.hidden = true;
-    els.quizHintBox.textContent = '';
 
     // Input area
     if (sess.inputMode === 'choice') {
-      els.quizTypingForm.hidden = true;
-      els.quizTypingInput.value = '';
-      els.quizChoicesArea.hidden = false;
-
-      const choices = Grading.generateChoices(
-        q,
-        CHAPTERS,
-        Array.from(state.selectedChapterIds)
-      );
-      sess.currentChoices = choices;
-
-      els.quizChoicesArea.innerHTML = choices
-        .map(
-          (choiceText, idx) => `
-          <button
-            type="button"
-            class="choice-btn"
-            data-choice-index="${idx}"
-            id="choice-btn-${idx + 1}"
-          >
-            <span class="choice-key">${idx + 1}</span>
-            <span>${escapeHtml(choiceText)}</span>
-          </button>
-        `
-        )
-        .join('');
+      renderChoiceButtons(q, sess);
     } else {
       els.quizChoicesArea.innerHTML = '';
       els.quizChoicesArea.hidden = true;
@@ -685,7 +834,6 @@
       els.quizTypingInput.value = '';
       els.quizTypingInput.disabled = false;
       els.quizTypingSubmit.disabled = false;
-      els.quizHintBtn.disabled = false;
       els.quizSkipBtn.disabled = false;
       els.quizTypingInput.placeholder =
         q.pattern.answerLang === 'en'
@@ -693,10 +841,12 @@
           : '日本語で入力してください（Enterで解答）';
       els.quizTypingInput.focus();
     }
+
+    renderQuizItemDeck();
   }
 
   // =========================================================================
-  // Game Feedback: Sound Effects (Web Audio API) & ○ / × / Shake Animations
+  // Game Feedback: Sound Effects (Web Audio API) & Animations
   // =========================================================================
 
   let audioCtx = null;
@@ -747,38 +897,177 @@
     });
   }
 
-  function playWrongSound() {
+  function playDamageSound(isCritical) {
     if (!state.soundEnabled) return;
     const ctx = getAudioContext();
     if (!ctx) return;
 
     const now = ctx.currentTime;
-    // クイズの「ブブー」（低め2連ブザー、ローパスフィルタで聞きやすく調整）
-    const bursts = [
-      { start: 0, dur: 0.13, freq: 155 },
-      { start: 0.17, dur: 0.24, freq: 130 },
-    ];
+    // 敵から攻撃を受けたような打撃ノイズ＋低い衝撃音（ドスッ／ガツン！）
+    const noiseDur = isCritical ? 0.22 : 0.14;
+    const sampleCount = Math.floor(ctx.sampleRate * noiseDur);
+    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < sampleCount; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.28));
+    }
 
-    bursts.forEach((b) => {
+    const noiseSrc = ctx.createBufferSource();
+    noiseSrc.buffer = buffer;
+    const noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = 'bandpass';
+    noiseFilter.frequency.setValueAtTime(isCritical ? 780 : 1050, now);
+    noiseFilter.Q.setValueAtTime(0.9, now);
+
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(isCritical ? 0.42 : 0.3, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + noiseDur);
+
+    noiseSrc.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noiseSrc.start(now);
+
+    // 腹に響く低音パンチ（急降下ピッチ）
+    const thudOsc = ctx.createOscillator();
+    const thudGain = ctx.createGain();
+    thudOsc.type = 'triangle';
+    thudOsc.frequency.setValueAtTime(isCritical ? 145 : 175, now);
+    thudOsc.frequency.exponentialRampToValueAtTime(isCritical ? 30 : 42, now + (isCritical ? 0.26 : 0.18));
+
+    thudGain.gain.setValueAtTime(0.0001, now);
+    thudGain.gain.linearRampToValueAtTime(isCritical ? 0.42 : 0.3, now + 0.01);
+    thudGain.gain.exponentialRampToValueAtTime(0.0001, now + (isCritical ? 0.28 : 0.2));
+
+    thudOsc.connect(thudGain);
+    thudGain.connect(ctx.destination);
+    thudOsc.start(now);
+    thudOsc.stop(now + (isCritical ? 0.3 : 0.22));
+  }
+
+  function playShieldBlockSound() {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // 結界で攻撃を弾く金属的な「キィン！」
+    [
+      { freq: 880, start: 0, dur: 0.16, peak: 0.2 },
+      { freq: 1480, start: 0.04, dur: 0.28, peak: 0.18 },
+    ].forEach((n) => {
       const osc = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(b.freq, now + b.start);
-
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(620, now + b.start);
-
-      gain.gain.setValueAtTime(0.0001, now + b.start);
-      gain.gain.linearRampToValueAtTime(0.22, now + b.start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + b.start + b.dur);
-
-      osc.connect(filter);
-      filter.connect(gain);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(n.freq, now + n.start);
+      gain.gain.setValueAtTime(0.0001, now + n.start);
+      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+      osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now + b.start);
-      osc.stop(now + b.start + b.dur + 0.02);
+      osc.start(now + n.start);
+      osc.stop(now + n.start + n.dur + 0.02);
+    });
+  }
+
+  function playHealSound() {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      const t = now + idx * 0.065;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.18, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.24);
+    });
+  }
+
+  function playItemUseSound() {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [660, 990].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      const t = now + idx * 0.055;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.18, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.18);
+    });
+  }
+
+  function playWarpSound() {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(620, now);
+    osc.frequency.exponentialRampToValueAtTime(180, now + 0.12);
+    osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.32);
+  }
+
+  function playDropSound(rarity) {
+    if (!state.soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const seq =
+      rarity === 'rare'
+        ? [
+            { freq: 587.33, start: 0, dur: 0.11, peak: 0.2 },
+            { freq: 783.99, start: 0.09, dur: 0.11, peak: 0.22 },
+            { freq: 987.77, start: 0.18, dur: 0.12, peak: 0.24 },
+            { freq: 1174.66, start: 0.27, dur: 0.14, peak: 0.25 },
+            { freq: 1567.98, start: 0.38, dur: 0.55, peak: 0.28 },
+          ]
+        : rarity === 'uncommon'
+        ? [
+            { freq: 659.25, start: 0, dur: 0.12, peak: 0.18 },
+            { freq: 880, start: 0.09, dur: 0.14, peak: 0.2 },
+            { freq: 1318.51, start: 0.18, dur: 0.34, peak: 0.22 },
+          ]
+        : [
+            { freq: 783.99, start: 0, dur: 0.11, peak: 0.16 },
+            { freq: 1046.5, start: 0.09, dur: 0.24, peak: 0.18 },
+          ];
+    seq.forEach((n) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = rarity === 'rare' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(n.freq, now + n.start);
+      gain.gain.setValueAtTime(0.0001, now + n.start);
+      gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.start);
+      osc.stop(now + n.start + n.dur + 0.02);
     });
   }
 
@@ -816,6 +1105,91 @@
   let judgeTimer = null;
   let levelUpTimer = null;
 
+  function showEffectToast(message) {
+    if (!els.effectToast || !message) return;
+    if (effectToastTimer) {
+      global.clearTimeout(effectToastTimer);
+      effectToastTimer = null;
+    }
+    els.effectToast.textContent = message;
+    els.effectToast.hidden = true;
+    void els.effectToast.offsetWidth;
+    els.effectToast.hidden = false;
+    effectToastTimer = global.setTimeout(() => {
+      els.effectToast.hidden = true;
+    }, 2650);
+  }
+
+  function showDropToast(dropResult) {
+    if (!els.dropToast || !dropResult || !dropResult.dropped || !dropResult.item) return;
+    if (dropToastTimer) {
+      global.clearTimeout(dropToastTimer);
+      dropToastTimer = null;
+    }
+    const item = dropResult.item;
+    els.dropToast.classList.remove('is-common', 'is-uncommon', 'is-rare');
+    els.dropToast.classList.add(`is-${item.rarity}`);
+    if (els.dropToastKicker) {
+      els.dropToastKicker.textContent =
+        item.rarity === 'rare'
+          ? '★ RARE DROP!! ★'
+          : item.rarity === 'uncommon'
+          ? '★★ UNCOMMON DROP!'
+          : '★ ITEM DROP!';
+    }
+    if (els.dropToastIcon) els.dropToastIcon.textContent = item.icon;
+    if (els.dropToastName) els.dropToastName.textContent = `${item.fullName} を入手！`;
+    if (els.dropToastSub) {
+      els.dropToastSub.textContent = `${item.shortDesc}（所持 ${dropResult.count}/${dropResult.maxStock}）`;
+    }
+    els.dropToast.hidden = true;
+    void els.dropToast.offsetWidth;
+    els.dropToast.hidden = false;
+
+    if (item.rarity === 'rare' && els.rareFlashOverlay) {
+      if (rareFlashTimer) global.clearTimeout(rareFlashTimer);
+      els.rareFlashOverlay.classList.remove('is-flashing');
+      void els.rareFlashOverlay.offsetWidth;
+      els.rareFlashOverlay.classList.add('is-flashing');
+      rareFlashTimer = global.setTimeout(() => {
+        els.rareFlashOverlay.classList.remove('is-flashing');
+      }, 780);
+    }
+
+    dropToastTimer = global.setTimeout(() => {
+      els.dropToast.hidden = true;
+    }, 3150);
+  }
+
+  function showGrimoireFlashPopup(hintText) {
+    if (!els.hintFlashPopup || !els.hintFlashBody) return;
+    clearQuestionItemTimers();
+    els.hintFlashBody.textContent = hintText;
+    let remaining = 5;
+    if (els.hintFlashSec) els.hintFlashSec.textContent = `${remaining}秒`;
+    if (els.hintFlashBarFill) {
+      els.hintFlashBarFill.classList.remove('is-draining');
+      void els.hintFlashBarFill.offsetWidth;
+      els.hintFlashBarFill.classList.add('is-draining');
+    }
+    els.hintFlashPopup.hidden = false;
+
+    hintFlashInterval = global.setInterval(() => {
+      remaining -= 1;
+      if (remaining > 0 && els.hintFlashSec) {
+        els.hintFlashSec.textContent = `${remaining}秒`;
+      }
+    }, 1000);
+
+    hintFlashTimer = global.setTimeout(() => {
+      if (hintFlashInterval) {
+        global.clearInterval(hintFlashInterval);
+        hintFlashInterval = null;
+      }
+      els.hintFlashPopup.hidden = true;
+    }, 5000);
+  }
+
   function showLevelUpToast(fromLv, toLv, newTitle) {
     if (!els.levelupToast || !els.levelupToastText) return;
     if (levelUpTimer) {
@@ -834,15 +1208,121 @@
     }, 3450);
   }
 
+  function useBattleItem(itemId) {
+    const sess = state.session;
+    const def = Storage.ITEM_MAP[itemId];
+    if (!sess || !def || !canUseItemNow(def, sess)) return;
+
+    const q = sess.questions[sess.currentIndex];
+    if (!Storage.consumeItem(itemId)) return;
+
+    if (def.category === 'rewrite') {
+      sess.rewriteUsed = true;
+    }
+
+    if (itemId === 'delete_half') {
+      // 選択式の不正解2つを1秒間だけグレーアウト
+      const wrongBtns = [];
+      els.quizChoicesArea.querySelectorAll('.choice-btn').forEach((btn, idx) => {
+        if (sess.currentChoices[idx] !== q.answer) {
+          wrongBtns.push(btn);
+        }
+      });
+      const toHide = Grading.shuffleArray(wrongBtns).slice(0, 2);
+      toHide.forEach((btn) => btn.classList.add('is-flash-eliminated'));
+      playItemUseSound();
+      showEffectToast('👁️ 刹那の二択眼《デリート・ハーフ》発動！（1秒）');
+      if (deleteHalfTimer) global.clearTimeout(deleteHalfTimer);
+      deleteHalfTimer = global.setTimeout(() => {
+        toHide.forEach((btn) => btn.classList.remove('is-flash-eliminated'));
+        deleteHalfTimer = null;
+      }, 1000);
+    } else if (itemId === 'grimoire_flash') {
+      playItemUseSound();
+      showGrimoireFlashPopup(Grading.buildHint(q));
+      if (sess.inputMode === 'typing' && els.quizTypingInput) {
+        els.quizTypingInput.focus();
+      }
+    } else if (itemId === 'spell_rewrite') {
+      sess.inputMode = 'choice';
+      renderChoiceButtons(q, sess);
+      const modeLabel =
+        sess.recordHistory === false
+          ? '間違え直し（記録なし）'
+          : sess.studyMode === 'weak'
+          ? '苦手復習'
+          : '通常';
+      els.quizModePill.textContent = `${modeLabel}・選択式（改変）`;
+      playItemUseSound();
+      showEffectToast('📖 スペル改変の禁書発動！4択に書き換えた！');
+    } else if (itemId === 'heal_drop') {
+      const res = Storage.healHp(3);
+      playHealSound();
+      renderQuizStatusBar();
+      showEffectToast(`🧪 蒼き生命の雫！ HP +${res.healed} 回復（${res.after}/${res.maxHp}）`);
+    } else if (itemId === 'genesis_elixir') {
+      const res = Storage.healHp(Storage.MAX_HP);
+      playHealSound();
+      renderQuizStatusBar();
+      showEffectToast(`✨ 創世の完全秘薬！ HPが全回復した！（${res.after}/${res.maxHp}）`);
+    } else if (itemId === 'dark_warp') {
+      playWarpSound();
+      showEffectToast('🌀 漆黒の次元転移！ノーダメージで回避！');
+      if (sess.currentIndex < sess.questions.length - 1) {
+        sess.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        renderResultView();
+      }
+      return;
+    } else if (itemId === 'overdrive') {
+      state.buffs.overdrive = { active: true, guaranteedLeft: 2 };
+      playItemUseSound();
+      renderQuizStatusBar();
+      showEffectToast('🔥 オーバードライブ発動！EXP2倍（最低2問継続）');
+    } else if (itemId === 'dark_aegis') {
+      state.buffs.darkAegis = { active: true, guaranteedLeft: 2 };
+      playItemUseSound();
+      renderQuizStatusBar();
+      showEffectToast('🛡️ ダーク・イージス発動！ダメージ無効（最低2問継続）');
+    }
+
+    renderQuizItemDeck();
+  }
+
+  function advanceBuffsAfterQuestion() {
+    const expired = [];
+    const checkOne = (buff, expireText) => {
+      if (!buff.active) return;
+      if (buff.guaranteedLeft > 1) {
+        buff.guaranteedLeft -= 1;
+      } else {
+        buff.guaranteedLeft = 0;
+        if (Math.random() >= 0.7) {
+          buff.active = false;
+          expired.push(expireText);
+        }
+      }
+    };
+    checkOne(state.buffs.overdrive, '🔥 オーバードライブの効果が切れた…');
+    checkOne(state.buffs.darkAegis, '🛡️ ダーク・イージスの結界が砕け散った！');
+    if (expired.length > 0) {
+      showEffectToast(expired.join(' ／ '));
+    }
+  }
+
   function triggerJudgeEffect(isCorrect, feedbackMeta) {
     const expInfo = feedbackMeta && feedbackMeta.expInfo;
     const dmgInfo = feedbackMeta && feedbackMeta.dmgInfo;
     const hpResult = feedbackMeta && feedbackMeta.hpResult;
+    const blockedByAegis = Boolean(feedbackMeta && feedbackMeta.blockedByAegis);
 
     if (isCorrect) {
       playCorrectSound();
+    } else if (blockedByAegis) {
+      playShieldBlockSound();
     } else {
-      playWrongSound();
+      playDamageSound(Boolean(dmgInfo && dmgInfo.damage >= 3));
     }
 
     // 1. 画面中央に大きな ○ / × と獲得EXP or ダメージを表示
@@ -865,13 +1345,21 @@
       }
 
       if (els.judgeExpBadge) {
-        els.judgeExpBadge.classList.remove('has-bonus', 'is-damage');
+        els.judgeExpBadge.classList.remove('has-bonus', 'is-damage', 'is-blocked');
         if (isCorrect && expInfo && expInfo.total > 0) {
+          const tags = [];
+          if (expInfo.weakBonus > 0) tags.push(`苦手克服 +${expInfo.weakBonus}`);
+          if (expInfo.overdriveApplied) tags.push('EXP×2!');
           els.judgeExpBadge.textContent =
-            expInfo.weakBonus > 0
-              ? `+${expInfo.total} EXP（苦手克服 +${expInfo.weakBonus}）`
-              : `+${expInfo.total} EXP`;
-          els.judgeExpBadge.classList.toggle('has-bonus', expInfo.weakBonus > 0);
+            tags.length > 0 ? `+${expInfo.total} EXP（${tags.join('・')}）` : `+${expInfo.total} EXP`;
+          els.judgeExpBadge.classList.toggle(
+            'has-bonus',
+            expInfo.weakBonus > 0 || Boolean(expInfo.overdriveApplied)
+          );
+          els.judgeExpBadge.hidden = false;
+        } else if (!isCorrect && blockedByAegis) {
+          els.judgeExpBadge.textContent = '🛡️ 結界でダメージ無効！';
+          els.judgeExpBadge.classList.add('is-blocked');
           els.judgeExpBadge.hidden = false;
         } else if (!isCorrect && dmgInfo) {
           const critText = dmgInfo.damage >= 3 ? '（大ダメージ！）' : '';
@@ -908,6 +1396,7 @@
     const sess = state.session;
     if (!sess || sess.answered) return;
 
+    clearQuestionItemTimers();
     sess.answered = true;
     const q = sess.questions[sess.currentIndex];
     const statsBefore = Storage.getStats(q.key);
@@ -916,23 +1405,48 @@
         ? Storage.recordResult(q.key, isCorrect)
         : Storage.getHistory(q.key);
 
-    // 「間違えた問題だけ復習（recordHistory: false）」でもEXP獲得＆HPダメージは発生させる
+    // 「間違えた問題だけ復習（recordHistory: false）」でもEXP獲得・HPダメージ・アイテムドロップすべて有効
+    const hadOverdrive = state.buffs.overdrive.active;
+    const hadAegis = state.buffs.darkAegis.active;
     let expInfo = null;
     let dmgInfo = null;
     let hpResult = null;
+    let blockedByAegis = false;
 
     if (isCorrect) {
       expInfo = Grading.calculateQuestionExp(q, sess.inputMode, statsBefore.isWeak);
+      if (hadOverdrive) {
+        expInfo = {
+          ...expInfo,
+          total: expInfo.total * 2,
+          overdriveApplied: true,
+        };
+      }
       const expResult = Storage.addExp(expInfo.total);
       sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
       if (expResult.leveledUp) {
         playLevelUpSound();
         showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title);
       }
+
+      const dropResult = Storage.rollItemDrop();
+      if (dropResult.dropped) {
+        global.setTimeout(() => {
+          playDropSound(dropResult.item.rarity);
+          showDropToast(dropResult);
+          renderQuizItemDeck();
+        }, 320);
+      }
+    } else if (hadAegis) {
+      blockedByAegis = true;
+      dmgInfo = { damage: 0, blocked: true };
     } else {
       dmgInfo = Grading.calculateQuestionDamage(q, sess.inputMode, statsBefore);
       hpResult = Storage.applyDamage(dmgInfo.damage);
     }
+
+    // 最低2問継続 → 3問目以降は70%継続の抽選
+    advanceBuffsAfterQuestion();
 
     sess.results.push({
       question: q,
@@ -943,7 +1457,8 @@
     });
 
     renderQuizStatusBar();
-    triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult });
+    renderQuizItemDeck();
+    triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult, blockedByAegis });
 
     // Update 10-slot history strip immediately
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);
@@ -953,6 +1468,7 @@
     if (sess.inputMode === 'choice') {
       els.quizChoicesArea.querySelectorAll('.choice-btn').forEach((btn, idx) => {
         btn.disabled = true;
+        btn.classList.remove('is-flash-eliminated');
         const val = sess.currentChoices[idx];
         if (val === q.answer) {
           btn.classList.add('is-correct');
@@ -965,7 +1481,6 @@
     } else {
       els.quizTypingInput.disabled = true;
       els.quizTypingSubmit.disabled = true;
-      els.quizHintBtn.disabled = true;
       els.quizSkipBtn.disabled = true;
     }
 
@@ -1399,15 +1914,16 @@
     submitAnswer(isCorrect, value, -1);
   });
 
-  // Quiz: Hint & Skip
-  els.quizHintBtn.addEventListener('click', () => {
-    if (!state.session || state.session.answered) return;
-    const q = state.session.questions[state.session.currentIndex];
-    els.quizHintBox.textContent = `ヒント：${Grading.buildHint(q)}`;
-    els.quizHintBox.hidden = false;
-    els.quizTypingInput.focus();
-  });
+  // Quiz: Battle Item Deck click
+  if (els.quizItemGroups) {
+    els.quizItemGroups.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-item-id]');
+      if (!btn || btn.disabled) return;
+      useBattleItem(btn.dataset.itemId);
+    });
+  }
 
+  // Quiz: Skip (give up)
   els.quizSkipBtn.addEventListener('click', () => {
     if (!state.session || state.session.answered) return;
     submitAnswer(false, '', -1);
@@ -1514,17 +2030,19 @@
   if (els.recordsResetLevelBtn) {
     els.recordsResetLevelBtn.addEventListener('click', () => {
       const ok = global.confirm(
-        '現在のLvと経験値を Lv.1（0 EXP）に、HPを 10/10 にリセットしますか？学習記録やフラグはそのまま残ります。'
+        '戦績をリセットしますか？\nLv（Lv.1 / 0 EXP）・HP（10/10）・所持アイテム（すべて0個）・発動中バフがリセットされます。\n※過去10回の成績やフラグはそのまま残ります。'
       );
       if (!ok) return;
-      Storage.resetExp();
+      Storage.resetBattleRecord();
+      state.buffs.overdrive = { active: false, guaranteedLeft: 0 };
+      state.buffs.darkAegis = { active: false, guaranteedLeft: 0 };
       renderLevelCard();
     });
   }
 
   els.recordsResetBtn.addEventListener('click', () => {
     const ok = global.confirm(
-      'これまでの過去10回分の学習記録をすべて削除しますか？Lvや経験値はそのまま残ります。'
+      '成績をリセットしますか？\nこれまでの過去10回分の正誤記録がすべて削除されます。\n※Lv・経験値・HP・所持アイテムはそのまま残ります。'
     );
     if (!ok) return;
     Storage.clearAllHistory();

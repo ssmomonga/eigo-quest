@@ -70,7 +70,7 @@
         <div class="level-card-top">
           <div class="level-badge-group">
             <span class="level-pill" id="setup-level-badge">Lv.1</span>
-            <span class="level-title-text" id="setup-level-title">呪文『ハロー』すら噛む無力な民</span>
+            <span class="level-title-text" id="setup-level-title">スペル『ハロー』すら噛む無力な民</span>
           </div>
           <span class="level-next-text" id="setup-level-next">次のLvまであと 10 EXP</span>
         </div>
@@ -85,6 +85,7 @@
           </div>
           <span class="level-total-exp" id="setup-total-exp">累計 0 EXP</span>
         </div>
+        <div class="setup-item-strip" id="setup-item-strip" aria-label="所持アイテム"></div>
       </section>
 
       <!-- Mode & Input Format -->
@@ -274,11 +275,12 @@
         </div>
       </div>
 
-      <!-- Quiz Battle Status Bar (Lv, Title & HP) -->
+      <!-- Quiz Battle Status Bar (Lv, Title, Buffs & HP) -->
       <div class="quiz-status-bar" id="quiz-status-bar" aria-label="現在のステータス">
         <div class="quiz-status-left">
           <span class="level-pill level-pill-sm" id="quiz-level-badge">Lv.1</span>
-          <span class="quiz-level-title" id="quiz-level-title">呪文『ハロー』すら噛む無力な民</span>
+          <span class="quiz-level-title" id="quiz-level-title">スペル『ハロー』すら噛む無力な民</span>
+          <div class="quiz-active-buffs" id="quiz-active-buffs"></div>
         </div>
         <div class="hp-gauge-wrap" aria-label="体力">
           <span class="hp-label">HP</span>
@@ -354,10 +356,9 @@
             </button>
           </div>
           <div class="typing-helpers">
-            <button type="button" class="text-btn" id="quiz-hint-btn">ヒントを見る</button>
+            <span class="typing-hint-note">※ヒントはアイテム「グリモワ・フラッシュ」で使用できます</span>
             <button type="button" class="text-btn text-btn-muted" id="quiz-skip-btn">わからない（答えを見る）</button>
           </div>
-          <p class="typing-hint-box" id="quiz-hint-box" hidden></p>
         </form>
 
         <!-- Feedback Area -->
@@ -405,6 +406,15 @@
           </div>
         </div>
       </article>
+
+      <!-- Battle Item Deck -->
+      <section class="quiz-item-panel" id="quiz-item-panel" aria-label="アイテムを使う">
+        <div class="quiz-item-panel-header">
+          <span class="quiz-item-panel-title">🎒 アイテムを使う</span>
+          <span class="quiz-item-panel-rule" id="quiz-item-rule-hint">回答書き換えは1問につき1個まで・所持上限3個</span>
+        </div>
+        <div class="quiz-item-groups" id="quiz-item-groups"></div>
+      </section>
     </section>
 
     <!-- ==================== 3. RESULT VIEW ==================== -->
@@ -452,10 +462,10 @@
         </div>
         <div class="records-header-actions">
           <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-level-btn">
-            Lvをリセット
+            戦績をリセット
           </button>
           <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-btn">
-            記録をすべてリセット
+            成績をリセット
           </button>
         </div>
       </div>
@@ -519,13 +529,41 @@
     </section>
   </main>
 
-  <!-- Judge Feedback Overlay (○ / × + EXP) -->
+  <!-- Judge Feedback Overlay (○ / × + EXP / Damage) -->
   <div class="judge-overlay" id="judge-overlay" aria-hidden="true">
     <div class="judge-stack">
       <div class="judge-mark" id="judge-mark"></div>
       <div class="judge-exp-badge" id="judge-exp-badge" hidden></div>
     </div>
   </div>
+
+  <!-- Rare Drop Screen Flash -->
+  <div class="rare-flash-overlay" id="rare-flash-overlay" aria-hidden="true"></div>
+
+  <!-- Grimoire Flash 5-second Hint Popup -->
+  <div class="hint-flash-popup" id="hint-flash-popup" role="status" aria-live="polite" hidden>
+    <div class="hint-flash-header">
+      <span class="hint-flash-title">📜 禁書の一閃《グリモワ・フラッシュ》</span>
+      <span class="hint-flash-sec" id="hint-flash-sec">5秒</span>
+    </div>
+    <div class="hint-flash-body" id="hint-flash-body"></div>
+    <div class="hint-flash-bar-track"><div class="hint-flash-bar-fill" id="hint-flash-bar-fill"></div></div>
+  </div>
+
+  <!-- Item Drop Banner Toast -->
+  <div class="drop-toast" id="drop-toast" role="status" aria-live="polite" hidden>
+    <div class="drop-toast-kicker" id="drop-toast-kicker">ITEM DROP!</div>
+    <div class="drop-toast-main">
+      <span class="drop-toast-icon" id="drop-toast-icon">👁️</span>
+      <div class="drop-toast-text">
+        <div class="drop-toast-name" id="drop-toast-name"></div>
+        <div class="drop-toast-sub" id="drop-toast-sub"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Effect / Buff Notification Toast -->
+  <div class="effect-toast" id="effect-toast" role="status" aria-live="polite" hidden></div>
 
   <!-- LEVEL UP Celebration Toast -->
   <div class="levelup-toast" id="levelup-toast" role="status" aria-live="polite" hidden>

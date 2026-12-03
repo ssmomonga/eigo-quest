@@ -173,9 +173,9 @@
     0, 10, 25, 45, 75, 115, 165, 230, 310, 405,
     520, 655, 810, 990, 1195, 1425, 1685, 1975, 2300, 2660,
   ];
-  // Lv 1〜20 の称号（英語＝呪文『エイゴ』の世界観・中二マシマシ版）
+  // Lv 1〜20 の称号（英語＝スペル『エイゴ』の世界観・中二マシマシ版）
   const LEVEL_TITLES = [
-    '呪文『ハロー』すら噛む無力な民',
+    'スペル『ハロー』すら噛む無力な民',
     'エイゴが古代の呪印にしか見えない者',
     'ノリと勘で禁呪を紡ぐ見習い術師',
     '詠唱のたびに舌が滅びる不器用な使徒',
@@ -190,7 +190,7 @@
     '不規則変化の深淵にキレ続ける漆黒の上級者',
     '魔導書（辞書）なしでエイゴを放つ危険因子',
     '教室でドヤ顔詠唱をキメる蒼き賢者',
-    'エイゴの呪文を無限連射する詠唱狂（チャントマスター）',
+    'エイゴのスペルを無限連射する詠唱狂（チャントマスター）',
     '寝言まで異界語『エイゴ』に侵食されし大魔導士',
     '母国語を忘れかけし深淵のエイゴ覇王',
     '禁呪『エイゴ』を統べる異界の絶対魔王',
@@ -302,6 +302,18 @@
     return persistHp(MAX_HP);
   }
 
+  function healHp(amount) {
+    const before = getHp();
+    const delta = Math.max(0, Math.floor(Number(amount) || 0));
+    const after = persistHp(Math.min(MAX_HP, before + delta));
+    return {
+      before,
+      after,
+      healed: after - before,
+      maxHp: MAX_HP,
+    };
+  }
+
   function applyDamage(amount) {
     const dmg = Math.max(1, Math.min(3, Math.floor(Number(amount) || 1)));
     const before = getHp();
@@ -317,7 +329,205 @@
     };
   }
 
-  function resetExp() {
+  const ITEMS_STORAGE_KEY = 'eigo_quest_items_v1';
+  const MAX_ITEM_STOCK = 3;
+
+  // 全8種・3カテゴリ・合計ドロップ率 20.0%（コモン 3.25%×4 / アンコモン 2.0%×3 / レア 1.0%×1）
+  const ITEM_DEFS = [
+    {
+      id: 'delete_half',
+      category: 'rewrite',
+      rarity: 'common',
+      icon: '👁️',
+      kanjiName: '刹那の二択眼',
+      kanaName: 'デリート・ハーフ',
+      fullName: '刹那の二択眼《デリート・ハーフ》',
+      shortDesc: '不正解2択を1秒グレーアウト',
+      dropRate: 0.0325,
+    },
+    {
+      id: 'grimoire_flash',
+      category: 'rewrite',
+      rarity: 'common',
+      icon: '📜',
+      kanjiName: '禁書の一閃',
+      kanaName: 'グリモワ・フラッシュ',
+      fullName: '禁書の一閃《グリモワ・フラッシュ》',
+      shortDesc: 'ヒントを5秒ポップアップ',
+      dropRate: 0.0325,
+    },
+    {
+      id: 'spell_rewrite',
+      category: 'rewrite',
+      rarity: 'common',
+      icon: '📖',
+      kanjiName: 'スペル改変の禁書',
+      kanaName: 'スペル・リライト',
+      fullName: 'スペル改変の禁書《スペル・リライト》',
+      shortDesc: '文字入力→4択に変換',
+      dropRate: 0.0325,
+    },
+    {
+      id: 'heal_drop',
+      category: 'heal',
+      rarity: 'common',
+      icon: '🧪',
+      kanjiName: '蒼き生命の雫',
+      kanaName: 'ヒール・ドロップ',
+      fullName: '蒼き生命の雫《ヒール・ドロップ》',
+      shortDesc: 'HPを+3回復',
+      dropRate: 0.0325,
+    },
+    {
+      id: 'genesis_elixir',
+      category: 'heal',
+      rarity: 'rare',
+      icon: '✨',
+      kanjiName: '創世の完全秘薬',
+      kanaName: 'ジェネシス・エリクサー',
+      fullName: '創世の完全秘薬《ジェネシス・エリクサー》',
+      shortDesc: 'HPをMAXまで全回復',
+      dropRate: 0.01,
+    },
+    {
+      id: 'dark_warp',
+      category: 'special',
+      rarity: 'uncommon',
+      icon: '🌀',
+      kanjiName: '漆黒の次元転移',
+      kanaName: 'ダーク・ワープ',
+      fullName: '漆黒の次元転移《ダーク・ワープ》',
+      shortDesc: 'ノーダメージでスキップ',
+      dropRate: 0.02,
+    },
+    {
+      id: 'overdrive',
+      category: 'special',
+      rarity: 'uncommon',
+      icon: '🔥',
+      kanjiName: '限界突破の魔薬',
+      kanaName: 'オーバードライブ',
+      fullName: '限界突破の魔薬《オーバードライブ》',
+      shortDesc: 'EXP2倍（2問＋70%継続）',
+      dropRate: 0.02,
+    },
+    {
+      id: 'dark_aegis',
+      category: 'special',
+      rarity: 'uncommon',
+      icon: '🛡️',
+      kanjiName: '漆黒の絶対結界',
+      kanaName: 'ダーク・イージス',
+      fullName: '漆黒の絶対結界《ダーク・イージス》',
+      shortDesc: 'ダメージ0（2問＋70%継続）',
+      dropRate: 0.02,
+    },
+  ];
+
+  const ITEM_MAP = ITEM_DEFS.reduce((acc, item) => {
+    acc[item.id] = item;
+    return acc;
+  }, {});
+
+  let itemsCache = null;
+
+  function loadItemsMap() {
+    if (itemsCache !== null) return itemsCache;
+    const base = {};
+    for (const def of ITEM_DEFS) base[def.id] = 0;
+    try {
+      const raw = global.localStorage.getItem(ITEMS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          for (const def of ITEM_DEFS) {
+            const n = Number(parsed[def.id]);
+            if (Number.isFinite(n) && n >= 0) {
+              base[def.id] = Math.min(MAX_ITEM_STOCK, Math.floor(n));
+            }
+          }
+        }
+      }
+    } catch (_err) {
+      // ignore
+    }
+    itemsCache = base;
+    return itemsCache;
+  }
+
+  function persistItemsMap() {
+    try {
+      global.localStorage.setItem(ITEMS_STORAGE_KEY, JSON.stringify(itemsCache || {}));
+    } catch (_err) {
+      // ignore
+    }
+  }
+
+  function getItems() {
+    return { ...loadItemsMap() };
+  }
+
+  function getItemCount(id) {
+    const map = loadItemsMap();
+    return map[id] || 0;
+  }
+
+  function addItem(id, delta = 1) {
+    if (!ITEM_MAP[id]) return 0;
+    const map = loadItemsMap();
+    const cur = map[id] || 0;
+    const next = Math.min(MAX_ITEM_STOCK, Math.max(0, cur + Math.floor(Number(delta) || 0)));
+    map[id] = next;
+    persistItemsMap();
+    return next;
+  }
+
+  function consumeItem(id) {
+    if (!ITEM_MAP[id]) return false;
+    const map = loadItemsMap();
+    const cur = map[id] || 0;
+    if (cur <= 0) return false;
+    map[id] = cur - 1;
+    persistItemsMap();
+    return true;
+  }
+
+  function resetItems() {
+    const base = {};
+    for (const def of ITEM_DEFS) base[def.id] = 0;
+    itemsCache = base;
+    try {
+      global.localStorage.removeItem(ITEMS_STORAGE_KEY);
+    } catch (_err) {
+      // ignore
+    }
+    return { ...itemsCache };
+  }
+
+  function rollItemDrop(randomFn) {
+    const r = typeof randomFn === 'function' ? randomFn() : Math.random();
+    let acc = 0;
+    let picked = null;
+    for (const def of ITEM_DEFS) {
+      acc += def.dropRate;
+      if (r < acc) {
+        picked = def;
+        break;
+      }
+    }
+    if (!picked) {
+      return { dropped: false, item: null, count: 0, maxStock: MAX_ITEM_STOCK };
+    }
+    // 所持上限（3個）に達している場合はドロップしない（他アイテムへの再配分もしない）
+    const cur = getItemCount(picked.id);
+    if (cur >= MAX_ITEM_STOCK) {
+      return { dropped: false, capped: true, item: picked, count: cur, maxStock: MAX_ITEM_STOCK };
+    }
+    const next = addItem(picked.id, 1);
+    return { dropped: true, item: picked, count: next, maxStock: MAX_ITEM_STOCK };
+  }
+
+  function resetBattleRecord() {
     expCache = 0;
     try {
       global.localStorage.removeItem(EXP_STORAGE_KEY);
@@ -325,7 +535,12 @@
       // ignore
     }
     resetHp();
+    resetItems();
     return getLevelInfo(0);
+  }
+
+  function resetExp() {
+    return resetBattleRecord();
   }
 
   global.EigoStorage = {
@@ -334,6 +549,9 @@
     LEVEL_THRESHOLDS,
     LEVEL_TITLES,
     MAX_HP,
+    MAX_ITEM_STOCK,
+    ITEM_DEFS,
+    ITEM_MAP,
     makeQuestionKey,
     getHistory,
     recordResult,
@@ -347,9 +565,17 @@
     getLevelInfo,
     addExp,
     resetExp,
+    resetBattleRecord,
     getHp,
+    healHp,
     applyDamage,
     resetHp,
+    getItems,
+    getItemCount,
+    addItem,
+    consumeItem,
+    resetItems,
+    rollItemDrop,
     loadSettings,
     saveSettings,
   };
