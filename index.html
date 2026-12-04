@@ -27,6 +27,24 @@
   <main class="container main-content">
     <!-- ==================== 1. SETUP VIEW ==================== -->
     <section id="view-setup" class="view is-active" aria-label="問題設定">
+      <div class="setup-top-actions">
+        <button type="button" class="btn btn-ghost btn-sm help-trigger-btn" id="help-open-btn" aria-label="ヘルプを開く" title="遊び方・ルール">
+          ？ ヘルプ
+        </button>
+      </div>
+
+      <!-- Autosave Resume Banner -->
+      <section class="autosave-banner" id="autosave-banner" aria-label="中断した冒険の再開" hidden>
+        <div class="autosave-banner-info">
+          <div class="autosave-banner-title">💾 中断した冒険があります</div>
+          <div class="autosave-banner-detail" id="autosave-banner-detail">🗺️ 冒険の洞窟（地下1階） — 1 / 10問目</div>
+        </div>
+        <div class="autosave-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="autosave-resume-btn">つづきから再開</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="autosave-discard-btn">破棄</button>
+        </div>
+      </section>
+
       <!-- Level & EXP Status Card -->
       <section class="level-card" id="setup-level-card" aria-label="レベルと経験値">
         <div class="level-card-top">
@@ -242,7 +260,26 @@
         <div class="progress-fill" id="quiz-progress-fill"></div>
       </div>
 
+      <!-- Question Timer Bar -->
+      <div class="quiz-timer-wrap" id="quiz-timer-wrap" aria-label="制限時間" hidden>
+        <div class="quiz-timer-head">
+          <span class="quiz-timer-label" id="quiz-timer-text">⏱ 20秒</span>
+        </div>
+        <div class="quiz-timer-track" aria-hidden="true">
+          <div class="quiz-timer-fill" id="quiz-timer-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
       <article class="quiz-card" id="quiz-card">
+        <!-- Boss Stage (10th Question) -->
+        <div class="quiz-boss-stage" id="quiz-boss-stage" hidden>
+          <div class="quiz-boss-graphic" id="quiz-boss-svg" aria-hidden="true"></div>
+          <div class="quiz-boss-info">
+            <span class="quiz-boss-badge">👑 BOSS BATTLE — EXP 2倍</span>
+            <div class="quiz-boss-name" id="quiz-boss-name">深淵の魔竜《アビス・ドラゴン》</div>
+          </div>
+        </div>
+
         <div class="quiz-card-meta">
           <div class="quiz-tags">
             <span class="tag tag-chapter" id="quiz-chapter-tag">Unit 1</span>
@@ -251,13 +288,13 @@
           <div class="quiz-meta-right">
             <button
               type="button"
-              class="flag-btn"
+              class="flag-btn is-icon-only"
               id="quiz-flag-btn"
               aria-pressed="false"
+              aria-label="フラグ切り替え"
               title="この問題にフラグを立てる"
             >
               <span class="flag-icon" aria-hidden="true">⚐</span>
-              <span class="flag-label">フラグ</span>
             </button>
             <div class="quiz-history-box" title="過去10回の正誤（○正解 / ●不正解・右ほど新しい）">
               <div class="history-strip" id="quiz-history-strip"></div>
@@ -525,6 +562,90 @@
       <span class="levelup-value" id="levelup-toast-text">Lv.1 → Lv.2</span>
     </div>
     <div class="levelup-new-title" id="levelup-toast-title"></div>
+  </div>
+
+  <!-- Boss Appear Banner Overlay -->
+  <div class="boss-appear-overlay" id="boss-appear-overlay" role="alert" aria-live="assertive" hidden>
+    <div class="boss-appear-card">
+      <div class="boss-appear-kicker">⚠️ BOSS APPEAR! ⚠️</div>
+      <div class="boss-appear-title" id="boss-appear-name">ダンジョン最奥の主が現れた！</div>
+      <div class="boss-appear-sub">撃破すると獲得 EXP が 2倍！</div>
+    </div>
+  </div>
+
+  <!-- HP 0 Revive Overlay -->
+  <div class="revive-overlay" id="revive-overlay" role="dialog" aria-modal="true" aria-labelledby="revive-title" hidden>
+    <div class="revive-flash" aria-hidden="true"></div>
+    <div class="revive-card">
+      <div class="revive-icon" aria-hidden="true">✨</div>
+      <h2 class="revive-title" id="revive-title">力尽きた… しかし復活！</h2>
+      <p class="revive-desc">エイゴの加護により体力が全回復しました（HP 10 / 10）</p>
+      <div class="revive-penalty" id="revive-penalty-text">復活の代償：累計 EXP -300</div>
+      <button type="button" class="btn btn-primary btn-lg" id="revive-continue-btn">冒険を続ける</button>
+    </div>
+  </div>
+
+  <!-- Help Modal (No item rarity shown per spec) -->
+  <div class="help-modal-backdrop" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" hidden>
+    <div class="help-modal-panel">
+      <div class="help-modal-header">
+        <h2 class="help-modal-title" id="help-modal-title">📖 Eigo Quest ヘルプ・ルール</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="help-close-btn" aria-label="ヘルプを閉じる">✕</button>
+      </div>
+      <div class="help-modal-body">
+        <details class="help-section" open>
+          <summary>1. 基本の遊び方・制限時間</summary>
+          <ul>
+            <li>1セット <strong>10問固定</strong> でダンジョン（全100種）を探索します。クリア後は「次のダンジョンへ進む」または「街に戻る」を選べます。</li>
+            <li>挑戦中の進行状況は <strong>オートセーブ</strong> され、次回起動時に「つづきから再開」できます。</li>
+            <li>すべての問題に制限時間があります：<strong>単語選択 20秒</strong> ／ <strong>英文選択 60秒</strong> ／ <strong>英単語入力 60秒</strong> ／ <strong>英文入力 180秒</strong>。</li>
+            <li>時間切れになると不正解扱い（HPダメージあり・記録あり）となり、正解が表示されます。</li>
+          </ul>
+        </details>
+
+        <details class="help-section">
+          <summary>2. Lv・経験値（EXP）・ボス戦</summary>
+          <ul>
+            <li>正解すると問題タイプに応じた基本EXP（1〜4 EXP）を獲得し、Lv.1〜20まで成長・称号が変化します。</li>
+            <li><strong>苦手克服ボーナス</strong>：苦手判定の問題に正解すると <strong>+2 EXP</strong>。</li>
+            <li><strong>10問目 BOSS BATTLE</strong>：通常／苦手モードの10問目はボス戦となり、正解時の獲得EXPが <strong>2倍</strong> になります（オーバードライブ併用でさらに2倍）。</li>
+          </ul>
+        </details>
+
+        <details class="help-section">
+          <summary>3. 体力（HP）・ダメージ・復活</summary>
+          <ul>
+            <li>最大HPは <strong>10固定</strong> です。自動回復しないため、回復アイテムで回復しましょう。</li>
+            <li>不正解になると <strong>1〜3ダメージ</strong> を受けます。</li>
+            <li>HPが <strong>0</strong> になると自動で <strong>HP 10/10 に復活</strong> しますが、復活の代償として <strong>累計EXPが 300 減少</strong> します（下限0）。</li>
+          </ul>
+        </details>
+
+        <details class="help-section">
+          <summary>4. アイテム一覧（最大各3個まで所持）</summary>
+          <p class="help-note">正解時に確率でドロップします。「回答書き換え」カテゴリは1問につき1個まで使用できます。</p>
+          <ul class="help-item-list">
+            <li><strong>👁️ 刹那の二択眼《デリート・ハーフ》</strong>：選択式の不正解2つを1秒間グレーアウト</li>
+            <li><strong>📜 禁書の一閃《グリモワ・フラッシュ》</strong>：ヒントを5秒間ポップアップ表示</li>
+            <li><strong>📖 スペル改変の禁書《スペル・リライト》</strong>：文字入力式をその問題だけ4択に変換</li>
+            <li><strong>🧪 蒼き生命の雫《ヒール・ドロップ》</strong>：HPを +3 回復</li>
+            <li><strong>✨ 創世の完全秘薬《ジェネシス・エリクサー》</strong>：HPを MAX（10/10）まで全回復</li>
+            <li><strong>🌀 漆黒の次元転移《ダーク・ワープ》</strong>：ノーダメージ・記録なしで正解を確認してスキップ</li>
+            <li><strong>🔥 限界突破の魔薬《オーバードライブ》</strong>：しばらくの間、正解時の獲得EXPが2倍</li>
+            <li><strong>🛡️ 漆黒の絶対結界《ダーク・イージス》</strong>：しばらくの間、不正解時のダメージを0にする</li>
+          </ul>
+        </details>
+
+        <details class="help-section">
+          <summary>5. フラグ・過去10回成績・苦手判定</summary>
+          <ul>
+            <li>問題右上の <strong>⚑ / ⚐</strong> でフラグのON/OFFを切り替えられ、設定画面から出題対象を絞り込めます。</li>
+            <li>過去10回の成績は <strong>○（正解）／ ●（不正解）</strong> で右ほど新しく表示されます。</li>
+            <li><strong>苦手判定</strong>：過去10回の正答率が 70%未満、または直近が不正解の問題が対象になります。</li>
+          </ul>
+        </details>
+      </div>
+    </div>
   </div>
 
   <footer class="site-footer">
