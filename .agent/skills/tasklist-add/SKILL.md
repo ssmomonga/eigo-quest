@@ -1,9 +1,9 @@
 ---
-name: eigo-quest-tasklist-add
+name: tasklist-add
 description: Eigo Quest の TaskList.md に新しい開発タスクを自動採番・カテゴリ振り分け・【仕様未検討】ステータス付きで追加するスキル。追加内容の指定がない場合は、現在の TaskList.md を Artifact として表示する。
 ---
 
-# Eigo Quest — TaskList 追加・表示スキル (`eigo-quest-tasklist-add`)
+# Eigo Quest — TaskList 追加・表示スキル (`tasklist-add`)
 
 ユーザーから要望・アイデアを受け取り、`TaskList.md` へ抜け漏れなく追加する（または引数なしで現在の `TaskList.md` を Artifact として表示する）ための手順です。
 

@@ -1,9 +1,9 @@
 ---
-name: eigo-quest-tasklist-spec
+name: tasklist-spec
 description: Eigo Quest の TaskList.md にある【仕様未検討】タスクの仕様を検討してユーザーに提案するスキル。引数としてタスク番号（単数または複数）を指定でき、引数がない場合は【仕様未検討】のタスクをすべて検討して提案する。
 ---
 
-# Eigo Quest — 仕様検討・提案スキル (`eigo-quest-tasklist-spec`)
+# Eigo Quest — 仕様検討・提案スキル (`tasklist-spec`)
 
 `TaskList.md` 内の `【仕様未検討】` タスクについて、具体的な仕様案を作成してユーザーへ提案・確定する手順です。
 
