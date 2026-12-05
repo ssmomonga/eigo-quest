@@ -1,6 +1,6 @@
 # Eigo Quest — タスクリスト (TaskList)
 
-[AGENTS.md](./AGENTS.md) に記録されている今後の開発タスクをカテゴリ別・番号付きで整理した一覧です。
+[.agent/rules/eigo-quest-spec.md](./.agent/rules/eigo-quest-spec.md) に基づく今後の開発タスクをカテゴリ別・番号付きで整理した一覧です。
 
 ### ステータス凡例
 - `【仕様未検討】`：要件メモ段階。実装前に仕様を詰める必要があるもの
