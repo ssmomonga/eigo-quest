@@ -1,13 +1,19 @@
 ---
 name: eigo-quest-tasklist-add
-description: Eigo Quest の TaskList.md に新しい開発タスクを自動採番・カテゴリ振り分け・【仕様未検討】ステータス付きで追加するスキル。ユーザーが「TaskListに追加して」「タスクリストに〜を追加」と依頼したときに使用する。
+description: Eigo Quest の TaskList.md に新しい開発タスクを自動採番・カテゴリ振り分け・【仕様未検討】ステータス付きで追加するスキル。追加内容の指定がない場合は、現在の TaskList.md を Artifact として表示する。
 ---
 
-# Eigo Quest — TaskList 追加スキル (`eigo-quest-tasklist-add`)
+# Eigo Quest — TaskList 追加・表示スキル (`eigo-quest-tasklist-add`)
 
-ユーザーから要望・アイデアを受け取り、`TaskList.md` へ抜け漏れなく追加するための手順です。
+ユーザーから要望・アイデアを受け取り、`TaskList.md` へ抜け漏れなく追加する（または引数なしで現在の `TaskList.md` を Artifact として表示する）ための手順です。
 
-## 手順
+## 引数の扱い
+- **追加するタスク内容の指定がない場合（引数なし）**：
+  - リポジトリ直下の `TaskList.md` を読み込み、現在の会話の Artifact ディレクトリへ `TaskList.md`（`UserFacing: true`）として書き出し、最新の一覧を Artifact で表示して終了する（コミット不要）。
+- **追加するタスク内容の指定がある場合**：
+  - 以下の手順 1〜4 を実行する。
+
+## 手順（タスク追加時）
 
 1. **現在の `TaskList.md` を確認する**
    - リポジトリ直下の `TaskList.md` を読み込み、既存の最大タスク番号と4カテゴリ構成を確認する：
@@ -26,8 +32,8 @@ description: Eigo Quest の TaskList.md に新しい開発タスクを自動採�
        - <要件・メモ（1〜3行で簡潔に）>
      ```
 
-3. **Artifact 版 `TaskList.md` の同期（存在する場合）**
-   - 現在の会話の Artifact ディレクトリに `TaskList.md` がある場合は、同じ内容を同期更新する。
+3. **Artifact 版 `TaskList.md` の同期**
+   - 現在の会話の Artifact ディレクトリへ `TaskList.md`（`UserFacing: true`）として最新内容を同期更新する。
 
 4. **変更の記録**
    - `TaskList.md` をローカル `main` にコミットする（必要に応じてフィーチャーブランチへプッシュ／PR 作成）。
