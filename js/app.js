@@ -216,6 +216,11 @@
     reviveOverlay: document.getElementById('revive-overlay'),
     revivePenaltyText: document.getElementById('revive-penalty-text'),
     reviveContinueBtn: document.getElementById('revive-continue-btn'),
+
+    setupPlayerName: document.getElementById('setup-player-name'),
+    playerNameSetupForm: document.getElementById('player-name-setup-form'),
+    playerNameInput: document.getElementById('player-name-input'),
+    quizPlayerName: document.getElementById('quiz-player-name'),
   };
 
   // =========================================================================
@@ -713,6 +718,12 @@
 
   function renderLevelCard() {
     const info = Storage.getLevelInfo();
+    if (els.setupPlayerName) {
+      els.setupPlayerName.textContent = Storage.getDisplayPlayerName();
+    }
+    if (els.playerNameSetupForm) {
+      els.playerNameSetupForm.hidden = Storage.hasPlayerName();
+    }
     if (els.setupLevelBadge) {
       els.setupLevelBadge.textContent = info.isMax ? `Lv.${info.level} MAX` : `Lv.${info.level}`;
     }
@@ -736,6 +747,9 @@
 
   function renderQuizStatusBar() {
     const info = Storage.getLevelInfo();
+    if (els.quizPlayerName) {
+      els.quizPlayerName.textContent = Storage.getDisplayPlayerName();
+    }
     if (els.quizLevelBadge) {
       els.quizLevelBadge.textContent = info.isMax ? `Lv.${info.level} MAX` : `Lv.${info.level}`;
     }
@@ -1688,7 +1702,8 @@
       global.clearTimeout(levelUpTimer);
       levelUpTimer = null;
     }
-    els.levelupToastText.textContent = `Lv.${fromLv} → Lv.${toLv}`;
+    const pName = Storage.getDisplayPlayerName();
+    els.levelupToastText.textContent = `${pName}：Lv.${fromLv} → Lv.${toLv}`;
     if (els.levelupToastTitle) {
       els.levelupToastTitle.textContent = newTitle ? `新称号「${newTitle}」` : '';
     }
@@ -2199,9 +2214,10 @@
       const lvInfo = Storage.getLevelInfo();
       const gained = sess.totalGainedExp || 0;
       const nextText = lvInfo.isMax ? '最大レベル到達！' : `次のLvまであと ${lvInfo.expToNext} EXP`;
+      const pName = Storage.getDisplayPlayerName();
       els.resultExpSummary.innerHTML = `
         <span class="result-exp-pill">獲得 +${gained} EXP</span>
-        <span>現在 Lv.${lvInfo.level}「${escapeHtml(lvInfo.title)}」（${nextText}）</span>
+        <span>${escapeHtml(pName)}（Lv.${lvInfo.level}「${escapeHtml(lvInfo.title)}」・${nextText}）</span>
       `;
     }
     els.resultRetryWrongBtn.hidden = wrongQuestions.length === 0;
@@ -2470,11 +2486,13 @@
   // Start Quiz
   els.startQuizBtn.addEventListener('click', () => startQuizSession());
 
-  // Quiz: Quit
-  els.quizQuitBtn.addEventListener('click', () => {
-    state.session = null;
-    switchView('setup');
-  });
+  // Quiz: Quit (removed during dungeon battle per Task #18; null-guarded)
+  if (els.quizQuitBtn) {
+    els.quizQuitBtn.addEventListener('click', () => {
+      state.session = null;
+      switchView('setup');
+    });
+  }
 
   // Quiz: Flag toggle
   els.quizFlagBtn.addEventListener('click', () => {
@@ -2588,7 +2606,38 @@
   els.resultRetrySameBtn.addEventListener('click', () =>
     startQuizSession(null, null, { advanceDungeon: true })
   );
-  els.resultBackSetupBtn.addEventListener('click', () => switchView('setup'));
+  els.resultBackSetupBtn.addEventListener('click', () => {
+    const needHeal = Storage.getHp() < Storage.MAX_HP;
+    if (needHeal) {
+      Storage.healHp(Storage.MAX_HP);
+      playHealSound();
+    }
+    switchView('setup');
+    if (needHeal) {
+      showEffectToast('🏠 街の宿屋で休み、HPが全回復した！');
+    }
+  });
+
+  if (els.playerNameSetupForm) {
+    els.playerNameSetupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (Storage.hasPlayerName()) return;
+      const raw = els.playerNameInput ? els.playerNameInput.value.trim() : '';
+      if (!raw) {
+        if (els.playerNameInput) els.playerNameInput.focus();
+        return;
+      }
+      const ok = global.confirm(
+        `主人公の名前を「${raw.slice(0, 12)}」に決定しますか？\n※一度設定すると後から変更できません。`
+      );
+      if (!ok) return;
+      const res = Storage.setPlayerName(raw);
+      if (res.ok) {
+        renderLevelCard();
+        showEffectToast(`🧙 主人公「${res.name}」が誕生した！`);
+      }
+    });
+  }
 
   els.resultItemList.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-toggle-flag-key]');

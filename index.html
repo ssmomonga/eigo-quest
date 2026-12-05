@@ -47,6 +47,25 @@
 
       <!-- Level & EXP Status Card -->
       <section class="level-card" id="setup-level-card" aria-label="レベルと経験値">
+        <div class="player-name-bar" id="setup-player-name-bar">
+          <div class="player-name-display">
+            <span class="player-name-icon" aria-hidden="true">🧙</span>
+            <span class="player-name-value" id="setup-player-name">名もなき見習い</span>
+          </div>
+          <form class="player-name-form" id="player-name-setup-form" autocomplete="off">
+            <input
+              type="text"
+              id="player-name-input"
+              class="player-name-input"
+              maxlength="12"
+              placeholder="主人公の名前（12文字まで）"
+              aria-label="主人公の名前"
+            />
+            <button type="submit" class="btn btn-primary btn-sm" id="player-name-save-btn">
+              決定（変更不可）
+            </button>
+          </form>
+        </div>
         <div class="level-card-top">
           <div class="level-badge-group">
             <span class="level-pill" id="setup-level-badge">Lv.1</span>
@@ -227,7 +246,6 @@
     <!-- ==================== 2. QUIZ VIEW ==================== -->
     <section id="view-quiz" class="view" aria-labelledby="quiz-prompt" hidden>
       <div class="quiz-topbar">
-        <button type="button" class="btn btn-ghost btn-sm" id="quiz-quit-btn">← 街に戻る</button>
         <div class="quiz-dungeon-pill" id="quiz-dungeon-pill">🗺️ 冒険の洞窟（地下1階）</div>
         <div class="quiz-progress-meta">
           <button
@@ -244,10 +262,11 @@
         </div>
       </div>
 
-      <!-- Quiz Battle Status Bar (Lv, Title, Buffs & HP) -->
+      <!-- Quiz Battle Status Bar (Lv, Player Name, Title, Buffs & HP) -->
       <div class="quiz-status-bar" id="quiz-status-bar" aria-label="現在のステータス">
         <div class="quiz-status-left">
           <span class="level-pill level-pill-sm" id="quiz-level-badge">Lv.1</span>
+          <span class="quiz-player-name" id="quiz-player-name">名もなき見習い</span>
           <span class="quiz-level-title" id="quiz-level-title">スペル『ハロー』すら噛む無力な民</span>
           <div class="quiz-active-buffs" id="quiz-active-buffs"></div>
         </div>
@@ -596,7 +615,7 @@
         <details class="help-section" open>
           <summary>1. 基本の遊び方・制限時間</summary>
           <ul>
-            <li>1セット <strong>10問固定</strong> でダンジョン（全100種）を探索します。クリア後は「次のダンジョンへ進む」または「街に戻る」を選べます。</li>
+            <li>1セット <strong>10問固定</strong> でダンジョン（全100種）を探索します。攻略中はボス戦（10問目）終了まで街に戻れません。クリア後は「次のダンジョンへ進む」または「街に戻る」を選べます。</li>
             <li>挑戦中の進行状況は <strong>オートセーブ</strong> され、次回起動時に「つづきから再開」できます。</li>
             <li>すべての問題に制限時間があります：<strong>単語選択 20秒</strong> ／ <strong>英文選択 60秒</strong> ／ <strong>英単語入力 60秒</strong> ／ <strong>英文入力 180秒</strong>。</li>
             <li>時間切れになると不正解扱い（HPダメージあり・記録あり）となり、正解が表示されます。</li>
@@ -615,7 +634,7 @@
         <details class="help-section">
           <summary>3. 体力（HP）・ダメージ・復活</summary>
           <ul>
-            <li>最大HPは <strong>10固定</strong> です。自動回復しないため、回復アイテムで回復しましょう。</li>
+            <li>最大HPは <strong>10固定</strong> です。ダンジョン攻略中は回復アイテムで回復でき、クリア後に <strong>「街に戻る」と HP 10/10 に全回復</strong> します。</li>
             <li>不正解になると <strong>1〜3ダメージ</strong> を受けます。</li>
             <li>HPが <strong>0</strong> になると自動で <strong>HP 10/10 に復活</strong> しますが、復活の代償として <strong>累計EXPが 300 減少</strong> します（下限0）。</li>
           </ul>

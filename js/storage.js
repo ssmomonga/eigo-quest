@@ -572,6 +572,46 @@
     }
   }
 
+  const PLAYER_NAME_STORAGE_KEY = 'eigo_quest_player_name_v1';
+  const DEFAULT_PLAYER_NAME = '名もなき見習い';
+  let playerNameCache = null;
+
+  function getPlayerName() {
+    if (playerNameCache !== null) return playerNameCache;
+    try {
+      const raw = global.localStorage.getItem(PLAYER_NAME_STORAGE_KEY);
+      playerNameCache = raw ? String(raw).trim().slice(0, 12) : '';
+    } catch (_err) {
+      playerNameCache = '';
+    }
+    return playerNameCache;
+  }
+
+  function hasPlayerName() {
+    return getPlayerName().length > 0;
+  }
+
+  function getDisplayPlayerName() {
+    return getPlayerName() || DEFAULT_PLAYER_NAME;
+  }
+
+  function setPlayerName(rawName) {
+    if (hasPlayerName()) {
+      return { ok: false, locked: true, name: getPlayerName() };
+    }
+    const cleaned = String(rawName || '').trim().slice(0, 12);
+    if (!cleaned) {
+      return { ok: false, locked: false, name: '' };
+    }
+    playerNameCache = cleaned;
+    try {
+      global.localStorage.setItem(PLAYER_NAME_STORAGE_KEY, cleaned);
+    } catch (_err) {
+      // ignore
+    }
+    return { ok: true, locked: true, name: cleaned };
+  }
+
   function resetBattleRecord() {
     expCache = 0;
     try {
@@ -598,6 +638,7 @@
     MAX_ITEM_STOCK,
     ITEM_DEFS,
     ITEM_MAP,
+    DEFAULT_PLAYER_NAME,
     makeQuestionKey,
     getHistory,
     recordResult,
@@ -628,5 +669,9 @@
     saveAutosave,
     loadAutosave,
     clearAutosave,
+    getPlayerName,
+    hasPlayerName,
+    getDisplayPlayerName,
+    setPlayerName,
   };
 })(window);
