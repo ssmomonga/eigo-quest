@@ -16,7 +16,7 @@ description: Eigo Quest の Step 5（GitHub 反映準備・コードレビュー
 ## 手順（`.agent/rules/development-workflow.md` Step 5 準拠）
 
 1. **ドキュメント・ステータスの更新**
-   - 実装・試験が完了したタスクがある場合、`TaskList.md`（および Artifact 版 `TaskList.md`）で該当タスクを `- [x]` `` `【実装済み】` `` に更新する。
+   - 実装・試験が完了したタスク（`【試験済み】`）がある場合、`TaskList.md`（および Artifact 版 `TaskList.md`）で該当タスクを `- [x]` `` `【リリース済み】` `` に更新する。
    - アプリ仕様・`localStorage` キー・UI 仕様等に変更がある場合は、`.agent/rules/eigo-quest-spec.md` を更新する。
    - 実施内容と試験結果をまとめた Artifact `Walkthrough.md` を作成・更新する（アプリ本体やルール・スキルなど変更内容に応じて適切に記録）。
 
