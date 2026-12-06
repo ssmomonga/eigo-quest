@@ -282,7 +282,7 @@
       <!-- Question Timer Bar -->
       <div class="quiz-timer-wrap" id="quiz-timer-wrap" aria-label="制限時間" hidden>
         <div class="quiz-timer-head">
-          <span class="quiz-timer-label" id="quiz-timer-text">⏱ 20秒</span>
+          <span class="quiz-timer-label" id="quiz-timer-text">⏱ 30秒</span>
         </div>
         <div class="quiz-timer-track" aria-hidden="true">
           <div class="quiz-timer-fill" id="quiz-timer-fill" style="width: 100%"></div>
@@ -438,6 +438,7 @@
             <h2 id="result-heading" class="result-title">おつかれさまでした！</h2>
             <p class="result-subtitle" id="result-subtitle">10問中 8問 正解しました</p>
             <div class="result-exp-row" id="result-exp-summary"></div>
+            <div class="result-streak-preview" id="result-streak-preview" hidden></div>
             <div class="result-actions">
               <button type="button" class="btn btn-primary" id="result-retry-same-btn">
                 次のダンジョンへ進む
@@ -597,10 +598,10 @@
     <div class="revive-flash" aria-hidden="true"></div>
     <div class="revive-card">
       <div class="revive-icon" aria-hidden="true">✨</div>
-      <h2 class="revive-title" id="revive-title">力尽きた… しかし復活！</h2>
-      <p class="revive-desc">エイゴの加護により体力が全回復しました（HP 10 / 10）</p>
+      <h2 class="revive-title" id="revive-title">力尽きた… 街へ強制帰還！</h2>
+      <p class="revive-desc">エイゴの加護により街で体力が全回復しました（HP 10 / 10）</p>
       <div class="revive-penalty" id="revive-penalty-text">復活の代償：累計 EXP -300</div>
-      <button type="button" class="btn btn-primary btn-lg" id="revive-continue-btn">冒険を続ける</button>
+      <button type="button" class="btn btn-primary btn-lg" id="revive-continue-btn">街に戻る</button>
     </div>
   </div>
 
@@ -617,26 +618,27 @@
           <ul>
             <li>1セット <strong>10問固定</strong> でダンジョン（全100種）を探索します。攻略中はボス戦（10問目）終了まで街に戻れません。クリア後は「次のダンジョンへ進む」または「街に戻る」を選べます。</li>
             <li>挑戦中の進行状況は <strong>オートセーブ</strong> され、次回起動時に「つづきから再開」できます。</li>
-            <li>すべての問題に制限時間があります：<strong>単語選択 20秒</strong> ／ <strong>英文選択 60秒</strong> ／ <strong>英単語入力 60秒</strong> ／ <strong>英文入力 180秒</strong>。</li>
+            <li>すべての問題に制限時間があります：<strong>単語選択 30秒</strong> ／ <strong>英文選択 60秒</strong> ／ <strong>英単語入力 120秒</strong> ／ <strong>英文入力 180秒</strong>。</li>
             <li>時間切れになると不正解扱い（HPダメージあり・記録あり）となり、正解が表示されます。</li>
           </ul>
         </details>
 
         <details class="help-section">
-          <summary>2. Lv・経験値（EXP）・ボス戦</summary>
+          <summary>2. Lv・経験値（EXP）・連戦ボーナス・ボス戦</summary>
           <ul>
             <li>正解すると問題タイプに応じた基本EXP（1〜4 EXP）を獲得し、Lv.1〜20まで成長・称号が変化します。</li>
             <li><strong>苦手克服ボーナス</strong>：苦手判定の問題に正解すると <strong>+2 EXP</strong>。</li>
+            <li><strong>連続ダンジョン攻略ボーナス</strong>：街に戻らず「次のダンジョンへ進む」で連戦すると、連戦ごとに 1問正解あたりの獲得EXPが <strong>+1 ずつアップ</strong> します（2つ目 +1、3つ目 +2、4つ目 +3…）。街に戻るか HP 0 でリセットされます。</li>
             <li><strong>10問目 BOSS BATTLE</strong>：通常／苦手モードの10問目はボス戦となり、正解時の獲得EXPが <strong>2倍</strong> になります（オーバードライブ併用でさらに2倍）。</li>
           </ul>
         </details>
 
         <details class="help-section">
-          <summary>3. 体力（HP）・ダメージ・復活</summary>
+          <summary>3. 体力（HP）・ダメージ・強制帰還</summary>
           <ul>
             <li>最大HPは <strong>10固定</strong> です。ダンジョン攻略中は回復アイテムで回復でき、クリア後に <strong>「街に戻る」と HP 10/10 に全回復</strong> します。</li>
             <li>不正解になると <strong>1〜3ダメージ</strong> を受けます。</li>
-            <li>HPが <strong>0</strong> になると自動で <strong>HP 10/10 に復活</strong> しますが、復活の代償として <strong>累計EXPが 300 減少</strong> します（下限0）。</li>
+            <li>HPが <strong>0</strong> になると <strong>街へ強制帰還</strong> となり、HP 10/10 に全回復する代わりに <strong>累計EXPが 300 減少（下限0）＆ 連戦ボーナスがリセット</strong> されます。</li>
           </ul>
         </details>
 
