@@ -43,4 +43,4 @@ description: Eigo Quest の実装変更に対して Step 4（試験・セキュ�
 
 6. **試験結果レビューの報告**
    - 実施した試験項目・コマンド・合否結果を一覧で分かりやすく報告する。
-   - 全試験合格後、次ステップ（Step 5. GitHub 反映準備・コードレビュー ＆ Pull Request 作成 → Step 6. PR 承認・マージ）へ進める旨を案内する。
+   - 全試験合格後、次ステップとして `tasklist-pr`（Step 5. GitHub 反映準備・コードレビュー ＆ Pull Request 作成）→ `tasklist-merge`（Step 6. PR 承認・マージ）へ進める旨を案内する。
