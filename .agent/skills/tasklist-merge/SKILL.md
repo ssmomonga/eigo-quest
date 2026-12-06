@@ -1,6 +1,6 @@
 ---
 name: tasklist-merge
-description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブランチ整理・本番確認）を行うスキル。ユーザー承認済みの PR を main へマージし、一時ブランチ削除とローカル main の同期を行う。
+description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブランチ整理・本番確認）を行うスキル。引数として PR 番号またはタスク番号（単数・複数）を指定でき、引数がない場合はオープン中の PR（【PR作成済み】タスク）をすべて対象とする。
 ---
 
 # Eigo Quest — Pull Request 承認・マージスキル (`tasklist-merge`)
@@ -8,11 +8,11 @@ description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブラン
 `.agent/rules/development-workflow.md` の **Step 6. Pull Request 承認・マージ ＆ 本番確認・ロールバック** を実行する手順です。
 
 ## 引数の扱い
-- **PR 番号の指定あり**（例：`6`、`#6`）：
-  - 指定された PR 番号をマージ対象とする。
-- **PR 番号の指定なし**：
-  - `gh pr list --state open` でオープン中の PR を確認する。
-  - オープン中の PR が 1 件であればそれを対象とし、複数件ある場合は一覧を提示してどれをマージするかユーザーへ確認する。0 件の場合はその旨を報告して終了する。
+- **PR 番号またはタスク番号の指定あり**（例：`PR #6`、`6`、`タスク #20, #21`）：
+  - 指定された PR（または指定タスクを含む PR）のみを処理対象とする。
+- **指定なし**：
+  - `gh pr list --state open` でオープン中の PR（および `TaskList.md` の `【PR作成済み】` タスク）を **すべて** 処理対象とする。
+  - 対象が 0 件の場合はその旨を報告して終了する。
 
 ## 手順（`.agent/rules/development-workflow.md` Step 6 準拠）
 
