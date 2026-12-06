@@ -1666,9 +1666,10 @@
     });
   }
 
-  // Task #20: ダンジョンクリアBGM（Web Audio API 合成レトロRPG風ファンファーレ）
+  // Task #20: ダンジョンクリアBGM（Web Audio API 合成・通常4曲ランダム＋100%専用P2）
   let clearBgmDelayTimer = null;
   let activeClearBgmNodes = [];
+  let lastClearTrackIndex = -1;
 
   function stopClearBgm() {
     if (clearBgmDelayTimer) {
@@ -1704,7 +1705,7 @@
       master.connect(ctx.destination);
       activeClearBgmNodes.push(master);
 
-      const scheduleNote = (freq, start, dur, type, peak) => {
+      const note = (freq, start, dur, type, peak) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type;
@@ -1720,54 +1721,179 @@
         activeClearBgmNodes.push(osc, gain);
       };
 
-      // メロディ（Cメジャー・レトロRPG勝利ファンファーレ 約4.2秒）
-      const melody = [
-        // ファンファーレ導入 (タタタ ターン！)
-        { f: 523.25, t: 0.0, d: 0.14 },  // C5
-        { f: 523.25, t: 0.15, d: 0.14 }, // C5
-        { f: 523.25, t: 0.3, d: 0.14 },  // C5
-        { f: 523.25, t: 0.46, d: 0.42 }, // C5
-        { f: 415.3, t: 0.9, d: 0.36 },   // Ab4
-        { f: 466.16, t: 1.28, d: 0.36 }, // Bb4
-        { f: 523.25, t: 1.66, d: 0.24 }, // C5
-        { f: 466.16, t: 1.92, d: 0.14 }, // Bb4
-        { f: 523.25, t: 2.08, d: 0.56 }, // C5
-        // 後半の上昇フレーズ
-        { f: 659.25, t: 2.7, d: 0.22 },  // E5
-        { f: 783.99, t: 2.94, d: 0.22 }, // G5
-        { f: 880.0, t: 3.18, d: 0.24 },  // A5
-        { f: 1046.5, t: 3.44, d: 0.85 }, // C6 (フィニッシュ)
-      ];
-      melody.forEach((n) => scheduleNote(n.f, n.t, n.d, 'square', 0.11));
-
-      // ベースライン（温かい三角波）
-      const bass = [
-        { f: 130.81, t: 0.0, d: 0.86 },  // C3
-        { f: 103.83, t: 0.9, d: 0.36 },  // Ab2
-        { f: 116.54, t: 1.28, d: 0.36 }, // Bb2
-        { f: 130.81, t: 1.66, d: 0.96 }, // C3
-        { f: 196.0, t: 2.7, d: 0.72 },   // G3
-        { f: 130.81, t: 3.44, d: 0.9 },  // C3
-      ];
-      bass.forEach((n) => scheduleNote(n.f, n.t, n.d, 'triangle', 0.18));
-
-      // 正答率100%時はハーモニー＋ラストのキラキラ分散和音（約4.8秒）
       if (isPerfect) {
-        const harmony = [
-          { f: 659.25, t: 0.46, d: 0.42 }, // E5
-          { f: 523.25, t: 0.9, d: 0.36 },  // C5
-          { f: 587.33, t: 1.28, d: 0.36 }, // D5
-          { f: 659.25, t: 2.08, d: 0.56 }, // E5
-          { f: 783.99, t: 3.44, d: 0.85 }, // G5
-          { f: 1318.51, t: 3.44, d: 0.9 }, // E6
-        ];
-        harmony.forEach((n) => scheduleNote(n.f, n.t, n.d, 'triangle', 0.12));
+        // 100% パーフェクト専用曲 P2: 禁呪完全詠唱・創造神の覚醒 (E Major / 約5.4秒)
+        const harp = [329.63, 415.3, 493.88, 659.25, 830.61, 987.77, 1318.51];
+        harp.forEach((f, i) => note(f, 0.0 + i * 0.075, 0.45, 'sine', 0.13));
 
-        const sparkle = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093.0];
-        sparkle.forEach((freq, idx) => {
-          scheduleNote(freq, 3.85 + idx * 0.08, 0.42, 'sine', 0.11);
+        const melody = [
+          { f: 659.25, t: 0.56, d: 0.46 },
+          { f: 830.61, t: 1.06, d: 0.44 },
+          { f: 987.77, t: 1.54, d: 0.56 },
+          { f: 1108.73, t: 2.16, d: 0.34 },
+          { f: 987.77, t: 2.54, d: 0.34 },
+          { f: 1244.51, t: 2.92, d: 0.46 },
+          { f: 1318.51, t: 3.44, d: 1.45 },
+        ];
+        const choir = [
+          { f: 329.63, t: 0.56, d: 1.5 },
+          { f: 415.3, t: 0.56, d: 1.5 },
+          { f: 440.0, t: 2.16, d: 0.72 },
+          { f: 493.88, t: 2.92, d: 0.48 },
+          { f: 659.25, t: 3.44, d: 1.45 },
+          { f: 830.61, t: 3.44, d: 1.45 },
+          { f: 987.77, t: 3.44, d: 1.45 },
+        ];
+        const bass = [
+          { f: 164.81, t: 0.56, d: 1.5 },
+          { f: 110.0, t: 2.16, d: 0.72 },
+          { f: 123.47, t: 2.92, d: 0.48 },
+          { f: 164.81, t: 3.44, d: 1.5 },
+        ];
+        melody.forEach((n) => {
+          note(n.f, n.t, n.d, 'sawtooth', 0.08);
+          note(n.f, n.t, n.d, 'sine', 0.16);
         });
+        choir.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.11));
+        bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.2));
+
+        [1318.51, 1661.22, 1975.53, 2637.02].forEach((f, i) => {
+          note(f, 3.8 + i * 0.12, 0.85, 'sine', 0.11);
+        });
+        return;
       }
+
+      // 通常クリア曲（4曲からランダム再生・直前と同じ曲を避ける）
+      const normalTracks = [
+        // 案A: 王道ファンタジー・凱旋ファンファーレ (G Major)
+        () => {
+          const melody = [
+            { f: 392.0, t: 0.0, d: 0.16 },
+            { f: 493.88, t: 0.17, d: 0.16 },
+            { f: 587.33, t: 0.34, d: 0.28 },
+            { f: 783.99, t: 0.65, d: 0.44 },
+            { f: 739.99, t: 1.12, d: 0.18 },
+            { f: 783.99, t: 1.32, d: 0.18 },
+            { f: 880.0, t: 1.52, d: 0.36 },
+            { f: 659.25, t: 1.92, d: 0.22 },
+            { f: 783.99, t: 2.16, d: 0.22 },
+            { f: 880.0, t: 2.4, d: 0.22 },
+            { f: 987.77, t: 2.64, d: 0.34 },
+            { f: 1174.66, t: 3.02, d: 0.95 },
+          ];
+          const bass = [
+            { f: 196.0, t: 0.0, d: 1.05 },
+            { f: 146.83, t: 1.12, d: 0.76 },
+            { f: 164.81, t: 1.92, d: 0.46 },
+            { f: 196.0, t: 2.4, d: 0.58 },
+            { f: 196.0, t: 3.02, d: 1.0 },
+          ];
+          melody.forEach((n) => {
+            note(n.f, n.t, n.d, 'triangle', 0.2);
+            note(n.f, n.t, n.d, 'square', 0.06);
+          });
+          bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.18));
+        },
+        // 案B: 魔導・エイゴ詠唱クリア風 (D Dorian -> D Major)
+        () => {
+          const melody = [
+            { f: 587.33, t: 0.0, d: 0.22 },
+            { f: 698.46, t: 0.24, d: 0.22 },
+            { f: 880.0, t: 0.48, d: 0.42 },
+            { f: 783.99, t: 0.94, d: 0.24 },
+            { f: 880.0, t: 1.2, d: 0.24 },
+            { f: 1046.5, t: 1.46, d: 0.46 },
+            { f: 987.77, t: 1.98, d: 0.24 },
+            { f: 880.0, t: 2.24, d: 0.24 },
+            { f: 987.77, t: 2.5, d: 0.28 },
+            { f: 1174.66, t: 2.82, d: 0.32 },
+            { f: 1479.98, t: 3.18, d: 1.05 },
+          ];
+          const pad = [
+            { f: 293.66, t: 0.0, d: 0.9 },
+            { f: 261.63, t: 0.94, d: 0.98 },
+            { f: 246.94, t: 1.98, d: 0.8 },
+            { f: 293.66, t: 2.82, d: 1.4 },
+            { f: 369.99, t: 3.18, d: 1.05 },
+            { f: 440.0, t: 3.18, d: 1.05 },
+          ];
+          melody.forEach((n) => {
+            note(n.f, n.t, n.d, 'sine', 0.2);
+            note(n.f, n.t, n.d, 'triangle', 0.11);
+          });
+          pad.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.13));
+        },
+        // 案C: ポップ＆チップチューン・ステージクリア風 (F Major)
+        () => {
+          const melody = [
+            { f: 698.46, t: 0.0, d: 0.12 },
+            { f: 880.0, t: 0.13, d: 0.12 },
+            { f: 1046.5, t: 0.26, d: 0.18 },
+            { f: 880.0, t: 0.46, d: 0.12 },
+            { f: 932.33, t: 0.6, d: 0.14 },
+            { f: 1174.66, t: 0.76, d: 0.24 },
+            { f: 1046.5, t: 1.04, d: 0.14 },
+            { f: 932.33, t: 1.2, d: 0.14 },
+            { f: 880.0, t: 1.36, d: 0.14 },
+            { f: 783.99, t: 1.52, d: 0.22 },
+            { f: 880.0, t: 1.8, d: 0.14 },
+            { f: 1046.5, t: 1.96, d: 0.14 },
+            { f: 1174.66, t: 2.12, d: 0.16 },
+            { f: 1318.51, t: 2.3, d: 0.18 },
+            { f: 1396.91, t: 2.52, d: 0.9 },
+          ];
+          const bass = [
+            { f: 174.61, t: 0.0, d: 0.56 },
+            { f: 233.08, t: 0.6, d: 0.4 },
+            { f: 261.63, t: 1.04, d: 0.72 },
+            { f: 174.61, t: 1.8, d: 0.66 },
+            { f: 174.61, t: 2.52, d: 0.92 },
+          ];
+          melody.forEach((n) => note(n.f, n.t, n.d, 'square', 0.1));
+          bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.18));
+        },
+        // 案D: ダンジョン制覇・荘厳ブラス風 (Eb Major)
+        () => {
+          const melody = [
+            { f: 466.16, t: 0.0, d: 0.24 },
+            { f: 622.25, t: 0.26, d: 0.44 },
+            { f: 587.33, t: 0.74, d: 0.24 },
+            { f: 622.25, t: 1.0, d: 0.24 },
+            { f: 783.99, t: 1.26, d: 0.52 },
+            { f: 698.46, t: 1.84, d: 0.34 },
+            { f: 783.99, t: 2.22, d: 0.34 },
+            { f: 932.33, t: 2.6, d: 0.46 },
+            { f: 1244.51, t: 3.12, d: 1.15 },
+          ];
+          const brass = [
+            { f: 311.13, t: 0.26, d: 0.96 },
+            { f: 392.0, t: 1.26, d: 0.52 },
+            { f: 349.23, t: 1.84, d: 0.72 },
+            { f: 466.16, t: 2.6, d: 0.46 },
+            { f: 622.25, t: 3.12, d: 1.15 },
+            { f: 783.99, t: 3.12, d: 1.15 },
+          ];
+          const bass = [
+            { f: 155.56, t: 0.0, d: 1.2 },
+            { f: 130.81, t: 1.26, d: 0.52 },
+            { f: 116.54, t: 1.84, d: 1.22 },
+            { f: 155.56, t: 3.12, d: 1.2 },
+          ];
+          melody.forEach((n) => {
+            note(n.f, n.t, n.d, 'sawtooth', 0.09);
+            note(n.f, n.t, n.d, 'triangle', 0.14);
+          });
+          brass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.12));
+          bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.2));
+        },
+      ];
+
+      let idx = Math.floor(Math.random() * normalTracks.length);
+      if (normalTracks.length > 1 && idx === lastClearTrackIndex) {
+        idx = (idx + 1 + Math.floor(Math.random() * (normalTracks.length - 1))) % normalTracks.length;
+      }
+      lastClearTrackIndex = idx;
+      normalTracks[idx]();
     });
   }
 
