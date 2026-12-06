@@ -1,6 +1,6 @@
 ---
 name: tasklist-merge
-description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブランチ整理・本番確認）を行うスキル。ユーザー承認済みの PR を main へマージし、一時ブランチ削除とローカル main の同期を行う。
+description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブランチ整理・本番確認）を行うスキル。引数として PR 番号またはタスク番号（単数・複数）を指定でき、引数がない場合はオープン中の PR（【PR作成済み】タスク）をすべて対象とする。
 ---
 
 # Eigo Quest — Pull Request 承認・マージスキル (`tasklist-merge`)
@@ -8,11 +8,11 @@ description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブラン
 `.agent/rules/development-workflow.md` の **Step 6. Pull Request 承認・マージ ＆ 本番確認・ロールバック** を実行する手順です。
 
 ## 引数の扱い
-- **PR 番号の指定あり**（例：`6`、`#6`）：
-  - 指定された PR 番号をマージ対象とする。
-- **PR 番号の指定なし**：
-  - `gh pr list --state open` でオープン中の PR を確認する。
-  - オープン中の PR が 1 件であればそれを対象とし、複数件ある場合は一覧を提示してどれをマージするかユーザーへ確認する。0 件の場合はその旨を報告して終了する。
+- **PR 番号またはタスク番号の指定あり**（例：`PR #6`、`6`、`タスク #20, #21`）：
+  - 指定された PR（または指定タスクを含む PR）のみを処理対象とする。
+- **指定なし**：
+  - `gh pr list --state open` でオープン中の PR（および `TaskList.md` の `【PR作成済み】` タスク）を **すべて** 処理対象とする。
+  - 対象が 0 件の場合はその旨を報告して終了する。
 
 ## 手順（`.agent/rules/development-workflow.md` Step 6 準拠）
 
@@ -20,7 +20,8 @@ description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブラン
    - `gh pr view <PR番号>` で対象 PR のタイトル・ブランチ・マージ可否（コンフリクトなし・OPEN 状態）を確認する。
    - ローカルに未コミットの変更が残っていないか `git status -s` で確認する。
 
-2. **Pull Request のマージ ＆ ブランチ整理**
+2. **ステータス更新（`【リリース済み】`）＆ Pull Request マージ ＆ ブランチ整理**
+   - 対象 PR に `TaskList.md` の `【PR作成済み】` タスクが含まれる場合、マージ直前にその PR ブランチ上で `TaskList.md`（および Artifact 版）の対象タスクを `- [x]` `` `【リリース済み】` `` に更新し、コミット＆プッシュする。
    - `gh pr merge <PR番号> --merge --delete-branch` を実行し、`main` へマージするとともにリモートの一時ブランチを削除する。
    - ローカルリポジトリで `git checkout main && git pull origin main` を実行し、ローカル `main` を `origin/main` と同期する。
    - マージ済みのローカル一時ブランチが残っている場合は `git branch -d <branch>` で整理し、`git branch -a` と `git log -n 3 --oneline` で状態を確認する。

@@ -1,6 +1,6 @@
 ---
 name: tasklist-pr
-description: Eigo Quest の Step 5（GitHub 反映準備・コードレビュー・Pull Request 作成）を行うスキル。TaskList.md・eigo-quest-spec.md・Walkthrough の更新、Review Changes、フィーチャーブランチへのプッシュと PR 作成までを実行する（マージは行わない）。
+description: Eigo Quest の Step 5（GitHub 反映準備・コードレビュー・Pull Request 作成）を行うスキル。引数としてタスク番号（単数または複数）を指定でき、引数がない場合は【試験済み】のタスク（および未プッシュの変更）をすべて対象とする（マージは行わない）。
 ---
 
 # Eigo Quest — GitHub 反映準備 ＆ Pull Request 作成スキル (`tasklist-pr`)
@@ -9,14 +9,16 @@ description: Eigo Quest の Step 5（GitHub 反映準備・コードレビュー
 
 ## 引数の扱い
 - **タスク番号の指定あり**（例：`20,21,22,23`、`#20`）：
-  - 指定された番号のタスクを完了対象として `TaskList.md` 等の更新・PR 記載を行う。
-- **指定なし**：
-  - 現在の `git status` / `git log origin/main..HEAD` の変更内容から対象タスク・変更概要を判定して進める。
+  - 指定された番号のタスクのみを処理対象とする。
+  - 指定番号が前提ステータス（`【試験済み】`）でない場合は、現在のステータスを伝えて PR 作成へ進んでよいか確認する。
+- **タスク番号の指定なし**：
+  - `TaskList.md` 内で未完了（`- [ ]`）かつ `【試験済み】` のタスクを **すべて** 処理対象とする。
+  - `【試験済み】` タスクが 0 件でも、ルール・スキル・ドキュメント等の未プッシュ変更がある場合はそれらを PR 対象とする。変更自体がなければ報告して終了する。
 
 ## 手順（`.agent/rules/development-workflow.md` Step 5 準拠）
 
 1. **ドキュメント・ステータスの更新**
-   - 実装・試験が完了したタスクがある場合、`TaskList.md`（および Artifact 版 `TaskList.md`）で該当タスクを `- [x]` `` `【実装済み】` `` に更新する。
+   - 実装・試験が完了したタスク（`【試験済み】`）がある場合、`TaskList.md`（および Artifact 版 `TaskList.md`）で該当タスクを `- [ ]` `` `【PR作成済み】` `` に更新する。
    - アプリ仕様・`localStorage` キー・UI 仕様等に変更がある場合は、`.agent/rules/eigo-quest-spec.md` を更新する。
    - 実施内容と試験結果をまとめた Artifact `Walkthrough.md` を作成・更新する（アプリ本体やルール・スキルなど変更内容に応じて適切に記録）。
 
