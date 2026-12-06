@@ -40,9 +40,9 @@ description: Eigo Quest の開発プロセス全体（仕様検討→Plan→実�
 
 ### Step 5. GitHub 反映準備・コードレビュー ＆ Pull Request 作成（`tasklist-pr`）
 - **インプット**：Step 3 の実装成果物、Step 4 の合格試験結果（`TaskList.md` の `【試験済み】` タスク）
-- **アウトプット**：更新済み `TaskList.md`（`- [x]` `` `【リリース済み】` ``）・`.agent/rules/eigo-quest-spec.md`・Artifact `Walkthrough.md`、Review Changes 確認済みコミット、フィーチャーブランチへのプッシュ ＆ 作成済み Pull Request（承認依頼）
+- **アウトプット**：更新済み `TaskList.md`（`- [ ]` `` `【PR作成済み】` ``）・`.agent/rules/eigo-quest-spec.md`・Artifact `Walkthrough.md`、Review Changes 確認済みコミット、フィーチャーブランチへのプッシュ ＆ 作成済み Pull Request（承認依頼）
 - GitHub へ上げる前に以下をすべて完了・セルフレビューする：
-  - `TaskList.md`（および Artifact 版）で完了タスクを `- [x]` `` `【リリース済み】` `` へ更新（PR マージをもって本番反映完了となるため、PR コミット内で最終ステータスへ揃える）。
+  - `TaskList.md`（および Artifact 版）で対象タスクを `- [ ]` `` `【PR作成済み】` `` へ更新。
   - アプリ仕様・`localStorage` キー等に変更があれば `.agent/rules/eigo-quest-spec.md` を更新。
   - 実施内容と試験結果をまとめた **Walkthrough** を作成・更新。
   - **Review Changes**（`git status` / `git diff --stat`）で、不要ファイル・デバッグログ・秘密情報・プロジェクト外変更・無承認の削除がないことを確認。
@@ -50,9 +50,10 @@ description: Eigo Quest の開発プロセス全体（仕様検討→Plan→実�
 - PR には変更概要・対象タスク番号・試験結果を簡潔に記載し、ユーザーへ承認依頼を行う（**この段階ではまだマージしない**）。
 
 ### Step 6. Pull Request 承認・マージ ＆ 本番確認・ロールバック（`tasklist-merge`）
-- **インプット**：Step 5 で作成された Pull Request、ユーザーのマージ承認
-- **アウトプット**：`main` ブランチへのマージ完了、一時ブランチ削除＆ローカル `main` 同期、本番（GitHub Pages）公開状態
-- 作成された Pull Request について、**ユーザーの承認を得て `main` へマージ** する。
+- **インプット**：Step 5 で作成された Pull Request（`TaskList.md` の `【PR作成済み】` タスク）、ユーザーのマージ承認
+- **アウトプット**：更新済み `TaskList.md`（`- [x]` `` `【リリース済み】` ``）、`main` ブランチへのマージ完了、一時ブランチ削除＆ローカル `main` 同期、本番（GitHub Pages）公開状態
+- 作成された Pull Request について、**ユーザーの承認を得てマージを実行** する。
+- マージ直前に PR ブランチ上で `TaskList.md`（および Artifact 版）の対象タスクを `- [x]` `` `【リリース済み】` `` へ更新・プッシュしたうえで `main` へマージする。
 - マージ後は一時ブランチを削除し、ローカル `main` を `origin/main` と同期する。
 - 公開後に重大な不具合が見つかった場合は、`git revert`＋`sw.js` キャッシュバンプで速やかに切り戻す。
 

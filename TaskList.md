@@ -8,7 +8,8 @@
 - `- [ ]` `【計画済み】`：Step 2 完了・実装計画承認済み（次は Step 3 `tasklist-code`）
 - `- [ ]` `【実装済み】`：Step 3 完了・コード実装済み（次は Step 4 `tasklist-test`）
 - `- [ ]` `【試験済み】`：Step 4 完了・全試験合格済み（次は Step 5 `tasklist-pr`）
-- `- [x]` `【リリース済み】`：Step 5〜6 完了・PR 作成〜`main` マージ済み
+- `- [ ]` `【PR作成済み】`：Step 5 完了・Pull Request 作成・承認待ち（次は Step 6 `tasklist-merge`）
+- `- [x]` `【リリース済み】`：Step 6 完了・`main` マージ・本番反映済み
 
 ---
 
