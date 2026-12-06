@@ -48,6 +48,8 @@
       darkAegis: { active: false, guaranteedLeft: 0 },
     },
     dungeonState: null,
+    dungeonStreak: 1,
+    pendingTownReturn: false,
     session: null,
     recordsFilter: {
       chapterId: 'all',
@@ -176,6 +178,7 @@
     resultHeading: document.getElementById('result-heading'),
     resultSubtitle: document.getElementById('result-subtitle'),
     resultExpSummary: document.getElementById('result-exp-summary'),
+    resultStreakPreview: document.getElementById('result-streak-preview'),
     resultRetryWrongBtn: document.getElementById('result-retry-wrong-btn'),
     resultRetrySameBtn: document.getElementById('result-retry-same-btn'),
     resultBackSetupBtn: document.getElementById('result-back-setup-btn'),
@@ -443,6 +446,12 @@
   // Autosave & Resume (Task #15)
   // =========================================================================
 
+  function normalizeDungeonStreak(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 1) return 1;
+    return Math.min(999, Math.floor(n));
+  }
+
   function saveCurrentAutosave() {
     const sess = state.session;
     if (!sess || !Array.isArray(sess.questions) || sess.questions.length === 0) return;
@@ -458,6 +467,7 @@
       recordHistory: sess.recordHistory !== false,
       totalGainedExp: sess.totalGainedExp || 0,
       dungeonState: sess.dungeonState || state.dungeonState || null,
+      dungeonStreak: normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak),
       buffs: state.buffs,
       results: sess.results.map((r) => ({
         key: r.question.key,
@@ -487,8 +497,10 @@
       dState && dState.dungeon
         ? `🗺️ ${dState.dungeon.name}（${dState.floorLabel}）`
         : 'ダンジョン探索中';
+    const savedStreak = normalizeDungeonStreak(savedRun.dungeonStreak);
+    const streakText = savedStreak >= 2 ? `（🔥 ${savedStreak}連戦目）` : '';
     if (els.autosaveBannerDetail) {
-      els.autosaveBannerDetail.textContent = `${dungeonText} — ${nextIdx + 1} / ${savedRun.questionKeys.length}問目`;
+      els.autosaveBannerDetail.textContent = `${dungeonText}${streakText} — ${nextIdx + 1} / ${savedRun.questionKeys.length}問目`;
     }
     els.autosaveBanner.hidden = false;
   }
@@ -543,7 +555,10 @@
     }
 
     const resumeIndex = savedRun.answered ? savedRun.currentIndex + 1 : savedRun.currentIndex;
+    const restoredStreak = normalizeDungeonStreak(savedRun.dungeonStreak);
     state.dungeonState = savedRun.dungeonState || null;
+    state.dungeonStreak = restoredStreak;
+    state.pendingTownReturn = false;
     state.session = {
       questions: restoredQuestions,
       currentIndex: Math.min(resumeIndex, restoredQuestions.length - 1),
@@ -561,10 +576,11 @@
       recordHistory: savedRun.recordHistory !== false,
       totalGainedExp: savedRun.totalGainedExp || 0,
       dungeonState: state.dungeonState,
+      dungeonStreak: restoredStreak,
     };
 
     if (resumeIndex >= restoredQuestions.length) {
-      renderResultView();
+      renderResultView({ playBgm: true });
     } else {
       switchView('quiz');
       renderCurrentQuestion();
@@ -572,10 +588,10 @@
   }
 
   // =========================================================================
-  // Revive Overlay (Task #6) & Help Modal (Task #3)
+  // Revive Overlay (Task #6 / #22) & Help Modal (Task #3)
   // =========================================================================
 
-  function showReviveOverlay(penaltyRes) {
+  function showReviveOverlay(penaltyRes, lostStreak) {
     if (!els.reviveOverlay) return;
     if (els.revivePenaltyText) {
       const lost = penaltyRes ? penaltyRes.lost : 0;
@@ -583,7 +599,9 @@
         penaltyRes && penaltyRes.leveledDown
           ? `（Lv.${penaltyRes.before.level} → Lv.${penaltyRes.after.level}）`
           : '';
-      els.revivePenaltyText.textContent = `復活の代償：累計 EXP -${lost}${lvText}`;
+      const streakText =
+        lostStreak && lostStreak >= 2 ? ` ／ 連戦リセット（${lostStreak}連戦 → 1）` : '';
+      els.revivePenaltyText.textContent = `復活の代償：累計 EXP -${lost}${lvText}${streakText}`;
     }
     els.reviveOverlay.hidden = false;
     playReviveSound();
@@ -591,6 +609,12 @@
 
   function closeReviveOverlay() {
     if (els.reviveOverlay) els.reviveOverlay.hidden = true;
+    if (state.pendingTownReturn) {
+      state.pendingTownReturn = false;
+      state.session = null;
+      switchView('setup');
+      showEffectToast('🏠 力尽きたため街へ帰還し、HPが全回復した！');
+    }
   }
 
   function openHelpModal() {
@@ -604,6 +628,9 @@
   function switchView(viewName) {
     if (viewName !== 'quiz') {
       stopQuestionTimer();
+    }
+    if (viewName !== 'result') {
+      stopClearBgm();
     }
     state.view = viewName;
     els.viewSetup.hidden = viewName !== 'setup';
@@ -758,6 +785,14 @@
     }
     if (els.quizActiveBuffs) {
       const pills = [];
+      const curStreak = normalizeDungeonStreak(
+        (state.session && state.session.dungeonStreak) || state.dungeonStreak
+      );
+      if (curStreak >= 2) {
+        pills.push(
+          `<span class="buff-pill is-streak">🔥 ${curStreak}連戦目 (+${curStreak - 1} EXP)</span>`
+        );
+      }
       if (state.buffs.overdrive.active) {
         pills.push('<span class="buff-pill is-overdrive">🔥 EXP×2</span>');
       }
@@ -958,6 +993,15 @@
     }
     state.dungeonState = dungeonState;
 
+    if (options && options.advanceDungeon) {
+      state.dungeonStreak = normalizeDungeonStreak(state.dungeonStreak + 1);
+    } else if (overrideStudyMode === 'retry') {
+      state.dungeonStreak = normalizeDungeonStreak(state.dungeonStreak);
+    } else {
+      state.dungeonStreak = 1;
+    }
+    state.pendingTownReturn = false;
+
     const questionInputModes = questions.map((q) => {
       const eligible = getEligibleInputModesForPattern(q.pattern);
       const modesForQ = eligible.length > 0 ? eligible : q.pattern.allowedInputModes || ['choice'];
@@ -977,6 +1021,7 @@
       recordHistory,
       totalGainedExp: 0,
       dungeonState,
+      dungeonStreak: state.dungeonStreak,
     };
 
     switchView('quiz');
@@ -1621,6 +1666,111 @@
     });
   }
 
+  // Task #20: ダンジョンクリアBGM（Web Audio API 合成レトロRPG風ファンファーレ）
+  let clearBgmDelayTimer = null;
+  let activeClearBgmNodes = [];
+
+  function stopClearBgm() {
+    if (clearBgmDelayTimer) {
+      global.clearTimeout(clearBgmDelayTimer);
+      clearBgmDelayTimer = null;
+    }
+    if (activeClearBgmNodes.length > 0) {
+      const nodes = activeClearBgmNodes;
+      activeClearBgmNodes = [];
+      nodes.forEach((node) => {
+        try {
+          if (typeof node.stop === 'function') node.stop();
+        } catch (_err) {
+          // already stopped
+        }
+        try {
+          if (typeof node.disconnect === 'function') node.disconnect();
+        } catch (_err) {
+          // ignore
+        }
+      });
+    }
+  }
+
+  function playClearBgm(isPerfect) {
+    stopClearBgm();
+    if (!state.soundEnabled) return;
+    withAudioCtx((ctx) => {
+      if (state.view !== 'result' || !state.soundEnabled) return;
+      const now = ctx.currentTime + 0.02;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.85, now);
+      master.connect(ctx.destination);
+      activeClearBgmNodes.push(master);
+
+      const scheduleNote = (freq, start, dur, type, peak) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.linearRampToValueAtTime(peak, now + start + 0.018);
+        gain.gain.setValueAtTime(peak * 0.78, now + start + Math.max(0.02, dur * 0.65));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.03);
+        activeClearBgmNodes.push(osc, gain);
+      };
+
+      // メロディ（Cメジャー・レトロRPG勝利ファンファーレ 約4.2秒）
+      const melody = [
+        // ファンファーレ導入 (タタタ ターン！)
+        { f: 523.25, t: 0.0, d: 0.14 },  // C5
+        { f: 523.25, t: 0.15, d: 0.14 }, // C5
+        { f: 523.25, t: 0.3, d: 0.14 },  // C5
+        { f: 523.25, t: 0.46, d: 0.42 }, // C5
+        { f: 415.3, t: 0.9, d: 0.36 },   // Ab4
+        { f: 466.16, t: 1.28, d: 0.36 }, // Bb4
+        { f: 523.25, t: 1.66, d: 0.24 }, // C5
+        { f: 466.16, t: 1.92, d: 0.14 }, // Bb4
+        { f: 523.25, t: 2.08, d: 0.56 }, // C5
+        // 後半の上昇フレーズ
+        { f: 659.25, t: 2.7, d: 0.22 },  // E5
+        { f: 783.99, t: 2.94, d: 0.22 }, // G5
+        { f: 880.0, t: 3.18, d: 0.24 },  // A5
+        { f: 1046.5, t: 3.44, d: 0.85 }, // C6 (フィニッシュ)
+      ];
+      melody.forEach((n) => scheduleNote(n.f, n.t, n.d, 'square', 0.11));
+
+      // ベースライン（温かい三角波）
+      const bass = [
+        { f: 130.81, t: 0.0, d: 0.86 },  // C3
+        { f: 103.83, t: 0.9, d: 0.36 },  // Ab2
+        { f: 116.54, t: 1.28, d: 0.36 }, // Bb2
+        { f: 130.81, t: 1.66, d: 0.96 }, // C3
+        { f: 196.0, t: 2.7, d: 0.72 },   // G3
+        { f: 130.81, t: 3.44, d: 0.9 },  // C3
+      ];
+      bass.forEach((n) => scheduleNote(n.f, n.t, n.d, 'triangle', 0.18));
+
+      // 正答率100%時はハーモニー＋ラストのキラキラ分散和音（約4.8秒）
+      if (isPerfect) {
+        const harmony = [
+          { f: 659.25, t: 0.46, d: 0.42 }, // E5
+          { f: 523.25, t: 0.9, d: 0.36 },  // C5
+          { f: 587.33, t: 1.28, d: 0.36 }, // D5
+          { f: 659.25, t: 2.08, d: 0.56 }, // E5
+          { f: 783.99, t: 3.44, d: 0.85 }, // G5
+          { f: 1318.51, t: 3.44, d: 0.9 }, // E6
+        ];
+        harmony.forEach((n) => scheduleNote(n.f, n.t, n.d, 'triangle', 0.12));
+
+        const sparkle = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093.0];
+        sparkle.forEach((freq, idx) => {
+          scheduleNote(freq, 3.85 + idx * 0.08, 0.42, 'sine', 0.11);
+        });
+      }
+    });
+  }
+
   let judgeTimer = null;
   let levelUpTimer = null;
 
@@ -1915,13 +2065,17 @@
         if (isCorrect && expInfo && expInfo.total > 0) {
           const tags = [];
           if (expInfo.weakBonus > 0) tags.push(`苦手克服 +${expInfo.weakBonus}`);
+          if (expInfo.streakBonus > 0) tags.push(`連戦 +${expInfo.streakBonus}`);
           if (expInfo.bossApplied) tags.push('👑BOSS×2!');
           if (expInfo.overdriveApplied) tags.push('EXP×2!');
           els.judgeExpBadge.textContent =
             tags.length > 0 ? `+${expInfo.total} EXP（${tags.join('・')}）` : `+${expInfo.total} EXP`;
           els.judgeExpBadge.classList.toggle(
             'has-bonus',
-            expInfo.weakBonus > 0 || Boolean(expInfo.overdriveApplied) || Boolean(expInfo.bossApplied)
+            expInfo.weakBonus > 0 ||
+              expInfo.streakBonus > 0 ||
+              Boolean(expInfo.overdriveApplied) ||
+              Boolean(expInfo.bossApplied)
           );
           els.judgeExpBadge.hidden = false;
         } else if (!isCorrect && blockedByAegis) {
@@ -1930,7 +2084,7 @@
           els.judgeExpBadge.hidden = false;
         } else if (!isCorrect && dmgInfo) {
           const critText = dmgInfo.damage >= 3 ? '（大ダメージ！）' : '';
-          const reviveText = hpResult && hpResult.revived ? ' → 復活！' : '';
+          const reviveText = hpResult && hpResult.revived ? ' → 街へ帰還！' : '';
           els.judgeExpBadge.textContent = `-${dmgInfo.damage} HP${critText}${reviveText}`;
           els.judgeExpBadge.classList.add('is-damage');
           els.judgeExpBadge.hidden = false;
@@ -1985,9 +2139,17 @@
     let hpResult = null;
     let blockedByAegis = false;
     let revivePenaltyRes = null;
+    let lostStreakOnRevive = 1;
 
     if (isCorrect) {
+      const curStreak = normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak);
+      const streakBonus = Math.max(0, curStreak - 1);
       expInfo = Grading.calculateQuestionExp(q, sess.inputMode, statsBefore.isWeak);
+      expInfo = {
+        ...expInfo,
+        streakBonus,
+        total: expInfo.total + streakBonus,
+      };
       if (isBoss) {
         expInfo = {
           ...expInfo,
@@ -2024,8 +2186,13 @@
       dmgInfo = Grading.calculateQuestionDamage(q, sess.inputMode, statsBefore);
       hpResult = Storage.applyDamage(dmgInfo.damage);
       if (hpResult && hpResult.revived) {
-        // Task #6: 復活時に累計EXPを300減少（下限0）
+        // Task #6 / #22: HP 0 時は累計EXP -300（下限0）・連戦リセット・オートセーブクリア・街へ強制帰還
         revivePenaltyRes = Storage.deductExp(300);
+        lostStreakOnRevive = normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak);
+        state.dungeonStreak = 1;
+        state.dungeonState = null;
+        Storage.clearAutosave();
+        state.pendingTownReturn = true;
       }
     }
 
@@ -2053,7 +2220,7 @@
 
     if (revivePenaltyRes) {
       global.setTimeout(() => {
-        showReviveOverlay(revivePenaltyRes);
+        showReviveOverlay(revivePenaltyRes, lostStreakOnRevive);
       }, 650);
     }
 
@@ -2123,9 +2290,10 @@
       els.feedbackNote.hidden = true;
     }
 
-    // 日本語の文字入力で不正解になった場合、言い回しの違いを自己採点できるボタンを表示（時間切れ時は非表示）
+    // 日本語の文字入力で不正解になった場合、言い回しの違いを自己採点できるボタンを表示（時間切れ・強制帰還時は非表示）
     const canSelfGrade =
       !isTimeout &&
+      !revivePenaltyRes &&
       sess.inputMode === 'typing' &&
       !isCorrect &&
       q.pattern.answerLang === 'ja' &&
@@ -2138,7 +2306,9 @@
     els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
     els.quizNextBtn.focus();
 
-    saveCurrentAutosave();
+    if (!revivePenaltyRes) {
+      saveCurrentAutosave();
+    }
   }
 
   function handleOverrideCorrect() {
@@ -2163,6 +2333,7 @@
   }
 
   function advanceQuiz() {
+    if (state.pendingTownReturn) return;
     const sess = state.session;
     if (!sess || !sess.answered) return;
 
@@ -2170,7 +2341,7 @@
       sess.currentIndex += 1;
       renderCurrentQuestion();
     } else {
-      renderResultView();
+      renderResultView({ playBgm: true });
     }
   }
 
@@ -2178,7 +2349,7 @@
   // 3. Result View
   // =========================================================================
 
-  function renderResultView() {
+  function renderResultView(options) {
     const sess = state.session;
     if (!sess) return;
 
@@ -2189,6 +2360,14 @@
     const correctCount = sess.results.filter((r) => r.isCorrect).length;
     const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
     const wrongQuestions = sess.results.filter((r) => !r.isCorrect).map((r) => r.question);
+
+    if (options && options.playBgm && state.soundEnabled) {
+      stopClearBgm();
+      clearBgmDelayTimer = global.setTimeout(() => {
+        clearBgmDelayTimer = null;
+        playClearBgm(percent === 100);
+      }, 250);
+    }
 
     els.resultRing.style.setProperty('--score-deg', `${Math.round((percent / 100) * 360)}deg`);
     els.resultPercent.textContent = `${percent}%`;
@@ -2219,6 +2398,13 @@
         <span class="result-exp-pill">獲得 +${gained} EXP</span>
         <span>${escapeHtml(pName)}（Lv.${lvInfo.level}「${escapeHtml(lvInfo.title)}」・${nextText}）</span>
       `;
+    }
+    if (els.resultStreakPreview) {
+      const curStreak = normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak);
+      const nextStreak = curStreak + 1;
+      const nextBonus = nextStreak - 1;
+      els.resultStreakPreview.textContent = `🔥 現在 ${curStreak}連戦目！このまま「次のダンジョンへ進む」と次は全問 +${nextBonus} EXP ボーナス（※街に戻るとリセット）`;
+      els.resultStreakPreview.hidden = false;
     }
     els.resultRetryWrongBtn.hidden = wrongQuestions.length === 0;
     if (wrongQuestions.length > 0) {
@@ -2608,6 +2794,8 @@
   );
   els.resultBackSetupBtn.addEventListener('click', () => {
     const needHeal = Storage.getHp() < Storage.MAX_HP;
+    state.dungeonStreak = 1;
+    state.dungeonState = null;
     if (needHeal) {
       Storage.healHp(Storage.MAX_HP);
       playHealSound();
@@ -2708,6 +2896,8 @@
       Storage.resetBattleRecord();
       state.buffs.overdrive = { active: false, guaranteedLeft: 0 };
       state.buffs.darkAegis = { active: false, guaranteedLeft: 0 };
+      state.dungeonStreak = 1;
+      state.dungeonState = null;
       renderLevelCard();
     });
   }
@@ -2778,6 +2968,8 @@
       updateSoundButton();
       if (state.soundEnabled) {
         playCorrectSound();
+      } else {
+        stopClearBgm();
       }
     });
   }
@@ -2815,6 +3007,8 @@
   if (els.autosaveDiscardBtn) {
     els.autosaveDiscardBtn.addEventListener('click', () => {
       Storage.clearAutosave();
+      state.dungeonStreak = 1;
+      state.dungeonState = null;
       renderAutosaveBanner();
     });
   }
