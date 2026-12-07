@@ -26,9 +26,6 @@ description: Eigo Quest の TaskList.md に新しい開発タスクを自動採�
        - <要件・メモ（1〜3行で簡潔に）>
      ```
 
-3. **Artifact 版 `TaskList.md` の同期（存在する場合）**
-   - 現在の会話の Artifact ディレクトリに `TaskList.md` がある場合は、同じ内容を同期更新する。
-
-4. **変更の記録**
-   - `TaskList.md` をローカル `main` にコミットする（必要に応じてフィーチャーブランチへプッシュ／PR 作成）。
+3. **変更の記録**
+   - `TaskList.md` をコミット・共有する（必要に応じて `docs-release` で GitHub へ反映）。
    - 追加したタスク番号・カテゴリ・タイトルをユーザーへ簡潔に報告する。

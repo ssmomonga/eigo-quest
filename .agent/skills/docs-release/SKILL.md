@@ -24,7 +24,7 @@ description: Eigo Quest のプログラム実装以外のドキュメント・�
 2. **Review Changes ＆ 同期チェック**
    - 秘密情報（API キー・トークン・個人パス等）・不要ファイル・無承認の削除がないか確認する。
    - `.agent/skills/` 配下に新規・変更がある場合は、Antigravity のスキル登録（`save_skill`）と同期されていることを確認する。
-   - `TaskList.md` に変更がある場合は Artifact 版 `TaskList.md` と同期されていることを確認する。
+   - `TaskList.md` および `docs/tasks/*.md` に変更がある場合は、相互のリンク・ステータス表記に矛盾がないことを確認する。
    - 未コミットのドキュメント変更があれば適切なコミットメッセージでコミットする。
 
 3. **フィーチャーブランチへプッシュ ＆ Pull Request 作成**

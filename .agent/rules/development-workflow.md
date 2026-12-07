@@ -10,51 +10,52 @@ description: Eigo Quest の開発プロセス全体（仕様検討→Plan→実�
 ## 1. 開発の流れとレビューゲート（必須ステップ）
 
 ### 全 Step 共通ゲート（作業前・作業後の必須確認）
-- **作業前（ステータス＆インプット確認）**：各 Step の作業を始める前に、まず現在の `TaskList.md` のステータスを確認して対象タスクが該当 Step の前提ステータスにあることを確かめたうえで、インプットが揃っているか・不足や矛盾や不明点がないかをチェックする。前提ステータスと異なる場合や不明点・未確定事項がある場合は、推測で進めずユーザーへ確認してから着手する。
-- **作業後（アウトプット品質確認）**：各 Step の作業完了後に、該当 Step のアウトプット（`TaskList.md` のステータス更新を含む）が過不足なく揃っており、品質上・整合性上の問題がないかを確認してから報告・次ステップへ進む。
+- **作業前（ステータス＆インプット確認）**：各 Step の作業を始める前に、まず現在の `TaskList.md`（および対象タスクの `docs/tasks/<番号>-<slug>.md`）のステータスを確認して対象タスクが該当 Step の前提ステータスにあることを確かめたうえで、インプットが揃っているか・不足や矛盾や不明点がないかをチェックする。前提ステータスと異なる場合や不明点・未確定事項がある場合は、推測で進めずユーザーへ確認してから着手する。
+- **作業後（アウトプット品質確認）**：各 Step の作業完了後に、該当 Step のアウトプット（`TaskList.md` のステータス更新および `docs/tasks/<番号>-<slug>.md` への記録を含む）が過不足なく揃っており、品質上・整合性上の問題がないかを確認してから報告・次ステップへ進む。
+- **Conversation 間共有の原則**：複数の Conversation で作業を引き継げるよう、タスク一覧（`TaskList.md`）および各タスクの仕様・実装計画・試験結果・変更サマリー（`docs/tasks/<番号>-<slug>.md`）の正本は Artifact ではなく **リポジトリ内ファイル** に保存し、GitHub へコミット＆プッシュして共有する。
 
 ### Step 1. 要件管理・仕様検討 ＆ 仕様レビュー（`tasklist-spec`）
 - **インプット**：ユーザー要望、`TaskList.md`（`【仕様未検討】` タスク）、`.agent/rules/eigo-quest-spec.md`、`.agent/rules/data-and-security-rules.md`
-- **アウトプット**：ユーザー承認済みの確定仕様（`TaskList.md` および Artifact 版を `` `【仕様検討済み】` `` へ更新）
+- **アウトプット**：ユーザー承認済みの確定仕様（`TaskList.md` を `` `【仕様検討済み】` `` へ更新し、`docs/tasks/<番号>-<slug>.md` の「1. 仕様（Spec）」へ記録・`TaskList.md` へリンク追記）
 - 開発タスクは `TaskList.md` で一元管理し、**仕様が明確になりユーザー合意を得たもの（`【仕様検討済み】`）のみ計画・実装へ進める**。
 - `【仕様未検討】` のタスクは先に仕様案を作成し、世界観（`.agent/rules/eigo-quest-spec.md`）・エッジケース（初期値・上限/下限・未入力・中断/再開・リセット）・プライバシー（`.agent/rules/data-and-security-rules.md`）をセルフレビューしたうえでユーザー承認を得る。
 
 ### Step 2. 実装計画（Plan）の作成 ＆ 設計レビュー（`tasklist-plan`）
-- **インプット**：`TaskList.md`（`【仕様検討済み】` タスク）、`.agent/rules/` 配下のルール一式、既存ソースコード
-- **アウトプット**：設計セルフレビュー済みの実装計画（Artifact `Plan.md`）、ユーザー承認、更新済み `TaskList.md`（`` `【計画済み】` `` へ更新）
-- 実装を始める前に必ず **Plan（実装計画）** を作成する。
+- **インプット**：`TaskList.md`（`【仕様検討済み】` タスク）、`docs/tasks/<番号>-<slug>.md`（確定仕様）、`.agent/rules/` 配下のルール一式、既存ソースコード
+- **アウトプット**：設計セルフレビュー済みの実装計画（`docs/tasks/<番号>-<slug>.md` の「2. 実装計画（Plan）」へ記録）、ユーザー承認、更新済み `TaskList.md`（`` `【計画済み】` `` へ更新）
+- 実装を始める前に必ず **Plan（実装計画）** を作成し、`docs/tasks/<番号>-<slug>.md` に保存する。
 - **感性要素の事前プロトタイプ合意**：BGM・効果音・グラフィック（モンスター／ボス／アイコン）・新規画面UIレイアウト・主要アニメーションなど、**文章だけでは体感品質を判断できない要素** を含むタスクでは、Step 3（本体実装）へ進む前に **Step 2 の段階で軽量な試聴・プレビュー用 Artifact（複数案比較）を作成** し、人の体感合意を得てから実装へ進むこと。
 - 変更範囲がプロジェクト内に収まり、ゼロビルド静的PWA構成・検証計画（単体／ブラウザ／セキュリティ）が網羅されていることをセルフレビューする。
 
 ### Step 3. 実装（`tasklist-code`）
-- **インプット**：承認済みの `Plan.md`、`TaskList.md`（`【計画済み】` タスク）、`.agent/rules/coding-and-ui-rules.md`、`.agent/rules/data-and-security-rules.md`
-- **アウトプット**：実装済みアプリコード（`index.html`, `styles.css`, `data/*.js`, `js/*.js` 等）、キャッシュバンプ済み `sw.js`、同期済み Artifact `eigo_quest.html`、更新済み `TaskList.md`（`` `【実装済み】` `` へ更新）
+- **インプット**：`docs/tasks/<番号>-<slug>.md` の承認済み Plan、`TaskList.md`（`【計画済み】` タスク）、`.agent/rules/coding-and-ui-rules.md`、`.agent/rules/data-and-security-rules.md`
+- **アウトプット**：実装済みアプリコード（`index.html`, `styles.css`, `data/*.js`, `js/*.js` 等）、キャッシュバンプ済み `sw.js`、同期済み確認用 Artifact `eigo_quest.html`（利用時）、更新済み `TaskList.md`（`` `【実装済み】` `` へ更新）
 - `.agent/rules/coding-and-ui-rules.md` および `.agent/rules/data-and-security-rules.md` に沿って実装する。
 - アプリ本体を変更した場合は、`sw.js` の `CACHE_NAME` を1つバンプし、新規アセットを `PRECACHE_ASSETS` に `./` 相対パスで登録する。
 - スタンドアロン確認用 Artifact（`eigo_quest.html`）を利用している場合は、ファイル編集ツール経由で同じ機能を同期する。
 
 ### Step 4. 試験（テスト）＆ 試験結果レビュー（`tasklist-test`）
-- **インプット**：Step 3 の実装成果物、`TaskList.md`（`【実装済み】` タスク）、`Plan.md` の検証計画、`.agent/rules/testing-rules.md`
-- **アウトプット**：全試験（静的・単体・ブラウザ・セキュリティ）の合格結果レポート、更新済み `TaskList.md`（`` `【試験済み】` `` へ更新）（不具合発生時は修正コード・原因分析・`.agent/rules/` ルール改善案を含む）
+- **インプット**：Step 3 の実装成果物、`TaskList.md`（`【実装済み】` タスク）、`docs/tasks/<番号>-<slug>.md` の検証計画、`.agent/rules/testing-rules.md`
+- **アウトプット**：全試験（静的・単体・ブラウザ・セキュリティ）の合格結果レポート（`docs/tasks/<番号>-<slug>.md` の「3. 試験結果（Test）」へ記録）、更新済み `TaskList.md`（`` `【試験済み】` `` へ更新）（不具合発生時は修正コード・原因分析・`.agent/rules/` ルール改善案を含む）
 - 実装完了後、必ず `.agent/rules/testing-rules.md` の全試験（静的チェック・単体検証・**Browser** 動作確認・セキュリティテスト）を実施し、すべて合格させる。
 - 不具合が見つかった場合は、修正・再試験に加えて原因分析とルール改善まで完了させる。
 
 ### Step 5. GitHub 反映準備・コードレビュー ＆ Pull Request 作成（`tasklist-pr`）
-- **インプット**：Step 3 の実装成果物、Step 4 の合格試験結果（`TaskList.md` の `【試験済み】` タスク）
-- **アウトプット**：更新済み `TaskList.md`（`- [ ]` `` `【PR作成済み】` ``）・`.agent/rules/eigo-quest-spec.md`・Artifact `Walkthrough.md`、Review Changes 確認済みコミット、フィーチャーブランチへのプッシュ ＆ 作成済み Pull Request（承認依頼）
+- **インプット**：Step 3 の実装成果物、Step 4 の合格試験結果（`TaskList.md` の `【試験済み】` タスク、`docs/tasks/<番号>-<slug>.md`）
+- **アウトプット**：更新済み `TaskList.md`（`- [ ]` `` `【PR作成済み】` ``）・`.agent/rules/eigo-quest-spec.md`・`docs/tasks/<番号>-<slug>.md`（「4. 変更サマリー（Walkthrough）」記録）、Review Changes 確認済みコミット、フィーチャーブランチへのプッシュ ＆ 作成済み Pull Request（承認依頼）
 - GitHub へ上げる前に以下をすべて完了・セルフレビューする：
-  - `TaskList.md`（および Artifact 版）で対象タスクを `- [ ]` `` `【PR作成済み】` `` へ更新。
+  - `TaskList.md` で対象タスクを `- [ ]` `` `【PR作成済み】` `` へ更新。
   - アプリ仕様・`localStorage` キー等に変更があれば `.agent/rules/eigo-quest-spec.md` を更新。
-  - 実施内容と試験結果をまとめた **Walkthrough** を作成・更新。
+  - 実施内容と試験結果をまとめた変更サマリーを `docs/tasks/<番号>-<slug>.md` に記録（必要に応じてチャット表示用の Artifact `Walkthrough.md` を併用可）。
   - **Review Changes**（`git status` / `git diff --stat`）で、不要ファイル・デバッグログ・秘密情報・プロジェクト外変更・無承認の削除がないことを確認。
 - `main` ブランチへの直接プッシュは制限（HTTP 403）されているため、必ず **フィーチャーブランチへプッシュ → Pull Request 作成** まで行う。
 - PR には変更概要・対象タスク番号・試験結果を簡潔に記載し、ユーザーへ承認依頼を行う（**この段階ではまだマージしない**）。
 
 ### Step 6. Pull Request 承認・マージ ＆ 本番確認・ロールバック（`tasklist-merge`）
 - **インプット**：Step 5 で作成された Pull Request（`TaskList.md` の `【PR作成済み】` タスク）、ユーザーのマージ承認
-- **アウトプット**：更新済み `TaskList.md`（`- [x]` `` `【リリース済み】` ``）、`main` ブランチへのマージ完了、一時ブランチ削除＆ローカル `main` 同期、本番（GitHub Pages）公開状態
+- **アウトプット**：更新済み `TaskList.md`（`- [x]` `` `【リリース済み】` ``）および `docs/tasks/<番号>-<slug>.md` のステータス更新、`main` ブランチへのマージ完了、一時ブランチ削除＆ローカル `main` 同期、本番（GitHub Pages）公開状態
 - 作成された Pull Request について、**ユーザーの承認を得てマージを実行** する。
-- マージ直前に PR ブランチ上で `TaskList.md`（および Artifact 版）の対象タスクを `- [x]` `` `【リリース済み】` `` へ更新・プッシュしたうえで `main` へマージする。
+- マージ直前に PR ブランチ上で `TaskList.md`（および対象 `docs/tasks/<番号>-<slug>.md`）のステータスを `- [x]` `` `【リリース済み】` `` へ更新・プッシュしたうえで `main` へマージする。
 - マージ後は一時ブランチを削除し、ローカル `main` を `origin/main` と同期する。
 - 公開後に重大な不具合が見つかった場合は、`git revert`＋`sw.js` キャッシュバンプで速やかに切り戻す。
 
@@ -67,12 +68,12 @@ description: Eigo Quest の開発プロセス全体（仕様検討→Plan→実�
 
 | Step | 人の関与度 | 確認対象（何を見るか） | チェック・レビューすべき主な観点 |
 |---|---|---|---|
-| **Step 0.** タスク追加（`tasklist-add`） | 中 | **`TaskList.md`**（リポジトリ／Artifact） | 要望が正確に起票されているか、1タスクに複数テーマが混ざっていないか |
-| **Step 1.** 仕様検討（`tasklist-spec`） | **最高** | **AI の仕様提案（チャット）**、**`TaskList.md`** | 中1向けの体験・世界観・分かりやすさ、ゲームバランス、既存機能との整合、プライバシー配慮 |
-| **Step 2.** 実装計画（`tasklist-plan`） | **高** | **Artifact `Plan.md`** | 既存データ（`localStorage`）保護、影響範囲・ファイル削除有無、エッジケース、検証計画の妥当性 |
+| **Step 0.** タスク追加（`tasklist-add`） | 中 | **`TaskList.md`**（リポジトリ） | 要望が正確に起票されているか、1タスクに複数テーマが混ざっていないか |
+| **Step 1.** 仕様検討（`tasklist-spec`） | **最高** | **AI の仕様提案（チャット）**、**`TaskList.md`**、**`docs/tasks/<番号>-<slug>.md`** | 中1向けの体験・世界観・分かりやすさ、ゲームバランス、既存機能との整合、プライバシー配慮 |
+| **Step 2.** 実装計画（`tasklist-plan`） | **高** | **`docs/tasks/<番号>-<slug>.md`**（実装計画セクション） | 既存データ（`localStorage`）保護、影響範囲・ファイル削除有無、エッジケース、検証計画の妥当性 |
 | **Step 3.** 実装（`tasklist-code`） | 低 | **AI の完了報告（チャット）**（※相談時のみ判断） | 原則 AI 主導。完了報告で計画外の勝手な変更・不要ファイルがないかざっと確認 |
-| **Step 4.** 試験＆レビュー（`tasklist-test`） | **高** | **AI の試験結果レポート**、**Artifact `eigo_quest.html`（またはブラウザ実機操作）** | 検証計画の網羅合格、**実際に操作しての体感品質**（BGM/SE音量・テンポ・スマホ操作感・見やすさ）、不具合時の原因分析と再発防止案の妥当性 |
-| **Step 5.** PR作成（`tasklist-pr`） | 中〜高 | **GitHub の PR 画面（Files changed）**、**Artifact `Walkthrough.md`** | 公開安全性（秘密情報・不要ファイル・デバッグコードなし）、変更差分・`sw.js` バンプ・ドキュメント更新の整合 |
+| **Step 4.** 試験＆レビュー（`tasklist-test`） | **高** | **`docs/tasks/<番号>-<slug>.md`**（試験結果セクション）、**`eigo_quest.html`（またはブラウザ実機操作）** | 検証計画の網羅合格、**実際に操作しての体感品質**（BGM/SE音量・テンポ・スマホ操作感・見やすさ）、不具合時の原因分析と再発防止案の妥当性 |
+| **Step 5.** PR作成（`tasklist-pr`） | 中〜高 | **GitHub の PR 画面（Files changed）**、**`docs/tasks/<番号>-<slug>.md`**（変更サマリー） | 公開安全性（秘密情報・不要ファイル・デバッグコードなし）、変更差分・`sw.js` バンプ・ドキュメント更新の整合 |
 | **Step 6.** PR承認・マージ（`tasklist-merge`） | **高** | **GitHub PR（マージ承認）**、**本番 GitHub Pages ／スマホ PWA（実機操作）** | リリース判断（マージ承認）、本番での正常起動・既存データ保持、異常時の切り戻し判断 |
 
 ### 人（ユーザー）が主体的に行う領域
