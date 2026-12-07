@@ -210,9 +210,10 @@
     quizTimerText: document.getElementById('quiz-timer-text'),
     quizTimerFill: document.getElementById('quiz-timer-fill'),
 
-    quizBossStage: document.getElementById('quiz-boss-stage'),
-    quizBossSvg: document.getElementById('quiz-boss-svg'),
-    quizBossName: document.getElementById('quiz-boss-name'),
+    quizEnemyStage: document.getElementById('quiz-enemy-stage'),
+    quizEnemyBadge: document.getElementById('quiz-enemy-badge'),
+    quizEnemyName: document.getElementById('quiz-enemy-name'),
+    quizEnemyArt: document.getElementById('quiz-enemy-art'),
     bossAppearOverlay: document.getElementById('boss-appear-overlay'),
     bossAppearName: document.getElementById('boss-appear-name'),
 
@@ -331,6 +332,63 @@
     const type =
       sess && sess.dungeonState && sess.dungeonState.dungeon && sess.dungeonState.dungeon.type;
     return BOSS_PROFILES[type] || BOSS_PROFILES.cave;
+  }
+
+  function getOrPickQuestionMonster(sess, isBoss) {
+    const Monsters = global.EIGO_QUEST_MONSTERS;
+    if (!Monsters || typeof Monsters.pickMonster !== 'function') {
+      const fb = getBossProfile(sess);
+      return { id: 'fallback', name: fb.name, isBoss, image: null, svg: fb.svg };
+    }
+    if (!sess.questionMonsters || typeof sess.questionMonsters !== 'object') {
+      sess.questionMonsters = {};
+    }
+    const key = String(sess.currentIndex);
+    const saved = sess.questionMonsters[key];
+    if (saved && saved.id && Boolean(saved.isBoss) === Boolean(isBoss)) {
+      const restored = Monsters.getMonsterById(saved.id, saved.paletteId);
+      if (restored) return restored;
+    }
+    const streak = normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak);
+    const picked = Monsters.pickMonster({ isBoss, dungeonStreak: streak });
+    if (picked) {
+      sess.questionMonsters[key] = {
+        id: picked.id,
+        paletteId: picked.paletteId || null,
+        isBoss: Boolean(picked.isBoss),
+      };
+      return picked;
+    }
+    const fb = getBossProfile(sess);
+    return { id: 'fallback', name: fb.name, isBoss, image: null, svg: fb.svg };
+  }
+
+  function renderEnemyStage(sess, isBoss) {
+    const monster = getOrPickQuestionMonster(sess, isBoss);
+    if (!els.quizEnemyStage) return monster;
+    els.quizEnemyStage.classList.remove('is-defeated', 'is-attacking');
+    els.quizEnemyStage.classList.toggle('is-boss', Boolean(isBoss));
+    els.quizEnemyStage.classList.toggle('is-mob', !isBoss);
+    if (els.quizEnemyBadge) {
+      els.quizEnemyBadge.hidden = !isBoss;
+    }
+    if (els.quizEnemyName) {
+      els.quizEnemyName.textContent = monster.name || '';
+    }
+    if (els.quizEnemyArt) {
+      els.quizEnemyArt.textContent = '';
+      if (monster.image) {
+        const img = document.createElement('img');
+        img.src = monster.image;
+        img.alt = monster.name || 'ボスモンスター';
+        img.loading = 'eager';
+        img.decoding = 'async';
+        els.quizEnemyArt.appendChild(img);
+      } else if (monster.svg) {
+        els.quizEnemyArt.innerHTML = monster.svg;
+      }
+    }
+    return monster;
   }
 
   let bossAppearTimer = null;
@@ -1282,26 +1340,16 @@
 
     renderQuizItemDeck();
 
-    // Boss Battle (10th question — Task #13)
+    // Enemy Monster Stage (Task #5: Mobs on Q1-9, Boss on Q10)
     const isBoss = isBossQuestion(sess);
     if (els.quizCard) {
       els.quizCard.classList.toggle('is-boss-battle', isBoss);
     }
-    if (els.quizBossStage) {
-      els.quizBossStage.classList.remove('is-defeated', 'is-attacking');
-      if (isBoss) {
-        const boss = getBossProfile(sess);
-        if (els.quizBossSvg) els.quizBossSvg.innerHTML = boss.svg;
-        if (els.quizBossName) els.quizBossName.textContent = boss.name;
-        els.quizBossStage.hidden = false;
-        if (!sess.bossIntroShown) {
-          sess.bossIntroShown = true;
-          playBossAppearSound();
-          showBossAppearOverlay(boss.name);
-        }
-      } else {
-        els.quizBossStage.hidden = true;
-      }
+    const activeMonster = renderEnemyStage(sess, isBoss);
+    if (isBoss && !sess.bossIntroShown) {
+      sess.bossIntroShown = true;
+      playBossAppearSound();
+      showBossAppearOverlay(activeMonster ? activeMonster.name : getBossProfile(sess).name);
     }
 
     // Start countdown timer for all question types (Task #7)
@@ -2322,11 +2370,11 @@
       }
     }
 
-    // ボス撃破／攻撃アニメーション（Task #13）
-    if (isBoss && els.quizBossStage) {
-      els.quizBossStage.classList.remove('is-defeated', 'is-attacking');
-      void els.quizBossStage.offsetWidth;
-      els.quizBossStage.classList.add(isCorrect ? 'is-defeated' : 'is-attacking');
+    // 敵モンスター撃破／攻撃アニメーション（Task #5 / #13）
+    if (els.quizEnemyStage) {
+      els.quizEnemyStage.classList.remove('is-defeated', 'is-attacking');
+      void els.quizEnemyStage.offsetWidth;
+      els.quizEnemyStage.classList.add(isCorrect ? 'is-defeated' : 'is-attacking');
     }
 
     // 最低2問継続 → 3問目以降は70%継続の抽選

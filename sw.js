@@ -5,7 +5,7 @@
  * これにより、GitHub Pages 上で教科書データを更新した際に最新の内容が自動で反映されつつ、
  * オフライン環境でもインストール済みPWAとして問題なく動作します。
  */
-const CACHE_NAME = 'eigo-quest-v17';
+const CACHE_NAME = 'eigo-quest-v18';
 
 const PRECACHE_ASSETS = [
   './',
@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   './manifest.webmanifest',
   './data/chapters.js',
   './data/dungeons.js',
+  './data/monsters.js',
   './js/storage.js',
   './js/grading.js',
   './js/app.js',
@@ -21,6 +22,8 @@ const PRECACHE_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
+  './images/bosses/boss_beast_01.webp',
+  './images/bosses/boss_teacher_01.webp',
 ];
 
 self.addEventListener('install', (event) => {
