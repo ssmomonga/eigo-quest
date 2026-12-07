@@ -21,7 +21,7 @@ description: Eigo Quest の Step 6（Pull Request 承認・マージ・ブラン
    - ローカルに未コミットの変更が残っていないか `git status -s` で確認する。
 
 2. **ステータス更新（`【リリース済み】`）＆ Pull Request マージ ＆ ブランチ整理**
-   - 対象 PR に `TaskList.md` の `【PR作成済み】` タスクが含まれる場合、マージ直前にその PR ブランチ上で `TaskList.md`（および Artifact 版）の対象タスクを `- [x]` `` `【リリース済み】` `` に更新し、コミット＆プッシュする。
+   - 対象 PR に `TaskList.md` の `【PR作成済み】` タスクが含まれる場合、マージ直前にその PR ブランチ上で `TaskList.md`（および対象 `docs/tasks/<番号>-<slug>.md`）のステータスを `- [x]` `` `【リリース済み】` `` に更新し、コミット＆プッシュする。
    - `gh pr merge <PR番号> --merge --delete-branch` を実行し、`main` へマージするとともにリモートの一時ブランチを削除する。
    - ローカルリポジトリで `git checkout main && git pull origin main` を実行し、ローカル `main` を `origin/main` と同期する。
    - マージ済みのローカル一時ブランチが残っている場合は `git branch -d <branch>` で整理し、`git branch -a` と `git log -n 3 --oneline` で状態を確認する。

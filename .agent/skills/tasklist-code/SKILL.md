@@ -5,7 +5,7 @@ description: Eigo Quest の承認済み Plan および TaskList.md の【計画�
 
 # Eigo Quest — 実装スキル (`tasklist-code`)
 
-`.agent/rules/development-workflow.md` の **Step 3. 実装** を実行する手順です。承認済みの実装計画（`Plan.md`）および各ルールに沿って、安全にコード実装とアセット同期を行います。
+`.agent/rules/development-workflow.md` の **Step 3. 実装** を実行する手順です。`docs/tasks/<番号>-<slug>.md` の承認済み実装計画（Plan）および各ルールに沿って、安全にコード実装とアセット同期を行います。
 
 ## 引数の扱い
 - **タスク番号の指定あり**（例：`20`、`#20, #21`、`20〜23`）：
@@ -18,7 +18,7 @@ description: Eigo Quest の承認済み Plan および TaskList.md の【計画�
 ## 手順（`.agent/rules/development-workflow.md` Step 3 準拠）
 
 1. **前提ルールと Plan の確認**
-   - 承認済みの `Plan.md`、`TaskList.md`、`.agent/rules/eigo-quest-spec.md`、`.agent/rules/coding-and-ui-rules.md`、`.agent/rules/data-and-security-rules.md` を確認する。
+   - 対象タスクの `docs/tasks/<番号>-<slug>.md`（承認済み Plan）、`TaskList.md`、`.agent/rules/eigo-quest-spec.md`、`.agent/rules/coding-and-ui-rules.md`、`.agent/rules/data-and-security-rules.md` を確認する。
 
 2. **安全ルール厳守のうえで実装**
    - **プロジェクト外の変更禁止**：プロジェクト外のファイルは変更しない。
@@ -34,7 +34,7 @@ description: Eigo Quest の承認済み Plan および TaskList.md の【計画�
    - 現在の会話にスタンドアロン確認用 Artifact（`eigo_quest.html`）がある場合は、**ファイル編集ツール経由で**同じ機能を同期する（ビューアーへ確実に反映させるため、シェルでの直接上書きは避ける）。
 
 4. **ステータス更新 ＆ 実装完了報告（次のステップへ）**
-   - 実装が完了したタスクについて、`TaskList.md`（および Artifact 版）のステータスを `- [ ]` `` `【実装済み】` `` に更新する。
+   - 実装が完了したタスクについて、`TaskList.md` および `docs/tasks/<番号>-<slug>.md` のステータスを `- [ ]` `` `【実装済み】` `` に更新する。
    - 変更したファイルと実装内容の要点を簡潔に報告する。
    - **この段階では GitHub プッシュ・PR 作成・`- [x]` `` `【リリース済み】` `` 更新はまだ行わない**。
    - 次ステップとして `tasklist-test`（Step 4. 試験＆試験結果レビュー）の実施を案内する。
