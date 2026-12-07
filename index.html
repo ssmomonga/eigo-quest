@@ -245,24 +245,31 @@
 
     <!-- ==================== 2. QUIZ VIEW ==================== -->
     <section id="view-quiz" class="view" aria-labelledby="quiz-prompt" hidden>
-      <div class="quiz-topbar">
-        <div class="quiz-dungeon-pill" id="quiz-dungeon-pill">🗺️ 冒険の洞窟（地下1階）</div>
-        <div class="quiz-progress-meta">
-          <button
-            type="button"
-            class="btn btn-ghost btn-sm sound-toggle-btn"
-            id="quiz-sound-btn"
-            aria-pressed="true"
-            aria-label="音声ON/OFF"
-            title="音声ON/OFF"
-          >
-            🔊
-          </button>
-          <span id="quiz-counter" class="quiz-counter">1 / 10</span>
+      <!-- 1. Dungeon Name & Depth Progress Bar -->
+      <div class="quiz-dungeon-header">
+        <div class="quiz-topbar">
+          <div class="quiz-dungeon-pill" id="quiz-dungeon-pill">🗺️ 冒険の洞窟（地下1階）</div>
+          <div class="quiz-progress-meta">
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm sound-toggle-btn"
+              id="quiz-sound-btn"
+              aria-pressed="true"
+              aria-label="音声ON/OFF"
+              title="音声ON/OFF"
+            >
+              🔊
+            </button>
+            <span id="quiz-counter" class="quiz-counter">1 / 10</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
         </div>
       </div>
 
-      <!-- Quiz Battle Status Bar (Lv, Player Name, Title, Buffs & HP) -->
+      <!-- 2. Player Info (Lv, Player Name, Title, Buffs & HP) -->
       <div class="quiz-status-bar" id="quiz-status-bar" aria-label="現在のステータス">
         <div class="quiz-status-left">
           <span class="level-pill level-pill-sm" id="quiz-level-badge">Lv.1</span>
@@ -275,27 +282,22 @@
         </div>
       </div>
 
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="quiz-progress-fill"></div>
+      <!-- 3. Enemy Stage (Centered Name above Centered Enemy Image; Category & Level Hidden) -->
+      <div class="quiz-enemy-stage is-mob" id="quiz-enemy-stage" aria-label="出現モンスター">
+        <span class="quiz-boss-badge" id="quiz-enemy-badge" hidden>👑 BOSS BATTLE — EXP 2倍</span>
+        <div class="quiz-enemy-name" id="quiz-enemy-name">ちびインクスライム</div>
+        <div class="quiz-enemy-art" id="quiz-enemy-art" aria-hidden="true"></div>
       </div>
 
-      <!-- Question Timer Bar -->
-      <div class="quiz-timer-wrap" id="quiz-timer-wrap" aria-label="制限時間" hidden>
-        <div class="quiz-timer-head">
-          <span class="quiz-timer-label" id="quiz-timer-text">⏱ 30秒</span>
-        </div>
-        <div class="quiz-timer-track" aria-hidden="true">
-          <div class="quiz-timer-fill" id="quiz-timer-fill" style="width: 100%"></div>
-        </div>
-      </div>
-
+      <!-- 4. Question & 5. Answer Area -->
       <article class="quiz-card" id="quiz-card">
-        <!-- Boss Stage (10th Question) -->
-        <div class="quiz-boss-stage" id="quiz-boss-stage" hidden>
-          <div class="quiz-boss-graphic" id="quiz-boss-svg" aria-hidden="true"></div>
-          <div class="quiz-boss-info">
-            <span class="quiz-boss-badge">👑 BOSS BATTLE — EXP 2倍</span>
-            <div class="quiz-boss-name" id="quiz-boss-name">深淵の魔竜《アビス・ドラゴン》</div>
+        <!-- Question Timer Bar -->
+        <div class="quiz-timer-wrap" id="quiz-timer-wrap" aria-label="制限時間" hidden>
+          <div class="quiz-timer-head">
+            <span class="quiz-timer-label" id="quiz-timer-text">⏱ 30秒</span>
+          </div>
+          <div class="quiz-timer-track" aria-hidden="true">
+            <div class="quiz-timer-fill" id="quiz-timer-fill" style="width: 100%"></div>
           </div>
         </div>
 
@@ -675,10 +677,11 @@
     </div>
   </footer>
 
-  <script src="data/chapters.js"></script>
-  <script src="data/dungeons.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/grading.js"></script>
-  <script src="js/app.js"></script>
+  <script src="./data/chapters.js"></script>
+  <script src="./data/dungeons.js"></script>
+  <script src="./data/monsters.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/grading.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>

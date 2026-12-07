@@ -3172,6 +3172,115 @@ a:focus-visible {
   }
 }
 
+/* =========================================================================
+   Quiz 5-Tier Layout & Enemy Stage (Task #5)
+   ========================================================================= */
+.quiz-dungeon-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.quiz-dungeon-header .quiz-topbar {
+  margin-bottom: 0;
+}
+
+.quiz-dungeon-header .progress-track {
+  margin-bottom: 0;
+}
+
+.quiz-enemy-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-lg);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quiz-enemy-stage.is-mob {
+  background: linear-gradient(180deg, hsl(222, 42%, 17%), hsl(222, 47%, 11%));
+  border: 1.5px solid hsla(199, 89%, 60%, 0.35);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+
+.quiz-enemy-stage.is-boss {
+  background: linear-gradient(180deg, hsl(268, 52%, 18%), hsl(338, 54%, 20%));
+  border: 2px solid hsla(45, 96%, 56%, 0.72);
+  box-shadow: 0 0 0 3px hsla(346, 82%, 54%, 0.16), 0 14px 32px rgba(88, 28, 135, 0.28);
+}
+
+.quiz-enemy-stage .quiz-boss-badge {
+  align-self: center;
+}
+
+.quiz-enemy-name {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.quiz-enemy-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+  animation: bossFloat 2.6s ease-in-out infinite;
+}
+
+.quiz-enemy-stage.is-mob .quiz-enemy-art {
+  width: clamp(164px, 46vw, 210px);
+  height: clamp(164px, 46vw, 210px);
+}
+
+.quiz-enemy-stage.is-boss .quiz-enemy-art {
+  width: clamp(200px, 56vw, 260px);
+  height: clamp(200px, 56vw, 260px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid hsla(45, 96%, 56%, 0.65);
+  background: #0f172a;
+}
+
+.quiz-enemy-art svg,
+.quiz-enemy-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.quiz-enemy-stage.is-defeated .quiz-enemy-art {
+  animation: bossDefeat 650ms ease forwards;
+}
+
+.quiz-enemy-stage.is-attacking .quiz-enemy-art {
+  animation: bossAttack 420ms ease;
+}
+
+.quiz-card .quiz-timer-wrap {
+  margin-bottom: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-enemy-art,
+  .quiz-enemy-stage.is-defeated .quiz-enemy-art,
+  .quiz-enemy-stage.is-attacking .quiz-enemy-art {
+    animation: none;
+  }
+}
+
 
 
 
