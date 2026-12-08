@@ -35,12 +35,13 @@ description: Eigo Quest の Markdown ドキュメント（.agent/rules/*.md、.a
    - **B. GitHub 側のみ進んでいる場合（`ahead == 0` かつ `behind > 0`）**：
      - `git pull --ff-only origin main` を実行し、ローカル `main` を最新化する。
    - **C. 双方に進んでいる場合（`ahead > 0` かつ `behind > 0`）**：
-     - まず `git pull --rebase origin main` で GitHub 側の最新変更を取り込む（コンフリクトが発生した場合は無理に進めずユーザーへ報告して停止）。
+     - まず `git pull --rebase origin main` で GitHub 側の最新変更を取り込む。
+     - **コンフリクトが発生した場合**：独断で解消・上書きせず作業を停止し、**①コンフリクトしたファイルと差分内容を表示 → ②対応方針（解消案）を提案 → ③ユーザーの承認を得てから** 解消・続行する。
      - 取り込み後、下記の **D（ローカル側が進んでいる場合）** へ進む。
    - **D. ローカル側が進んでいる場合（`ahead > 0` かつ `behind == 0`）**：
      - `main` 直接プッシュは HTTP 403 制限があるため、用途が分かるフィーチャーブランチ（例：`docs/sync-docs`）を作成し、`git push -u origin <branch>` でプッシュする。
      - `gh pr create --base main --head <branch>` で変更概要・確認結果（アプリ本体コードへの影響なし）を記載した PR を作成する。
-     - `pr-only` 指定がなければ、`gh pr view <PR番号> --json state,mergeable` でコンフリクトなしを確認後、`gh pr merge <PR番号> --merge --delete-branch` を実行する。
+     - `pr-only` 指定がなければ、`gh pr view <PR番号> --json state,mergeable` でコンフリクトなしを確認後、`gh pr merge <PR番号> --merge --delete-branch` を実行する（`CONFLICTING` の場合は独断で解消せず、コンフリクト内容を表示・対応案を提案してユーザー承認を得る）。
      - `git checkout main && git pull origin main` でローカル `main` を同期し、一時ブランチが削除されていることを確認する。
 
 5. **完了報告 ＆ 人へのチェック提案**
