@@ -15,17 +15,18 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
 - **用語統一**：「呪文」ではなく **「スペル」** を使用する。
 
 ## 2. アーキテクチャ
-- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `data/chapters.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/storage.js`, `js/grading.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`）
+- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `data/chapters.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/storage.js`, `js/firebase-config.js`, `js/cloud-sync.js`, `js/grading.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `firestore.rules`）
 - **デプロイ**：GitHub Pages（`main` ブランチ `/`、`./` 相対パス統一、`sw.js` の `CACHE_NAME` を更新ごとにバンプ）
-- **データ永続化**：すべてブラウザの `localStorage` に保存
+- **データ永続化**：基本はブラウザの `localStorage` に保存（ゲストモード維持）。任意で Google ログイン（Firebase Authentication）すると、効果音 ON/OFF を除く全 7 種＋オートセーブを Cloud Firestore（`users/{uid}/save/profile`、本人 UID 限定アクセス、Google の本名・メール等の個人情報は非保存）へ 300ms デバウンスで自動同期
   - `eigo_quest_history_v1`: 過去10回の正誤履歴
   - `eigo_quest_flags_v1`: 問題ごとのフラグ（デフォルトON）
-  - `eigo_quest_settings_v1`: 出題設定・効果音ON/OFF
+  - `eigo_quest_settings_v1`: 出題設定・効果音ON/OFF（※効果音ON/OFFのみ端末ローカル専用）
   - `eigo_quest_xp_v1`: 累計EXP
   - `eigo_quest_hp_v1`: 現在HP
   - `eigo_quest_items_v1`: 所持アイテム数
   - `eigo_quest_autosave_v1`: ダンジョン挑戦中のオートセーブデータ
   - `eigo_quest_player_name_v1`: 主人公の名前（最大12文字・一度設定すると変更不可）
+  - `eigo_quest_cloud_uid_v1`: 同一ブラウザ再同期判定用の最終同期 UID（個人情報なし）
 - **データセット**：現在は仮の中1データ（Unit 1〜6、48文・60単語・計216問）。将来的に教科書画像から作成したデータへ差し替えやすい構造を維持する。
 
 ## 3. 出題・学習仕様

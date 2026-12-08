@@ -14,6 +14,38 @@
 
   let historyCache = null;
   let flagsCache = null;
+  const changeListeners = new Set();
+  let suppressChangeEvents = false;
+  let lastCloudSettingsJson = null;
+
+  function onChange(listener) {
+    if (typeof listener !== 'function') return function () {};
+    changeListeners.add(listener);
+    return function unsubscribe() {
+      changeListeners.delete(listener);
+    };
+  }
+
+  function notifyChange(reason) {
+    if (suppressChangeEvents) return;
+    changeListeners.forEach((fn) => {
+      try {
+        fn(reason || 'update');
+      } catch (_err) {
+        // ignore listener errors
+      }
+    });
+  }
+
+  function stripSoundFromSettings(settings) {
+    if (!settings || typeof settings !== 'object') return null;
+    const copy = {};
+    Object.keys(settings).forEach((key) => {
+      if (key === 'soundEnabled') return;
+      copy[key] = settings[key];
+    });
+    return copy;
+  }
 
   function loadHistoryMap() {
     if (historyCache) return historyCache;
@@ -45,6 +77,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('flags');
   }
 
   function persistHistoryMap() {
@@ -53,6 +86,7 @@
     } catch (_err) {
       // localStorage が無効・容量超過の場合はメモリ上で継続
     }
+    notifyChange('history');
   }
 
   function makeQuestionKey(itemId, pattern) {
@@ -132,6 +166,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('history');
   }
 
   function loadSettings() {
@@ -148,6 +183,13 @@
       global.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     } catch (_err) {
       // ignore
+    }
+    // 効果音ON/OFFのみの変更ではクラウド同期を発火しない
+    const stripped = stripSoundFromSettings(settings);
+    const nextJson = stripped ? JSON.stringify(stripped) : null;
+    if (nextJson !== lastCloudSettingsJson) {
+      lastCloudSettingsJson = nextJson;
+      notifyChange('settings');
     }
   }
 
@@ -217,6 +259,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('exp');
   }
 
   function getLevelInfo(expValue) {
@@ -310,6 +353,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('hp');
     return hpCache;
   }
 
@@ -476,6 +520,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('items');
   }
 
   function getItems() {
@@ -516,6 +561,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('items');
     return { ...itemsCache };
   }
 
@@ -551,6 +597,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('autosave');
   }
 
   function loadAutosave() {
@@ -570,6 +617,7 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('autosave');
   }
 
   const PLAYER_NAME_STORAGE_KEY = 'eigo_quest_player_name_v1';
@@ -609,24 +657,238 @@
     } catch (_err) {
       // ignore
     }
+    notifyChange('playerName');
     return { ok: true, locked: true, name: cleaned };
   }
 
   function resetBattleRecord() {
-    expCache = 0;
+    suppressChangeEvents = true;
     try {
-      global.localStorage.removeItem(EXP_STORAGE_KEY);
-    } catch (_err) {
-      // ignore
+      expCache = 0;
+      try {
+        global.localStorage.removeItem(EXP_STORAGE_KEY);
+      } catch (_err) {
+        // ignore
+      }
+      resetHp();
+      resetItems();
+      clearAutosave();
+    } finally {
+      suppressChangeEvents = false;
     }
-    resetHp();
-    resetItems();
-    clearAutosave();
+    notifyChange('resetBattleRecord');
     return getLevelInfo(0);
   }
 
   function resetExp() {
     return resetBattleRecord();
+  }
+
+  /**
+   * クラウド同期用スナップショットを出力する（効果音ON/OFFは端末ローカル専用のため除外）
+   */
+  function exportCloudSnapshot() {
+    const rawHistory = loadHistoryMap();
+    const safeHistory = {};
+    Object.keys(rawHistory).forEach((key) => {
+      if (Array.isArray(rawHistory[key])) {
+        safeHistory[key] = rawHistory[key].slice(-MAX_HISTORY_LENGTH).map(Boolean);
+      }
+    });
+
+    const rawFlags = loadFlagsMap();
+    const safeFlags = {};
+    Object.keys(rawFlags).forEach((key) => {
+      safeFlags[key] = Boolean(rawFlags[key]);
+    });
+
+    const settings = stripSoundFromSettings(loadSettings());
+    const autosave = loadAutosave();
+
+    return {
+      schemaVersion: 1,
+      playerName: getPlayerName() || null,
+      exp: getTotalExp(),
+      hp: getHp(),
+      items: getItems(),
+      history: safeHistory,
+      flags: safeFlags,
+      settings: settings || null,
+      autosave: autosave || null,
+      updatedAt: Date.now(),
+    };
+  }
+
+  /**
+   * クラウドスナップショットを検証・サニタイズしてローカルへ反映する
+   * （端末の soundEnabled は上書きせず維持する）
+   */
+  function importCloudSnapshot(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') return false;
+
+    suppressChangeEvents = true;
+    try {
+      // 1. 主人公名
+      const nextName =
+        typeof snapshot.playerName === 'string'
+          ? snapshot.playerName.trim().slice(0, 12)
+          : '';
+      playerNameCache = nextName;
+      try {
+        if (nextName) {
+          global.localStorage.setItem(PLAYER_NAME_STORAGE_KEY, nextName);
+        } else {
+          global.localStorage.removeItem(PLAYER_NAME_STORAGE_KEY);
+        }
+      } catch (_err) {
+        // ignore
+      }
+
+      // 2. EXP
+      const rawExp = Number(snapshot.exp);
+      const safeExp = Number.isFinite(rawExp) && rawExp >= 0 ? Math.floor(rawExp) : 0;
+      expCache = safeExp;
+      try {
+        global.localStorage.setItem(EXP_STORAGE_KEY, String(safeExp));
+      } catch (_err) {
+        // ignore
+      }
+
+      // 3. HP
+      const rawHp = snapshot.hp === undefined || snapshot.hp === null ? MAX_HP : Number(snapshot.hp);
+      const safeHp = Number.isFinite(rawHp)
+        ? Math.min(MAX_HP, Math.max(0, Math.floor(rawHp)))
+        : MAX_HP;
+      hpCache = safeHp;
+      try {
+        global.localStorage.setItem(HP_STORAGE_KEY, String(safeHp));
+      } catch (_err) {
+        // ignore
+      }
+
+      // 4. 所持アイテム
+      const baseItems = {};
+      for (const def of ITEM_DEFS) baseItems[def.id] = 0;
+      if (snapshot.items && typeof snapshot.items === 'object') {
+        for (const def of ITEM_DEFS) {
+          const n = Number(snapshot.items[def.id]);
+          if (Number.isFinite(n) && n >= 0) {
+            baseItems[def.id] = Math.min(MAX_ITEM_STOCK, Math.floor(n));
+          }
+        }
+      }
+      itemsCache = baseItems;
+      try {
+        global.localStorage.setItem(ITEMS_STORAGE_KEY, JSON.stringify(itemsCache));
+      } catch (_err) {
+        // ignore
+      }
+
+      // 5. 学習履歴
+      const nextHistory = {};
+      if (snapshot.history && typeof snapshot.history === 'object') {
+        Object.keys(snapshot.history).forEach((key) => {
+          const val = snapshot.history[key];
+          if (Array.isArray(val)) {
+            nextHistory[key] = val.slice(-MAX_HISTORY_LENGTH).map(Boolean);
+          }
+        });
+      }
+      historyCache = nextHistory;
+      try {
+        global.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyCache));
+      } catch (_err) {
+        // ignore
+      }
+
+      // 6. フラグ
+      const nextFlags = {};
+      if (snapshot.flags && typeof snapshot.flags === 'object') {
+        Object.keys(snapshot.flags).forEach((key) => {
+          nextFlags[key] = Boolean(snapshot.flags[key]);
+        });
+      }
+      flagsCache = nextFlags;
+      try {
+        global.localStorage.setItem(FLAGS_STORAGE_KEY, JSON.stringify(flagsCache));
+      } catch (_err) {
+        // ignore
+      }
+
+      // 7. 出題設定（端末の soundEnabled を保持しつつマージ）
+      const currentSettings = loadSettings();
+      const preservedSound =
+        currentSettings && typeof currentSettings.soundEnabled === 'boolean'
+          ? currentSettings.soundEnabled
+          : undefined;
+      if (snapshot.settings && typeof snapshot.settings === 'object') {
+        const merged = stripSoundFromSettings(snapshot.settings) || {};
+        if (preservedSound !== undefined) {
+          merged.soundEnabled = preservedSound;
+        }
+        try {
+          global.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(merged));
+        } catch (_err) {
+          // ignore
+        }
+        const stripped = stripSoundFromSettings(merged);
+        lastCloudSettingsJson = stripped ? JSON.stringify(stripped) : null;
+      }
+
+      // 8. オートセーブ
+      try {
+        if (snapshot.autosave && typeof snapshot.autosave === 'object' && !Array.isArray(snapshot.autosave)) {
+          global.localStorage.setItem(AUTOSAVE_STORAGE_KEY, JSON.stringify(snapshot.autosave));
+        } else {
+          global.localStorage.removeItem(AUTOSAVE_STORAGE_KEY);
+        }
+      } catch (_err) {
+        // ignore
+      }
+    } finally {
+      suppressChangeEvents = false;
+    }
+    return true;
+  }
+
+  /**
+   * 端末側に初期状態以外の進捗データが存在するかどうかを判定する
+   */
+  function hasLocalProgress() {
+    if (hasPlayerName()) return true;
+    if (getTotalExp() > 0) return true;
+    const hist = loadHistoryMap();
+    if (Object.keys(hist).some((k) => Array.isArray(hist[k]) && hist[k].length > 0)) {
+      return true;
+    }
+    const items = getItems();
+    if (Object.values(items).some((cnt) => cnt > 0)) return true;
+    if (loadAutosave()) return true;
+    return false;
+  }
+
+  /**
+   * スナップショットの概要（競合ダイアログの比較表示用）を返す
+   */
+  function summarizeSnapshot(snapshot) {
+    const exp = snapshot && Number.isFinite(Number(snapshot.exp)) && Number(snapshot.exp) >= 0
+      ? Math.floor(Number(snapshot.exp))
+      : 0;
+    const lvl = getLevelInfo(exp);
+    const historyCount = snapshot && snapshot.history && typeof snapshot.history === 'object'
+      ? Object.keys(snapshot.history).filter((k) => Array.isArray(snapshot.history[k]) && snapshot.history[k].length > 0).length
+      : 0;
+    const name = snapshot && typeof snapshot.playerName === 'string' && snapshot.playerName.trim()
+      ? snapshot.playerName.trim().slice(0, 12)
+      : DEFAULT_PLAYER_NAME;
+    return {
+      playerName: name,
+      level: lvl.level,
+      exp,
+      historyCount,
+      hasAutosave: Boolean(snapshot && snapshot.autosave),
+      updatedAt: snapshot && Number.isFinite(Number(snapshot.updatedAt)) ? Number(snapshot.updatedAt) : null,
+    };
   }
 
   global.EigoStorage = {
@@ -673,5 +935,11 @@
     hasPlayerName,
     getDisplayPlayerName,
     setPlayerName,
+    onChange,
+    exportCloudSnapshot,
+    importCloudSnapshot,
+    hasLocalProgress,
+    summarizeSnapshot,
   };
 })(window);
+

@@ -114,6 +114,6 @@
   - 問題を JSON 形式で登録・管理し、Web画面からではなく Antigravity で読み込んでアプリへ反映できる構成にする
   - 各問題に一意の番号を付与する（運用しやすい番号体系を検討・設計する）
   - 番号を指定して該当問題を削除できるようにする
-- [ ] **28. データをFirebaseに保存する** `【仕様検討済み】` — [詳細・Plan](./docs/tasks/28-firebase-sync.md)
+- [x] **28. データをFirebaseに保存する** `【リリース済み】` — [詳細・Plan](./docs/tasks/28-firebase-sync.md)
   - Firebase Authentication（Googleログイン）＋ Cloud Firestore により、効果音ON/OFFを除く全データ（主人公名・EXP・HP・アイテム・学習履歴・フラグ・出題設定・オートセーブ）をクラウド同期する（効果音ON/OFFは端末ローカルのみ）
   - 未ログインでも従来通り `localStorage` のみでプレイ可能（ゲストモード維持）。Googleの本名・メール等の個人情報は Firestore へ保存せず、本人限定セキュリティルール＆オフライン耐性を備える
