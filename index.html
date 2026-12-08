@@ -28,6 +28,12 @@
     <!-- ==================== 1. SETUP VIEW ==================== -->
     <section id="view-setup" class="view is-active" aria-label="問題設定">
       <div class="setup-top-actions">
+        <div class="cloud-sync-controls" id="cloud-sync-controls" hidden>
+          <span class="cloud-sync-status" id="cloud-sync-status" aria-live="polite">未ログイン</span>
+          <button type="button" class="btn btn-ghost btn-sm cloud-auth-btn" id="cloud-auth-btn" aria-label="Googleログインでクラウド同期">
+            ☁️ Googleログイン
+          </button>
+        </div>
         <button type="button" class="btn btn-ghost btn-sm help-trigger-btn" id="help-open-btn" aria-label="ヘルプを開く" title="遊び方・ルール">
           ？ ヘルプ
         </button>
@@ -671,16 +677,56 @@
     </div>
   </div>
 
+  <!-- Cloud Sync Conflict Resolution Modal -->
+  <div class="help-modal-backdrop" id="cloud-conflict-modal" role="dialog" aria-modal="true" aria-labelledby="cloud-conflict-title" hidden>
+    <div class="help-modal-panel cloud-conflict-card">
+      <div class="help-modal-header">
+        <h2 class="help-modal-title" id="cloud-conflict-title">☁️ どちらのデータを使いますか？</h2>
+      </div>
+      <div class="help-modal-body cloud-conflict-body">
+        <p class="cloud-conflict-desc">
+          クラウド（Googleアカウント）とこの端末の両方に冒険データがあります。引き継ぐ方を選んでください。
+        </p>
+        <div class="cloud-conflict-grid">
+          <div class="cloud-conflict-box is-cloud">
+            <div class="cloud-conflict-box-title">☁️ クラウドのデータ</div>
+            <div class="cloud-conflict-detail" id="cloud-conflict-cloud-detail">-</div>
+          </div>
+          <div class="cloud-conflict-box is-local">
+            <div class="cloud-conflict-box-title">📱 この端末のデータ</div>
+            <div class="cloud-conflict-detail" id="cloud-conflict-local-detail">-</div>
+          </div>
+        </div>
+        <div class="cloud-conflict-actions">
+          <button type="button" class="btn btn-primary" id="cloud-use-cloud-btn">
+            ☁️ クラウドのデータを使う（推奨）
+          </button>
+          <button type="button" class="btn btn-secondary" id="cloud-use-local-btn">
+            📱 この端末のデータで上書きする
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="cloud-conflict-cancel-btn">
+            キャンセル（ログアウト）
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Eigo Quest — 学習履歴はこのブラウザ（localStorage）に保存されます</span>
+      <span>Eigo Quest — 学習履歴はこのブラウザに保存されます（Googleログインでクラウド同期対応）</span>
     </div>
   </footer>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="./data/chapters.js"></script>
   <script src="./data/dungeons.js"></script>
   <script src="./data/monsters.js"></script>
   <script src="./js/storage.js"></script>
+  <script src="./js/firebase-config.js"></script>
+  <script src="./js/cloud-sync.js"></script>
   <script src="./js/grading.js"></script>
   <script src="./js/app.js"></script>
 </body>

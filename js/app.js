@@ -201,6 +201,16 @@
     helpModal: document.getElementById('help-modal'),
     helpCloseBtn: document.getElementById('help-close-btn'),
 
+    cloudSyncControls: document.getElementById('cloud-sync-controls'),
+    cloudSyncStatus: document.getElementById('cloud-sync-status'),
+    cloudAuthBtn: document.getElementById('cloud-auth-btn'),
+    cloudConflictModal: document.getElementById('cloud-conflict-modal'),
+    cloudConflictCloudDetail: document.getElementById('cloud-conflict-cloud-detail'),
+    cloudConflictLocalDetail: document.getElementById('cloud-conflict-local-detail'),
+    cloudUseCloudBtn: document.getElementById('cloud-use-cloud-btn'),
+    cloudUseLocalBtn: document.getElementById('cloud-use-local-btn'),
+    cloudConflictCancelBtn: document.getElementById('cloud-conflict-cancel-btn'),
+
     autosaveBanner: document.getElementById('autosave-banner'),
     autosaveBannerDetail: document.getElementById('autosave-banner-detail'),
     autosaveResumeBtn: document.getElementById('autosave-resume-btn'),
@@ -3206,10 +3216,190 @@
   if (els.reviveContinueBtn) {
     els.reviveContinueBtn.addEventListener('click', closeReviveOverlay);
   }
+  // =========================================================================
+  // Cloud Sync (Firebase Authentication + Cloud Firestore)
+  // =========================================================================
+
+  let activeCloudConflict = null;
+
+  function formatCloudSummaryText(summary) {
+    if (!summary) return '-';
+    const lines = [
+      `主人公：${summary.playerName}`,
+      `Lv.${summary.level}（${summary.exp} EXP）`,
+      `学習記録：${summary.historyCount}問`,
+      `中断データ：${summary.hasAutosave ? 'あり' : 'なし'}`,
+    ];
+    return lines.join('\n');
+  }
+
+  function closeCloudConflictModal() {
+    if (els.cloudConflictModal) {
+      els.cloudConflictModal.hidden = true;
+    }
+    activeCloudConflict = null;
+  }
+
+  function openCloudConflictModal(conflict) {
+    activeCloudConflict = conflict;
+    if (els.cloudConflictCloudDetail) {
+      els.cloudConflictCloudDetail.textContent = formatCloudSummaryText(conflict.cloudSummary);
+    }
+    if (els.cloudConflictLocalDetail) {
+      els.cloudConflictLocalDetail.textContent = formatCloudSummaryText(conflict.localSummary);
+    }
+    if (els.cloudConflictModal) {
+      els.cloudConflictModal.hidden = false;
+    }
+  }
+
+  function reloadStateFromStorage() {
+    const latest = Storage.loadSettings() || {};
+    const nextChapters = Array.isArray(latest.selectedChapterIds)
+      ? latest.selectedChapterIds.filter((id) => validChapterIds.has(id))
+      : [];
+    const nextPatterns = Array.isArray(latest.selectedPatternIds)
+      ? latest.selectedPatternIds.filter((id) => Boolean(Grading.PATTERNS[id]))
+      : [];
+    const nextInputModes = Array.isArray(latest.selectedInputModes)
+      ? latest.selectedInputModes.filter((m) => m === 'choice' || m === 'typing')
+      : ['choice', 'typing'];
+
+    state.selectedChapterIds = new Set(
+      nextChapters.length > 0 ? nextChapters : CHAPTERS.map((c) => c.id)
+    );
+    state.selectedPatternIds = new Set(
+      nextPatterns.length > 0 ? nextPatterns : Grading.PATTERN_ORDER
+    );
+    state.studyMode = latest.studyMode === 'weak' ? 'weak' : 'normal';
+    state.selectedInputModes = new Set(
+      nextInputModes.length > 0 ? nextInputModes : ['choice', 'typing']
+    );
+    state.includeFlagged = latest.includeFlagged !== undefined ? Boolean(latest.includeFlagged) : true;
+    state.includeUnflagged = latest.includeUnflagged !== undefined ? Boolean(latest.includeUnflagged) : true;
+    // 効果音ON/OFFは端末ローカル専用のため上書きせず保持
+
+    renderSetupView();
+    updateGlobalWeakBadge();
+    if (state.view === 'records') {
+      renderRecordsView();
+    }
+  }
+
+  function renderCloudSyncUI(syncState) {
+    if (!els.cloudSyncControls) return;
+    if (!syncState || syncState.status === 'disabled') {
+      els.cloudSyncControls.hidden = true;
+      return;
+    }
+    els.cloudSyncControls.hidden = false;
+
+    if (els.cloudSyncStatus) {
+      els.cloudSyncStatus.classList.remove('is-synced', 'is-syncing', 'is-offline', 'is-error');
+      if (syncState.status === 'synced') {
+        els.cloudSyncStatus.classList.add('is-synced');
+        els.cloudSyncStatus.textContent = '☁️ 同期済み';
+      } else if (syncState.status === 'syncing' || syncState.status === 'signing_in') {
+        els.cloudSyncStatus.classList.add('is-syncing');
+        els.cloudSyncStatus.textContent = `⏳ ${syncState.message || '同期中…'}`;
+      } else if (syncState.status === 'offline') {
+        els.cloudSyncStatus.classList.add('is-offline');
+        els.cloudSyncStatus.textContent = '⚠️ オフライン保存中';
+      } else if (syncState.status === 'error') {
+        els.cloudSyncStatus.classList.add('is-error');
+        els.cloudSyncStatus.textContent = `⚠️ ${syncState.message || '同期エラー'}`;
+      } else {
+        els.cloudSyncStatus.textContent = '💾 この端末のみ';
+      }
+    }
+
+    if (els.cloudAuthBtn) {
+      const busy = syncState.status === 'signing_in';
+      els.cloudAuthBtn.disabled = busy;
+      if (syncState.signedIn) {
+        els.cloudAuthBtn.classList.add('is-signed-in');
+        els.cloudAuthBtn.textContent = 'ログアウト';
+        els.cloudAuthBtn.setAttribute('aria-label', 'Googleアカウントからログアウト');
+      } else {
+        els.cloudAuthBtn.classList.remove('is-signed-in');
+        els.cloudAuthBtn.textContent = '☁️ Googleログイン';
+        els.cloudAuthBtn.setAttribute('aria-label', 'Googleログインでクラウド同期');
+      }
+    }
+  }
+
+  function setupCloudSync() {
+    const CloudSync = global.EigoCloudSync;
+    if (!CloudSync) return;
+
+    if (els.cloudAuthBtn) {
+      els.cloudAuthBtn.addEventListener('click', () => {
+        const cur = CloudSync.getState();
+        if (cur.signedIn) {
+          const ok = global.confirm(
+            'クラウド同期を停止してログアウトしますか？（この端末のデータはそのまま残ります）'
+          );
+          if (ok) {
+            CloudSync.signOut();
+          }
+        } else {
+          CloudSync.signInWithGoogle();
+        }
+      });
+    }
+
+    if (els.cloudUseCloudBtn) {
+      els.cloudUseCloudBtn.addEventListener('click', () => {
+        const conflict = activeCloudConflict;
+        closeCloudConflictModal();
+        if (conflict && typeof conflict.useCloud === 'function') {
+          conflict.useCloud();
+        }
+      });
+    }
+
+    if (els.cloudUseLocalBtn) {
+      els.cloudUseLocalBtn.addEventListener('click', () => {
+        const conflict = activeCloudConflict;
+        closeCloudConflictModal();
+        if (conflict && typeof conflict.useLocal === 'function') {
+          conflict.useLocal();
+        }
+      });
+    }
+
+    if (els.cloudConflictCancelBtn) {
+      els.cloudConflictCancelBtn.addEventListener('click', () => {
+        const conflict = activeCloudConflict;
+        closeCloudConflictModal();
+        if (conflict && typeof conflict.cancel === 'function') {
+          conflict.cancel();
+        }
+      });
+    }
+
+    CloudSync.init({
+      onStateChange: renderCloudSyncUI,
+      onDataApplied: () => {
+        reloadStateFromStorage();
+      },
+      onConflict: (conflict) => {
+        openCloudConflictModal(conflict);
+      },
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeHelpModal();
       closeReviveOverlay();
+      if (activeCloudConflict) {
+        const conflict = activeCloudConflict;
+        closeCloudConflictModal();
+        if (typeof conflict.cancel === 'function') {
+          conflict.cancel();
+        }
+      }
     }
   });
 
@@ -3220,4 +3410,5 @@
   updateSoundButton();
   renderSetupView();
   updateGlobalWeakBadge();
+  setupCloudSync();
 })(window);

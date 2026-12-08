@@ -2655,7 +2655,10 @@ a:focus-visible {
 
 .setup-top-actions {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
@@ -3280,6 +3283,132 @@ a:focus-visible {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Task #28: Firebase Cloud Sync UI & Conflict Modal
+   ========================================================================== */
+
+.cloud-sync-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cloud-sync-controls[hidden] {
+  display: none;
+}
+
+.cloud-sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.cloud-sync-status.is-synced {
+  color: var(--color-correct, #15803d);
+  border-color: hsla(142, 70%, 40%, 0.35);
+  background: hsla(142, 70%, 45%, 0.08);
+}
+
+.cloud-sync-status.is-syncing {
+  color: var(--brand-primary, #1b62d6);
+  border-color: hsla(217, 78%, 48%, 0.35);
+  background: hsla(217, 78%, 48%, 0.08);
+}
+
+.cloud-sync-status.is-offline,
+.cloud-sync-status.is-error {
+  color: #b45309;
+  border-color: hsla(38, 92%, 45%, 0.45);
+  background: hsla(38, 92%, 50%, 0.1);
+}
+
+.cloud-auth-btn {
+  min-height: 36px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  padding: 5px 13px;
+  touch-action: manipulation;
+}
+
+.cloud-auth-btn.is-signed-in {
+  border-color: hsla(217, 78%, 48%, 0.4);
+  color: var(--brand-primary, #1b62d6);
+}
+
+.cloud-conflict-card {
+  max-width: 520px;
+}
+
+.cloud-conflict-desc {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.cloud-conflict-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cloud-conflict-box {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-canvas, #f8fafc);
+}
+
+.cloud-conflict-box.is-cloud {
+  border-color: hsla(217, 78%, 48%, 0.45);
+  background: hsla(217, 78%, 48%, 0.06);
+}
+
+.cloud-conflict-box-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.cloud-conflict-detail {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.cloud-conflict-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cloud-conflict-actions .btn {
+  width: 100%;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+@media (max-width: 480px) {
+  .cloud-conflict-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 
