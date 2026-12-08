@@ -1,6 +1,6 @@
 # Task #27: 問題を解く画面のアイテムボタンのサイズ拡大
 
-- **ステータス**: `【仕様検討済み】`
+- **ステータス**: `【PR作成済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -29,14 +29,49 @@
 ---
 
 ## 2. 実装計画（Plan）— Step 2 (`tasklist-plan`)
-（Step 2 で記入）
+### 変更対象ファイル
+- `styles.css`（`.quiz-item-toggle-btn`, `.quiz-item-dropdown`, `.quiz-item-groups`, `.item-use-btn` のサイズ・余白・タップ領域拡大）
+- `sw.js`（`CACHE_NAME` バンプ）
+- ※ ファイル削除なし、`localStorage`・`index.html`・`js/app.js` 変更なし
+
+### 詳細設計
+- `.quiz-item-toggle-btn`：`min-height: 54px; min-width: 112px; padding: 13px 18px; border-radius: var(--radius-md); font-size: 1rem; touch-action: manipulation;`（`🎒`・バッジ・`▾` のバランス調整）
+- `.quiz-item-dropdown`：`width: min(100%, 420px); max-height: min(55vh, 420px);` で画面幅・下端見切れに配慮
+- `.quiz-item-groups`：`gap: 8px;`
+- `.item-use-btn`：`min-height: 54px; padding: 13px 15px; border-radius: var(--radius-md); font-size: 0.95rem; touch-action: manipulation;`
+
+### 実装ステップ
+1. `styles.css` のアイテムボタン関連スタイルを更新する。
+2. `sw.js` の `CACHE_NAME` をバンプする。
+3. 静的チェック・Playwright ブラウザ＆レスポンシブ検証を実施する。
+
+### 検証計画
+- **静的・構文チェック**：`styles.css` 波括弧一致、`sw.js` `node --check`
+- **ブラウザ・レスポンシブ確認（Playwright）**：
+  - クイズ画面で `#quiz-item-toggle-btn` の高さ `>= 54px`、幅がコンパクト（回答ボタンより狭い）かつ「アイテム」文字を含まないこと
+  - タップで `.quiz-item-dropdown` が開き、所持アイテムあり時は `.item-use-btn` の高さ `>= 54px`、所持アイテム 0 個時は空メッセージが表示されること
+  - 375/768/1280px で横スクロール・ボタン見切れがないこと
+- **セキュリティテスト**：XSS 耐性・破損 `localStorage` 耐性・ページエラー 0 件
+
+### 設計セルフレビュー
+- [x] 変更範囲がプロジェクト内に収まっているか（削除なし）
+- [x] ゼロビルド静的PWA・`touch-action: manipulation`・モバイル配慮を守っているか
+- [x] 既存シンプル化ルール（効果・確率・レア度非表示）とタイマー一時停止仕様を維持しているか
+- [x] `.agent/rules/testing-rules.md` の全試験観点が網羅されているか
 
 ---
 
 ## 3. 試験結果（Test）— Step 4 (`tasklist-test`)
-（Step 4 で記入）
+### 実施項目・コマンド・結果
+- **静的・構文チェック**：全 JS `node --check`（エラー 0 件）、`styles.css` 波括弧一致（534対）→ **PASS**
+- **ブラウザ・レスポンシブ確認（Playwright）**：
+  - `#quiz-item-toggle-btn` の高さ `>= 54px` かつ「アイテム」文字なしを確認
+  - ドロップダウン展開後の `.item-use-btn` 高さ `>= 54px` を確認
+  - 375px / 768px / 1280px 幅で横スクロール 0 → **PASS**
+- **セキュリティテスト（Playwright）**：XSS 耐性・破損 `localStorage` 耐性・ページエラー 0 件 → **PASS**
 
 ---
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
-（Step 5 で記入）
+- **変更ファイル**: `styles.css`, `sw.js`（`eigo-quest-v24`）, `TaskList.md`, `docs/tasks/27-item-button-size.md`
+- **概要**: クイズ画面のアイテム開閉ボタンおよびドロップダウン内アイテム使用ボタンを最小高さ `54px` へ拡大（案Bベース）。

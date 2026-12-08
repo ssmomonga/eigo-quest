@@ -290,8 +290,16 @@
 
       <!-- 3. Enemy Stage (Centered Name above Centered Enemy Image; Category & Level Hidden) -->
       <div class="quiz-enemy-stage is-mob" id="quiz-enemy-stage" aria-label="出現モンスター">
-        <span class="quiz-boss-badge" id="quiz-enemy-badge" hidden>👑 BOSS BATTLE — EXP 2倍</span>
+        <span class="quiz-boss-badge" id="quiz-enemy-badge" hidden>👑 BOSS BATTLE — 撃破でEXP 2倍</span>
         <div class="quiz-enemy-name" id="quiz-enemy-name">ちびインクスライム</div>
+        <div class="quiz-boss-hp-wrap" id="quiz-boss-hp-wrap" hidden>
+          <div class="quiz-boss-hp-bars" id="quiz-boss-hp-bars" aria-hidden="true">
+            <span class="quiz-boss-hp-seg"></span>
+            <span class="quiz-boss-hp-seg"></span>
+            <span class="quiz-boss-hp-seg"></span>
+          </div>
+          <span class="quiz-boss-hp-text" id="quiz-boss-hp-text">BOSS HP 3/3</span>
+        </div>
         <div class="quiz-enemy-art" id="quiz-enemy-art" aria-hidden="true"></div>
       </div>
 
@@ -624,7 +632,7 @@
         <details class="help-section" open>
           <summary>1. 基本の遊び方・制限時間</summary>
           <ul>
-            <li>1セット <strong>10問固定</strong> でダンジョン（全100種）を探索します。攻略中はボス戦（10問目）終了まで街に戻れません。クリア後は「次のダンジョンへ進む」または「街に戻る」を選べます。</li>
+            <li>1セット <strong>10問〜（10問目からボス戦）</strong> でダンジョン（全100種）を探索します。攻略中はボス戦終了まで街に戻れません。クリア後は「次のダンジョンへ進む」または「街に戻る」を選べます。</li>
             <li>挑戦中の進行状況は <strong>オートセーブ</strong> され、次回起動時に「つづきから再開」できます。</li>
             <li>すべての問題に制限時間があります：<strong>単語選択 30秒</strong> ／ <strong>英文選択 60秒</strong> ／ <strong>英単語入力 60秒</strong> ／ <strong>英文入力 180秒</strong>。</li>
             <li>時間切れになると不正解扱い（HPダメージあり・記録あり）となり、正解が表示されます。</li>
@@ -634,10 +642,10 @@
         <details class="help-section">
           <summary>2. Lv・経験値（EXP）・連戦ボーナス・ボス戦</summary>
           <ul>
-            <li>正解すると問題タイプに応じた基本EXP（1〜4 EXP）を獲得し、Lv.1〜20まで成長・称号が変化します。</li>
+            <li>正解すると問題タイプに応じた基本EXP（1〜4 EXP）を獲得し、Lv.1〜50まで成長・5の倍数レベルごとに称号が変化します。</li>
             <li><strong>苦手克服ボーナス</strong>：苦手判定の問題に正解すると <strong>+2 EXP</strong>。</li>
             <li><strong>連続ダンジョン攻略ボーナス</strong>：街に戻らず「次のダンジョンへ進む」で連戦すると、連戦ごとに 1問正解あたりの獲得EXPが <strong>+1 ずつアップ</strong> します（2つ目 +1、3つ目 +2、4つ目 +3…）。街に戻るか HP 0 でリセットされます。</li>
-            <li><strong>10問目 BOSS BATTLE</strong>：通常／苦手モードの10問目はボス戦となり、正解時の獲得EXPが <strong>2倍</strong> になります（オーバードライブ併用でさらに2倍）。</li>
+            <li><strong>10問目 BOSS BATTLE（体力 3）</strong>：通常／苦手モードの10問目からボスが登場し、<strong>3回正解してボス体力を 0 にする</strong> と撃破！撃破するとボス戦3問分の獲得EXPが <strong>2倍</strong> になります（オーバードライブ併用でさらに2倍）。</li>
           </ul>
         </details>
 
