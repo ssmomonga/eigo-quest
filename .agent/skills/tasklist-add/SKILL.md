@@ -27,5 +27,5 @@ description: Eigo Quest の TaskList.md に新しい開発タスクを自動採�
      ```
 
 3. **変更の記録**
-   - `TaskList.md` をコミット・共有する（必要に応じて `docs-release` で GitHub へ反映）。
+   - `TaskList.md` をコミット・共有する（必要に応じて `docs-sync` で GitHub へ反映）。
    - 追加したタスク番号・カテゴリ・タイトルをユーザーへ簡潔に報告する。
