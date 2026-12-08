@@ -126,6 +126,11 @@
     { id: 'd100', name: '創造神の最終試験場', type: 'school' },
   ];
 
+  // 各ダンジョンへ固有の固定ボスID（b_d001〜b_d100）を紐づけ（Task #26）
+  DUNGEONS.forEach((d) => {
+    d.bossId = 'b_' + d.id;
+  });
+
   function getFloorLabel(dungeon, floorIndex) {
     const seq = FLOOR_SEQUENCES[dungeon.type] || FLOOR_SEQUENCES.cave;
     const idx = Math.max(0, Math.min(seq.length - 1, floorIndex || 0));

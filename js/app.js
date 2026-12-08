@@ -340,6 +340,9 @@
       const fb = getBossProfile(sess);
       return { id: 'fallback', name: fb.name, isBoss, image: null, svg: fb.svg };
     }
+    const dungeon = sess && sess.dungeonState && sess.dungeonState.dungeon;
+    const dungeonId = dungeon && dungeon.id ? dungeon.id : null;
+    const dungeonType = dungeon && dungeon.type ? dungeon.type : null;
     if (!sess.questionMonsters || typeof sess.questionMonsters !== 'object') {
       sess.questionMonsters = {};
     }
@@ -347,10 +350,17 @@
     const saved = sess.questionMonsters[key];
     if (saved && saved.id && Boolean(saved.isBoss) === Boolean(isBoss)) {
       const restored = Monsters.getMonsterById(saved.id, saved.paletteId);
-      if (restored) return restored;
+      if (restored && (!isBoss || !dungeonId || restored.dungeonId === dungeonId)) {
+        return restored;
+      }
     }
     const streak = normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak);
-    const picked = Monsters.pickMonster({ isBoss, dungeonStreak: streak });
+    const picked = Monsters.pickMonster({
+      isBoss,
+      dungeonStreak: streak,
+      dungeonId,
+      dungeonType,
+    });
     if (picked) {
       sess.questionMonsters[key] = {
         id: picked.id,
@@ -383,6 +393,13 @@
         img.alt = monster.name || 'ボスモンスター';
         img.loading = 'eager';
         img.decoding = 'async';
+        if (monster.svg) {
+          img.onerror = () => {
+            if (els.quizEnemyArt) {
+              els.quizEnemyArt.innerHTML = monster.svg;
+            }
+          };
+        }
         els.quizEnemyArt.appendChild(img);
       } else if (monster.svg) {
         els.quizEnemyArt.innerHTML = monster.svg;
