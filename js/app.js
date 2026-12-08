@@ -223,6 +223,9 @@
     quizEnemyStage: document.getElementById('quiz-enemy-stage'),
     quizEnemyBadge: document.getElementById('quiz-enemy-badge'),
     quizEnemyName: document.getElementById('quiz-enemy-name'),
+    quizBossHpWrap: document.getElementById('quiz-boss-hp-wrap'),
+    quizBossHpBars: document.getElementById('quiz-boss-hp-bars'),
+    quizBossHpText: document.getElementById('quiz-boss-hp-text'),
     quizEnemyArt: document.getElementById('quiz-enemy-art'),
     bossAppearOverlay: document.getElementById('boss-appear-overlay'),
     bossAppearName: document.getElementById('boss-appear-name'),
@@ -329,13 +332,68 @@
     },
   };
 
+  const BOSS_MAX_HP = 3;
+
   function isBossQuestion(sess) {
     return Boolean(
       sess &&
         sess.recordHistory !== false &&
-        sess.questions.length === QUESTIONS_PER_SET &&
-        sess.currentIndex === sess.questions.length - 1
+        sess.questions.length >= QUESTIONS_PER_SET &&
+        sess.currentIndex >= QUESTIONS_PER_SET - 1
     );
+  }
+
+  function renderBossHpBar(sess, isBoss) {
+    if (!els.quizBossHpWrap) return;
+    if (!isBoss || !sess || !sess.bossMaxHp) {
+      els.quizBossHpWrap.hidden = true;
+      return;
+    }
+    const maxHp = Math.max(1, Number(sess.bossMaxHp) || BOSS_MAX_HP);
+    const curHp = Math.max(0, Math.min(maxHp, Number(sess.bossHp) || 0));
+    els.quizBossHpWrap.hidden = false;
+    if (els.quizBossHpBars) {
+      const segs = els.quizBossHpBars.querySelectorAll('.quiz-boss-hp-seg');
+      segs.forEach((seg, idx) => {
+        seg.classList.toggle('is-lost', idx >= curHp);
+      });
+    }
+    if (els.quizBossHpText) {
+      els.quizBossHpText.textContent = `BOSS HP ${curHp}/${maxHp}`;
+    }
+  }
+
+  function appendNextBossQuestion(sess) {
+    if (!sess || !isBossQuestion(sess) || sess.bossHp <= 0) return false;
+    if (sess.currentIndex < sess.questions.length - 1) return false;
+
+    const pool = getSelectedPool();
+    let candidates =
+      sess.studyMode === 'weak' ? getWeakQuestionsFromPool(pool) : pool;
+    if (!candidates || candidates.length === 0) {
+      candidates = pool;
+    }
+    if (!candidates || candidates.length === 0) return false;
+
+    const recentKeys = new Set(
+      sess.questions.slice(-Math.min(5, sess.questions.length)).map((q) => q.key)
+    );
+    let fresh = candidates.filter((q) => !recentKeys.has(q.key));
+    if (fresh.length === 0) {
+      const lastKey = sess.questions[sess.questions.length - 1].key;
+      fresh = candidates.filter((q) => q.key !== lastKey);
+    }
+    if (fresh.length === 0) {
+      fresh = candidates;
+    }
+    const nextQ = fresh[Math.floor(Math.random() * fresh.length)];
+    const eligible = getEligibleInputModesForPattern(nextQ.pattern);
+    const modesForQ = eligible.length > 0 ? eligible : nextQ.pattern.allowedInputModes || ['choice'];
+    const nextMode = modesForQ[Math.floor(Math.random() * modesForQ.length)];
+
+    sess.questions.push(nextQ);
+    sess.questionInputModes.push(nextMode);
+    return true;
   }
 
   function getBossProfile(sess) {
@@ -356,7 +414,7 @@
     if (!sess.questionMonsters || typeof sess.questionMonsters !== 'object') {
       sess.questionMonsters = {};
     }
-    const key = String(sess.currentIndex);
+    const key = isBoss ? 'boss' : String(sess.currentIndex);
     const saved = sess.questionMonsters[key];
     if (saved && saved.id && Boolean(saved.isBoss) === Boolean(isBoss)) {
       const restored = Monsters.getMonsterById(saved.id, saved.paletteId);
@@ -386,11 +444,12 @@
   function renderEnemyStage(sess, isBoss) {
     if (!els.quizEnemyStage) return null;
     const hideEnemy = !sess || sess.studyMode === 'retry' || sess.recordHistory === false;
-    els.quizEnemyStage.classList.remove('is-defeated', 'is-attacking');
+    els.quizEnemyStage.classList.remove('is-hit', 'is-defeated', 'is-attacking');
     if (hideEnemy) {
       els.quizEnemyStage.hidden = true;
       els.quizEnemyStage.classList.remove('is-boss', 'is-mob');
       if (els.quizEnemyBadge) els.quizEnemyBadge.hidden = true;
+      renderBossHpBar(sess, false);
       if (els.quizEnemyName) els.quizEnemyName.textContent = '';
       if (els.quizEnemyArt) els.quizEnemyArt.textContent = '';
       return null;
@@ -402,6 +461,7 @@
     if (els.quizEnemyBadge) {
       els.quizEnemyBadge.hidden = !isBoss;
     }
+    renderBossHpBar(sess, isBoss);
     if (els.quizEnemyName) {
       els.quizEnemyName.textContent = monster.name || '';
     }
@@ -564,6 +624,11 @@
       dungeonState: sess.dungeonState || state.dungeonState || null,
       dungeonStreak: normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak),
       buffs: state.buffs,
+      bossHp: typeof sess.bossHp === 'number' ? sess.bossHp : 0,
+      bossMaxHp: typeof sess.bossMaxHp === 'number' ? sess.bossMaxHp : 0,
+      bossAccumulatedExp: Number(sess.bossAccumulatedExp) || 0,
+      bossIntroShown: Boolean(sess.bossIntroShown),
+      questionMonsters: sess.questionMonsters || {},
       results: sess.results.map((r) => ({
         key: r.question.key,
         isCorrect: Boolean(r.isCorrect),
@@ -651,6 +716,15 @@
 
     const resumeIndex = savedRun.answered ? savedRun.currentIndex + 1 : savedRun.currentIndex;
     const restoredStreak = normalizeDungeonStreak(savedRun.dungeonStreak);
+    const hasBoss = savedRun.recordHistory !== false && restoredQuestions.length >= QUESTIONS_PER_SET;
+    const restoredBossMaxHp = hasBoss
+      ? Math.max(1, Number(savedRun.bossMaxHp) || BOSS_MAX_HP)
+      : 0;
+    const restoredBossHp = hasBoss
+      ? typeof savedRun.bossHp === 'number'
+        ? Math.max(0, Math.min(restoredBossMaxHp, Math.floor(savedRun.bossHp)))
+        : restoredBossMaxHp
+      : 0;
     state.dungeonState = savedRun.dungeonState || null;
     state.dungeonStreak = restoredStreak;
     state.pendingTownReturn = false;
@@ -672,6 +746,14 @@
       totalGainedExp: savedRun.totalGainedExp || 0,
       dungeonState: state.dungeonState,
       dungeonStreak: restoredStreak,
+      bossHp: restoredBossHp,
+      bossMaxHp: restoredBossMaxHp,
+      bossAccumulatedExp: Number(savedRun.bossAccumulatedExp) || 0,
+      bossIntroShown: Boolean(savedRun.bossIntroShown),
+      questionMonsters:
+        savedRun.questionMonsters && typeof savedRun.questionMonsters === 'object'
+          ? savedRun.questionMonsters
+          : {},
     };
 
     if (resumeIndex >= restoredQuestions.length) {
@@ -1103,6 +1185,8 @@
       return modesForQ[Math.floor(Math.random() * modesForQ.length)];
     });
 
+    const hasBoss = recordHistory !== false && questions.length >= QUESTIONS_PER_SET;
+
     state.session = {
       questions,
       currentIndex: 0,
@@ -1117,6 +1201,11 @@
       totalGainedExp: 0,
       dungeonState,
       dungeonStreak: state.dungeonStreak,
+      bossHp: hasBoss ? BOSS_MAX_HP : 0,
+      bossMaxHp: hasBoss ? BOSS_MAX_HP : 0,
+      bossAccumulatedExp: 0,
+      bossIntroShown: false,
+      questionMonsters: {},
     };
 
     switchView('quiz');
@@ -1312,7 +1401,10 @@
         els.quizDungeonPill.hidden = true;
       }
     }
-    els.quizCounter.textContent = `${sess.currentIndex + 1} / ${total}`;
+    const isBoss = isBossQuestion(sess);
+    els.quizCounter.textContent = isBoss
+      ? `BOSS戦（残り体力 ${sess.bossHp}/${sess.bossMaxHp}）`
+      : `${sess.currentIndex + 1} / ${total}`;
     if (els.quizModePill) {
       const modeLabel =
         sess.recordHistory === false
@@ -1326,7 +1418,7 @@
         : currentInputLabel;
       els.quizModePill.textContent = `${modeLabel}・${inputLabel}`;
     }
-    els.quizProgressFill.style.width = `${(sess.currentIndex / total) * 100}%`;
+    els.quizProgressFill.style.width = isBoss ? '100%' : `${(sess.currentIndex / total) * 100}%`;
 
     // Tags, Flag & History
     els.quizChapterTag.textContent = q.chapterCode;
@@ -1377,8 +1469,7 @@
 
     renderQuizItemDeck();
 
-    // Enemy Monster Stage (Task #5: Mobs on Q1-9, Boss on Q10)
-    const isBoss = isBossQuestion(sess);
+    // Enemy Monster Stage (Task #5: Mobs on Q1-9, Boss on Q10+)
     if (els.quizCard) {
       els.quizCard.classList.toggle('is-boss-battle', isBoss);
     }
@@ -2188,7 +2279,12 @@
       }
       els.feedbackOverrideBtn.hidden = true;
 
-      const isLast = sess.currentIndex === sess.questions.length - 1;
+      if (isBossQuestion(sess) && sess.bossHp > 0) {
+        appendNextBossQuestion(sess);
+      }
+      const isLast =
+        sess.currentIndex === sess.questions.length - 1 &&
+        !(isBossQuestion(sess) && sess.bossHp > 0);
       els.quizNextBtn.textContent = '→';
       els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
       els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
@@ -2353,6 +2449,9 @@
     let revivePenaltyRes = null;
     let lostStreakOnRevive = 1;
 
+    let isBossDefeated = false;
+    let isBossHit = false;
+
     if (isCorrect) {
       const curStreak = normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak);
       const streakBonus = Math.max(0, curStreak - 1);
@@ -2362,19 +2461,29 @@
         streakBonus,
         total: expInfo.total + streakBonus,
       };
-      if (isBoss) {
-        expInfo = {
-          ...expInfo,
-          total: expInfo.total * 2,
-          bossApplied: true,
-        };
-      }
       if (hadOverdrive) {
         expInfo = {
           ...expInfo,
           total: expInfo.total * 2,
           overdriveApplied: true,
         };
+      }
+      if (isBoss && sess.bossHp > 0) {
+        sess.bossAccumulatedExp = (sess.bossAccumulatedExp || 0) + expInfo.total;
+        sess.bossHp = Math.max(0, sess.bossHp - 1);
+        if (sess.bossHp === 0) {
+          isBossDefeated = true;
+          const bossBonus = sess.bossAccumulatedExp;
+          expInfo = {
+            ...expInfo,
+            total: expInfo.total + bossBonus,
+            bossBonus,
+            bossApplied: true,
+          };
+        } else {
+          isBossHit = true;
+        }
+        renderBossHpBar(sess, true);
       }
       const expResult = Storage.addExp(expInfo.total);
       sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
@@ -2409,11 +2518,15 @@
       }
     }
 
-    // 敵モンスター撃破／攻撃アニメーション（Task #5 / #13）
+    // 敵モンスター撃破／被弾／攻撃アニメーション（Task #5 / #13 / #30）
     if (els.quizEnemyStage && !els.quizEnemyStage.hidden) {
-      els.quizEnemyStage.classList.remove('is-defeated', 'is-attacking');
+      els.quizEnemyStage.classList.remove('is-hit', 'is-defeated', 'is-attacking');
       void els.quizEnemyStage.offsetWidth;
-      els.quizEnemyStage.classList.add(isCorrect ? 'is-defeated' : 'is-attacking');
+      if (isCorrect) {
+        els.quizEnemyStage.classList.add(isBossHit ? 'is-hit' : 'is-defeated');
+      } else {
+        els.quizEnemyStage.classList.add('is-attacking');
+      }
     }
 
     // 最低2問継続 → 3問目以降は70%継続の抽選
@@ -2426,6 +2539,10 @@
       gainedExp: expInfo ? expInfo.total : 0,
       damageTaken: dmgInfo ? dmgInfo.damage : 0,
     });
+
+    if (!revivePenaltyRes && isBoss && sess.bossHp > 0) {
+      appendNextBossQuestion(sess);
+    }
 
     renderQuizStatusBar();
     renderQuizItemDeck();
@@ -2446,7 +2563,7 @@
 
     // Update 10-slot history strip immediately
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);
-    els.quizProgressFill.style.width = `${((sess.currentIndex + 1) / sess.questions.length) * 100}%`;
+    els.quizProgressFill.style.width = isBoss ? '100%' : `${((sess.currentIndex + 1) / sess.questions.length) * 100}%`;
 
     // Lock inputs
     if (sess.inputMode === 'choice') {
@@ -2473,8 +2590,10 @@
     els.quizFeedbackPanel.classList.toggle('is-correct', isCorrect);
     els.quizFeedbackPanel.classList.toggle('is-wrong', !isCorrect);
     els.feedbackBadge.textContent = isCorrect
-      ? isBoss
-        ? '👑 BOSS 撃破！正解！'
+      ? isBossDefeated
+        ? `👑 BOSS 撃破！×2ボーナス (+${expInfo.bossBonus} EXP)！`
+        : isBossHit
+        ? `⚔️ BOSS にヒット！（残り体力 ${sess.bossHp}/${sess.bossMaxHp}）`
         : '○ 正解！'
       : isTimeout
       ? '⏰ タイムアップ！（不正解）'
@@ -2513,7 +2632,7 @@
       Boolean(userAnswer && userAnswer.trim());
     els.feedbackOverrideBtn.hidden = !canSelfGrade;
 
-    const isLast = sess.currentIndex === sess.questions.length - 1;
+    const isLast = sess.currentIndex === sess.questions.length - 1 && !(isBoss && sess.bossHp > 0);
     els.quizNextBtn.textContent = '→';
     els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
     els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';

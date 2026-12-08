@@ -1,6 +1,6 @@
 # Task #30: ボスの体力を3にする
 
-- **ステータス**: `【仕様検討済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -37,14 +37,63 @@
 ---
 
 ## 2. 実装計画（Plan）— Step 2 (`tasklist-plan`)
-（Step 2 で記入）
+### 変更対象ファイル
+- `index.html`（`#quiz-enemy-stage` 内にボス HP ゲージ `#quiz-boss-hp-wrap` 追加、ヘルプモーダルのボス戦説明同期）
+- `styles.css`（`.quiz-boss-hp-wrap`, `.quiz-boss-hp-bars`, `.quiz-boss-hp-seg` および `.quiz-enemy-stage.is-hit` アニメ追加、`prefers-reduced-motion` 対応）
+- `js/app.js`（`bossHp`/`bossMaxHp`/`bossAccumulatedExp` 状態管理、動的追加出題、撃破時×2一括ボーナス加算、ヒット/撃破アニメ分岐、オートセーブ保存/復元）
+- `sw.js`（`CACHE_NAME` バンプ）
+- `.agent/rules/eigo-quest-spec.md`（ボス体力3・3問合計×2倍ボーナス仕様の同期）
+- ※ ファイル削除なし
+
+### 詳細設計
+- **セッション状態拡張**：
+  - 10問以上ある通常／苦手セット開始時に `bossHp = 3`, `bossMaxHp = 3`, `bossAccumulatedExp = 0` を初期化（10問未満／`retry` 時は `0`）。
+  - `isBossQuestion(sess)`: `sess.recordHistory !== false && sess.questions.length >= QUESTIONS_PER_SET && sess.currentIndex >= QUESTIONS_PER_SET - 1`
+- **動的追加出題**：
+  - ボス戦で不正解・時間切れ・ダークワープ・1〜2撃目正解後に `sess.bossHp > 0` かつ `sess.currentIndex === sess.questions.length - 1` の場合、出題候補プールから直近重複を避けて 1 問追加し、`sess.questions` と `sess.questionInputModes` を拡張して続行する。
+- **EXP 計算**：
+  - 1〜2撃目正解時：通常通り `基本 + 苦手 + 連戦`（オーバードライブ時は×2）を加算し、`sess.bossAccumulatedExp += expInfo.total`。
+  - 3撃目（`bossHp: 1 → 0`）：今回分を加算後、`bossAccumulatedExp` と同額のボス撃破ボーナスを一括加算（合計 = 3問分合計 × 2倍）。
+- **オートセーブ互換**：
+  - `bossHp`, `bossMaxHp`, `bossAccumulatedExp`, `bossIntroShown`, `questionMonsters` を保存。旧データ復元時は `bossHp` 未定義なら `3` にフォールバック。
+
+### 実装ステップ
+1. `index.html`・`styles.css` にボス HP ゲージと被弾アニメを追加し、ヘルプ表記を更新する。
+2. `js/app.js` にボス体力 3 の戦闘ループ・動的出題・EXP 計算・オートセーブを実装する。
+3. `sw.js` バンプ＆`.agent/rules/eigo-quest-spec.md` 同期。
+4. 静的・単体・Playwright ブラウザ・セキュリティ試験を実施する。
+
+### 検証計画
+- **静的・構文チェック**：全 JS `node --check`、`styles.css` 波括弧一致
+- **ブラウザ・レスポンシブ確認（Playwright）**：
+  - 10問目突入時に `BOSS HP 3/3` が表示され、1撃目正解で `2/3`（ボス継続）、不正解で `2/3` のままプレイヤー被弾＋追加問題出題、3撃目正解で `0/3` 撃破＆結果画面遷移・3問合計×2倍EXP付与
+  - ボス戦中に `ダーク・ワープ` 使用で `bossHp` が減らず継続すること
+  - オートセーブ中断→リロード再開で残り `bossHp` が維持されること
+  - 375/768/1280px 横スクロールなし
+- **セキュリティテスト**：XSS 耐性・破損 `localStorage` 耐性・ページエラー 0 件・外部通信 0 件
+
+### 設計セルフレビュー
+- [x] 変更範囲がプロジェクト内に収まっているか（削除なし）
+- [x] ゼロビルド静的PWA・外部依存ゼロ・IIFE＋`window.*`・`./` 相対パス統一を守っているか
+- [x] `localStorage` の既存オートセーブ互換性・異常値フォールバック・XSS対策が考慮されているか
+- [x] `.agent/rules/testing-rules.md` の全試験観点が網羅されているか
 
 ---
 
 ## 3. 試験結果（Test）— Step 4 (`tasklist-test`)
-（Step 4 で記入）
+### 実施項目・コマンド・結果
+- **静的・構文チェック**：全 JS（`data/*.js`, `js/*.js`, `sw.js`）に `node --check` 実行（エラー 0 件）、`styles.css` 波括弧一致（534対）→ **PASS**
+- **ブラウザ・レスポンシブ確認（Playwright）**：
+  - 1〜9問目まで `#quiz-boss-hp-wrap` 非表示、10問目突入時に `BOSS HP 3/3` 表示を確認
+  - 1撃目正解で `2/3`（ボス継続）、`ダーク・ワープ` 使用で `2/3` 維持・継続、不正解で `2/3` 維持・継続
+  - オートセーブ中断→リロード再開で `BOSS HP 2/3` が復元維持されることを確認
+  - 2撃目→`1/3`、3撃目トドメで `0/3`・`BOSS 撃破` ボーナス表示・結果画面遷移を確認
+  - 375px / 768px / 1280px 幅で横スクロール 0、ヘルプモーダル表記確認 → **PASS**
+- **セキュリティテスト（Playwright）**：XSS ペイロード不発、破損 `localStorage` 耐性、意図しない外部通信・ページエラー 0 件 → `TASK27_30_E2E_RESPONSIVE_SECURITY_OK`
 
 ---
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
-（Step 5 で記入）
+- **変更ファイル**: `index.html`, `styles.css`, `js/app.js`, `sw.js`（`eigo-quest-v24`）, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/30-boss-hp-3.md`
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/29
+- **概要**: 10問目以降のボス戦を体力 3（3回正解で撃破・3問合計×2倍EXPボーナス）へ拡張し、ボス専用 HP ゲージ・被弾アニメ・動的追加出題・オートセーブ対応を実装。
