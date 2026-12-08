@@ -1,6 +1,6 @@
 # Task #25: 敵モンスターの追加量産（Phase 3：雑魚残り約86種＋ダンジョン雰囲気マッチ）
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md) / 前提タスク：[`5-enemy-monsters.md`](./5-enemy-monsters.md)
 
 ---
