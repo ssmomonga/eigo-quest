@@ -1,6 +1,6 @@
 # Task #29: 最大レベルの引き上げ（Lv.50）と称号変化条件の変更（5の倍数ごと）
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -78,4 +78,5 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
 - **変更ファイル**: `js/storage.js`, `js/app.js`, `sw.js`（`eigo-quest-v22`）, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/29-max-level-50.md`
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/24
 - **概要**: 最大レベルを Lv.50（約50時間・累計 42,000 EXP）へ引き上げ、称号を5の倍数レベルごとに変化する全11段階へ再編。レベルアップトーストは称号変化時のみ `新称号「…」` を表示するよう改善。
