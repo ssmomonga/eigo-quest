@@ -1,6 +1,6 @@
 # Task #30: ボスの体力を3にする
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -95,4 +95,5 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
 - **変更ファイル**: `index.html`, `styles.css`, `js/app.js`, `sw.js`（`eigo-quest-v24`）, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/30-boss-hp-3.md`
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/29
 - **概要**: 10問目以降のボス戦を体力 3（3回正解で撃破・3問合計×2倍EXPボーナス）へ拡張し、ボス専用 HP ゲージ・被弾アニメ・動的追加出題・オートセーブ対応を実装。

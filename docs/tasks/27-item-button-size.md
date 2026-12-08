@@ -1,6 +1,6 @@
 # Task #27: 問題を解く画面のアイテムボタンのサイズ拡大
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -74,4 +74,5 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
 - **変更ファイル**: `styles.css`, `sw.js`（`eigo-quest-v24`）, `TaskList.md`, `docs/tasks/27-item-button-size.md`
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/29
 - **概要**: クイズ画面のアイテム開閉ボタンおよびドロップダウン内アイテム使用ボタンを最小高さ `54px` へ拡大（案Bベース）。
