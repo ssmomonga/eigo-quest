@@ -33,4 +33,4 @@ description: Eigo Quest の TaskList.md にある【仕様未検討】タスク�
      - `docs/tasks/_template.md` をもとに `docs/tasks/<番号>-<slug>.md` を作成し、「1. 仕様（Spec）」セクションに確定仕様（目的・挙動／UI・演出・データ保存／エッジケース・制約）を記録する。
      - `TaskList.md` のステータスを `` `【仕様未検討】` `` → `` `【仕様検討済み】` `` に更新し、確定した仕様の要点と `docs/tasks/<番号>-<slug>.md` へのリンクを反映する。
      - 承認されていないタスクは `【仕様未検討】` のまま維持する。
-   - 変更をコミットし、更新結果を簡潔に報告する（他の Conversation へ引き継ぐ場合は `docs-release` 等で GitHub へ反映する）。
+   - 変更をコミットし、更新結果を簡潔に報告する（他の Conversation へ引き継ぐ場合は `docs-sync` 等で GitHub へ反映する）。
