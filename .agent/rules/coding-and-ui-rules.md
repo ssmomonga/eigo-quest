@@ -8,7 +8,7 @@ description: Eigo Quest のコーディング規約・UI/UX・アクセシビリ
 本プロジェクトのコード（HTML / CSS / JS）および UI を実装・変更する際は、以下の基準を順守すること。
 
 ## 1. アーキテクチャ・JS コーディング規約
-- **ゼロビルド・外部依存ゼロ**：npm パッケージ、React 等のフレームワーク、外部 CDN、ビルドツールは導入せず、Vanilla HTML / CSS / JS のみで実装する。
+- **ゼロビルド・外部依存ゼロ（Firebase 公式 SDK 例外）**：npm パッケージ、React 等のフレームワーク、ビルドツールは導入せず Vanilla HTML / CSS / JS で実装する。外部 CDN は原則禁止だが、クラウド同期機能用の **Firebase 公式 SDK（Authentication / Cloud Firestore）** の読み込みのみ例外として許可する。
 - **JS モジュール方針**：各 JS ファイルは `'use strict';` を宣言した IIFE で囲み、公開 API は `window.*` 名前空間（`EigoStorage`, `EigoGrading`, `EIGO_QUEST_DUNGEONS` 等）に統一する（ES Modules の `import` / `export` は使わない）。
 - **相対パス統一**：GitHub Pages のサブパス公開でも動作するよう、HTML・CSS・JS・`manifest.webmanifest`・`sw.js` のアセット参照はすべて `./` 相対パスとする。
 - **DOM 安全・null ガード**：UI 変更で省略され得る要素を参照・操作する際は必ず存在チェック（`if (el)` 等）を入れ、ランタイムエラーを防ぐ。
