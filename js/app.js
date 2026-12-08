@@ -384,9 +384,19 @@
   }
 
   function renderEnemyStage(sess, isBoss) {
-    const monster = getOrPickQuestionMonster(sess, isBoss);
-    if (!els.quizEnemyStage) return monster;
+    if (!els.quizEnemyStage) return null;
+    const hideEnemy = !sess || sess.studyMode === 'retry' || sess.recordHistory === false;
     els.quizEnemyStage.classList.remove('is-defeated', 'is-attacking');
+    if (hideEnemy) {
+      els.quizEnemyStage.hidden = true;
+      els.quizEnemyStage.classList.remove('is-boss', 'is-mob');
+      if (els.quizEnemyBadge) els.quizEnemyBadge.hidden = true;
+      if (els.quizEnemyName) els.quizEnemyName.textContent = '';
+      if (els.quizEnemyArt) els.quizEnemyArt.textContent = '';
+      return null;
+    }
+    const monster = getOrPickQuestionMonster(sess, isBoss);
+    els.quizEnemyStage.hidden = false;
     els.quizEnemyStage.classList.toggle('is-boss', Boolean(isBoss));
     els.quizEnemyStage.classList.toggle('is-mob', !isBoss);
     if (els.quizEnemyBadge) {
@@ -2400,7 +2410,7 @@
     }
 
     // 敵モンスター撃破／攻撃アニメーション（Task #5 / #13）
-    if (els.quizEnemyStage) {
+    if (els.quizEnemyStage && !els.quizEnemyStage.hidden) {
       els.quizEnemyStage.classList.remove('is-defeated', 'is-attacking');
       void els.quizEnemyStage.offsetWidth;
       els.quizEnemyStage.classList.add(isCorrect ? 'is-defeated' : 'is-attacking');
