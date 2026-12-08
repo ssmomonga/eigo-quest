@@ -1,6 +1,6 @@
 # Task #31: 復習モードでは敵の画像を表示しない
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -58,4 +58,5 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
 - **変更ファイル**: `js/app.js`, `sw.js`（`eigo-quest-v23`）, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/31-hide-enemy-in-review.md`
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/28
 - **概要**: 「間違えた問題だけ復習」モード（`studyMode === 'retry'` / `recordHistory === false`）時に `#quiz-enemy-stage` を非表示化し、不要な敵画像描画とアニメーションを抑止。
