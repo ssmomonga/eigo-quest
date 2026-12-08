@@ -2047,7 +2047,7 @@
     }, 5000);
   }
 
-  function showLevelUpToast(fromLv, toLv, newTitle) {
+  function showLevelUpToast(fromLv, toLv, newTitle, titleChanged = true) {
     if (!els.levelupToast || !els.levelupToastText) return;
     if (levelUpTimer) {
       global.clearTimeout(levelUpTimer);
@@ -2056,7 +2056,8 @@
     const pName = Storage.getDisplayPlayerName();
     els.levelupToastText.textContent = `${pName}：Lv.${fromLv} → Lv.${toLv}`;
     if (els.levelupToastTitle) {
-      els.levelupToastTitle.textContent = newTitle ? `新称号「${newTitle}」` : '';
+      const prefix = titleChanged ? '新称号' : '現在の称号';
+      els.levelupToastTitle.textContent = newTitle ? `${prefix}「${newTitle}」` : '';
     }
     els.levelupToast.hidden = true;
     void els.levelupToast.offsetWidth;
@@ -2369,7 +2370,8 @@
       sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
       if (expResult.leveledUp) {
         playLevelUpSound();
-        showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title);
+        const titleChanged = expResult.after.title !== expResult.before.title;
+        showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title, titleChanged);
       }
 
       const dropResult = Storage.rollItemDrop();
