@@ -445,7 +445,7 @@
   function getTimeLimitSeconds(q, inputMode) {
     const isWord = Boolean(q && q.patternId && q.patternId.includes('word'));
     if (inputMode === 'typing') {
-      return isWord ? 120 : 180;
+      return isWord ? 60 : 180;
     }
     return isWord ? 30 : 60;
   }
