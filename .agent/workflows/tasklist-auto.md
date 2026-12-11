@@ -27,7 +27,7 @@ description: Eigo Quest の指定タスクについて、Step 1（仕様検討�
 1. **事前チェック**：`TaskList.md`・`docs/tasks/<番号>-<slug>.md` でステータスを確認し、`git status -s` / `git branch --show-current` で無関係な変更が混入しない状態であることを確かめる。
 2. **Step 1（仕様確定：`【仕様未検討】` の場合）**：`.agent/rules/eigo-quest-spec.md` 等と整合する仕様を策定し、`docs/tasks/<番号>-<slug>.md`（未作成なら `_template.md` から作成）の「1. 仕様」へ記録・`TaskList.md` を `` `【仕様検討済み】` `` へ更新。
 3. **Step 2（実装計画：`【仕様検討済み】` 以前の場合）**：設計・影響範囲・互換性・検証計画を `docs/tasks/<番号>-<slug>.md` の「2. 実装計画」へ記録・セルフレビューし、`TaskList.md` を `` `【計画済み】` `` へ更新。
-4. **Step 3（実装：`【計画済み】` 以前の場合）**：Plan に沿って実装し、`sw.js` の `CACHE_NAME` を 1 つバンプ。`TaskList.md`・`docs/tasks/<番号>-<slug>.md` を `` `【実装済み】` `` へ更新。
+4. **Step 3（実装＆コード品質チェック：`【計画済み】` 以前の場合）**：Plan に沿って実装し、`sw.js` の `CACHE_NAME` を 1 つバンプ。完了前に `code-review`（`Must: 0件` まで修正）と `code-simplify`（振る舞い不変の整理）を実行してから `TaskList.md`・`docs/tasks/<番号>-<slug>.md` を `` `【実装済み】` `` へ更新。
 5. **Step 4（全試験：`【実装済み】` 以前の場合）**：`.agent/rules/testing-rules.md` の全試験（静的・Node 単体・Playwright ブラウザ＆レスポンシブ・セキュリティ）を **全件 PASS** させ、`docs/tasks/<番号>-<slug>.md` の「3. 試験結果」へ記録・`TaskList.md` を `` `【試験済み】` `` へ更新。
 6. **Step 5（PR 作成：`【試験済み】` 以前の場合）**：`.agent/rules/eigo-quest-spec.md` 同期、`docs/tasks/<番号>-<slug>.md` の「4. 変更サマリー」記録、Review Changes 確認のうえフィーチャーブランチへ Push ＆ `gh pr create`。
 7. **Step 6（マージ ＆ 完了報告）**：PR ブランチ上で `TaskList.md`・`docs/tasks/<番号>-<slug>.md` を `- [x]` `` `【リリース済み】` `` へ更新・Push し、約 3 秒後に `gh pr merge <PR番号> --merge --delete-branch` → `main` 同期を実行。最後に仕様・実装要点・全試験結果・PR URL・マージコミット・本番確認ポイント・`git revert <hash>` を報告する。
