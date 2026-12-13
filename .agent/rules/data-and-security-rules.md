@@ -1,5 +1,5 @@
 ---
-trigger: always_on
+trigger: manual
 description: Eigo Quest（公開Webアプリ／静的PWA）のデータ互換性・問題データ品質・セキュリティ・プライバシー基準
 ---
 
