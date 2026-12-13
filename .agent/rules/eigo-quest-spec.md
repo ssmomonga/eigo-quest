@@ -1,5 +1,5 @@
 ---
-trigger: always_on
+trigger: manual
 description: Eigo Quest のコンセプト・世界観・アーキテクチャ・ゲーム仕様・開発ルール
 ---
 

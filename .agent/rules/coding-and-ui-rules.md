@@ -1,5 +1,5 @@
 ---
-trigger: always_on
+trigger: manual
 description: Eigo Quest のコーディング規約・UI/UX・アクセシビリティ・パフォーマンス基準
 ---
 
