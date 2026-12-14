@@ -12,6 +12,7 @@ description: Eigo Quest の開発プロセス全体（Step 1〜6・承認ゲー�
 - **作業後（アウトプット品質確認）**：該当 Step の成果物（`TaskList.md` ステータス更新・`docs/tasks/<番号>-<slug>.md` 記録を含む）の整合性を確認してから報告・次 Step へ進む。
 - **専用エージェント委譲（パターン②）**：1タスク＝1チャットで手動実行する場合も含め、Step 1〜4 およびルール整備は **進行役（親）から該当する専用エージェントへ委譲** し、Step ごとにクリーンなコンテキストで実行する（通常は `define_subagent` / `invoke_subagent`、ユーザーが `/swarm` を明示指定したときのみ swarm を使用。AI から自発的に swarm を起動しない）。
 - **Conversation 間共有**：`TaskList.md` と `docs/tasks/<番号>-<slug>.md` を正本とし、リポジトリへコミット＆プッシュして共有する。
+- **自動化スクリプトの積極提案**：繰り返し発生する定型作業・検証・データ変換・一括チェックなど、スクリプトで自動化できる作業を見つけた場合は、積極的にスクリプト化（ゼロ依存の `scripts/` 等）をユーザーへ提案する。
 
 ## 2. 開発ステップ（Step 1〜6）
 
@@ -36,13 +37,13 @@ description: Eigo Quest の開発プロセス全体（Step 1〜6・承認ゲー�
 - **内容**：
   - 承認済み Plan に忠実にアプリコードを実装する（**アプリコードを編集する唯一の担当＝Single Writer**）。
   - 仕上げに `code-simplify` スキルに従い、振る舞いを変えない重複削減・ネスト整理・デッドコード削除を行う。
-  - アプリ本体を変更した場合は、`sw.js` の `CACHE_NAME` を 1 つバンプし、新規アセットを `./` 相対パスで登録する。
+  - アプリ本体を変更した場合は、`node scripts/bump-sw.mjs` を活用して `sw.js` の `CACHE_NAME` を 1 つバンプし、`PRECACHE_ASSETS` の漏れ確認・新規アセットの `./` 相対パス登録を行う。
 - **完了条件**：実装完了後、`TaskList.md`・`docs/tasks/` を `【実装済み】` へ更新。
 
 ### Step 4. 品質保証：コードレビュー ＆ 全試験（`tasklist-test`／担当：`qa-agent`）
 - **前提**：`【実装済み】`
 - **必読ルール**：`testing-rules.md`, `coding-and-ui-rules.md`, `data-and-security-rules.md`
-- **内容**：実装者とは完全独立した立場で、**①コードレビュー（5観点）→ ②全試験（静的・単体・ブラウザ／レスポンシブ・セキュリティ）** を実施する（詳細は [testing-rules.md](./testing-rules.md)）。**アプリコードは編集しない**。
+- **内容**：実装者とは完全独立した立場で、**①コードレビュー（5観点）→ ②全試験（`node test/check-all.mjs` による静的・単体・ブラウザ／レスポンシブ・セキュリティ一括実行＋追加検証）** を実施する（詳細は [testing-rules.md](./testing-rules.md)）。**アプリコードは編集しない**。
 - **差し戻しゲート（往復最大2回）**：
   - **Critical**（必須修正）：仕様違反、既存データ消失・破損、セキュリティ／プライバシー違反、クラッシュ、安全ルール違反
   - **Major**（必須修正）：ルール違反、エッジケース漏れ、試験不合格、Plan からの無断逸脱
@@ -56,7 +57,7 @@ description: Eigo Quest の開発プロセス全体（Step 1〜6・承認ゲー�
 - **内容**：
   - `TaskList.md`・`docs/tasks/` を `- [ ]` `【PR作成済み】` へ更新。
   - アプリ仕様・`localStorage` キー等に変更があれば `eigo-quest-spec.md` を同期し、`docs/tasks/`「4. 変更サマリー」を記録。
-  - **Review Changes**（`git status` / `git diff --stat`）で不要ファイル・デバッグログ・秘密情報・プロジェクト外変更・無承認削除がないことを確認。
+  - **Review Changes**（`node scripts/check-release.mjs` および `git status` / `git diff --stat`）で不要ファイル・デバッグログ・秘密情報・プロジェクト外変更・無承認削除・`sw.js` バンプ忘れがないことを確認。
   - `main` 直接プッシュ不可（HTTP 403）のため、フィーチャーブランチへ Push → `gh pr create` で PR 作成し、ユーザーへ承認依頼する（**まだマージしない**）。
 
 ### Step 6. PR 承認・マージ ＆ 本番確認（`tasklist-merge`／担当：進行役）

@@ -33,8 +33,8 @@ description: Eigo Quest の常時読み込み用ハブ（絶対安全ルール�
 | **進行役（親）** | 全体進行・承認窓口・**Step 0 / 5 / 6**<br>(`tasklist-add/pr/merge/list`, `git-pending`, `docs-sync`) | `TaskList.md`, `docs/tasks/`（集約時）, Git/PR操作 | `development-workflow.md`（Step 5 で `eigo-quest-spec.md` 同期） |
 | **① [spec-agent](../agents/spec-agent.md)**（仕様） | **Step 1** (`tasklist-spec`) | 承認後の `docs/tasks/`（1. 仕様）, `TaskList.md` | `eigo-quest-spec.md`, `data-and-security-rules.md` |
 | **② [plan-agent](../agents/plan-agent.md)**（設計） | **Step 2** (`tasklist-plan`) | 承認後の `docs/tasks/`（2. 計画）, `TaskList.md` | `eigo-quest-spec.md`, `coding-and-ui-rules.md`, `data-and-security-rules.md`, `testing-rules.md` |
-| **③ [code-agent](../agents/code-agent.md)**（実装） | **Step 3** (`tasklist-code`) ＋ Step 4 からの修正 | **アプリ本体コード（唯一の編集担当）**, `sw.js` | `coding-and-ui-rules.md`, `data-and-security-rules.md`（※仕様は `docs/tasks/` の Plan を正本とする） |
-| **④ [qa-agent](../agents/qa-agent.md)**（品質保証） | **Step 4** (`tasklist-test`)<br>**コードレビュー → 全試験** | **アプリコード編集禁止**（検証・報告のみ／試験スクリプトはリポジトリ外） | `testing-rules.md`, `coding-and-ui-rules.md`, `data-and-security-rules.md` |
+| **③ [code-agent](../agents/code-agent.md)**（実装） | **Step 3** (`tasklist-code`) ＋ Step 4 からの修正 | **アプリ本体コード（唯一の編集担当）**, `sw.js`, `test/`, `scripts/` | `coding-and-ui-rules.md`, `data-and-security-rules.md`（※仕様は `docs/tasks/` の Plan を正本とする） |
+| **④ [qa-agent](../agents/qa-agent.md)**（品質保証） | **Step 4** (`tasklist-test`)<br>**コードレビュー → 全試験** | **アプリコード・`test/`・`scripts/` 編集禁止**（検証・報告のみ／一時スクリプトはリポジトリ外） | `testing-rules.md`, `coding-and-ui-rules.md`, `data-and-security-rules.md` |
 | **⑤ [rule-agent](../agents/rule-agent.md)**（ルール） | **ルール整備・改善** (`rule-add`・不具合 PDCA) | 承認後の `.agent/` 配下のみ（アプリコード不可） | 改定対象の `.agent/rules/*.md`・関連スキル |
 
 - **ステップの流れ**：`Step 1 (spec)` → 承認 → `Step 2 (plan)` → 承認 → `Step 3 (code)` → `Step 4 (qa：コードレビュー＋試験、NG時は code へ最大2往復差し戻し)` → `Step 5 (進行役：PR作成)` → 承認 → `Step 6 (進行役：マージ)`。
