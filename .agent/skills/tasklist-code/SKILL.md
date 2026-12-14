@@ -25,8 +25,9 @@ Step 3 として、`docs/tasks/<番号>-<slug>.md` の承認済み Plan に沿�
    - `coding-and-ui-rules.md`（ゼロビルド・IIFE＋`window.*`・`./` 相対パス・null ガード・音声競合回避・レスポンシブ）および `data-and-security-rules.md`（XSS 防止・異常値フォールバック・互換性）に沿って実装する。
 
 3. **仕上げ（`code-simplify`）＆ PWA キャッシュの同期（`code-agent`）**
-   - `code-simplify` スキルに従い、振る舞いを変えない重複削減・ネスト整理・デッドコード削除を行い、`node --check` エラー 0 件を確認する。
-   - アプリ本体を変更した場合は、`sw.js` の `CACHE_NAME` を 1 つバンプし、新規アセットを `./` 相対パスで登録する。
+   - `code-simplify` スキルに従い、振る舞いを変えない重複削減・ネスト整理・デッドコード削除を行う。
+   - アプリ本体を変更した場合は、`node scripts/bump-sw.mjs`（`--dry-run` 確認可）を活用して `sw.js` の `CACHE_NAME` を 1 つバンプし、`PRECACHE_ASSETS` の漏れ確認・新規アセットの `./` 相対パス登録を行う。
+   - 完了前の構文・基本確認として `node test/check-static.mjs` および `node test/test-unit.mjs` を実行し PASS を確認する。
 
 4. **ステータス更新 ＆ 実装完了報告（`code-agent` → 進行役）**
    - `TaskList.md` および `docs/tasks/<番号>-<slug>.md` を `- [ ]` `` `【実装済み】` `` に更新する。

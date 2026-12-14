@@ -1,0 +1,411 @@
+#!/usr/bin/env node
+/**
+ * Eigo Quest — 静的・構文・規約チェック（ゼロ依存 / Node.js 標準ライブラリのみ）
+ *
+ * 実行方法: node test/check-static.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+
+let passCount = 0;
+let failCount = 0;
+
+function pass(label, detail = '') {
+  passCount += 1;
+  console.log(`  [PASS] ${label}${detail ? ` (${detail})` : ''}`);
+}
+
+function fail(label, detail = '') {
+  failCount += 1;
+  console.error(`  [FAIL] ${label}${detail ? `: ${detail}` : ''}`);
+}
+
+function listJsFiles(dirRel) {
+  const abs = path.join(ROOT, dirRel);
+  if (!fs.existsSync(abs)) return [];
+  return fs
+    .readdirSync(abs)
+    .filter((f) => f.endsWith('.js'))
+    .sort()
+    .map((f) => path.join(dirRel, f));
+}
+
+function stripJsComments(source) {
+  // 文字列リテラルを保護しつつ // コメントと /* */ コメントを除去する簡易スキャナ
+  let out = '';
+  let i = 0;
+  const len = source.length;
+  while (i < len) {
+    const ch = source[i];
+    const next = source[i + 1];
+
+    if (ch === "'" || ch === '"' || ch === '`') {
+      const quote = ch;
+      out += ch;
+      i += 1;
+      while (i < len) {
+        const c = source[i];
+        out += c;
+        if (c === '\\') {
+          i += 1;
+          if (i < len) out += source[i];
+        } else if (c === quote) {
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+
+    if (ch === '/' && next === '/') {
+      i += 2;
+      while (i < len && source[i] !== '\n') i += 1;
+      continue;
+    }
+
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < len && !(source[i] === '*' && source[i + 1] === '/')) {
+        if (source[i] === '\n') out += '\n';
+        i += 1;
+      }
+      i += 2;
+      continue;
+    }
+
+    out += ch;
+    i += 1;
+  }
+  return out;
+}
+
+function stripCssCommentsAndStrings(source) {
+  let out = '';
+  let i = 0;
+  const len = source.length;
+  while (i < len) {
+    const ch = source[i];
+    const next = source[i + 1];
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < len && !(source[i] === '*' && source[i + 1] === '/')) i += 1;
+      i += 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      const quote = ch;
+      i += 1;
+      while (i < len) {
+        if (source[i] === '\\') {
+          i += 2;
+          continue;
+        }
+        if (source[i] === quote) {
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+    out += ch;
+    i += 1;
+  }
+  return out;
+}
+
+console.log('=== Eigo Quest 静的チェック ===');
+
+// ---------------------------------------------------------------------------
+// 1. 全 JS ファイルの構文検証 (node --check)
+// ---------------------------------------------------------------------------
+console.log('\n[1] JavaScript 構文チェック (node --check)');
+const jsFiles = [...listJsFiles('data'), ...listJsFiles('js'), 'sw.js'];
+for (const rel of jsFiles) {
+  const abs = path.join(ROOT, rel);
+  if (!fs.existsSync(abs)) {
+    fail(`構文チェック: ${rel}`, 'ファイルが存在しません');
+    continue;
+  }
+  try {
+    execFileSync(process.execPath, ['--check', abs], { stdio: 'pipe' });
+    pass(`構文 OK: ${rel}`);
+  } catch (err) {
+    fail(`構文エラー: ${rel}`, String(err.stderr || err.message).trim());
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 2. styles.css の { と } の対応数・バランスチェック
+// ---------------------------------------------------------------------------
+console.log('\n[2] styles.css ブレース整合性チェック');
+const cssPath = path.join(ROOT, 'styles.css');
+const cssContent = fs.readFileSync(cssPath, 'utf8');
+const cleanedCss = stripCssCommentsAndStrings(cssContent);
+let openBraces = 0;
+let closeBraces = 0;
+let balance = 0;
+let minBalance = 0;
+for (const ch of cleanedCss) {
+  if (ch === '{') {
+    openBraces += 1;
+    balance += 1;
+  } else if (ch === '}') {
+    closeBraces += 1;
+    balance -= 1;
+    if (balance < minBalance) minBalance = balance;
+  }
+}
+if (openBraces === closeBraces && minBalance === 0 && openBraces > 0) {
+  pass('styles.css の { と } の対応数が一致', `${openBraces} ペア`);
+} else {
+  fail(
+    'styles.css の { と } の対応数が不一致',
+    `open=${openBraces}, close=${closeBraces}, minBalance=${minBalance}`
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 3. index.html 必須 DOM ID 存在チェック ＆ ID 重複チェック
+// ---------------------------------------------------------------------------
+console.log('\n[3] index.html DOM ID・パス統一チェック');
+const htmlPath = path.join(ROOT, 'index.html');
+const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+
+const idMatches = [...htmlContent.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+const idCounts = new Map();
+for (const id of idMatches) {
+  idCounts.set(id, (idCounts.get(id) || 0) + 1);
+}
+const duplicateIds = [...idCounts.entries()].filter(([, cnt]) => cnt > 1).map(([id]) => id);
+if (duplicateIds.length === 0) {
+  pass('index.html の id 属性に重複なし', `計 ${idCounts.size} 件`);
+} else {
+  fail('index.html の id 属性に重複あり', duplicateIds.join(', '));
+}
+
+const REQUIRED_IDS = [
+  // 主要 4 ビュー
+  'view-setup',
+  'view-quiz',
+  'view-result',
+  'view-records',
+  // 設定・主人公名・クラウド同期・ヘルプ・オートセーブ
+  'cloud-sync-controls',
+  'cloud-auth-btn',
+  'cloud-conflict-modal',
+  'help-open-btn',
+  'help-modal',
+  'help-close-btn',
+  'autosave-banner',
+  'autosave-resume-btn',
+  'autosave-discard-btn',
+  'setup-level-card',
+  'setup-player-name',
+  'player-name-setup-form',
+  'player-name-input',
+  'player-name-save-btn',
+  'mode-normal-btn',
+  'mode-weak-btn',
+  'input-choice-btn',
+  'input-typing-btn',
+  'chapter-list',
+  'pattern-list',
+  'start-quiz-btn',
+  // クイズ画面
+  'quiz-dungeon-pill',
+  'quiz-counter',
+  'quiz-hp-hearts',
+  'quiz-enemy-stage',
+  'quiz-enemy-name',
+  'quiz-enemy-art',
+  'quiz-prompt',
+  'quiz-choices-area',
+  'quiz-typing-form',
+  'quiz-typing-input',
+  'quiz-feedback-panel',
+  'quiz-next-btn',
+  'quiz-item-toggle-btn',
+  'quiz-item-dropdown',
+  // 結果・記録・復活モーダル
+  'result-percent',
+  'result-retry-same-btn',
+  'result-back-setup-btn',
+  'records-list',
+  'revive-overlay',
+];
+
+const missingIds = REQUIRED_IDS.filter((id) => !idCounts.has(id));
+if (missingIds.length === 0) {
+  pass('index.html の必須 DOM ID がすべて存在', `${REQUIRED_IDS.length} 件`);
+} else {
+  fail('index.html に必須 DOM ID が不足', missingIds.join(', '));
+}
+
+// ---------------------------------------------------------------------------
+// 4. index.html 外部読み込み・アセット相対パス統一チェック
+// ---------------------------------------------------------------------------
+const ALLOWED_EXTERNAL_SCRIPT_PREFIX = 'https://www.gstatic.com/firebasejs/';
+const ALLOWED_EXTERNAL_LINK_PREFIXES = [
+  'https://fonts.googleapis.com',
+  'https://fonts.gstatic.com',
+];
+
+const scriptSrcs = [...htmlContent.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => m[1]);
+const badScripts = [];
+for (const src of scriptSrcs) {
+  if (/^https?:\/\//i.test(src) || src.startsWith('//')) {
+    if (!src.startsWith(ALLOWED_EXTERNAL_SCRIPT_PREFIX)) {
+      badScripts.push(`未許可の外部スクリプト: ${src}`);
+    }
+  } else {
+    if (!src.startsWith('./')) {
+      badScripts.push(`./ 相対パスではない script src: ${src}`);
+    } else if (!fs.existsSync(path.join(ROOT, src))) {
+      badScripts.push(`存在しない script src: ${src}`);
+    }
+  }
+}
+if (badScripts.length === 0) {
+  pass('index.html の <script> 読み込み規約準拠（Firebase SDK 例外・ローカル ./ 統一・実在）', `${scriptSrcs.length} 件`);
+} else {
+  fail('index.html の <script> に規約違反あり', badScripts.join(' / '));
+}
+
+const linkHrefs = [...htmlContent.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
+const badLinks = [];
+const warnLinks = [];
+for (const href of linkHrefs) {
+  if (/^https?:\/\//i.test(href) || href.startsWith('//')) {
+    const allowed = ALLOWED_EXTERNAL_LINK_PREFIXES.some((p) => href.startsWith(p));
+    if (!allowed) {
+      badLinks.push(`未許可の外部 link: ${href}`);
+    }
+  } else if (href.startsWith('/')) {
+    badLinks.push(`ルート絶対パス禁止: ${href}`);
+  } else {
+    const cleanHref = href.split('?')[0].split('#')[0];
+    if (!fs.existsSync(path.join(ROOT, cleanHref))) {
+      badLinks.push(`存在しないローカル link: ${href}`);
+    } else if (!href.startsWith('./')) {
+      warnLinks.push(href);
+    }
+  }
+}
+if (badLinks.length === 0) {
+  pass('index.html の <link> 参照が相対パス統一・実在・許可ドメインのみ', `${linkHrefs.length} 件`);
+  if (warnLinks.length > 0) {
+    console.warn(`  [WARN] ./ 始まりでないローカル <link href> を検出（将来的に ./ 統一推奨）: ${warnLinks.join(', ')}`);
+  }
+} else {
+  fail('index.html の <link> に規約違反あり', badLinks.join(' / '));
+}
+
+// ---------------------------------------------------------------------------
+// 5. 禁止パターン検知（JS & HTML）
+// ---------------------------------------------------------------------------
+console.log('\n[4] 禁止パターン検知');
+const FORBIDDEN_JS_PATTERNS = [
+  { name: 'eval(', regex: /\beval\s*\(/g },
+  { name: 'new Function', regex: /\bnew\s+Function\s*\(/g },
+  { name: '文字列 setTimeout/setInterval', regex: /\bset(?:Timeout|Interval)\s*\(\s*['"`]/g },
+  { name: 'console.log(', regex: /\bconsole\.log\s*\(/g },
+];
+
+const forbiddenHits = [];
+for (const rel of jsFiles) {
+  const raw = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  const code = stripJsComments(raw);
+  const lines = code.split('\n');
+  for (const pat of FORBIDDEN_JS_PATTERNS) {
+    lines.forEach((line, idx) => {
+      pat.regex.lastIndex = 0;
+      if (pat.regex.test(line)) {
+        forbiddenHits.push(`${rel}:${idx + 1} [${pat.name}]`);
+      }
+    });
+  }
+}
+if (forbiddenHits.length === 0) {
+  pass('全 JS ファイルに禁止パターン（eval / new Function / 文字列タイマー / console.log）なし');
+} else {
+  fail('禁止パターンを検出', forbiddenHits.join(', '));
+}
+
+const htmlWithoutComments = htmlContent.replace(/<!--[\s\S]*?-->/g, '');
+const inlineHandlers = [...htmlWithoutComments.matchAll(/\son[a-z]+\s*=\s*["']/gi)].map((m) => m[0].trim());
+if (inlineHandlers.length === 0) {
+  pass('index.html にインラインイベントハンドラ（onclick 等）なし');
+} else {
+  fail('index.html にインラインイベントハンドラを検出', inlineHandlers.join(', '));
+}
+
+// ---------------------------------------------------------------------------
+// 6. sw.js の PRECACHE_ASSETS 実在・相対パス・同一オリジン制限チェック
+// ---------------------------------------------------------------------------
+console.log('\n[5] sw.js プリキャッシュ整合性チェック');
+const swContent = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+const precacheMatch = swContent.match(/const\s+PRECACHE_ASSETS\s*=\s*\[([\s\S]*?)\];/);
+if (!precacheMatch) {
+  fail('sw.js から PRECACHE_ASSETS を抽出できませんでした');
+} else {
+  const assets = [...precacheMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+  const badAssets = [];
+  for (const asset of assets) {
+    if (!asset.startsWith('./')) {
+      badAssets.push(`./ 始まりでない: ${asset}`);
+      continue;
+    }
+    if (asset === './') continue;
+    if (!fs.existsSync(path.join(ROOT, asset))) {
+      badAssets.push(`未存在: ${asset}`);
+    }
+  }
+  if (assets.length > 0 && badAssets.length === 0) {
+    pass('sw.js の PRECACHE_ASSETS 全件が ./ 相対パスかつ実在', `${assets.length} 件`);
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に問題あり', badAssets.join(', ') || '配列が空');
+  }
+}
+
+if (swContent.includes('self.location.origin') && /const\s+CACHE_NAME\s*=\s*['"][^'"]+['"]/.test(swContent)) {
+  pass('sw.js の同一オリジン制限および CACHE_NAME 定義を確認');
+} else {
+  fail('sw.js に同一オリジン制限または CACHE_NAME 定義がありません');
+}
+
+// ---------------------------------------------------------------------------
+// 7. ヘルプモーダル内のアイテムレア度表記チェック
+// ---------------------------------------------------------------------------
+console.log('\n[6] ヘルプモーダル仕様制約チェック');
+const helpStartIdx = htmlContent.indexOf('id="help-modal"');
+const nextModalIdx = htmlContent.indexOf('id="cloud-conflict-modal"', helpStartIdx);
+if (helpStartIdx === -1 || nextModalIdx === -1) {
+  fail('index.html からヘルプモーダル領域を抽出できませんでした');
+} else {
+  const helpHtml = htmlContent
+    .slice(helpStartIdx, nextModalIdx)
+    .replace(/<!--[\s\S]*?-->/g, '');
+  const rarityRegex = /レア度|レアリティ|希少度|\bSSR\b|\bSR\b|\bUR\b|コモン|アンコモン/i;
+  const match = helpHtml.match(rarityRegex);
+  if (!match) {
+    pass('ヘルプモーダルにアイテムのレア度表記なし');
+  } else {
+    fail('ヘルプモーダルにレア度表記が混入', `検出語: "${match[0]}"`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// サマリー
+// ---------------------------------------------------------------------------
+console.log(`\n結果: ${passCount} PASS / ${failCount} FAIL`);
+if (failCount > 0) {
+  process.exit(1);
+}

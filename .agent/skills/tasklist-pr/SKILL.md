@@ -23,7 +23,7 @@ Step 5 として、**進行役（親エージェント）が直接** ドキュ�
    - `docs/tasks/<番号>-<slug>.md`「4. 変更サマリー（Walkthrough）」を記録する。
 
 2. **Review Changes（公開安全性確認）**
-   - `git status` および `git diff --stat origin/main..HEAD` を確認し、不要な一時ファイル・デバッグログ・秘密情報・プロジェクト外変更・無承認の削除がないことを確かめる。
+   - `node scripts/check-release.mjs` および `git status` / `git diff --stat origin/main..HEAD` を実行・確認し、不要な一時ファイル・デバッグログ・秘密情報・プロジェクト外変更・無承認の削除・アプリ変更時の `sw.js` バンプ忘れがないことを確かめる。
    - 未コミットの更新を分かりやすいメッセージでコミットする。
 
 3. **フィーチャーブランチへプッシュ ＆ Pull Request 作成**
