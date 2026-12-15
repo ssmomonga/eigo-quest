@@ -607,6 +607,12 @@
     return Math.min(999, Math.floor(n));
   }
 
+  function sanitizeNonNegativeInt(value) {
+    if (typeof value === 'boolean') return 0;
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+
   function saveCurrentAutosave() {
     const sess = state.session;
     if (!sess || !Array.isArray(sess.questions) || sess.questions.length === 0) return;
@@ -620,13 +626,13 @@
       isMixedInputMode: Boolean(sess.isMixedInputMode),
       studyMode: sess.studyMode,
       recordHistory: sess.recordHistory !== false,
-      totalGainedExp: sess.totalGainedExp || 0,
+      totalGainedExp: sanitizeNonNegativeInt(sess.totalGainedExp),
       dungeonState: sess.dungeonState || state.dungeonState || null,
       dungeonStreak: normalizeDungeonStreak(sess.dungeonStreak || state.dungeonStreak),
       buffs: state.buffs,
       bossHp: typeof sess.bossHp === 'number' ? sess.bossHp : 0,
       bossMaxHp: typeof sess.bossMaxHp === 'number' ? sess.bossMaxHp : 0,
-      bossAccumulatedExp: Number(sess.bossAccumulatedExp) || 0,
+      bossAccumulatedExp: sanitizeNonNegativeInt(sess.bossAccumulatedExp),
       bossIntroShown: Boolean(sess.bossIntroShown),
       questionMonsters: sess.questionMonsters || {},
       results: sess.results.map((r) => ({
@@ -743,12 +749,12 @@
       inputMode: 'choice',
       studyMode: savedRun.studyMode || 'normal',
       recordHistory: savedRun.recordHistory !== false,
-      totalGainedExp: savedRun.totalGainedExp || 0,
+      totalGainedExp: sanitizeNonNegativeInt(savedRun.totalGainedExp),
       dungeonState: state.dungeonState,
       dungeonStreak: restoredStreak,
       bossHp: restoredBossHp,
       bossMaxHp: restoredBossMaxHp,
-      bossAccumulatedExp: Number(savedRun.bossAccumulatedExp) || 0,
+      bossAccumulatedExp: hasBoss ? sanitizeNonNegativeInt(savedRun.bossAccumulatedExp) : 0,
       bossIntroShown: Boolean(savedRun.bossIntroShown),
       questionMonsters:
         savedRun.questionMonsters && typeof savedRun.questionMonsters === 'object'
@@ -2340,6 +2346,10 @@
     const dmgInfo = feedbackMeta && feedbackMeta.dmgInfo;
     const hpResult = feedbackMeta && feedbackMeta.hpResult;
     const blockedByAegis = Boolean(feedbackMeta && feedbackMeta.blockedByAegis);
+    const isBossHit = Boolean(feedbackMeta && feedbackMeta.isBossHit);
+    const bossHp = feedbackMeta && typeof feedbackMeta.bossHp === 'number' ? feedbackMeta.bossHp : 0;
+    const bossMaxHp =
+      feedbackMeta && typeof feedbackMeta.bossMaxHp === 'number' ? feedbackMeta.bossMaxHp : BOSS_MAX_HP;
 
     if (isCorrect) {
       playCorrectSound();
@@ -2370,11 +2380,14 @@
 
       if (els.judgeExpBadge) {
         els.judgeExpBadge.classList.remove('has-bonus', 'is-damage', 'is-blocked');
-        if (isCorrect && expInfo && expInfo.total > 0) {
+        if (isCorrect && isBossHit) {
+          els.judgeExpBadge.textContent = `⚔️ BOSSにダメージ！（残り ${bossHp}/${bossMaxHp}）`;
+          els.judgeExpBadge.hidden = false;
+        } else if (isCorrect && expInfo && expInfo.total > 0) {
           const tags = [];
           if (expInfo.weakBonus > 0) tags.push(`苦手克服 +${expInfo.weakBonus}`);
           if (expInfo.streakBonus > 0) tags.push(`連戦 +${expInfo.streakBonus}`);
-          if (expInfo.bossApplied) tags.push('👑BOSS×2!');
+          if (expInfo.bossApplied) tags.push('👑BOSS撃破×2!');
           if (expInfo.overdriveApplied) tags.push('EXP×2!');
           els.judgeExpBadge.textContent =
             tags.length > 0 ? `+${expInfo.total} EXP（${tags.join('・')}）` : `+${expInfo.total} EXP`;
@@ -2473,11 +2486,11 @@
         sess.bossHp = Math.max(0, sess.bossHp - 1);
         if (sess.bossHp === 0) {
           isBossDefeated = true;
-          const bossBonus = sess.bossAccumulatedExp;
+          const totalBossReward = sess.bossAccumulatedExp * 2;
           expInfo = {
             ...expInfo,
-            total: expInfo.total + bossBonus,
-            bossBonus,
+            total: totalBossReward,
+            bossBonus: sess.bossAccumulatedExp,
             bossApplied: true,
           };
         } else {
@@ -2485,21 +2498,23 @@
         }
         renderBossHpBar(sess, true);
       }
-      const expResult = Storage.addExp(expInfo.total);
-      sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
-      if (expResult.leveledUp) {
-        playLevelUpSound();
-        const titleChanged = expResult.after.title !== expResult.before.title;
-        showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title, titleChanged);
-      }
+      if (!isBossHit) {
+        const expResult = Storage.addExp(expInfo.total);
+        sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
+        if (expResult.leveledUp) {
+          playLevelUpSound();
+          const titleChanged = expResult.after.title !== expResult.before.title;
+          showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title, titleChanged);
+        }
 
-      const dropResult = Storage.rollItemDrop();
-      if (dropResult.dropped) {
-        global.setTimeout(() => {
-          playDropSound(dropResult.item.rarity);
-          showDropToast(dropResult);
-          renderQuizItemDeck();
-        }, 320);
+        const dropResult = Storage.rollItemDrop();
+        if (dropResult.dropped) {
+          global.setTimeout(() => {
+            playDropSound(dropResult.item.rarity);
+            showDropToast(dropResult);
+            renderQuizItemDeck();
+          }, 320);
+        }
       }
     } else if (hadAegis) {
       blockedByAegis = true;
@@ -2536,7 +2551,7 @@
       question: q,
       isCorrect,
       userAnswer,
-      gainedExp: expInfo ? expInfo.total : 0,
+      gainedExp: isBossHit ? 0 : expInfo ? expInfo.total : 0,
       damageTaken: dmgInfo ? dmgInfo.damage : 0,
     });
 
@@ -2546,7 +2561,15 @@
 
     renderQuizStatusBar();
     renderQuizItemDeck();
-    triggerJudgeEffect(isCorrect, { expInfo, dmgInfo, hpResult, blockedByAegis });
+    triggerJudgeEffect(isCorrect, {
+      expInfo,
+      dmgInfo,
+      hpResult,
+      blockedByAegis,
+      isBossHit,
+      bossHp: sess.bossHp,
+      bossMaxHp: sess.bossMaxHp,
+    });
 
     if (revivePenaltyRes) {
       global.setTimeout(() => {
@@ -2591,9 +2614,9 @@
     els.quizFeedbackPanel.classList.toggle('is-wrong', !isCorrect);
     els.feedbackBadge.textContent = isCorrect
       ? isBossDefeated
-        ? `👑 BOSS 撃破！×2ボーナス (+${expInfo.bossBonus} EXP)！`
+        ? `👑 BOSS 撃破！報酬まとめて獲得（+${expInfo.total} EXP・×2ボーナス）！`
         : isBossHit
-        ? `⚔️ BOSS にヒット！（残り体力 ${sess.bossHp}/${sess.bossMaxHp}）`
+        ? `⚔️ BOSS にダメージ！（残り体力 ${sess.bossHp}/${sess.bossMaxHp}・報酬は撃破時にまとめて獲得！）`
         : '○ 正解！'
       : isTimeout
       ? '⏰ タイムアップ！（不正解）'
