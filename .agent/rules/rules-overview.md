@@ -30,7 +30,7 @@ description: Eigo Quest の常時読み込み用ハブ（絶対安全ルール�
 
 | エージェント（定義） | 担当 Step / スキル | 編集権限 | 必読ルール（必要時のみ読み込む） |
 |---|---|---|---|
-| **進行役（親）** | 全体進行・承認窓口・**Step 0 / 5 / 6**<br>(`tasklist-add/pr/merge/list`, `git-pending`, `docs-sync`) | `TaskList.md`, `docs/tasks/`（集約時）, Git/PR操作 | `development-workflow.md`（Step 5 で `eigo-quest-spec.md` 同期） |
+| **進行役（親）** | 全体進行・承認窓口・**Step 0 / 5 / 6**<br>(`tasklist-add/pr/merge/list`, `github-pending`, `docs-sync`) | `TaskList.md`, `docs/tasks/`（集約時）, Git/PR操作 | `development-workflow.md`（Step 5 で `eigo-quest-spec.md` 同期） |
 | **① [spec-agent](../agents/spec-agent.md)**（仕様） | **Step 1** (`tasklist-spec`) | 承認後の `docs/tasks/`（1. 仕様）, `TaskList.md` | `eigo-quest-spec.md`, `data-and-security-rules.md` |
 | **② [plan-agent](../agents/plan-agent.md)**（設計） | **Step 2** (`tasklist-plan`) | 承認後の `docs/tasks/`（2. 計画）, `TaskList.md` | `eigo-quest-spec.md`, `coding-and-ui-rules.md`, `data-and-security-rules.md`, `testing-rules.md` |
 | **③ [code-agent](../agents/code-agent.md)**（実装） | **Step 3** (`tasklist-code`) ＋ Step 4 からの修正 | **アプリ本体コード（唯一の編集担当）**, `sw.js`, `test/`, `scripts/` | `coding-and-ui-rules.md`, `data-and-security-rules.md`（※仕様は `docs/tasks/` の Plan を正本とする） |
