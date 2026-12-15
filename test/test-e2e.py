@@ -314,9 +314,275 @@ def main() -> int:
                 runner.check("XSS ペイロード仕込み＆リロードでスクリプト不発・無害表示", test_xss_protection)
 
                 # -----------------------------------------------------------
-                # 5. 意図しない外部通信・pageerror 0 件確認
+                # 5. Task #32 回帰テスト（ボス戦報酬の撃破時まとめ獲得）
                 # -----------------------------------------------------------
-                print("\n[5] 外部通信・ランタイムエラー確認")
+                print("\n[5] Task #32 回帰テスト（ボス戦報酬の撃破時まとめ獲得）")
+
+                def _seed_boss_autosave(
+                    initial_exp=500,
+                    initial_hp=10,
+                    total_gained_exp=10,
+                    boss_accumulated_exp=0,
+                ):
+                    return page.evaluate(
+                        """({ initialExp, initialHp, totalGainedExp, bossAccumulatedExp }) => {
+                            localStorage.clear();
+                            localStorage.setItem('eigo_quest_player_name_v1', 'テスト勇者');
+                            localStorage.setItem('eigo_quest_xp_v1', String(initialExp));
+                            localStorage.setItem('eigo_quest_hp_v1', String(initialHp));
+                            localStorage.setItem('eigo_quest_items_v1', JSON.stringify({}));
+                            const allQ = window.EigoGrading.buildQuestionPool(
+                                window.EIGO_QUEST_CHAPTERS,
+                                window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                window.EigoGrading.PATTERN_ORDER
+                            );
+                            const picked = allQ.slice(0, 10);
+                            const autosave = {
+                                v: 1,
+                                savedAt: Date.now(),
+                                questionKeys: picked.map((q) => q.key),
+                                currentIndex: 9,
+                                answered: false,
+                                questionInputModes: picked.map(() => 'choice'),
+                                isMixedInputMode: false,
+                                studyMode: 'normal',
+                                recordHistory: true,
+                                totalGainedExp,
+                                dungeonState: {
+                                    dungeon: { id: 'd001', name: 'テストの洞窟', theme: 'cave', bossId: 'b001' },
+                                    floorLabel: '地下1階',
+                                },
+                                dungeonStreak: 1,
+                                buffs: {
+                                    overdrive: { active: false, guaranteedLeft: 0 },
+                                    darkAegis: { active: false, guaranteedLeft: 0 },
+                                },
+                                bossHp: 3,
+                                bossMaxHp: 3,
+                                bossAccumulatedExp,
+                                bossIntroShown: true,
+                                questionMonsters: {},
+                                results: picked.slice(0, 9).map((q) => ({
+                                    key: q.key,
+                                    isCorrect: true,
+                                    userAnswer: q.answer,
+                                    gainedExp: 1,
+                                    damageTaken: 0,
+                                })),
+                            };
+                            localStorage.setItem('eigo_quest_autosave_v1', JSON.stringify(autosave));
+                            return picked.map((q) => q.key);
+                        }""",
+                        {
+                            "initialExp": initial_exp,
+                            "initialHp": initial_hp,
+                            "totalGainedExp": total_gained_exp,
+                            "bossAccumulatedExp": boss_accumulated_exp,
+                        },
+                    )
+
+                def _answer_current_choice(correct: bool):
+                    # 現在の問題の正解テキストを取得して該当ボタンをクリックし、問題単独の計算EXPを返す
+                    info = page.evaluate(
+                        """(wantCorrect) => {
+                            const saved = window.EigoStorage.loadAutosave();
+                            const key = saved.questionKeys[saved.currentIndex];
+                            const allQ = window.EigoGrading.buildQuestionPool(
+                                window.EIGO_QUEST_CHAPTERS,
+                                window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                window.EigoGrading.PATTERN_ORDER
+                            );
+                            const q = allQ.find((item) => item.key === key);
+                            if (!q) throw new Error('question not found: ' + key);
+                            const statsBefore = window.EigoStorage.getStats(q.key);
+                            const expInfo = window.EigoGrading.calculateQuestionExp(q, 'choice', statsBefore.isWeak);
+                            const btns = Array.from(document.querySelectorAll('#quiz-choices-area .choice-btn'));
+                            let targetIdx = -1;
+                            btns.forEach((btn, idx) => {
+                                const spans = btn.querySelectorAll('span');
+                                const text = spans.length >= 2 ? spans[1].textContent : btn.textContent;
+                                const isMatch = text === q.answer;
+                                if (wantCorrect && isMatch && targetIdx === -1) targetIdx = idx;
+                                if (!wantCorrect && !isMatch && targetIdx === -1) targetIdx = idx;
+                            });
+                            if (targetIdx === -1) throw new Error('target choice button not found');
+                            return { targetIdx, singleExp: expInfo.total };
+                        }""",
+                        correct,
+                    )
+                    page.locator("#quiz-choices-area .choice-btn").nth(info["targetIdx"]).click()
+                    page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
+                    return info["singleExp"]
+
+                def _get_player_snapshot():
+                    return page.evaluate(
+                        """() => {
+                            const items = window.EigoStorage.getItems();
+                            const itemTotal = Object.values(items).reduce((sum, v) => sum + (Number(v) || 0), 0);
+                            return {
+                                exp: window.EigoStorage.getTotalExp(),
+                                hp: window.EigoStorage.getHp(),
+                                itemTotal,
+                                autosave: window.EigoStorage.loadAutosave(),
+                            };
+                        }"""
+                    )
+
+                def test_boss_rewards_deferred_and_resume():
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        _seed_boss_autosave(initial_exp=500, initial_hp=10, total_gained_exp=10, boss_accumulated_exp=0)
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                        # アイテムドロップを必ず当選させるため Math.random を 0.0 にスタブ
+                        page.evaluate("() => { Math.random = () => 0.0; }")
+                        page.click("#autosave-resume-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+
+                        before = _get_player_snapshot()
+                        assert before["exp"] == 500, f"初期EXP想定外: {before['exp']}"
+                        assert before["itemTotal"] == 0, f"初期アイテム数想定外: {before['itemTotal']}"
+
+                        # 1撃目正解：累計EXP・アイテム不変、bossHp=2、bossAccumulatedExp>0、gainedExp=0
+                        exp1 = _answer_current_choice(True)
+                        after1 = _get_player_snapshot()
+                        assert after1["exp"] == 500, f"1撃目で累計EXPが変動しました: {after1['exp']}"
+                        assert after1["itemTotal"] == 0, f"1撃目でアイテムが増加しました: {after1['itemTotal']}"
+                        assert after1["autosave"]["bossHp"] == 2, f"1撃目後のbossHp想定外: {after1['autosave']['bossHp']}"
+                        assert after1["autosave"]["bossAccumulatedExp"] == exp1, (
+                            f"1撃目後の保留EXP想定外: {after1['autosave']['bossAccumulatedExp']} != {exp1}"
+                        )
+                        assert after1["autosave"]["results"][-1]["gainedExp"] == 0, (
+                            f"1撃目のresults.gainedExpが0ではありません: {after1['autosave']['results'][-1]}"
+                        )
+                        fb1 = page.locator("#feedback-badge").inner_text()
+                        assert "報酬は撃破時にまとめて獲得" in fb1, f"1撃目フィードバック想定外: {fb1}"
+                        judge1 = page.locator("#judge-exp-badge").inner_text()
+                        assert "BOSSにダメージ" in judge1 and "+ " not in judge1 and "EXP" not in judge1, (
+                            f"1撃目ジャッジバッジ想定外: {judge1}"
+                        )
+
+                        # ページリロード → オートセーブ再開 → 2撃目正解
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                        page.evaluate("() => { Math.random = () => 0.0; }")
+                        page.click("#autosave-resume-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+
+                        exp2 = _answer_current_choice(True)
+                        after2 = _get_player_snapshot()
+                        assert after2["exp"] == 500, f"2撃目で累計EXPが変動しました: {after2['exp']}"
+                        assert after2["itemTotal"] == 0, f"2撃目でアイテムが増加しました: {after2['itemTotal']}"
+                        assert after2["autosave"]["bossHp"] == 1, f"2撃目後のbossHp想定外: {after2['autosave']['bossHp']}"
+                        assert after2["autosave"]["bossAccumulatedExp"] == exp1 + exp2, (
+                            f"2撃目後の保留EXP想定外: {after2['autosave']['bossAccumulatedExp']} != {exp1 + exp2}"
+                        )
+
+                        # 3撃目（トドメ）正解：3問分合計×2倍を一括加算＆アイテム+1
+                        page.click("#quiz-next-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        exp3 = _answer_current_choice(True)
+                        expected_boss_total = (exp1 + exp2 + exp3) * 2
+                        after3 = _get_player_snapshot()
+                        assert after3["exp"] == 500 + expected_boss_total, (
+                            f"3撃目撃破後の累計EXP想定外: {after3['exp']} != {500 + expected_boss_total}"
+                        )
+                        assert after3["itemTotal"] == 1, f"3撃目撃破後のアイテム数想定外: {after3['itemTotal']}"
+                        fb3 = page.locator("#feedback-badge").inner_text()
+                        assert "BOSS 撃破" in fb3 and f"+{expected_boss_total} EXP" in fb3, (
+                            f"3撃目フィードバック想定外: {fb3}"
+                        )
+
+                        # 結果画面の獲得EXPサマリーが 10 + expected_boss_total と一致
+                        page.click("#quiz-next-btn")
+                        page.wait_for_selector("#view-result", state="visible", timeout=5000)
+                        result_exp_text = page.locator("#result-exp-summary").inner_text()
+                        assert f"獲得 +{10 + expected_boss_total} EXP" in result_exp_text, (
+                            f"結果画面の獲得EXP表示想定外: {result_exp_text}"
+                        )
+                    finally:
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "ボス1〜2撃目は未加算＆オートセーブ再開 → 3撃目撃破時に一括EXP×2＆アイテム+1",
+                    test_boss_rewards_deferred_and_resume,
+                )
+
+                def test_boss_mid_defeat_discards_pending_exp():
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        # HP=1・累計EXP=500 でボス戦開始
+                        _seed_boss_autosave(initial_exp=500, initial_hp=1, total_gained_exp=10, boss_accumulated_exp=0)
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                        page.evaluate("() => { Math.random = () => 0.0; }")
+                        page.click("#autosave-resume-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+
+                        # 1撃目正解（保留のみ）
+                        _answer_current_choice(True)
+                        mid = _get_player_snapshot()
+                        assert mid["exp"] == 500, f"1撃目で累計EXPが変動しました: {mid['exp']}"
+                        assert mid["autosave"]["bossAccumulatedExp"] > 0, "保留EXPが記録されていません"
+
+                        # 2撃目で不正解 → HP 0 強制帰還（保留EXP破棄・EXP -300・オートセーブクリア）
+                        page.click("#quiz-next-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        _answer_current_choice(False)
+                        page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
+
+                        after_ko = _get_player_snapshot()
+                        assert after_ko["exp"] == 200, f"HP0ペナルティ後の累計EXP想定外: {after_ko['exp']} != 200"
+                        assert after_ko["itemTotal"] == 0, f"途中敗北でアイテムが増えています: {after_ko['itemTotal']}"
+                        assert after_ko["autosave"] is None, f"HP0後にオートセーブが残っています: {after_ko['autosave']}"
+
+                        page.click("#revive-continue-btn")
+                        page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+                    finally:
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "ボス1撃目正解後にHP 0で途中敗北 → 保留EXP破棄・EXP -300・オートセーブクリア・街へ帰還",
+                    test_boss_mid_defeat_discards_pending_exp,
+                )
+
+                def test_boss_autosave_sanitize_invalid_values():
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        for bad_val in (-999, "broken"):
+                            _seed_boss_autosave(
+                                initial_exp=500,
+                                initial_hp=10,
+                                total_gained_exp=-50,
+                                boss_accumulated_exp=bad_val,
+                            )
+                            page.reload(wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                            page.click("#autosave-resume-btn")
+                            page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+
+                            sanitized = _get_player_snapshot()
+                            assert sanitized["autosave"]["bossAccumulatedExp"] == 0, (
+                                f"異常値({bad_val})のbossAccumulatedExpが0にサニタイズされていません: {sanitized['autosave']['bossAccumulatedExp']}"
+                            )
+                            assert sanitized["autosave"]["totalGainedExp"] == 0, (
+                                f"負のtotalGainedExpが0にサニタイズされていません: {sanitized['autosave']['totalGainedExp']}"
+                            )
+                    finally:
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "オートセーブ復元時の異常 bossAccumulatedExp（-999 / 'broken'）・負の totalGainedExp を 0 へ安全サニタイズ",
+                    test_boss_autosave_sanitize_invalid_values,
+                )
+
+                # -----------------------------------------------------------
+                # 6. 意図しない外部通信・pageerror 0 件確認
+                # -----------------------------------------------------------
+                print("\n[6] 外部通信・ランタイムエラー確認")
 
                 def test_no_unexpected_network():
                     assert len(unexpected_requests) == 0, (
