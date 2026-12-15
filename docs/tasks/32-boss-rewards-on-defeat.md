@@ -1,6 +1,6 @@
 # Task #32: ボス戦のEXP・アイテムドロップを撃破時（トドメ時）のみにまとめる
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -176,5 +176,5 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更ファイル**: `js/app.js`, `index.html`, `sw.js`（`eigo-quest-v25`）, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/32-boss-rewards-on-defeat.md`
-- **PR URL**: （PR 作成後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/36
 - **備考**: 1〜2撃目の EXP 保留・ドロップなし、3撃目撃破時の 3問分合計×2倍 EXP 一括付与＆アイテムドロップ1回抽選、途中敗北時の保留破棄、オートセーブ異常値サニタイズ、回帰テスト3件追加を実装し全45テスト PASS。
