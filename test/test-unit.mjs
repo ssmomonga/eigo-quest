@@ -20,6 +20,7 @@ const DATA_AND_CORE_FILES = [
   'data/dungeons.js',
   'data/monsters.js',
   'js/storage.js',
+  'js/battle-stats.js',
   'js/grading.js',
 ];
 
@@ -509,6 +510,422 @@ test('極端値（Infinity / 巨大値 / 配列混入）でも安全にクラン
   assert.deepEqual(Array.from(st.getHistory('k2')), [true, false, true, false]);
   assert.equal(st.loadAutosave(), null);
 });
+
+// ---------------------------------------------------------------------------
+// 5. 戦績・日別カレンダー・ランキング・図鑑テスト (EigoBattleStats / Task #19)
+// ---------------------------------------------------------------------------
+console.log('\n[5] 戦績・日別カレンダー・ランキング・図鑑（EigoBattleStats）');
+
+test('EigoBattleStats: JST 日付境界（UTC 14:59:59 vs 15:00:00）と日時フォーマット', () => {
+  const { EigoBattleStats: bs } = createSandbox();
+  const beforeMidnightJst = Date.UTC(2026, 4, 1, 14, 59, 59); // 2026-05-01 23:59:59 JST
+  const atMidnightJst = Date.UTC(2026, 4, 1, 15, 0, 0);      // 2026-05-02 00:00:00 JST
+
+  assert.equal(bs.getJstDateKey(beforeMidnightJst), '2026-05-01');
+  assert.equal(bs.getJstDateKey(atMidnightJst), '2026-05-02');
+  assert.equal(bs.formatJstDate(beforeMidnightJst), '2026/05/01');
+  assert.equal(bs.formatJstDateTime(beforeMidnightJst), '2026/05/01 23:59');
+  assert.equal(bs.formatJstDateTime(atMidnightJst), '2026/05/02 00:00');
+  assert.equal(bs.isValidDateKey('2026-02-28'), true);
+  assert.equal(bs.isValidDateKey('2026-02-30'), false);
+  assert.equal(bs.isValidDateKey('invalid'), false);
+});
+
+test('EigoBattleStats: 累計戦績6項目・自己採点補正・最高連続戦闘数・図鑑（初回日時/Lv不変）', () => {
+  const { EigoBattleStats: bs, EIGO_QUEST_DUNGEONS: dg } = createSandbox();
+  const t1 = Date.UTC(2026, 5, 10, 3, 15, 0); // 2026/06/10 12:15 JST
+  const t2 = Date.UTC(2026, 5, 11, 5, 30, 0); // 2026/06/11 14:30 JST
+  const d001 = dg.DUNGEONS[0];
+  const floor1 = { dungeon: d001, floorIndex: 0, floorLabel: '地下1階' };
+  const floor3 = { dungeon: d001, floorIndex: 2, floorLabel: '地下3階' };
+
+  bs.startNewRun(floor1, t1);
+  // 雑魚3体＋ボス1体（ボスは1回だけ recordBattle、解答は3回）
+  for (let i = 0; i < 3; i += 1) {
+    bs.recordAnswer(true, t1);
+    bs.recordBattle(floor1, t1);
+    bs.recordRunExp(4);
+  }
+  bs.recordAnswer(false, t1); // ミス→自己採点で正解に補正
+  bs.overrideLastAnswerToCorrect();
+  bs.recordBattle(floor1, t1); // ボス戦開始 1体カウント
+  bs.recordAnswer(true, t1);
+  bs.recordAnswer(true, t1);
+  bs.recordRunExp(24);
+  bs.recordBossDefeat('b_d001', 'd001', 7, t1);
+  bs.recordFloorClear({ dungeonState: floor1, isPerfect: true, playerLevel: 7, nowMs: t1 });
+
+  // 2回目クリア（3階層到達・Lv.12・別日時）→ firstAt / firstLv は初回値のまま保持
+  bs.recordBossDefeat('b_d001', 'd001', 12, t2);
+  bs.recordFloorClear({ dungeonState: floor3, isPerfect: false, playerLevel: 12, nowMs: t2 });
+
+  const finalized = bs.finalizeCurrentRun('return', t2);
+  assert.ok(finalized);
+  assert.equal(finalized.clearedFloors, 2);
+  assert.equal(finalized.battles, 4);
+  assert.equal(finalized.bossDefeats, 2);
+  assert.equal(finalized.perfectClears, 1);
+  assert.equal(finalized.gainedExp, 36);
+  assert.equal(finalized.endReason, 'return');
+
+  const st = bs.getState();
+  assert.equal(st.totals.clearedFloors, 2);
+  assert.equal(st.totals.totalBattles, 4);
+  assert.equal(st.totals.bestStreakBattles, 4);
+  assert.equal(st.totals.bossDefeats, 2);
+  assert.equal(st.totals.perfectClears, 1);
+  assert.equal(st.totals.totalAnswered, 6);
+  assert.equal(st.totals.totalCorrect, 6);
+  assert.equal(st.daily['2026-06-10'].a, 6);
+  assert.equal(st.daily['2026-06-10'].c, 6);
+  assert.equal(st.daily['2026-06-10'].f, 1);
+  assert.equal(st.daily['2026-06-11'].f, 1);
+
+  assert.equal(st.dungeons.d001.maxFloor, 3);
+  assert.equal(st.dungeons.d001.clears, 2);
+  assert.equal(st.dungeons.d001.firstAt, t1, '初回踏破日時は不変');
+  assert.equal(st.dungeons.d001.firstLv, 7, '初回踏破時Lvは不変');
+
+  assert.equal(st.bosses.b_d001.defeats, 2);
+  assert.equal(st.bosses.b_d001.firstAt, t1, '初回撃破日時は不変');
+  assert.equal(st.bosses.b_d001.firstLv, 7, '初回撃破時Lvは不変');
+
+  // HP 0 強制帰還
+  bs.startNewRun(floor1, t2);
+  bs.recordBattle(floor1, t2);
+  const koRun = bs.recordDefeatAndFinalizeRun(t2 + 1000);
+  assert.ok(koRun);
+  assert.equal(koRun.endReason, 'ko');
+  assert.equal(bs.getState().totals.defeats, 1);
+});
+
+test('EigoBattleStats: 日別カレンダー 1,095日上限トリム（最古から自動削除）', () => {
+  const { EigoBattleStats: bs } = createSandbox();
+  const baseMs = Date.UTC(2023, 0, 1, 3, 0, 0); // 2023-01-01 12:00 JST
+  const dayMs = 24 * 60 * 60 * 1000;
+  for (let i = 0; i < 1100; i += 1) {
+    bs.recordAnswer(true, baseMs + i * dayMs);
+  }
+  const keys = Object.keys(bs.getState().daily).sort();
+  assert.equal(keys.length, 1095, '最大1,095日にトリムされること');
+  assert.equal(keys[0], bs.getJstDateKey(baseMs + 5 * dayMs), '最古5日分が削除されていること');
+  assert.equal(keys[keys.length - 1], bs.getJstDateKey(baseMs + 1099 * dayMs));
+});
+
+test('EigoBattleStats: 連続ダンジョンランキング 15件投入→上位10件保持 ＆ 5軸ソート切替', () => {
+  const { EigoBattleStats: bs, EIGO_QUEST_DUNGEONS: dg } = createSandbox();
+  const d001 = dg.DUNGEONS[0];
+  const baseMs = Date.UTC(2026, 0, 1, 3, 0, 0);
+
+  for (let i = 1; i <= 15; i += 1) {
+    const now = baseMs + i * 60000;
+    const fState = { dungeon: d001, floorIndex: 0, floorLabel: '地下1階' };
+    bs.startNewRun(fState, now);
+    // 階層数 i（1..15）、戦闘数 20-i、EXPはi=12が最大など変化をつける
+    const battleCount = i === 11 ? 50 : i;
+    for (let b = 0; b < battleCount; b += 1) {
+      bs.recordBattle(fState, now);
+    }
+    const bossCount = i === 10 ? 9 : 1;
+    for (let k = 0; k < bossCount; k += 1) {
+      bs.recordBossDefeat('b_d001', 'd001', 5, now);
+    }
+    bs.recordRunExp(i === 12 ? 999 : i * 10);
+    for (let f = 0; f < i; f += 1) {
+      bs.recordFloorClear({
+        dungeonState: fState,
+        isPerfect: i === 13 && f < 5,
+        playerLevel: 5,
+        nowMs: now,
+      });
+    }
+    bs.finalizeCurrentRun('return', now + 1000);
+  }
+
+  const state = bs.getState();
+  assert.equal(state.ranking.length, 10, 'ランキングは上位10件のみ保持');
+  assert.equal(state.ranking[0].clearedFloors, 15, 'デフォルト1位はクリア階層数15');
+  assert.equal(state.ranking[9].clearedFloors, 6, 'デフォルト10位はクリア階層数6');
+
+  assert.equal(bs.getSortedRanking('battles')[0].battles, 50, '連続戦闘数順の1位が正しい');
+  assert.equal(bs.getSortedRanking('bosses')[0].bossDefeats, 9, 'ボス撃破数順の1位が正しい');
+  assert.equal(bs.getSortedRanking('perfects')[0].perfectClears, 5, 'パーフェクト回数順の1位が正しい');
+  assert.equal(bs.getSortedRanking('exp')[0].gainedExp, 999, '獲得EXP順の1位が正しい');
+});
+
+test('EigoBattleStats: 解放済み称号の単調増加（Lvダウンしても保持）', () => {
+  const { EigoBattleStats: bs, EigoStorage: st } = createSandbox();
+  st.addExp(st.LEVEL_THRESHOLDS[9]); // Lv.10 -> title index 2
+  assert.equal(st.getLevelInfo().level, 10);
+  bs.syncUnlockedTitles(st.getLevelInfo().level);
+  assert.equal(bs.getState().unlockedTitleMaxIndex, 2);
+
+  // HP 0 ペナルティで EXP -300 → Lv.7（title index 1）へ低下しても解放済みは 2 のまま
+  st.deductExp(300);
+  assert.ok(st.getLevelInfo().level < 10);
+  bs.syncUnlockedTitles(st.getLevelInfo().level);
+  assert.equal(bs.getState().unlockedTitleMaxIndex, 2);
+});
+
+test('EigoBattleStats: 異常データ耐性 ＆ クラウドスナップショット往復・戦績リセット連携', () => {
+  const broken = {
+    eigo_quest_battle_stats_v1: JSON.stringify({
+      totals: {
+        clearedFloors: -5,
+        totalBattles: 'NaN',
+        bestStreakBattles: Infinity,
+        totalAnswered: 5,
+        totalCorrect: 99,
+      },
+      unlockedTitleMaxIndex: 999,
+      daily: {
+        '2026-02-30': { a: 10, c: 5, f: 1 },
+        'bad-key': { a: 10, c: 5, f: 1 },
+        '2026-06-01': { a: 4, c: 99, f: -2 },
+      },
+      dungeons: {
+        d001: { maxFloor: 9, clears: 2, firstAt: 1700000000000, firstLv: 99 },
+        unknown_dungeon: { maxFloor: 3, clears: 5, firstAt: 1700000000000, firstLv: 10 },
+      },
+      bosses: {
+        b_d001: { defeats: 3, firstAt: 1700000000000, firstLv: -4 },
+        b_unknown: { defeats: 10, firstAt: 1700000000000, firstLv: 10 },
+      },
+      ranking: [
+        { clearedFloors: 0, battles: 0, endReason: 'invalid' },
+        { clearedFloors: 2, battles: 10, endReason: 'invalid', lastDungeonName: 'A'.repeat(60) },
+      ],
+    }),
+  };
+  const { EigoBattleStats: bs, EigoStorage: st } = createSandbox(broken);
+  const s = bs.getState();
+
+  assert.equal(s.totals.clearedFloors, 0);
+  assert.equal(s.totals.totalBattles, 0);
+  assert.equal(s.totals.bestStreakBattles, 0);
+  assert.equal(s.totals.totalAnswered, 5);
+  assert.equal(s.totals.totalCorrect, 5, 'totalCorrect <= totalAnswered にクランプ');
+  assert.equal(s.unlockedTitleMaxIndex, 10, '称号インデックス上限 10 にクランプ');
+  assert.deepEqual(Object.keys(s.daily), ['2026-06-01']);
+  assert.equal(s.daily['2026-06-01'].c, 4, 'daily.c <= daily.a にクランプ');
+  assert.equal(s.daily['2026-06-01'].f, 0);
+  assert.deepEqual(Object.keys(s.dungeons), ['d001']);
+  assert.equal(s.dungeons.d001.maxFloor, 3);
+  assert.equal(s.dungeons.d001.firstLv, 50);
+  assert.deepEqual(Object.keys(s.bosses), ['b_d001']);
+  assert.equal(s.bosses.b_d001.firstLv, 1);
+  assert.equal(s.ranking.length, 1, '空ランは除外');
+  assert.equal(s.ranking[0].endReason, 'return');
+  assert.equal(s.ranking[0].lastDungeonName.length, 40);
+
+  // クラウドスナップショット往復 ＆ 戦績リセット（過去10回履歴は保持）
+  st.recordResult('u1_s1::en_to_ja_sentence', true);
+  const snap = st.exportCloudSnapshot();
+  assert.ok(snap.battleStats && snap.battleStats.totals.totalAnswered === 5);
+
+  st.resetBattleRecord();
+  assert.equal(bs.getState().totals.totalAnswered, 0);
+  assert.equal(bs.getState().ranking.length, 0);
+  assert.equal(Object.keys(bs.getState().dungeons).length, 0);
+  assert.deepEqual(Array.from(st.getHistory('u1_s1::en_to_ja_sentence')), [true], '過去10回履歴は保持');
+
+  // 旧クラウドデータ（battleStats 無し・EXP Lv.10 相当）からの後方互換復元
+  assert.equal(
+    st.importCloudSnapshot({ exp: st.LEVEL_THRESHOLDS[9], hp: 10, items: {}, history: {} }),
+    true
+  );
+  assert.equal(bs.getState().unlockedTitleMaxIndex, 2, '既存クラウドのLvから解放済み称号を補完');
+
+  // battleStats 付きスナップショット復元
+  assert.equal(st.importCloudSnapshot(snap), true);
+  assert.equal(bs.getState().totals.totalAnswered, 5);
+  assert.equal(st.hasLocalProgress(), true);
+});
+
+test('EigoBattleStats 回帰: タイムスタンプ上限(1e20)・perfectClears上限・有効1,095日抽出・override冪等性', () => {
+  const { EigoBattleStats: bs } = createSandbox();
+  const maxValidTs = Date.UTC(2100, 11, 31, 23, 59, 59);
+
+  // 1. タイムスタンプ上限超え（1e20 等）で NaN を出力しないこと
+  assert.equal(bs.formatJstDate(1e20), '—');
+  assert.equal(bs.formatJstDateTime(1e20), '—');
+  assert.equal(bs.formatJstDate(-1e20), '—');
+  assert.equal(bs.formatJstDateTime(NaN), '—');
+  assert.match(bs.getJstDateKey(1e20), /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(!bs.getJstDateKey(1e20).includes('NaN'));
+
+  const sanitizedTs = bs.sanitizeBattleStats({
+    dungeons: { d001: { maxFloor: 1, clears: 1, firstAt: 1e20, firstLv: 1 } },
+    bosses: { b_d001: { defeats: 1, firstAt: 1e20, firstLv: 1 } },
+    ranking: [{ clearedFloors: 2, battles: 5, perfectClears: 99, endedAt: 1e20 }],
+    currentRun: { clearedFloors: 1, battles: 3, perfectClears: 10, startedAt: 1e20 },
+  });
+  assert.equal(sanitizedTs.dungeons.d001.firstAt, 0, '上限超え firstAt は 0 フォールバック');
+  assert.equal(sanitizedTs.bosses.b_d001.firstAt, 0, '上限超え boss firstAt は 0 フォールバック');
+  assert.ok(sanitizedTs.ranking[0].endedAt <= maxValidTs, '上限超え endedAt はフォールバック');
+  assert.ok(!bs.formatJstDate(sanitizedTs.ranking[0].endedAt).includes('NaN'));
+
+  // 2. perfectClears <= clearedFloors
+  assert.equal(sanitizedTs.ranking[0].perfectClears, 2, 'ranking.perfectClears <= clearedFloors');
+  assert.equal(sanitizedTs.currentRun.perfectClears, 1, 'currentRun.perfectClears <= clearedFloors');
+
+  // 3. sanitizeDailyMap: 空・不正エントリ除外後に最新 1,095 件を抽出
+  const rawDaily = {};
+  const baseMs = Date.UTC(2023, 0, 1, 3, 0, 0);
+  const dayMs = 24 * 60 * 60 * 1000;
+  for (let i = 0; i < 1095; i += 1) {
+    rawDaily[bs.getJstDateKey(baseMs + i * dayMs)] = { a: 1, c: 1, f: 0 };
+  }
+  for (let j = 0; j < 10; j += 1) {
+    const emptyKey = bs.getJstDateKey(baseMs + (1095 + j) * dayMs);
+    rawDaily[emptyKey] = j % 2 === 0 ? { a: 0, c: 0, f: 0 } : null;
+  }
+  const sanitizedDaily = bs.sanitizeBattleStats({ daily: rawDaily }).daily;
+  const dailyKeys = Object.keys(sanitizedDaily).sort();
+  assert.equal(dailyKeys.length, 1095, '空エントリが末尾にあっても有効1,095日を保持');
+  assert.equal(dailyKeys[0], bs.getJstDateKey(baseMs), '最古の有効日が押し出されないこと');
+
+  // 4. overrideLastAnswerToCorrect の冪等性
+  const t1 = Date.UTC(2026, 6, 1, 3, 0, 0);
+  const k1 = bs.getJstDateKey(t1);
+  bs.recordAnswer(true, t1);
+  bs.overrideLastAnswerToCorrect();
+  assert.equal(bs.getState().totals.totalCorrect, 1, '正解後の override は加算しない');
+
+  bs.recordAnswer(false, t1);
+  bs.overrideLastAnswerToCorrect();
+  bs.overrideLastAnswerToCorrect(); // 2回目の呼び出しは冪等（加算しない）
+  const afterOverride = bs.getState();
+  assert.equal(afterOverride.totals.totalAnswered, 2);
+  assert.equal(afterOverride.totals.totalCorrect, 2, '不正解後の連続 override でも1回分のみ補正');
+  assert.equal(afterOverride.daily[k1].c, 2, '日別正解数も二重加算されない');
+  assert.equal(afterOverride.lastAnswerDateKey, null);
+});
+
+test('EigoCloudSync 回帰: Firestore フル上書き(merge無し) ＆ 旧クラウド互換比較', () => {
+  function makeSyncThenable(val) {
+    return {
+      then(onFulfilled) {
+        const next = typeof onFulfilled === 'function' ? onFulfilled(val) : val;
+        return next && typeof next.then === 'function' ? next : makeSyncThenable(next);
+      },
+      catch() {
+        return this;
+      },
+    };
+  }
+
+  function loadCloudSyncSandbox(initialStorage = {}) {
+    const sb = createSandbox(initialStorage);
+    sb.Promise = Promise;
+    sb.setTimeout = setTimeout;
+    sb.clearTimeout = clearTimeout;
+    const code = fs.readFileSync(path.join(ROOT, 'js/cloud-sync.js'), 'utf8');
+    vm.runInContext(code, sb, { filename: 'js/cloud-sync.js' });
+    return sb;
+  }
+
+  // 1. pushNow() が docRef.set(snapshot) を { merge: true } なしで呼ぶこと
+  const sb1 = loadCloudSyncSandbox();
+  const setCalls = [];
+  const mockSdk1 = {
+    apps: [{}],
+    initializeApp() {},
+    auth() {
+      return {
+        onAuthStateChanged(cb) {
+          cb({ uid: 'uid_full_overwrite' });
+          return () => {};
+        },
+        signOut: () => makeSyncThenable(undefined),
+      };
+    },
+    firestore() {
+      return {
+        collection: () => ({
+          doc: () => ({
+            collection: () => ({
+              doc: () => ({
+                get: () => makeSyncThenable({ exists: () => false, data: () => null }),
+                set(...args) {
+                  setCalls.push(args);
+                  return makeSyncThenable(undefined);
+                },
+              }),
+            }),
+          }),
+        }),
+      };
+    },
+  };
+  sb1.EigoCloudSync.init({
+    firebaseSdk: mockSdk1,
+    config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+  });
+  assert.equal(setCalls.length, 1, '初回アップロードで docRef.set が呼ばれる');
+  assert.equal(setCalls[0].length, 1, 'docRef.set は merge オプション無しの1引数フル上書き');
+  assert.ok(setCalls[0][0] && setCalls[0][0].battleStats, 'snapshot に battleStats が含まれる');
+
+  // 2. 旧クラウド（battleStats 無し・Lv.10相当EXP）とローカル（同EXP + 称号同期済み）で不要な競合が起きないこと
+  const sb2 = loadCloudSyncSandbox();
+  const lv10Exp = sb2.EigoStorage.LEVEL_THRESHOLDS[9];
+  sb2.EigoStorage.addExp(lv10Exp);
+  sb2.EigoBattleStats.syncUnlockedTitles(10, { suppressNotify: true });
+
+  let conflictCalled = false;
+  let appliedSource = null;
+  const legacyCloudData = {
+    schemaVersion: 1,
+    playerName: null,
+    exp: lv10Exp,
+    hp: 10,
+    items: sb2.EigoStorage.getItems(),
+    history: {},
+    flags: {},
+    settings: null,
+    autosave: null,
+  };
+  const mockSdk2 = {
+    apps: [{}],
+    initializeApp() {},
+    auth() {
+      return {
+        onAuthStateChanged(cb) {
+          cb({ uid: 'uid_legacy_cloud' });
+          return () => {};
+        },
+        signOut: () => makeSyncThenable(undefined),
+      };
+    },
+    firestore() {
+      return {
+        collection: () => ({
+          doc: () => ({
+            collection: () => ({
+              doc: () => ({
+                get: () => makeSyncThenable({ exists: () => true, data: () => legacyCloudData }),
+                set: () => makeSyncThenable(undefined),
+              }),
+            }),
+          }),
+        }),
+      };
+    },
+  };
+  sb2.EigoCloudSync.init({
+    firebaseSdk: mockSdk2,
+    config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+    onConflict: () => {
+      conflictCalled = true;
+    },
+    onDataApplied: (src) => {
+      appliedSource = src;
+    },
+  });
+  assert.equal(conflictCalled, false, '旧クラウドと同一進捗時は不要な競合ダイアログを出さない');
+  assert.equal(appliedSource, 'cloud');
+});
+
 
 // ---------------------------------------------------------------------------
 // サマリー

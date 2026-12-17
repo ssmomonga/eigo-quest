@@ -146,6 +146,7 @@ function isAppBodyFile(relPath) {
   ) {
     return true;
   }
+  if (/^css\/[^/]+\.css$/.test(relPath)) return true;
   if (/^data\/[^/]+\.js$/.test(relPath)) return true;
   if (/^js\/[^/]+\.js$/.test(relPath)) return true;
   if (relPath.startsWith('icons/') || relPath.startsWith('images/')) return true;

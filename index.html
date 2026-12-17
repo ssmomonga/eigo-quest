@@ -22,6 +22,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./css/battle-record.css" />
 </head>
 <body>
   <main class="container main-content">
@@ -34,9 +35,14 @@
             ☁️ Googleログイン
           </button>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm help-trigger-btn" id="help-open-btn" aria-label="ヘルプを開く" title="遊び方・ルール">
-          ？ ヘルプ
-        </button>
+        <div class="setup-top-actions-right">
+          <button type="button" class="btn btn-ghost btn-sm records-trigger-btn" id="records-open-btn" aria-label="戦績画面を開く" title="戦績・ステータス・図鑑・問題一覧">
+            🏆 戦績
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm help-trigger-btn" id="help-open-btn" aria-label="ヘルプを開く" title="遊び方・ルール">
+            ？ ヘルプ
+          </button>
+        </div>
       </div>
 
       <!-- Autosave Resume Banner -->
@@ -51,8 +57,8 @@
         </div>
       </section>
 
-      <!-- Level & EXP Status Card -->
-      <section class="level-card" id="setup-level-card" aria-label="レベルと経験値">
+      <!-- Compact Level & HP Status Card (EXP / Items moved to Battle Record screen) -->
+      <section class="level-card level-card-compact" id="setup-level-card" aria-label="プレイヤーのステータス">
         <div class="player-name-bar" id="setup-player-name-bar">
           <div class="player-name-display">
             <span class="player-name-icon" aria-hidden="true">🧙</span>
@@ -77,18 +83,10 @@
             <span class="level-pill" id="setup-level-badge">Lv.1</span>
             <span class="level-title-text" id="setup-level-title">スペル『ハロー』すら噛む無力な民</span>
           </div>
-          <span class="level-next-text" id="setup-level-next">次のLvまであと 10 EXP</span>
-        </div>
-        <div class="exp-bar-track" aria-hidden="true">
-          <div class="exp-bar-fill" id="setup-exp-fill" style="width: 0%"></div>
-        </div>
-        <div class="level-card-sub">
           <div class="hp-gauge-wrap" aria-label="体力">
             <div class="hp-hearts" id="setup-hp-hearts"></div>
           </div>
-          <span class="level-total-exp" id="setup-total-exp">累計 0 EXP</span>
         </div>
-        <div class="setup-item-strip" id="setup-item-strip" aria-label="所持アイテム"></div>
       </section>
 
       <!-- Mode & Input Format -->
@@ -478,81 +476,320 @@
       </section>
     </section>
 
-    <!-- ==================== 4. RECORDS VIEW ==================== -->
+    <!-- ==================== 4. BATTLE RECORD VIEW ==================== -->
     <section id="view-records" class="view" aria-labelledby="records-heading" hidden>
-      <div class="records-header">
-        <div>
-          <h1 id="records-heading" class="page-title">学習記録・問題一覧</h1>
-          <p class="page-lead">
-            各問題（単語・文章 × 出題パターン）ごとの過去10回分の正誤を確認できます。
-          </p>
-        </div>
-        <div class="records-header-actions">
-          <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-level-btn">
-            戦績をリセット
-          </button>
-          <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-btn">
-            成績をリセット
-          </button>
-        </div>
+      <div class="br-topbar">
+        <button type="button" class="btn btn-ghost btn-sm br-back-btn" id="records-back-setup-btn" aria-label="街に戻る">
+          ← 街に戻る
+        </button>
+        <h1 id="records-heading" class="page-title br-page-title">🏆 戦績</h1>
       </div>
 
-      <div class="stats-strip" id="records-stats-strip">
-        <div class="stat-card">
-          <span class="stat-label">挑戦済み</span>
-          <strong class="stat-value" id="stat-attempted">0 / 0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">直近10回の平均正答率</span>
-          <strong class="stat-value" id="stat-accuracy">—</strong>
-        </div>
-        <div class="stat-card is-weak">
-          <span class="stat-label">苦手問題</span>
-          <strong class="stat-value" id="stat-weak">0問</strong>
-        </div>
-        <div class="stat-card is-mastered">
-          <span class="stat-label">マスター済み</span>
-          <strong class="stat-value" id="stat-mastered">0問</strong>
-        </div>
+      <nav class="br-tabs" id="br-tabs" role="tablist" aria-label="戦績メニュー">
+        <button
+          type="button"
+          class="br-tab-btn is-active"
+          id="br-tab-status"
+          data-br-tab="status"
+          role="tab"
+          aria-selected="true"
+          aria-controls="br-panel-status"
+        >
+          ステータス
+        </button>
+        <button
+          type="button"
+          class="br-tab-btn"
+          id="br-tab-daily"
+          data-br-tab="daily"
+          role="tab"
+          aria-selected="false"
+          aria-controls="br-panel-daily"
+        >
+          日別・順位
+        </button>
+        <button
+          type="button"
+          class="br-tab-btn"
+          id="br-tab-dex"
+          data-br-tab="dex"
+          role="tab"
+          aria-selected="false"
+          aria-controls="br-panel-dex"
+        >
+          図鑑
+        </button>
+        <button
+          type="button"
+          class="br-tab-btn"
+          id="br-tab-questions"
+          data-br-tab="questions"
+          role="tab"
+          aria-selected="false"
+          aria-controls="br-panel-questions"
+        >
+          問題一覧
+        </button>
+      </nav>
+
+      <!-- Tab 1: Status & Totals -->
+      <div class="br-tabpanel" id="br-panel-status" role="tabpanel" aria-labelledby="br-tab-status">
+        <!-- Basic Status -->
+        <section class="panel br-status-card" aria-label="基本ステータス">
+          <div class="br-status-head">
+            <div class="br-status-name-row">
+              <span class="player-name-icon" aria-hidden="true">🧙</span>
+              <span class="br-status-name" id="br-status-name">名もなき見習い</span>
+            </div>
+            <span class="level-pill" id="br-status-level">Lv.1</span>
+          </div>
+          <div class="br-status-title-row" id="br-status-title">スペル『ハロー』すら噛む無力な民</div>
+          <div class="br-status-exp-meta">
+            <span class="br-status-total-exp" id="br-status-total-exp">累計 0 EXP</span>
+            <span class="br-status-next-exp" id="br-status-next-exp">次のLvまであと 20 EXP</span>
+          </div>
+          <div class="exp-bar-track" aria-hidden="true">
+            <div class="exp-bar-fill" id="br-status-exp-fill" style="width: 0%"></div>
+          </div>
+          <div class="br-status-hp-row">
+            <span class="br-status-hp-label">体力（HP）</span>
+            <div class="hp-gauge-wrap" aria-label="体力">
+              <div class="hp-hearts" id="br-status-hp-hearts"></div>
+              <span class="br-status-hp-text" id="br-status-hp-text">10 / 10</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Owned Items (No rarity displayed) -->
+        <section class="panel" aria-labelledby="br-items-heading">
+          <div class="panel-header br-section-header">
+            <h2 id="br-items-heading" class="panel-title">🎒 所持アイテム（各最大3個）</h2>
+          </div>
+          <div class="br-items-grid" id="br-items-grid"></div>
+        </section>
+
+        <!-- Cumulative Battle Totals (6 items) -->
+        <section class="panel" aria-labelledby="br-totals-heading">
+          <div class="panel-header br-section-header">
+            <h2 id="br-totals-heading" class="panel-title">⚔️ 累計戦績</h2>
+          </div>
+          <div class="br-totals-grid" id="br-totals-grid"></div>
+        </section>
+
+        <!-- Learning Summary -->
+        <section class="panel" aria-labelledby="br-summary-heading">
+          <div class="panel-header br-section-header">
+            <h2 id="br-summary-heading" class="panel-title">📘 学習サマリー</h2>
+          </div>
+          <div class="br-summary-grid" id="br-summary-grid">
+            <div class="br-metric-card">
+              <span class="br-metric-label">累計解答数</span>
+              <strong class="br-metric-value" id="br-summary-answered">0問</strong>
+            </div>
+            <div class="br-metric-card">
+              <span class="br-metric-label">通算正答率</span>
+              <strong class="br-metric-value" id="br-summary-total-accuracy">—</strong>
+            </div>
+            <div class="br-metric-card">
+              <span class="br-metric-label">挑戦済み問題数</span>
+              <strong class="br-metric-value" id="br-summary-attempted">0 / 0</strong>
+            </div>
+            <div class="br-metric-card">
+              <span class="br-metric-label">直近10回平均正答率</span>
+              <strong class="br-metric-value" id="br-summary-recent-accuracy">—</strong>
+            </div>
+            <div class="br-metric-card is-mastered">
+              <span class="br-metric-label">マスター済み</span>
+              <strong class="br-metric-value" id="br-summary-mastered">0問</strong>
+            </div>
+            <div class="br-metric-card is-weak">
+              <span class="br-metric-label">苦手問題</span>
+              <strong class="br-metric-value" id="br-summary-weak">0問</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Unlocked Titles List (No required level shown) -->
+        <section class="panel" aria-labelledby="br-titles-heading">
+          <div class="panel-header br-section-header">
+            <h2 id="br-titles-heading" class="panel-title">🎖️ 解放済み称号</h2>
+            <span class="br-section-badge" id="br-titles-count">1 / 11</span>
+          </div>
+          <ul class="br-titles-list" id="br-titles-list"></ul>
+        </section>
       </div>
 
-      <section class="panel" aria-label="記録の絞り込み">
-        <div class="filters-bar">
-          <div class="filter-selects">
-            <label class="filter-field">
-              <span class="filter-label">章</span>
-              <select id="filter-chapter" class="select-input"></select>
-            </label>
-            <label class="filter-field">
-              <span class="filter-label">パターン</span>
-              <select id="filter-pattern" class="select-input"></select>
-            </label>
-            <label class="filter-field">
-              <span class="filter-label">フラグ</span>
-              <select id="filter-flag" class="select-input">
-                <option value="all">すべて</option>
-                <option value="flagged">フラグあり</option>
-                <option value="unflagged">フラグなし</option>
-              </select>
-            </label>
+      <!-- Tab 2: Daily Calendar & Streak Ranking -->
+      <div class="br-tabpanel" id="br-panel-daily" role="tabpanel" aria-labelledby="br-tab-daily" hidden>
+        <!-- JST Daily Calendar -->
+        <section class="panel" aria-labelledby="br-cal-heading">
+          <div class="panel-header br-cal-header">
+            <h2 id="br-cal-heading" class="panel-title">📅 日別カレンダー（日本時間）</h2>
+            <div class="br-cal-nav">
+              <button type="button" class="btn btn-ghost btn-sm br-cal-nav-btn" id="br-cal-prev-btn" aria-label="前の月">◀</button>
+              <span class="br-cal-month-label" id="br-cal-month-label">2026年12月</span>
+              <button type="button" class="btn btn-ghost btn-sm br-cal-nav-btn" id="br-cal-next-btn" aria-label="次の月">▶</button>
+            </div>
           </div>
 
-          <div class="filter-status-row">
-            <div class="chip-group" id="filter-status-group" role="radiogroup" aria-label="ステータス絞り込み">
-              <button type="button" class="chip is-selected" data-status="all" id="filter-status-all">すべて</button>
-              <button type="button" class="chip" data-status="weak" id="filter-status-weak">苦手のみ</button>
-              <button type="button" class="chip" data-status="unattempted" id="filter-status-unattempted">未挑戦</button>
-              <button type="button" class="chip" data-status="mastered" id="filter-status-mastered">マスター</button>
-            </div>
+          <div class="br-cal-weekdays" aria-hidden="true">
+            <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+          </div>
+          <div class="br-cal-grid" id="br-cal-grid" role="group" aria-label="日別学習カレンダー"></div>
 
-            <button type="button" class="btn btn-accent btn-sm" id="records-practice-weak-btn" hidden>
-              絞り込んだ苦手を復習する
+          <div class="br-cal-legend" aria-label="解答数の目安">
+            <span class="br-cal-legend-label">少</span>
+            <span class="br-cal-swatch is-lv0" title="0問"></span>
+            <span class="br-cal-swatch is-lv1" title="1〜9問"></span>
+            <span class="br-cal-swatch is-lv2" title="10〜29問"></span>
+            <span class="br-cal-swatch is-lv3" title="30〜59問"></span>
+            <span class="br-cal-swatch is-lv4" title="60問以上"></span>
+            <span class="br-cal-legend-label">多（解答数）</span>
+          </div>
+
+          <div class="br-cal-detail" id="br-cal-detail" aria-live="polite">
+            <div class="br-cal-detail-date" id="br-cal-detail-date">—</div>
+            <div class="br-cal-detail-metrics">
+              <div class="br-cal-detail-item">
+                <span class="br-cal-detail-label">解いた問題数</span>
+                <strong class="br-cal-detail-val" id="br-cal-detail-answered">0問</strong>
+              </div>
+              <div class="br-cal-detail-item">
+                <span class="br-cal-detail-label">正答率</span>
+                <strong class="br-cal-detail-val" id="br-cal-detail-accuracy">—</strong>
+              </div>
+              <div class="br-cal-detail-item">
+                <span class="br-cal-detail-label">クリア階層数</span>
+                <strong class="br-cal-detail-val" id="br-cal-detail-floors">0階層</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Streak Dungeon Ranking (Top 10) -->
+        <section class="panel" aria-labelledby="br-ranking-heading">
+          <div class="panel-header br-section-header">
+            <h2 id="br-ranking-heading" class="panel-title">🔥 連続ダンジョンランキング（歴代ベスト10）</h2>
+          </div>
+          <div class="chip-group br-ranking-sort-group" id="br-ranking-sort-group" role="group" aria-label="ランキング並び替え">
+            <button type="button" class="chip is-selected" data-rank-sort="floors" aria-pressed="true">クリア階層数順</button>
+            <button type="button" class="chip" data-rank-sort="battles" aria-pressed="false">連続戦闘数順</button>
+            <button type="button" class="chip" data-rank-sort="bosses" aria-pressed="false">ボス撃破数順</button>
+            <button type="button" class="chip" data-rank-sort="perfects" aria-pressed="false">パーフェクト回数順</button>
+            <button type="button" class="chip" data-rank-sort="exp" aria-pressed="false">獲得EXP順</button>
+          </div>
+          <div class="br-ranking-list" id="br-ranking-list"></div>
+        </section>
+      </div>
+
+      <!-- Tab 3: Dungeon & Boss Encyclopedia -->
+      <div class="br-tabpanel" id="br-panel-dex" role="tabpanel" aria-labelledby="br-tab-dex" hidden>
+        <section class="panel" aria-label="図鑑">
+          <div class="br-dex-toggle" id="br-dex-mode-group" role="tablist" aria-label="図鑑の種類">
+            <button type="button" class="br-dex-mode-btn is-active" id="br-dex-dungeons-btn" data-dex-mode="dungeons" role="tab" aria-selected="true">
+              🗺️ ダンジョン図鑑
+            </button>
+            <button type="button" class="br-dex-mode-btn" id="br-dex-bosses-btn" data-dex-mode="bosses" role="tab" aria-selected="false">
+              👑 ボス図鑑
+            </button>
+          </div>
+
+          <div class="br-dex-progress">
+            <div class="br-dex-progress-text" id="br-dex-progress-text">踏破 0 / 100（完全踏破 0）</div>
+            <div class="exp-bar-track" aria-hidden="true">
+              <div class="exp-bar-fill br-dex-progress-fill" id="br-dex-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="chip-group br-dex-filter-group" id="br-dex-filter-group" role="group" aria-label="ダンジョン系統フィルタ">
+            <button type="button" class="chip is-selected" data-dex-type="all" aria-pressed="true">すべて</button>
+            <button type="button" class="chip" data-dex-type="cave" aria-pressed="false">洞窟</button>
+            <button type="button" class="chip" data-dex-type="tower" aria-pressed="false">塔・遺跡</button>
+            <button type="button" class="chip" data-dex-type="field" aria-pressed="false">森・異界</button>
+            <button type="button" class="chip" data-dex-type="castle" aria-pressed="false">城塞</button>
+            <button type="button" class="chip" data-dex-type="school" aria-pressed="false">学校</button>
+          </div>
+
+          <div class="br-dex-grid" id="br-dex-grid"></div>
+        </section>
+      </div>
+
+      <!-- Tab 4: Question List (Existing Records View) -->
+      <div class="br-tabpanel" id="br-panel-questions" role="tabpanel" aria-labelledby="br-tab-questions" hidden>
+        <div class="records-header">
+          <div>
+            <h2 class="panel-title">学習記録・問題一覧</h2>
+            <p class="page-lead">
+              各問題（単語・文章 × 出題パターン）ごとの過去10回分の正誤を確認できます。
+            </p>
+          </div>
+          <div class="records-header-actions">
+            <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-level-btn">
+              戦績をリセット
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="records-reset-btn">
+              成績をリセット
             </button>
           </div>
         </div>
 
-        <div class="records-list" id="records-list"></div>
-      </section>
+        <div class="stats-strip" id="records-stats-strip">
+          <div class="stat-card">
+            <span class="stat-label">挑戦済み</span>
+            <strong class="stat-value" id="stat-attempted">0 / 0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">直近10回の平均正答率</span>
+            <strong class="stat-value" id="stat-accuracy">—</strong>
+          </div>
+          <div class="stat-card is-weak">
+            <span class="stat-label">苦手問題</span>
+            <strong class="stat-value" id="stat-weak">0問</strong>
+          </div>
+          <div class="stat-card is-mastered">
+            <span class="stat-label">マスター済み</span>
+            <strong class="stat-value" id="stat-mastered">0問</strong>
+          </div>
+        </div>
+
+        <section class="panel" aria-label="記録の絞り込み">
+          <div class="filters-bar">
+            <div class="filter-selects">
+              <label class="filter-field">
+                <span class="filter-label">章</span>
+                <select id="filter-chapter" class="select-input"></select>
+              </label>
+              <label class="filter-field">
+                <span class="filter-label">パターン</span>
+                <select id="filter-pattern" class="select-input"></select>
+              </label>
+              <label class="filter-field">
+                <span class="filter-label">フラグ</span>
+                <select id="filter-flag" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="flagged">フラグあり</option>
+                  <option value="unflagged">フラグなし</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="filter-status-row">
+              <div class="chip-group" id="filter-status-group" role="radiogroup" aria-label="ステータス絞り込み">
+                <button type="button" class="chip is-selected" data-status="all" id="filter-status-all">すべて</button>
+                <button type="button" class="chip" data-status="weak" id="filter-status-weak">苦手のみ</button>
+                <button type="button" class="chip" data-status="unattempted" id="filter-status-unattempted">未挑戦</button>
+                <button type="button" class="chip" data-status="mastered" id="filter-status-mastered">マスター</button>
+              </div>
+
+              <button type="button" class="btn btn-accent btn-sm" id="records-practice-weak-btn" hidden>
+                絞り込んだ苦手を復習する
+              </button>
+            </div>
+          </div>
+
+          <div class="records-list" id="records-list"></div>
+        </section>
+      </div>
     </section>
   </main>
 
@@ -733,9 +970,11 @@
   <script src="./data/dungeons.js"></script>
   <script src="./data/monsters.js"></script>
   <script src="./js/storage.js"></script>
+  <script src="./js/battle-stats.js"></script>
   <script src="./js/firebase-config.js"></script>
   <script src="./js/cloud-sync.js"></script>
   <script src="./js/grading.js"></script>
+  <script src="./js/battle-record-ui.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
