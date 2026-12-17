@@ -1,6 +1,6 @@
 # Task #26: ボス画像をダンジョン固定にする（100ダンジョン専用ボス＆雰囲気マッチ）
 
-- **ステータス**: `【計画済み】`
+- **ステータス**: `【PR作成済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md) / 関連タスク：[`5-enemy-monsters.md`](./5-enemy-monsters.md), [`25-monster-mass-production.md`](./25-monster-mass-production.md)
 
 ---
@@ -78,12 +78,40 @@
 ---
 
 ## 3. 試験結果（Test）— Step 4 (`tasklist-test`)
-### 先行実装基盤（固定ボス1:1紐づけ＋既存2体WebP＋98体固有SDオーラSVG）の検証結果
-- **ロジック単体検証**：全100ダンジョン（`d001`〜`d100`）の `bossId` 1対1紐づけ・ID/名称重複 0 件・全100体の固有 SD オーラ付き `fallbackSvg` 有効性確認 **PASS**
-- **ブラウザ・画像デコード検証（Playwright）**：`b_d019.webp` / `b_d089.webp`（384×384）正常デコード、10問目固定ボス描画確認（例：`月光廃聖堂の蒼き人形姫《ムーン・ドール》`）、375/768/1280px 横スクロールなし **PASS**
-- **残作業メモ**：残り 98 体の AI 画像生成（`generate_image`）は `gemini-3.1-flash-image` サーバー側キャパシティ障害（`No capacity available`）により一時ブロック中。回復後に `images/bosses/b_dXXX.webp` を生成し `WEBP_READY_BOSS_IDS` を全100件へ拡張する。
+### 独立品質保証（`qa-agent`・2026-12-17 全100体完成後・最終試験）
+- **コードレビュー（5観点）**：**Critical 0件 / Major 0件 / Minor 3件**（差し戻しなし）
+  - バグ・エッジケース／セキュリティ／規約準拠／UI・UX／Plan整合のすべてで重大指摘なし。
+  - Minor（非ブロッキング）：① `js/app.js` `img.onerror` の `els.quizEnemyArt.contains(img)` ガード（将来改善候補）、② 旧試作画像2枚（`boss_beast_01.webp`, `boss_teacher_01.webp`）は無承認削除回避のため残置、③ `sw.js` バンプ版（`eigo-quest-v25`）および旧 `eigo_quest.html` 廃止済み（`84ee0b3`）の旨を Step 5 サマリーへ注記。
+- **静的・構文チェック**：
+  - 全 JS 9ファイル（`data/*.js`, `js/*.js`, `sw.js`）`node --check`：エラー **0件** — **PASS**
+  - `styles.css` 波括弧整合：`{` 534 / `}` 534 一致 — **PASS**
+  - `index.html` DOM ID 整合・クイズ画面の「街に戻る」ボタン非存在確認 — **PASS**
+  - `sw.js` 検証：`CACHE_NAME = 'eigo-quest-v25'`、`PRECACHE_ASSETS` 全16件 `./` 相対パス実在・ボス画像未混入（オンデマンドキャッシュ） — **PASS**
+  - 全100体ボス WebP アセット検証（Python Pillow）：`100 / 100` すべて `WEBP`・`384×384`・`RGB`・破損 0件・上限 `60KB` 以下（最小 `16,058B`［`b_d091.webp`］／最大 `43,548B`［`b_d007.webp`］／平均 `24,371B`／合計 **2.32 MB**） — **PASS**
+- **ロジック単体検証（Node.js）**：
+  - 全100ダンジョン（`d001`〜`d100`）で `d.bossId === 'b_' + d.id`、`WEBP_READY_BOSS_IDS.size === 100`、`getBossForDungeon(d.id)`・`pickMonster({ isBoss: true, dungeonId })`・`getMonsterById()` の1対1完全一致、ID/名称/画像パス重複 **0件**、全100件の個別 WebP 実在＋有効な `fallbackSvg`、決定性および無効IDフォールバックを確認 — **PASS**
+  - コアロジック（採点表記ゆれ・`deductExp` 下限0・Lv.50・アイテム上限3個・主人公名変更不可ロック・破損 `localStorage` 耐性） — **PASS**
+- **ブラウザ・画面・レスポンシブ・画像実描画試験（Playwright / HTTPオリジン）**：
+  - **全100枚ボス WebP ブラウザ実デコード**：`100 / 100` 全件 `complete === true && naturalWidth === 384 && naturalHeight === 384`（失敗 **0件**） — **PASS**
+  - **Service Worker ランタイムキャッシュ**：`eigo-quest-v25` アクティブ化、キャッシュ116件（コア16件＋オンデマンドキャッシュ済みボス WebP 100件） — **PASS**
+  - **固定ボス戦 E2E 描画**（`d001`, `d019`, `d032`, `d050`, `d089`, `d091`, `d100`）：固定ボス名・個別 WebP・`BOSS HP 3/3`・`👑 BOSS BATTLE`・5段縦構成・系統/レベル非表示・戻るボタン非存在を確認 — **PASS**
+  - **旧／不一致オートセーブ復元互換**：`d050` に別ボスIDが入ったオートセーブからも `d050` 固定ボス（`b_d050.webp`）へ安全復元 — **PASS**
+  - **`onerror` SVG フォールバック**：`b_d001.webp` 読込失敗時に壊れ画像を出さず固有オーラ付き `<svg>`（`256×256`）へ正常切替 — **PASS**
+  - **主要フロー・仕様制約**：ボス3回正解撃破→結果画面→「街に戻る」でHP全回復（`7→10`）、ヘルプモーダル（レア度非表示・`Esc`閉じ）、Q1雑魚SVG、復習モードでの敵ステージ非表示 — **PASS**
+  - **レスポンシブ（375px / 768px / 1280px）**：設定画面・ボス戦画面とも横スクロール **0件** — **PASS**
+- **セキュリティテスト**：
+  - コンソールエラー **0件**／ページエラー **0件**／意図しない外部通信 **0件**（Google Fonts・Firebase 公式 SDK の `GET` のみ） — **PASS**
+  - XSS ペイロード（主人公名・文字入力解答）未実行＆無害テキスト表示 — **PASS**
+  - 破損 `localStorage`（壊れた JSON・`NaN`・負数・極端値）安全フォールバック — **PASS**
+- **最新 `origin/main`（`1c30ace`：Task #19・#32 反映後）統合後の再検証**：
+  - `sw.js` 競合（`eigo-quest-v26`）をユーザー承認のもと `eigo-quest-v27` へバンプ解消後、`node test/check-all.mjs` を実行：**3 PASS / 0 FAIL**（静的チェック 22/22・単体テスト 21/21・Playwright E2E 16/16［Task #19 戦績画面／ボス図鑑・Task #32 回帰・`images/bosses/*.webp` 実描画含む］） — **PASS**
+- **総合判定**：**PASS**（Step 5 PR 作成へ進行可）
 
 ---
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
-（Step 5 で記入）
+- **全100ダンジョン専用ボス WebP 画像の完成**：`images/bosses/b_d001.webp`〜`b_d100.webp`（新規 98 枚＋既存 `b_d019.webp`・`b_d089.webp`）を 2.5頭身 SD デフォルメ全身画風・`384×384` RGB WebP で最適化配置（合計 `2.32 MB`・平均 `24.4 KB`・最大 `43.5 KB`）。
+- **固定ボス WebP 参照の全100体有効化**：`data/monsters.js` の `WEBP_READY_BOSS_IDS` を全100体（`BOSS_DEFS` の全ID）へ拡張し、全100ダンジョンで個別 WebP 画像を表示するよう反映（読込エラー時の固有オーラ `fallbackSvg` フォールバックも維持）。
+- **PWA キャッシュ更新**：`sw.js` の `CACHE_NAME` を `eigo-quest-v26` → `eigo-quest-v27` へバンプ（ボス WebP 100枚は初回起動軽量化のため `PRECACHE_ASSETS` に含めずオンデマンドランタイムキャッシュ維持）。
+- **仕様・タスクドキュメント同期**：`.agent/rules/eigo-quest-spec.md`・`TaskList.md`・`docs/tasks/26-dungeon-fixed-bosses.md` を更新。
+- **補足**：Plan 記載のキャッシュ名目安 `v19` は他タスク先行マージに伴い `eigo-quest-v27` へ繰り上げ済み。また旧スタンドアロン Artifact `eigo_quest.html` はコミット `84ee0b3` で廃止済みのため対象外。旧試作画像 `boss_beast_01.webp`・`boss_teacher_01.webp` は無承認削除防止のため未削除で保持。

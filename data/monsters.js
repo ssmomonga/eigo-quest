@@ -320,9 +320,6 @@
   // =========================================================================
   // 全100ダンジョン専用固定ボス（b_d001〜b_d100・Task #26）
   // =========================================================================
-  // WebP実画像が存在するボスID一覧（生成済み分を true に設定）
-  const WEBP_READY_BOSS_IDS = new Set(['b_d019', 'b_d089']);
-
   const BOSS_DEFS = [
     // --- 1. cave (d001〜d020) ---
     { id: 'b_d001', dungeonId: 'd001', name: '岩窟の若竜王《ケイブ・ドレイク》', category: 'beast', level: 1, pal: 0, gear: 'crown', prop: 'wings', eye: 'sharp', body: 0 },
@@ -434,6 +431,9 @@
     { id: 'b_d099', dungeonId: 'd099', name: '禁呪大聖堂の終焉大賢者《アルティメット・セージ》', category: 'mage', level: 10, pal: 4, gear: 'crown', prop: 'wings', eye: 'glow', body: 1 },
     { id: 'b_d100', dungeonId: 'd100', name: '創造神エイゴ・オメガ《ファイナル・エグザミナー》', category: 'mage', level: 10, pal: 4, gear: 'halo', prop: 'wings', eye: 'sharp', body: 1 },
   ];
+
+  // WebP実画像が存在するボスID一覧（全100ダンジョン専用ボス b_d001〜b_d100 対応完了）
+  const WEBP_READY_BOSS_IDS = new Set(BOSS_DEFS.map((def) => def.id));
 
   const BOSSES = BOSS_DEFS.map((def) => {
     const pal = PALETTES[def.pal % PALETTES.length];
