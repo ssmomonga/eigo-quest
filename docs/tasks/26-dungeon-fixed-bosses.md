@@ -1,6 +1,6 @@
 # Task #26: ボス画像をダンジョン固定にする（100ダンジョン専用ボス＆雰囲気マッチ）
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md) / 関連タスク：[`5-enemy-monsters.md`](./5-enemy-monsters.md), [`25-monster-mass-production.md`](./25-monster-mass-production.md)
 
 ---
