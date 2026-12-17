@@ -37,6 +37,10 @@
     });
   }
 
+  function notifyExternalChange(reason) {
+    notifyChange(reason || 'external');
+  }
+
   function stripSoundFromSettings(settings) {
     if (!settings || typeof settings !== 'object') return null;
     const copy = {};
@@ -668,6 +672,9 @@
       resetHp();
       resetItems();
       clearAutosave();
+      if (global.EigoBattleStats && typeof global.EigoBattleStats.resetAll === 'function') {
+        global.EigoBattleStats.resetAll({ suppressNotify: true });
+      }
     } finally {
       suppressChangeEvents = false;
     }
@@ -699,6 +706,10 @@
 
     const settings = stripSoundFromSettings(loadSettings());
     const autosave = loadAutosave();
+    const battleStats =
+      global.EigoBattleStats && typeof global.EigoBattleStats.exportSnapshot === 'function'
+        ? global.EigoBattleStats.exportSnapshot()
+        : null;
 
     return {
       schemaVersion: 1,
@@ -710,6 +721,7 @@
       flags: safeFlags,
       settings: settings || null,
       autosave: autosave || null,
+      battleStats,
       updatedAt: Date.now(),
     };
   }
@@ -840,6 +852,14 @@
       } catch (_err) {
         // ignore
       }
+
+      // 9. 戦績・ランキング・図鑑・日別カレンダー（未保存クラウド互換あり）
+      if (global.EigoBattleStats && typeof global.EigoBattleStats.importSnapshot === 'function') {
+        global.EigoBattleStats.importSnapshot(snapshot.battleStats || null, {
+          suppressNotify: true,
+          fallbackLevel: getLevelInfo(safeExp).level,
+        });
+      }
     } finally {
       suppressChangeEvents = false;
     }
@@ -859,6 +879,13 @@
     const items = getItems();
     if (Object.values(items).some((cnt) => cnt > 0)) return true;
     if (loadAutosave()) return true;
+    if (
+      global.EigoBattleStats &&
+      typeof global.EigoBattleStats.hasProgress === 'function' &&
+      global.EigoBattleStats.hasProgress()
+    ) {
+      return true;
+    }
     return false;
   }
 
@@ -931,6 +958,7 @@
     getDisplayPlayerName,
     setPlayerName,
     onChange,
+    notifyExternalChange,
     exportCloudSnapshot,
     importCloudSnapshot,
     hasLocalProgress,

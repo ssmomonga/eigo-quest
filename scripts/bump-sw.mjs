@@ -30,12 +30,12 @@ if (args.has('--help') || args.has('-h')) {
 
 const dryRun = args.has('--dry-run') || args.has('--check');
 
-function listRelJsFiles(dirRel) {
+function listRelFiles(dirRel, ext) {
   const abs = path.join(ROOT, dirRel);
   if (!fs.existsSync(abs)) return [];
   return fs
     .readdirSync(abs)
-    .filter((name) => name.endsWith('.js'))
+    .filter((name) => name.endsWith(ext))
     .sort()
     .map((name) => `./${dirRel}/${name}`);
 }
@@ -125,9 +125,10 @@ if (!precacheMatch) {
   const coreAppFiles = [
     './index.html',
     './styles.css',
+    ...listRelFiles('css', '.css'),
     './manifest.webmanifest',
-    ...listRelJsFiles('data'),
-    ...listRelJsFiles('js'),
+    ...listRelFiles('data', '.js'),
+    ...listRelFiles('js', '.js'),
   ];
   const unregistered = coreAppFiles.filter((f) => !assetSet.has(f));
 

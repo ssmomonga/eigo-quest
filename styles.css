@@ -2671,12 +2671,41 @@ a:focus-visible {
   margin-bottom: 10px;
 }
 
+.setup-top-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.records-trigger-btn,
 .help-trigger-btn {
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   font-weight: 800;
   border-radius: var(--radius-pill);
-  padding: 5px 13px;
+  padding: 6px 14px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.records-trigger-btn {
+  border-color: hsla(217, 78%, 48%, 0.35);
+  color: var(--primary-ink);
+  background: var(--primary-soft);
+}
+
+.records-trigger-btn:hover {
+  background: hsla(217, 90%, 91%, 1);
+  border-color: var(--primary);
+}
+
+.level-card-compact {
+  gap: 8px;
+}
+
+.level-card-compact .level-card-top {
+  align-items: center;
 }
 
 /* Autosave Resume Banner */

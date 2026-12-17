@@ -143,33 +143,46 @@ for (const rel of jsFiles) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. styles.css の { と } の対応数・バランスチェック
+// 2. CSS ファイル（styles.css / css/*.css）の { と } の対応数・バランスチェック
 // ---------------------------------------------------------------------------
-console.log('\n[2] styles.css ブレース整合性チェック');
-const cssPath = path.join(ROOT, 'styles.css');
-const cssContent = fs.readFileSync(cssPath, 'utf8');
-const cleanedCss = stripCssCommentsAndStrings(cssContent);
-let openBraces = 0;
-let closeBraces = 0;
-let balance = 0;
-let minBalance = 0;
-for (const ch of cleanedCss) {
-  if (ch === '{') {
-    openBraces += 1;
-    balance += 1;
-  } else if (ch === '}') {
-    closeBraces += 1;
-    balance -= 1;
-    if (balance < minBalance) minBalance = balance;
-  }
+console.log('\n[2] CSS ブレース整合性チェック');
+function listCssFiles(dirRel) {
+  const abs = path.join(ROOT, dirRel);
+  if (!fs.existsSync(abs)) return [];
+  return fs
+    .readdirSync(abs)
+    .filter((f) => f.endsWith('.css'))
+    .sort()
+    .map((f) => path.join(dirRel, f));
 }
-if (openBraces === closeBraces && minBalance === 0 && openBraces > 0) {
-  pass('styles.css の { と } の対応数が一致', `${openBraces} ペア`);
-} else {
-  fail(
-    'styles.css の { と } の対応数が不一致',
-    `open=${openBraces}, close=${closeBraces}, minBalance=${minBalance}`
-  );
+
+const cssFiles = ['styles.css', ...listCssFiles('css')];
+for (const rel of cssFiles) {
+  const cssPath = path.join(ROOT, rel);
+  const cssContent = fs.readFileSync(cssPath, 'utf8');
+  const cleanedCss = stripCssCommentsAndStrings(cssContent);
+  let openBraces = 0;
+  let closeBraces = 0;
+  let balance = 0;
+  let minBalance = 0;
+  for (const ch of cleanedCss) {
+    if (ch === '{') {
+      openBraces += 1;
+      balance += 1;
+    } else if (ch === '}') {
+      closeBraces += 1;
+      balance -= 1;
+      if (balance < minBalance) minBalance = balance;
+    }
+  }
+  if (openBraces === closeBraces && minBalance === 0 && openBraces > 0) {
+    pass(`${rel} の { と } の対応数が一致`, `${openBraces} ペア`);
+  } else {
+    fail(
+      `${rel} の { と } の対応数が不一致`,
+      `open=${openBraces}, close=${closeBraces}, minBalance=${minBalance}`
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -234,7 +247,9 @@ const REQUIRED_IDS = [
   'quiz-next-btn',
   'quiz-item-toggle-btn',
   'quiz-item-dropdown',
-  // 結果・記録・復活モーダル
+  // 結果・記録・戦績・復活モーダル
+  'records-open-btn',
+  'records-back-setup-btn',
   'result-percent',
   'result-retry-same-btn',
   'result-back-setup-btn',

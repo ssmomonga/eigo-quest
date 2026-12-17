@@ -89,7 +89,7 @@ def main() -> int:
 
     try:
         with sync_playwright() as p:
-            launch_kwargs = {"headless": True}
+            launch_kwargs = {"headless": True, "args": ["--disable-dev-shm-usage"]}
             chrome_path = "/usr/bin/google-chrome"
             if os.path.exists(chrome_path):
                 launch_kwargs["executable_path"] = chrome_path
@@ -580,9 +580,291 @@ def main() -> int:
                 )
 
                 # -----------------------------------------------------------
-                # 6. 意図しない外部通信・pageerror 0 件確認
+                # 6. Task #19 回帰テスト（戦績画面4タブ・実戦闘反映・リセット・レスポンシブ・XSS）
                 # -----------------------------------------------------------
-                print("\n[6] 外部通信・ランタイムエラー確認")
+                print("\n[6] Task #19 回帰テスト（戦績画面・4タブ・実戦闘反映・レスポンシブ・XSS）")
+
+                def test_battle_record_tabs_and_setup_compact():
+                    page.set_viewport_size({"width": 1280, "height": 800})
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        # 街画面ステータスカードの簡略化確認（EXPバー・所持アイテム非存在、Lv/称号/名前/HP＆戦績ボタン表示）
+                        assert page.locator("#records-open-btn").is_visible(), "🏆 戦績ボタンが表示されていません"
+                        assert page.locator("#setup-exp-fill").count() == 0, "街画面にEXPバーが残っています"
+                        assert page.locator("#setup-item-strip").count() == 0, "街画面に所持アイテム欄が残っています"
+                        assert page.locator("#setup-level-badge").is_visible()
+                        assert page.locator("#setup-level-title").is_visible()
+                        assert page.locator("#setup-hp-hearts").is_visible()
+
+                        # 🏆 戦績 → 4タブ切替 → 制約確認 → ← 街に戻る
+                        page.click("#records-open-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert page.locator("#br-panel-status").is_visible(), "初期タブがステータスではありません"
+
+                        # タブ① ステータス：アイテムレア度非表示・次称号Lv非表示
+                        items_text = page.locator("#br-items-grid").inner_text()
+                        assert re.search(r"レア度|コモン|アンコモン|\bSSR\b|\bSR\b", items_text) is None, (
+                            f"戦績アイテムにレア度表記を検出: {items_text}"
+                        )
+                        titles_text = page.locator("#br-titles-list").inner_text()
+                        assert "Lv." not in titles_text and "あと" not in titles_text, (
+                            f"称号一覧に必要Lv表記が混入: {titles_text}"
+                        )
+
+                        # タブ② 日別・順位（月切替・日付タップ・並び替え切替）
+                        page.click("#br-tab-daily")
+                        page.wait_for_selector("#br-panel-daily", state="visible", timeout=5000)
+                        prev_label = page.locator("#br-cal-month-label").inner_text()
+                        page.click("#br-cal-prev-btn")
+                        assert page.locator("#br-cal-month-label").inner_text() != prev_label, "前月切替が反映されません"
+                        page.click("#br-cal-next-btn")
+                        assert page.locator("#br-cal-month-label").inner_text() == prev_label, "翌月切替が反映されません"
+                        page.locator("#br-cal-grid .br-cal-cell").first.click()
+                        page.locator('#br-ranking-sort-group [data-rank-sort="exp"]').click()
+
+                        # タブ③ 図鑑（ダンジョン⇔ボス切替・5系統フィルタ・未撃破ボスWebPなし・敵Lv非表示）
+                        page.click("#br-tab-dex")
+                        page.wait_for_selector("#br-panel-dex", state="visible", timeout=5000)
+                        assert page.locator("#br-dex-grid .br-dex-card").count() == 100, "ダンジョン図鑑が100件ではありません"
+                        page.locator('#br-dex-filter-group [data-dex-type="cave"]').click()
+                        assert page.locator("#br-dex-grid .br-dex-card").count() == 20, "洞窟フィルタ件数が20件ではありません"
+                        page.click("#br-dex-bosses-btn")
+                        assert page.locator("#br-dex-grid .br-boss-card").count() == 20, "洞窟ボス件数が20件ではありません"
+                        # 未撃破ボスは WebP <img> を描画せずシルエット表示
+                        assert page.locator("#br-dex-grid img").count() == 0, "未撃破ボスに <img> が描画されています"
+                        boss_text = page.locator("#br-dex-grid").inner_text()
+                        assert "Lv." not in boss_text, f"未撃破ボス図鑑にLv表記が混入: {boss_text}"
+                        page.locator('#br-dex-filter-group [data-dex-type="all"]').click()
+                        page.click("#br-dex-dungeons-btn")
+
+                        # タブ④ 問題一覧（既存フィルタ・レコード存在確認）
+                        page.click("#br-tab-questions")
+                        page.wait_for_selector("#br-panel-questions", state="visible", timeout=5000)
+                        assert page.locator("#records-list .record-row").count() > 0, "問題一覧が空です"
+
+                        # ← 街に戻る
+                        page.click("#records-back-setup-btn")
+                        page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+                    finally:
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "街画面簡略化 ＆ 🏆戦績 4タブ遷移・制約（レア度/次称号Lv/未撃破WebP/敵Lv非表示）",
+                    test_battle_record_tabs_and_setup_compact,
+                )
+
+                def test_battle_record_real_flow_ko_and_reset():
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        # 1. d001（冒険の洞窟・b_d001）のボス戦直前オートセーブから実プレイで撃破→クリア→街帰還
+                        page.evaluate(
+                            """() => {
+                                localStorage.clear();
+                                localStorage.setItem('eigo_quest_player_name_v1', '戦績勇者');
+                                localStorage.setItem('eigo_quest_xp_v1', '200');
+                                localStorage.setItem('eigo_quest_hp_v1', '10');
+                                const allQ = window.EigoGrading.buildQuestionPool(
+                                    window.EIGO_QUEST_CHAPTERS,
+                                    window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                    window.EigoGrading.PATTERN_ORDER
+                                );
+                                const picked = allQ.slice(0, 10);
+                                const autosave = {
+                                    v: 1,
+                                    savedAt: Date.now(),
+                                    questionKeys: picked.map((q) => q.key),
+                                    currentIndex: 9,
+                                    answered: false,
+                                    questionInputModes: picked.map(() => 'choice'),
+                                    isMixedInputMode: false,
+                                    studyMode: 'normal',
+                                    recordHistory: true,
+                                    totalGainedExp: 9,
+                                    dungeonState: {
+                                        dungeon: { id: 'd001', name: '冒険の洞窟', type: 'cave', bossId: 'b_d001' },
+                                        floorIndex: 0,
+                                        floorLabel: '地下1階',
+                                    },
+                                    dungeonStreak: 1,
+                                    buffs: {
+                                        overdrive: { active: false, guaranteedLeft: 0 },
+                                        darkAegis: { active: false, guaranteedLeft: 0 },
+                                    },
+                                    bossHp: 3,
+                                    bossMaxHp: 3,
+                                    bossAccumulatedExp: 0,
+                                    bossIntroShown: true,
+                                    bossEngaged: false,
+                                    questionMonsters: {},
+                                    results: picked.slice(0, 9).map((q) => ({
+                                        key: q.key,
+                                        isCorrect: true,
+                                        userAnswer: q.answer,
+                                        gainedExp: 1,
+                                        damageTaken: 0,
+                                    })),
+                                };
+                                localStorage.setItem('eigo_quest_autosave_v1', JSON.stringify(autosave));
+                            }"""
+                        )
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                        if page.get_attribute("#input-typing-btn", "aria-pressed") == "true":
+                            page.click("#input-typing-btn")
+                        page.click("#autosave-resume-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+
+                        # ボス3問正解で撃破
+                        for hit in range(3):
+                            _answer_current_choice(True)
+                            page.click("#quiz-next-btn")
+                            if hit < 2:
+                                page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+
+                        page.wait_for_selector("#view-result", state="visible", timeout=5000)
+                        # 結果画面でフラグ切替して再描画しても二重カウントされないこと
+                        page.locator("#result-item-list [data-toggle-flag-key]").first.click()
+                        page.click("#result-back-setup-btn")
+                        page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+
+                        # 2. HP 1 で不正解 → HP 0 強制帰還（力尽きた回数 +1 & 💀力尽き ランキング記録）
+                        page.evaluate("() => { localStorage.setItem('eigo_quest_hp_v1', '1'); }")
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        typing_pressed = page.get_attribute("#input-typing-btn", "aria-pressed")
+                        if typing_pressed == "true":
+                            page.click("#input-typing-btn")
+                        page.click("#start-quiz-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        _answer_current_choice(False)
+                        page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
+                        page.click("#revive-continue-btn")
+                        page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+
+                        # 3. 戦績画面にすべて反映されていることを確認
+                        page.click("#records-open-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        totals_text = page.locator("#br-totals-grid").inner_text()
+                        assert "1階層" in totals_text, f"クリア階層数=1 が未反映: {totals_text}"
+                        assert "2体" in totals_text, f"戦闘数=2（ボス1体重複なし+KO戦1体）が未反映: {totals_text}"
+                        assert "1回" in totals_text, f"パーフェクト/力尽き回数が未反映: {totals_text}"
+
+                        page.click("#br-tab-daily")
+                        page.wait_for_selector("#br-panel-daily", state="visible", timeout=5000)
+                        assert page.locator("#br-cal-detail-floors").inner_text().strip() == "1階層"
+                        ranking_text = page.locator("#br-ranking-list").inner_text()
+                        assert "冒険の洞窟" in ranking_text and "帰還" in ranking_text and "力尽き" in ranking_text, (
+                            f"ランキングに通常帰還＆力尽きが反映されていません: {ranking_text}"
+                        )
+
+                        page.click("#br-tab-dex")
+                        page.wait_for_selector("#br-panel-dex", state="visible", timeout=5000)
+                        assert "踏破 1 / 100" in page.locator("#br-dex-progress-text").inner_text()
+                        assert "冒険の洞窟" in page.locator("#br-dex-grid").inner_text()
+                        page.click("#br-dex-bosses-btn")
+                        assert "発見 1 / 100体" in page.locator("#br-dex-progress-text").inner_text()
+                        assert "初回撃破：" in page.locator("#br-dex-grid").inner_text()
+
+                        # 4. 「戦績をリセット」→ 新設データ初期化＆過去10回履歴保持
+                        page.click("#br-tab-questions")
+                        page.wait_for_selector("#br-panel-questions", state="visible", timeout=5000)
+                        page.click("#records-reset-level-btn")
+                        page.click("#br-tab-status")
+                        page.wait_for_selector("#br-panel-status", state="visible", timeout=5000)
+                        assert "0階層" in page.locator("#br-totals-grid").inner_text()
+                        assert page.locator("#br-summary-answered").inner_text().strip() == "0問"
+                        # 過去10回履歴（挑戦済み問題数）は保持されている
+                        assert not page.locator("#br-summary-attempted").inner_text().startswith("0 /"), (
+                            "戦績リセットで過去10回履歴まで消えています"
+                        )
+                    finally:
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "実戦闘（ボス撃破・結果フラグ再描画非重複・街帰還・HP0強制帰還・図鑑・戦績リセット）統合確認",
+                    test_battle_record_real_flow_ko_and_reset,
+                )
+
+                def test_battle_record_responsive_and_xss():
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        # XSS ペイロードを戦績データ・主人公名へ仕込んで全4タブ表示＆375/768/1280px横スクロール検証
+                        page.evaluate(
+                            """() => {
+                                window.__xss = undefined;
+                                localStorage.clear();
+                                localStorage.setItem('eigo_quest_player_name_v1', '<img src=x onerror="window.__xss=8">');
+                                localStorage.setItem('eigo_quest_battle_stats_v1', JSON.stringify({
+                                    v: 1,
+                                    totals: {
+                                        clearedFloors: 3, totalBattles: 30, bestStreakBattles: 30,
+                                        bossDefeats: 3, perfectClears: 1, defeats: 1,
+                                        totalAnswered: 36, totalCorrect: 30
+                                    },
+                                    unlockedTitleMaxIndex: 3,
+                                    daily: { '2026-12-15': { a: 36, c: 30, f: 3 } },
+                                    ranking: [{
+                                        id: 'xss_run',
+                                        endedAt: Date.now(),
+                                        clearedFloors: 3,
+                                        battles: 30,
+                                        bossDefeats: 3,
+                                        perfectClears: 1,
+                                        gainedExp: 250,
+                                        lastDungeonId: 'd001',
+                                        lastDungeonName: '<img src=x onerror="window.__xss=9">',
+                                        lastFloorLabel: '<svg onload="window.__xss=10">',
+                                        endReason: 'return'
+                                    }],
+                                    dungeons: { d001: { maxFloor: 3, clears: 3, firstAt: Date.now(), firstLv: 10 } },
+                                    bosses: { b_d001: { defeats: 3, firstAt: Date.now(), firstLv: 10 } },
+                                    currentRun: null,
+                                    lastAnswerDateKey: '2026-12-15'
+                                }));
+                            }"""
+                        )
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        page.click("#records-open-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+
+                        for width, height, lbl in [
+                            (375, 812, "375px"),
+                            (768, 1024, "768px"),
+                            (1280, 800, "1280px"),
+                        ]:
+                            page.set_viewport_size({"width": width, "height": height})
+                            for tab_sel in ("#br-tab-status", "#br-tab-daily", "#br-tab-dex", "#br-tab-questions"):
+                                page.click(tab_sel)
+                                page.wait_for_timeout(80)
+                                ov = page.evaluate(
+                                    "() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })"
+                                )
+                                assert ov["sw"] <= ov["cw"] + 1, (
+                                    f"戦績画面({tab_sel} / {lbl})で横スクロール発生: {ov['sw']} > {ov['cw']}"
+                                )
+
+                        xss_flag = page.evaluate("() => window.__xss")
+                        assert xss_flag is None, f"戦績画面で XSS が実行されました: window.__xss={xss_flag}"
+                        page.click("#br-tab-daily")
+                        assert page.locator("#br-ranking-list img").count() == 0, "ランキングに<img>が注入されました"
+                        assert "<img" in page.locator("#br-ranking-list").inner_text()
+                    finally:
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "戦績画面 4タブ 375/768/1280px 横スクロールなし ＆ 戦績データ XSS 耐性",
+                    test_battle_record_responsive_and_xss,
+                )
+
+                # -----------------------------------------------------------
+                # 7. 意図しない外部通信・pageerror 0 件確認
+                # -----------------------------------------------------------
+                print("\n[7] 外部通信・ランタイムエラー確認")
 
                 def test_no_unexpected_network():
                     assert len(unexpected_requests) == 0, (

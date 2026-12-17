@@ -95,6 +95,22 @@
     const cAuto = cloudData.autosave ? JSON.stringify(cloudData.autosave) : '';
     const lAuto = localData.autosave ? JSON.stringify(localData.autosave) : '';
     if (cAuto !== lAuto) return false;
+    if (
+      global.EigoBattleStats &&
+      typeof global.EigoBattleStats.getComparisonSummary === 'function'
+    ) {
+      const resolveLevel =
+        global.EigoStorage && typeof global.EigoStorage.getLevelInfo === 'function'
+          ? (expVal) => global.EigoStorage.getLevelInfo(Math.max(0, Number(expVal) || 0)).level
+          : () => undefined;
+      const cBs = JSON.stringify(
+        global.EigoBattleStats.getComparisonSummary(cloudData.battleStats || null, resolveLevel(cloudData.exp))
+      );
+      const lBs = JSON.stringify(
+        global.EigoBattleStats.getComparisonSummary(localData.battleStats || null, resolveLevel(localData.exp))
+      );
+      if (cBs !== lBs) return false;
+    }
     return true;
   }
 
@@ -106,7 +122,7 @@
     const docRef = getProfileDocRef(currentUser.uid);
     emitState({ status: 'syncing', signedIn: true, message: '同期中…' });
     return docRef
-      .set(snapshot, { merge: true })
+      .set(snapshot)
       .then(() => {
         setLastSyncedUid(currentUser.uid);
         emitState({ status: 'synced', signedIn: true, message: 'クラウド同期済み' });

@@ -7,6 +7,8 @@
   const CHAPTERS = Array.isArray(global.EIGO_QUEST_CHAPTERS) ? global.EIGO_QUEST_CHAPTERS : [];
   const Storage = global.EigoStorage;
   const Grading = global.EigoGrading;
+  const BattleStats = global.EigoBattleStats || null;
+  const BattleRecordUI = global.EigoBattleRecordUI || null;
 
   // =========================================================================
   // Application State
@@ -184,6 +186,8 @@
     resultBackSetupBtn: document.getElementById('result-back-setup-btn'),
     resultItemList: document.getElementById('result-item-list'),
 
+    recordsOpenBtn: document.getElementById('records-open-btn'),
+    recordsBackSetupBtn: document.getElementById('records-back-setup-btn'),
     recordsResetLevelBtn: document.getElementById('records-reset-level-btn'),
     recordsResetBtn: document.getElementById('records-reset-btn'),
     statAttempted: document.getElementById('stat-attempted'),
@@ -386,10 +390,34 @@
     if (fresh.length === 0) {
       fresh = candidates;
     }
+    const fixedMode =
+      sess.isMixedInputMode === false &&
+      Array.isArray(sess.questionInputModes) &&
+      (sess.questionInputModes[0] === 'choice' || sess.questionInputModes[0] === 'typing')
+        ? sess.questionInputModes[0]
+        : null;
+    if (fixedMode) {
+      const modeCompatible = fresh.filter(
+        (q) =>
+          !Array.isArray(q.pattern.allowedInputModes) ||
+          q.pattern.allowedInputModes.includes(fixedMode)
+      );
+      if (modeCompatible.length > 0) {
+        fresh = modeCompatible;
+      }
+    }
     const nextQ = fresh[Math.floor(Math.random() * fresh.length)];
-    const eligible = getEligibleInputModesForPattern(nextQ.pattern);
-    const modesForQ = eligible.length > 0 ? eligible : nextQ.pattern.allowedInputModes || ['choice'];
-    const nextMode = modesForQ[Math.floor(Math.random() * modesForQ.length)];
+    const allowedModes = Array.isArray(nextQ.pattern.allowedInputModes)
+      ? nextQ.pattern.allowedInputModes
+      : ['choice', 'typing'];
+    let nextMode;
+    if (fixedMode && allowedModes.includes(fixedMode)) {
+      nextMode = fixedMode;
+    } else {
+      const eligible = getEligibleInputModesForPattern(nextQ.pattern);
+      const modesForQ = eligible.length > 0 ? eligible : allowedModes;
+      nextMode = modesForQ[Math.floor(Math.random() * modesForQ.length)];
+    }
 
     sess.questions.push(nextQ);
     sess.questionInputModes.push(nextMode);
@@ -634,6 +662,7 @@
       bossMaxHp: typeof sess.bossMaxHp === 'number' ? sess.bossMaxHp : 0,
       bossAccumulatedExp: sanitizeNonNegativeInt(sess.bossAccumulatedExp),
       bossIntroShown: Boolean(sess.bossIntroShown),
+      bossEngaged: Boolean(sess.bossEngaged),
       questionMonsters: sess.questionMonsters || {},
       results: sess.results.map((r) => ({
         key: r.question.key,
@@ -655,6 +684,7 @@
     const nextIdx = savedRun.answered ? savedRun.currentIndex + 1 : savedRun.currentIndex;
     if (nextIdx >= savedRun.questionKeys.length) {
       Storage.clearAutosave();
+      if (BattleStats) BattleStats.finalizeCurrentRun('return');
       els.autosaveBanner.hidden = true;
       return;
     }
@@ -686,6 +716,7 @@
     const restoredQuestions = savedRun.questionKeys.map((k) => qMap.get(k)).filter(Boolean);
     if (restoredQuestions.length !== savedRun.questionKeys.length) {
       Storage.clearAutosave();
+      if (BattleStats) BattleStats.finalizeCurrentRun('return');
       renderAutosaveBanner();
       return;
     }
@@ -756,6 +787,8 @@
       bossMaxHp: restoredBossMaxHp,
       bossAccumulatedExp: hasBoss ? sanitizeNonNegativeInt(savedRun.bossAccumulatedExp) : 0,
       bossIntroShown: Boolean(savedRun.bossIntroShown),
+      bossEngaged: Boolean(savedRun.bossEngaged),
+      clearRecorded: false,
       questionMonsters:
         savedRun.questionMonsters && typeof savedRun.questionMonsters === 'object'
           ? savedRun.questionMonsters
@@ -831,7 +864,11 @@
     if (viewName === 'setup') {
       renderSetupView();
     } else if (viewName === 'records') {
-      renderRecordsView();
+      if (BattleRecordUI && typeof BattleRecordUI.openDefaultTab === 'function') {
+        BattleRecordUI.openDefaultTab();
+      } else {
+        renderRecordsView();
+      }
     }
     updateGlobalWeakBadge();
     global.scrollTo({ top: 0, behavior: 'instant' });
@@ -1211,8 +1248,14 @@
       bossMaxHp: hasBoss ? BOSS_MAX_HP : 0,
       bossAccumulatedExp: 0,
       bossIntroShown: false,
+      bossEngaged: false,
+      clearRecorded: false,
       questionMonsters: {},
     };
+
+    if (BattleStats && recordHistory !== false && !(options && options.advanceDungeon)) {
+      BattleStats.startNewRun(dungeonState);
+    }
 
     switchView('quiz');
     renderCurrentQuestion();
@@ -2446,11 +2489,23 @@
     sess.answered = true;
     const q = sess.questions[sess.currentIndex];
     const isBoss = isBossQuestion(sess);
+    const isTrackedBattle = sess.recordHistory !== false;
     const statsBefore = Storage.getStats(q.key);
-    const updatedHistory =
-      sess.recordHistory !== false
-        ? Storage.recordResult(q.key, isCorrect)
-        : Storage.getHistory(q.key);
+    const updatedHistory = isTrackedBattle
+      ? Storage.recordResult(q.key, isCorrect)
+      : Storage.getHistory(q.key);
+
+    if (BattleStats && isTrackedBattle) {
+      BattleStats.recordAnswer(isCorrect);
+      if (isBoss) {
+        if (!sess.bossEngaged) {
+          sess.bossEngaged = true;
+          BattleStats.recordBattle(sess.dungeonState || state.dungeonState);
+        }
+      } else {
+        BattleStats.recordBattle(sess.dungeonState || state.dungeonState);
+      }
+    }
 
     // 「間違えた問題だけ復習（recordHistory: false）」でもEXP獲得・HPダメージ・アイテムドロップすべて有効
     const hadOverdrive = state.buffs.overdrive.active;
@@ -2501,6 +2556,12 @@
       if (!isBossHit) {
         const expResult = Storage.addExp(expInfo.total);
         sess.totalGainedExp = (sess.totalGainedExp || 0) + expInfo.total;
+        if (BattleStats) {
+          if (isTrackedBattle) {
+            BattleStats.recordRunExp(expInfo.total);
+          }
+          BattleStats.syncUnlockedTitles(expResult.after.level);
+        }
         if (expResult.leveledUp) {
           playLevelUpSound();
           const titleChanged = expResult.after.title !== expResult.before.title;
@@ -2516,6 +2577,15 @@
           }, 320);
         }
       }
+      if (isBossDefeated && BattleStats && isTrackedBattle) {
+        const dState = sess.dungeonState || state.dungeonState;
+        const dungeonId = dState && dState.dungeon ? dState.dungeon.id : null;
+        const savedBoss =
+          sess.questionMonsters && sess.questionMonsters.boss ? sess.questionMonsters.boss : null;
+        const bossId =
+          (savedBoss && savedBoss.id) || (dState && dState.dungeon ? dState.dungeon.bossId : null);
+        BattleStats.recordBossDefeat(bossId, dungeonId, Storage.getLevelInfo().level);
+      }
     } else if (hadAegis) {
       blockedByAegis = true;
       dmgInfo = { damage: 0, blocked: true };
@@ -2529,6 +2599,9 @@
         state.dungeonStreak = 1;
         state.dungeonState = null;
         Storage.clearAutosave();
+        if (BattleStats) {
+          BattleStats.recordDefeatAndFinalizeRun();
+        }
         state.pendingTownReturn = true;
       }
     }
@@ -2678,6 +2751,9 @@
       sess.recordHistory !== false
         ? Storage.overrideLastResult(lastResult.question.key, true)
         : Storage.getHistory(lastResult.question.key);
+    if (BattleStats && sess.recordHistory !== false) {
+      BattleStats.overrideLastAnswerToCorrect();
+    }
 
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(updatedHistory);
     els.quizFeedbackPanel.classList.remove('is-wrong');
@@ -2715,6 +2791,15 @@
     const correctCount = sess.results.filter((r) => r.isCorrect).length;
     const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
     const wrongQuestions = sess.results.filter((r) => !r.isCorrect).map((r) => r.question);
+
+    if (BattleStats && sess.recordHistory !== false && !sess.clearRecorded) {
+      sess.clearRecorded = true;
+      BattleStats.recordFloorClear({
+        dungeonState: sess.dungeonState || state.dungeonState,
+        isPerfect: total > 0 && correctCount === total,
+        playerLevel: Storage.getLevelInfo().level,
+      });
+    }
 
     if (options && options.playBgm && state.soundEnabled) {
       stopClearBgm();
@@ -3149,6 +3234,9 @@
   );
   els.resultBackSetupBtn.addEventListener('click', () => {
     const needHeal = Storage.getHp() < Storage.MAX_HP;
+    if (BattleStats) {
+      BattleStats.finalizeCurrentRun('return');
+    }
     state.dungeonStreak = 1;
     state.dungeonState = null;
     if (needHeal) {
@@ -3242,10 +3330,17 @@
     }
   });
 
+  if (els.recordsOpenBtn) {
+    els.recordsOpenBtn.addEventListener('click', () => switchView('records'));
+  }
+  if (els.recordsBackSetupBtn) {
+    els.recordsBackSetupBtn.addEventListener('click', () => switchView('setup'));
+  }
+
   if (els.recordsResetLevelBtn) {
     els.recordsResetLevelBtn.addEventListener('click', () => {
       const ok = global.confirm(
-        '戦績をリセットしますか？\nLv（Lv.1 / 0 EXP）・HP（10/10）・所持アイテム（すべて0個）・発動中バフがリセットされます。\n※過去10回の成績やフラグはそのまま残ります。'
+        '戦績をリセットしますか？\nLv（Lv.1 / 0 EXP）・HP（10/10）・所持アイテム（すべて0個）・発動中バフ・累計戦績・連続ダンジョンランキング・図鑑・日別カレンダーがリセットされます。\n※過去10回の成績・フラグ・主人公名はそのまま残ります。'
       );
       if (!ok) return;
       Storage.resetBattleRecord();
@@ -3254,17 +3349,29 @@
       state.dungeonStreak = 1;
       state.dungeonState = null;
       renderLevelCard();
+      renderAutosaveBanner();
+      if (state.view === 'records' && BattleRecordUI && typeof BattleRecordUI.renderActiveTab === 'function') {
+        BattleRecordUI.renderActiveTab();
+      }
     });
   }
 
   els.recordsResetBtn.addEventListener('click', () => {
     const ok = global.confirm(
-      '成績をリセットしますか？\nこれまでの過去10回分の正誤記録がすべて削除されます。\n※Lv・経験値・HP・所持アイテムはそのまま残ります。'
+      '成績をリセットしますか？\nこれまでの過去10回分の正誤記録がすべて削除されます。\n※Lv・経験値・HP・所持アイテム・累計戦績・ランキング・図鑑はそのまま残ります。'
     );
     if (!ok) return;
     Storage.clearAllHistory();
     renderRecordsView();
     updateGlobalWeakBadge();
+    if (
+      state.view === 'records' &&
+      BattleRecordUI &&
+      typeof BattleRecordUI.renderActiveTab === 'function' &&
+      BattleRecordUI.getActiveTab() !== 'questions'
+    ) {
+      BattleRecordUI.renderActiveTab();
+    }
   });
 
   // =========================================================================
@@ -3362,6 +3469,9 @@
   if (els.autosaveDiscardBtn) {
     els.autosaveDiscardBtn.addEventListener('click', () => {
       Storage.clearAutosave();
+      if (BattleStats) {
+        BattleStats.finalizeCurrentRun('return');
+      }
       state.dungeonStreak = 1;
       state.dungeonState = null;
       renderAutosaveBanner();
@@ -3433,10 +3543,17 @@
     state.includeUnflagged = latest.includeUnflagged !== undefined ? Boolean(latest.includeUnflagged) : true;
     // 効果音ON/OFFは端末ローカル専用のため上書きせず保持
 
+    if (BattleStats) {
+      BattleStats.syncUnlockedTitles(Storage.getLevelInfo().level, { suppressNotify: true });
+    }
     renderSetupView();
     updateGlobalWeakBadge();
     if (state.view === 'records') {
-      renderRecordsView();
+      if (BattleRecordUI && typeof BattleRecordUI.renderActiveTab === 'function') {
+        BattleRecordUI.renderActiveTab();
+      } else {
+        renderRecordsView();
+      }
     }
   }
 
@@ -3560,6 +3677,24 @@
   // =========================================================================
   // Initialize
   // =========================================================================
+
+  if (BattleRecordUI && typeof BattleRecordUI.init === 'function') {
+    BattleRecordUI.init({
+      onRenderQuestionsTab: renderRecordsView,
+      renderHeartsHtml,
+    });
+  }
+
+  if (BattleStats) {
+    // 結果画面離脱等でオートセーブ無し＆進行中ランが残っていれば安全に確定
+    if (!Storage.loadAutosave()) {
+      const initStats = BattleStats.getState();
+      if (initStats && initStats.currentRun) {
+        BattleStats.finalizeCurrentRun('return');
+      }
+    }
+    BattleStats.syncUnlockedTitles(Storage.getLevelInfo().level, { suppressNotify: true });
+  }
 
   updateSoundButton();
   renderSetupView();
