@@ -16,6 +16,9 @@
   let flagsCache = null;
   const changeListeners = new Set();
   let suppressChangeEvents = false;
+  const LOCAL_ONLY_SETTINGS_KEYS = new Set(['soundEnabled', 'theme']);
+  const UNSAFE_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+  const VALID_THEMES = new Set(['system', 'light', 'dark']);
   let lastCloudSettingsJson = null;
 
   function onChange(listener) {
@@ -41,14 +44,21 @@
     notifyChange(reason || 'external');
   }
 
-  function stripSoundFromSettings(settings) {
-    if (!settings || typeof settings !== 'object') return null;
+  function stripLocalOnlySettings(settings) {
+    if (!settings || typeof settings !== 'object' || Array.isArray(settings)) return null;
     const copy = {};
-    Object.keys(settings).forEach((key) => {
-      if (key === 'soundEnabled') return;
-      copy[key] = settings[key];
-    });
+    Object.keys(settings)
+      .sort()
+      .forEach((key) => {
+        if (LOCAL_ONLY_SETTINGS_KEYS.has(key) || UNSAFE_OBJECT_KEYS.has(key)) return;
+        copy[key] = settings[key];
+      });
     return copy;
+  }
+
+  function toCloudSettingsJson(settings) {
+    const stripped = stripLocalOnlySettings(settings);
+    return stripped ? JSON.stringify(stripped) : null;
   }
 
   function loadHistoryMap() {
@@ -176,7 +186,11 @@
   function loadSettings() {
     try {
       const raw = global.localStorage.getItem(SETTINGS_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (lastCloudSettingsJson === null && parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        lastCloudSettingsJson = toCloudSettingsJson(parsed);
+      }
+      return parsed;
     } catch (_err) {
       return null;
     }
@@ -188,9 +202,8 @@
     } catch (_err) {
       // ignore
     }
-    // 効果音ON/OFFのみの変更ではクラウド同期を発火しない
-    const stripped = stripSoundFromSettings(settings);
-    const nextJson = stripped ? JSON.stringify(stripped) : null;
+    // 効果音ON/OFF・テーマ設定のみの変更ではクラウド同期を発火しない
+    const nextJson = toCloudSettingsJson(settings);
     if (nextJson !== lastCloudSettingsJson) {
       lastCloudSettingsJson = nextJson;
       notifyChange('settings');
@@ -687,7 +700,7 @@
   }
 
   /**
-   * クラウド同期用スナップショットを出力する（効果音ON/OFFは端末ローカル専用のため除外）
+   * クラウド同期用スナップショットを出力する（効果音ON/OFF・テーマは端末ローカル専用のため除外）
    */
   function exportCloudSnapshot() {
     const rawHistory = loadHistoryMap();
@@ -704,7 +717,10 @@
       safeFlags[key] = Boolean(rawFlags[key]);
     });
 
-    const settings = stripSoundFromSettings(loadSettings());
+    const settings = stripLocalOnlySettings(loadSettings());
+    if (lastCloudSettingsJson === null) {
+      lastCloudSettingsJson = settings ? JSON.stringify(settings) : null;
+    }
     const autosave = loadAutosave();
     const battleStats =
       global.EigoBattleStats && typeof global.EigoBattleStats.exportSnapshot === 'function'
@@ -728,7 +744,7 @@
 
   /**
    * クラウドスナップショットを検証・サニタイズしてローカルへ反映する
-   * （端末の soundEnabled は上書きせず維持する）
+   * （端末の soundEnabled / theme は上書きせず維持する）
    */
   function importCloudSnapshot(snapshot) {
     if (!snapshot || typeof snapshot !== 'object') return false;
@@ -822,24 +838,32 @@
         // ignore
       }
 
-      // 7. 出題設定（端末の soundEnabled を保持しつつマージ）
+      // 7. 出題設定（端末の soundEnabled / theme を保持しつつマージ）
       const currentSettings = loadSettings();
       const preservedSound =
         currentSettings && typeof currentSettings.soundEnabled === 'boolean'
           ? currentSettings.soundEnabled
           : undefined;
-      if (snapshot.settings && typeof snapshot.settings === 'object') {
-        const merged = stripSoundFromSettings(snapshot.settings) || {};
+      const preservedTheme =
+        currentSettings &&
+        typeof currentSettings.theme === 'string' &&
+        VALID_THEMES.has(currentSettings.theme)
+          ? currentSettings.theme
+          : undefined;
+      if (snapshot.settings && typeof snapshot.settings === 'object' && !Array.isArray(snapshot.settings)) {
+        const merged = stripLocalOnlySettings(snapshot.settings) || {};
         if (preservedSound !== undefined) {
           merged.soundEnabled = preservedSound;
+        }
+        if (preservedTheme !== undefined) {
+          merged.theme = preservedTheme;
         }
         try {
           global.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(merged));
         } catch (_err) {
           // ignore
         }
-        const stripped = stripSoundFromSettings(merged);
-        lastCloudSettingsJson = stripped ? JSON.stringify(stripped) : null;
+        lastCloudSettingsJson = toCloudSettingsJson(merged);
       }
 
       // 8. オートセーブ

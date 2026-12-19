@@ -211,6 +211,7 @@ const REQUIRED_IDS = [
   'view-result',
   'view-records',
   // 設定・主人公名・クラウド同期・ヘルプ・オートセーブ
+  'theme-toggle-btn',
   'cloud-sync-controls',
   'cloud-auth-btn',
   'cloud-conflict-modal',
@@ -362,6 +363,59 @@ if (inlineHandlers.length === 0) {
   fail('index.html にインラインイベントハンドラを検出', inlineHandlers.join(', '));
 }
 
+// Task #35: <head> 内のインライン <script> 禁止・読み込み順・配置制約
+const headMatch = htmlWithoutComments.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+if (!headMatch) {
+  fail('index.html から <head> を抽出できませんでした');
+} else {
+  const headHtml = headMatch[1];
+  const inlineHeadScripts = [...headHtml.matchAll(/<script\b([^>]*)>/gi)].filter(
+    (m) => !/\bsrc\s*=/i.test(m[1])
+  );
+  if (inlineHeadScripts.length === 0) {
+    pass('index.html の <head> にインライン <script> なし');
+  } else {
+    fail('index.html の <head> にインライン <script> を検出', `${inlineHeadScripts.length} 件`);
+  }
+
+  if (/<meta\b[^>]*name=["']color-scheme["'][^>]*content=["']light dark["']/i.test(headHtml)) {
+    pass('<head> に meta[name="color-scheme" content="light dark"] あり');
+  } else {
+    fail('<head> に meta[name="color-scheme" content="light dark"] がありません');
+  }
+
+  const themeInitIdx = headHtml.indexOf('./js/theme-init.js');
+  const stylesIdx = headHtml.search(/href=["'](?:\.\/)?styles\.css["']/);
+  if (themeInitIdx !== -1 && stylesIdx !== -1 && themeInitIdx < stylesIdx) {
+    pass('<head> 読み込み順 OK: theme-init.js が styles.css より前');
+  } else {
+    fail('<head> 読み込み順 NG: theme-init.js が styles.css より前になっていません');
+  }
+
+  const brCssIdx = headHtml.indexOf('./css/battle-record.css');
+  const darkCssIdx = headHtml.indexOf('./css/theme-dark.css');
+  if (brCssIdx !== -1 && darkCssIdx !== -1 && darkCssIdx > brCssIdx) {
+    pass('<head> 読み込み順 OK: theme-dark.css が battle-record.css の後');
+  } else {
+    fail('<head> 読み込み順 NG: theme-dark.css が battle-record.css の後になっていません');
+  }
+}
+
+const setupStartIdx = htmlWithoutComments.indexOf('id="view-setup"');
+const quizStartIdx = htmlWithoutComments.indexOf('id="view-quiz"');
+const resultStartIdx = htmlWithoutComments.indexOf('id="view-result"');
+if (setupStartIdx !== -1 && quizStartIdx !== -1 && resultStartIdx !== -1) {
+  const setupHtml = htmlWithoutComments.slice(setupStartIdx, quizStartIdx);
+  const quizHtml = htmlWithoutComments.slice(quizStartIdx, resultStartIdx);
+  if (setupHtml.includes('id="theme-toggle-btn"') && !quizHtml.includes('id="theme-toggle-btn"')) {
+    pass('theme-toggle-btn は #view-setup に配置され #view-quiz には非設置');
+  } else {
+    fail('theme-toggle-btn の配置が仕様外（#view-setup のみ設置すること）');
+  }
+} else {
+  fail('index.html から #view-setup / #view-quiz / #view-result 領域を抽出できませんでした');
+}
+
 // ---------------------------------------------------------------------------
 // 6. sw.js の PRECACHE_ASSETS 実在・相対パス・同一オリジン制限チェック
 // ---------------------------------------------------------------------------
@@ -387,6 +441,13 @@ if (!precacheMatch) {
     pass('sw.js の PRECACHE_ASSETS 全件が ./ 相対パスかつ実在', `${assets.length} 件`);
   } else {
     fail('sw.js の PRECACHE_ASSETS に問題あり', badAssets.join(', ') || '配列が空');
+  }
+  const requiredThemeAssets = ['./css/theme-dark.css', './js/theme-init.js'];
+  const missingThemeAssets = requiredThemeAssets.filter((a) => !assets.includes(a));
+  if (missingThemeAssets.length === 0) {
+    pass('sw.js の PRECACHE_ASSETS にダークモード資産が登録済み');
+  } else {
+    fail('sw.js の PRECACHE_ASSETS にダークモード資産が未登録', missingThemeAssets.join(', '));
   }
 }
 

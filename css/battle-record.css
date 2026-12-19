@@ -451,12 +451,12 @@
 .br-cal-cell.is-lv3 {
   background: hsl(156, 56%, 54%);
   border-color: hsl(156, 58%, 42%);
-  color: #fff;
+  color: var(--ink-primary);
 }
 
 .br-cal-cell.is-lv4 {
-  background: hsl(156, 66%, 34%);
-  border-color: hsl(156, 70%, 26%);
+  background: hsl(156, 68%, 28%);
+  border-color: hsl(156, 72%, 22%);
   color: #fff;
 }
 
@@ -504,7 +504,7 @@
 .br-cal-swatch.is-lv1 { background: hsl(156, 52%, 91%); }
 .br-cal-swatch.is-lv2 { background: hsl(156, 55%, 78%); }
 .br-cal-swatch.is-lv3 { background: hsl(156, 56%, 54%); }
-.br-cal-swatch.is-lv4 { background: hsl(156, 66%, 34%); }
+.br-cal-swatch.is-lv4 { background: hsl(156, 68%, 28%); }
 
 .br-cal-detail {
   margin-top: 12px;
