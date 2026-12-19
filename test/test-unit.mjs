@@ -928,6 +928,323 @@ test('EigoCloudSync 回帰: Firestore フル上書き(merge無し) ＆ 旧クラ
 
 
 // ---------------------------------------------------------------------------
+// 6. ダークモード・テーマ設定・同期除外テスト (EigoTheme / EigoStorage / Task #35)
+// ---------------------------------------------------------------------------
+console.log('\n[6] ダークモード・テーマ管理・クラウド同期除外（Task #35）');
+
+function loadThemeSandbox({
+  initialStorage = {},
+  prefersDark = false,
+  hasMatchMedia = true,
+  throwOnStorage = false,
+  throwOnMatchMedia = false,
+} = {}) {
+  const backing = createMockLocalStorage(initialStorage);
+  let setItemCalls = 0;
+  const localStorage = {
+    getItem(k) {
+      if (throwOnStorage) throw new Error('SecurityError');
+      return backing.getItem(k);
+    },
+    setItem(k, v) {
+      setItemCalls += 1;
+      if (throwOnStorage) throw new Error('SecurityError');
+      return backing.setItem(k, v);
+    },
+    removeItem(k) {
+      if (throwOnStorage) throw new Error('SecurityError');
+      return backing.removeItem(k);
+    },
+  };
+
+  let matches = Boolean(prefersDark);
+  const listeners = new Set();
+  const metaState = { content: '#1B62D6' };
+  const rootDataset = {};
+  const sandbox = {
+    console,
+    Math,
+    Date,
+    JSON,
+    Number,
+    String,
+    Boolean,
+    Array,
+    Object,
+    Set,
+    Map,
+    Error,
+    localStorage,
+    document: {
+      documentElement: { dataset: rootDataset },
+      querySelector(sel) {
+        if (sel === 'meta[name="theme-color"]') {
+          return {
+            setAttribute(name, val) {
+              if (name === 'content') metaState.content = String(val);
+            },
+          };
+        }
+        return null;
+      },
+    },
+  };
+
+  if (hasMatchMedia) {
+    sandbox.matchMedia = () => {
+      if (throwOnMatchMedia) throw new Error('matchMedia error');
+      return {
+        get matches() {
+          return matches;
+        },
+        addEventListener(type, fn) {
+          if (type === 'change' && typeof fn === 'function') listeners.add(fn);
+        },
+        removeEventListener(type, fn) {
+          if (type === 'change') listeners.delete(fn);
+        },
+      };
+    };
+  }
+
+  sandbox.window = sandbox;
+  sandbox.self = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  const code = fs.readFileSync(path.join(ROOT, 'js/theme-init.js'), 'utf8');
+  vm.runInContext(code, sandbox, { filename: 'js/theme-init.js' });
+
+  return {
+    theme: sandbox.EigoTheme,
+    rootDataset,
+    metaState,
+    getSetItemCalls: () => setItemCalls,
+    emitOsDark(nextDark) {
+      matches = Boolean(nextDark);
+      listeners.forEach((fn) => fn({ matches }));
+    },
+  };
+}
+
+test('EigoTheme: 循環切替・OS設定追従・meta theme-color更新・読み取り専用', () => {
+  const env = loadThemeSandbox({ prefersDark: true });
+  assert.equal(env.theme.getMode(), 'system');
+  assert.equal(env.theme.getEffectiveTheme(), 'dark');
+  assert.equal(env.rootDataset.theme, 'dark');
+  assert.equal(env.rootDataset.themeMode, 'system');
+  assert.equal(env.metaState.content, '#0F172A');
+
+  const autoInfo = env.theme.getToggleLabelInfo('system', 'dark');
+  assert.equal(autoInfo.text, '🌓 自動');
+  assert.ok(autoInfo.ariaLabel.includes('現在ダーク') && autoInfo.ariaLabel.includes('ダークに切替'));
+
+  const seen = [];
+  const unsub = env.theme.subscribe((payload) => seen.push(payload));
+
+  // system 時は OS 変更に追従
+  env.emitOsDark(false);
+  assert.equal(env.theme.getEffectiveTheme(), 'light');
+  assert.equal(env.rootDataset.theme, 'light');
+  assert.equal(env.metaState.content, '#1B62D6');
+  assert.equal(seen.length, 1);
+
+  // system -> dark -> light -> system
+  assert.equal(env.theme.cycleMode(), 'dark');
+  assert.equal(env.rootDataset.theme, 'dark');
+  assert.equal(env.metaState.content, '#0F172A');
+  // dark 固定時は OS 変更に追従しない
+  env.emitOsDark(false);
+  assert.equal(env.theme.getEffectiveTheme(), 'dark');
+
+  assert.equal(env.theme.cycleMode(), 'light');
+  assert.equal(env.rootDataset.theme, 'light');
+  assert.equal(env.metaState.content, '#1B62D6');
+  env.emitOsDark(true);
+  assert.equal(env.theme.getEffectiveTheme(), 'light');
+
+  assert.equal(env.theme.cycleMode(), 'system');
+  assert.equal(env.theme.getEffectiveTheme(), 'dark');
+  assert.equal(env.metaState.content, '#0F172A');
+
+  // VALID_MODES は破壊的変更不可のコピー
+  env.theme.VALID_MODES.push('invalid');
+  assert.equal(env.theme.normalizeMode('invalid'), 'system');
+
+  unsub();
+  assert.equal(env.getSetItemCalls(), 0, 'theme-init.js は localStorage へ書き込まない');
+});
+
+test('EigoTheme: 異常値・破損JSON・localStorage例外・matchMedia非対応でも安全フォールバック', () => {
+  const badValues = [
+    '{broken',
+    JSON.stringify(['dark']),
+    JSON.stringify({ theme: 'sepia' }),
+    JSON.stringify({ theme: '<script>alert(1)</script>' }),
+    JSON.stringify({ theme: 123 }),
+    JSON.stringify({ theme: null }),
+    JSON.stringify({ theme: { mode: 'dark' } }),
+  ];
+  for (const raw of badValues) {
+    const env = loadThemeSandbox({
+      initialStorage: { eigo_quest_settings_v1: raw },
+      prefersDark: false,
+    });
+    assert.equal(env.theme.getMode(), 'system');
+    assert.equal(env.theme.getEffectiveTheme(), 'light');
+    assert.equal(env.metaState.content, '#1B62D6');
+  }
+
+  const throwStorageEnv = loadThemeSandbox({ throwOnStorage: true, prefersDark: true });
+  assert.equal(throwStorageEnv.theme.getMode(), 'system');
+  assert.equal(throwStorageEnv.theme.getEffectiveTheme(), 'dark');
+
+  const noMqlEnv = loadThemeSandbox({ hasMatchMedia: false });
+  assert.equal(noMqlEnv.theme.getSystemTheme(), 'light');
+  assert.equal(noMqlEnv.theme.getEffectiveTheme(), 'light');
+
+  const throwMqlEnv = loadThemeSandbox({ throwOnMatchMedia: true });
+  assert.equal(throwMqlEnv.theme.getSystemTheme(), 'light');
+  assert.equal(throwMqlEnv.theme.getEffectiveTheme(), 'light');
+});
+
+test('EigoStorage: theme のクラウド除外・ローカル保持・初回変更誤発火防止・リセット維持', () => {
+  const initialSettings = {
+    selectedChapterIds: ['unit1'],
+    studyMode: 'normal',
+    soundEnabled: false,
+    theme: 'dark',
+  };
+  const { EigoStorage: st } = createSandbox({
+    eigo_quest_settings_v1: JSON.stringify(initialSettings),
+  });
+
+  const changedReasons = [];
+  st.onChange((reason) => changedReasons.push(reason));
+
+  // loadSettings() が lastCloudSettingsJson を初期シードするため、直後の theme / sound のみ変更は非発火
+  const loaded = st.loadSettings();
+  assert.equal(loaded.theme, 'dark');
+  st.saveSettings({ ...loaded, theme: 'light' });
+  st.saveSettings({ ...loaded, theme: 'light', soundEnabled: true });
+  assert.equal(changedReasons.length, 0, 'theme / soundEnabled のみの初回変更で onChange 発火しない');
+
+  // 出題設定変更時は onChange 発火
+  st.saveSettings({ ...loaded, theme: 'dark', soundEnabled: false, studyMode: 'weak' });
+  assert.deepEqual(changedReasons, ['settings']);
+
+  // exportCloudSnapshot() で soundEnabled と theme が除外される
+  const exported = st.exportCloudSnapshot();
+  assert.equal(Object.prototype.hasOwnProperty.call(exported.settings, 'soundEnabled'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(exported.settings, 'theme'), false);
+  assert.equal(exported.settings.studyMode, 'weak');
+
+  // importCloudSnapshot() でクラウドの theme / soundEnabled を無視し端末ローカルを保持
+  assert.equal(
+    st.importCloudSnapshot({
+      exp: 100,
+      hp: 10,
+      items: {},
+      history: {},
+      settings: {
+        selectedChapterIds: ['unit2'],
+        studyMode: 'normal',
+        soundEnabled: true,
+        theme: 'light',
+      },
+    }),
+    true
+  );
+  const afterImport = st.loadSettings();
+  assert.equal(afterImport.studyMode, 'normal');
+  assert.equal(afterImport.soundEnabled, false, 'ローカル soundEnabled を保持');
+  assert.equal(afterImport.theme, 'dark', 'ローカル theme を保持');
+
+  // 旧クラウドスナップショット（settings なし）でもローカル theme を保持
+  assert.equal(st.importCloudSnapshot({ exp: 120, hp: 10, items: {}, history: {} }), true);
+  assert.equal(st.loadSettings().theme, 'dark');
+
+  // リセット操作後も theme を維持
+  st.resetBattleRecord();
+  st.clearAllHistory();
+  assert.equal(st.loadSettings().theme, 'dark');
+
+  // 配列 settings のクラウド異常データは無視され、不正ローカル theme は引き継がない
+  const sbInvalid = createSandbox({
+    eigo_quest_settings_v1: JSON.stringify({ selectedChapterIds: ['unit1'], theme: 'sepia' }),
+  });
+  sbInvalid.EigoStorage.importCloudSnapshot({
+    settings: { selectedChapterIds: ['unit2'], theme: 'dark' },
+  });
+  assert.equal(sbInvalid.EigoStorage.loadSettings().theme, undefined, '不正ローカル・クラウド双方の theme を残さない');
+  sbInvalid.EigoStorage.importCloudSnapshot({ settings: ['bad'] });
+  assert.deepEqual(Array.from(sbInvalid.EigoStorage.loadSettings().selectedChapterIds), ['unit2']);
+});
+
+test('EigoStorage: exportCloudSnapshot() 経由の初期シードでも初回 theme のみ変更が非発火', () => {
+  const { EigoStorage: st } = createSandbox({
+    eigo_quest_settings_v1: JSON.stringify({
+      selectedChapterIds: ['unit1'],
+      soundEnabled: true,
+      theme: 'system',
+    }),
+  });
+  const changed = [];
+  st.onChange((reason) => changed.push(reason));
+  const snap = st.exportCloudSnapshot();
+  assert.equal(Object.prototype.hasOwnProperty.call(snap.settings, 'theme'), false);
+  st.saveSettings({
+    selectedChapterIds: ['unit1'],
+    soundEnabled: false,
+    theme: 'dark',
+  });
+  assert.equal(changed.length, 0);
+});
+
+test('EigoStorage: 設定比較のキー順非依存とプロトタイプ汚染キー除外', () => {
+  const polluted = JSON.parse(
+    '{"studyMode":"normal","selectedChapterIds":["unit1"],"theme":"light","__proto__":{"polluted":true},"constructor":{"bad":1},"prototype":{"bad":2}}'
+  );
+  const { EigoStorage: st } = createSandbox({
+    eigo_quest_settings_v1: JSON.stringify(polluted),
+  });
+  const changed = [];
+  st.onChange((reason) => changed.push(reason));
+
+  // 初回ロードで正規化シード後、別キー順かつ危険キーなしでも onChange 非発火
+  st.loadSettings();
+  st.saveSettings({
+    theme: 'dark',
+    selectedChapterIds: ['unit1'],
+    studyMode: 'normal',
+  });
+  assert.equal(changed.length, 0, 'キー順違い・危険キー有無のみでは onChange 発火しない');
+
+  // 危険キーを含めて保存しても onChange 非発火＆エクスポートに混入しない
+  st.saveSettings(
+    JSON.parse('{"selectedChapterIds":["unit1"],"studyMode":"normal","__proto__":{"polluted":true},"constructor":{"bad":1},"prototype":{"bad":2}}')
+  );
+  assert.equal(changed.length, 0, '危険キー追加のみでは onChange 発火しない');
+
+  const snap = st.exportCloudSnapshot();
+  assert.equal(Object.prototype.hasOwnProperty.call(snap.settings, '__proto__'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(snap.settings, 'constructor'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(snap.settings, 'prototype'), false);
+  assert.equal(({}).polluted, undefined);
+
+  // importCloudSnapshot でも危険キーをローカル設定へ持ち込まない
+  const cloudSettings = JSON.parse(
+    '{"studyMode":"weak","selectedChapterIds":["unit2"],"__proto__":{"polluted":true},"constructor":{"bad":1},"prototype":{"bad":2}}'
+  );
+  st.importCloudSnapshot({ settings: cloudSettings });
+  const after = st.loadSettings();
+  assert.equal(after.studyMode, 'weak');
+  assert.equal(Object.prototype.hasOwnProperty.call(after, '__proto__'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(after, 'constructor'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(after, 'prototype'), false);
+  assert.equal(({}).polluted, undefined);
+});
+
+// ---------------------------------------------------------------------------
 // サマリー
 // ---------------------------------------------------------------------------
 console.log(`\n結果: ${passCount} PASS / ${failCount} FAIL`);

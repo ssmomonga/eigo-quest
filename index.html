@@ -9,6 +9,8 @@
     content="中学1年生の英語教科書をもとに、章ごと・出題パターンごとに選択式と文字入力式で練習できる学習アプリ。過去10回分の正誤記録と苦手問題の自動復習に対応。"
   />
   <meta name="theme-color" content="#1B62D6" />
+  <meta name="color-scheme" content="light dark" />
+  <script src="./js/theme-init.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Eigo Quest" />
@@ -23,6 +25,7 @@
   />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="./css/battle-record.css" />
+  <link rel="stylesheet" href="./css/theme-dark.css" />
 </head>
 <body>
   <main class="container main-content">
@@ -36,6 +39,16 @@
           </button>
         </div>
         <div class="setup-top-actions-right">
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm theme-toggle-btn"
+            id="theme-toggle-btn"
+            data-theme-mode="system"
+            aria-label="テーマ: 自動 — タップでダークに切替"
+            title="テーマ: 自動 — タップでダークに切替"
+          >
+            🌓 自動
+          </button>
           <button type="button" class="btn btn-ghost btn-sm records-trigger-btn" id="records-open-btn" aria-label="戦績画面を開く" title="戦績・ステータス・図鑑・問題一覧">
             🏆 戦績
           </button>

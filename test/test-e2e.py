@@ -862,9 +862,522 @@ def main() -> int:
                 )
 
                 # -----------------------------------------------------------
-                # 7. 意図しない外部通信・pageerror 0 件確認
+                # 7. Task #35 ダークモード回帰テスト
                 # -----------------------------------------------------------
-                print("\n[7] 外部通信・ランタイムエラー確認")
+                print("\n[7] Task #35 ダークモード回帰テスト（FOUC・OS追従・WCAG AA・全画面・シルエット・印刷）")
+
+                def test_dark_mode_flow_and_resilience():
+                    try:
+                        # OS ダーク → 初回 system でダーク自動追従＆meta theme-color 更新
+                        page.emulate_media(color_scheme="dark", media="screen")
+                        page.evaluate("() => { localStorage.clear(); }")
+                        page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                        snap = page.evaluate(
+                            """() => ({
+                                theme: document.documentElement.dataset.theme,
+                                mode: document.documentElement.dataset.themeMode,
+                                meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content')
+                            })"""
+                        )
+                        assert snap == {"theme": "dark", "mode": "system", "meta": "#0F172A"}, f"初回OSダーク追従NG: {snap}"
+                        page.wait_for_selector("#theme-toggle-btn", state="visible", timeout=5000)
+                        btn_text = page.locator("#theme-toggle-btn").inner_text().strip()
+                        btn_aria = page.get_attribute("#theme-toggle-btn", "aria-label") or ""
+                        assert btn_text == "🌓 自動", f"ボタン表記想定外: {btn_text}"
+                        assert "現在ダーク" in btn_aria and "ダークに切替" in btn_aria, f"aria-label想定外: {btn_aria}"
+
+                        # OS ライト変更を動的追従（system モード）
+                        page.emulate_media(color_scheme="light")
+                        page.wait_for_function("() => document.documentElement.dataset.theme === 'light'", timeout=5000)
+                        assert page.evaluate(
+                            "() => document.querySelector('meta[name=\"theme-color\"]')?.getAttribute('content')"
+                        ) == "#1B62D6"
+
+                        # 循環切替: system -> dark（固定・OSライト非追従・リロード永続化）
+                        page.click("#theme-toggle-btn")
+                        assert page.locator("#theme-toggle-btn").inner_text().strip() == "🌙 ダーク"
+                        assert page.evaluate("() => document.documentElement.dataset.theme") == "dark"
+                        page.emulate_media(color_scheme="light")
+                        page.wait_for_timeout(80)
+                        assert page.evaluate("() => document.documentElement.dataset.theme") == "dark"
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        fooc_snap = page.evaluate(
+                            """() => ({
+                                theme: document.documentElement.dataset.theme,
+                                mode: document.documentElement.dataset.themeMode,
+                                meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content')
+                            })"""
+                        )
+                        assert fooc_snap == {"theme": "dark", "mode": "dark", "meta": "#0F172A"}, f"FOUC/永続化NG: {fooc_snap}"
+
+                        # クイズ画面には #theme-toggle-btn を設置しない
+                        page.click("#start-quiz-btn")
+                        page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                        assert page.locator("#view-quiz #theme-toggle-btn").count() == 0, "クイズ画面にテーマ切替ボタンが混入"
+
+                        # リセット操作（戦績・成績）後もダーク設定を維持
+                        page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#records-open-btn", state="visible", timeout=5000)
+                        page.click("#records-open-btn")
+                        page.click("#br-tab-questions")
+                        page.click("#records-reset-level-btn")
+                        page.click("#records-reset-btn")
+                        assert page.evaluate("() => JSON.parse(localStorage.getItem('eigo_quest_settings_v1') || '{}').theme") == "dark"
+                        page.click("#records-back-setup-btn")
+                        page.wait_for_selector("#theme-toggle-btn", state="visible", timeout=5000)
+
+                        # dark -> light（固定・OSダーク非追従）-> system
+                        page.click("#theme-toggle-btn")
+                        assert page.locator("#theme-toggle-btn").inner_text().strip() == "☀️ ライト"
+                        page.emulate_media(color_scheme="dark")
+                        page.wait_for_timeout(80)
+                        assert page.evaluate("() => document.documentElement.dataset.theme") == "light"
+                        page.click("#theme-toggle-btn")
+                        assert page.locator("#theme-toggle-btn").inner_text().strip() == "🌓 自動"
+                        assert page.evaluate("() => document.documentElement.dataset.theme") == "dark"
+
+                        # 破損データ・XSSペイロード・極端長文字列は安全に system へフォールバック
+                        bad_payloads = [
+                            "{{{broken",
+                            '{"theme":"<script>window.__xss=99</script>"}',
+                            '{"theme":"' + ("A" * 500) + '"}',
+                            '{"theme":123}',
+                            '{"theme":{}}',
+                        ]
+                        page.emulate_media(color_scheme="light")
+                        for raw in bad_payloads:
+                            page.evaluate(
+                                "(v) => { window.__xss = undefined; localStorage.setItem('eigo_quest_settings_v1', v); }",
+                                raw,
+                            )
+                            page.reload(wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_selector("#theme-toggle-btn", state="visible", timeout=5000)
+                            assert page.evaluate("() => window.__xss") is None, f"XSS実行検出: {raw}"
+                            assert page.evaluate("() => document.documentElement.dataset.themeMode") == "system"
+                            assert page.evaluate("() => document.documentElement.dataset.theme") == "light"
+                    finally:
+                        page.emulate_media(color_scheme="no-preference", media="screen")
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "FOUC防止・OS追従・循環切替・永続化・リセット維持・クイズ非設置・異常値/XSS耐性",
+                    test_dark_mode_flow_and_resilience,
+                )
+
+                def test_dark_mode_responsive_silhouette_and_print():
+                    try:
+                        for theme_mode in ("light", "dark"):
+                            page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                            page.evaluate(
+                                "(m) => { localStorage.clear(); localStorage.setItem('eigo_quest_settings_v1', JSON.stringify({ theme: m })); }",
+                                theme_mode,
+                            )
+                            page.reload(wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+
+                            for w, h, lbl in [(375, 812, "375px"), (768, 1024, "768px"), (1280, 800, "1280px")]:
+                                page.set_viewport_size({"width": w, "height": h})
+                                ov = page.evaluate(
+                                    "() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })"
+                                )
+                                assert ov["sw"] <= ov["cw"] + 1, f"{theme_mode}/setup/{lbl} 横スクロール: {ov}"
+
+                                # 街画面上部3ボタン（44px以上・はみ出し/重なりなし）
+                                rects = page.evaluate(
+                                    """() => ['#theme-toggle-btn', '#records-open-btn', '#help-open-btn'].map((sel) => {
+                                        const el = document.querySelector(sel);
+                                        const r = el.getBoundingClientRect();
+                                        return { sel, left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: r.height };
+                                    })"""
+                                )
+                                for r in rects:
+                                    assert r["height"] >= 43.5, f"{theme_mode}/{lbl} {r['sel']} 高さ不足: {r['height']}"
+                                    assert r["right"] <= w + 1, f"{theme_mode}/{lbl} {r['sel']} 右端はみ出し: {r['right']} > {w}"
+                                assert rects[0]["right"] <= rects[1]["left"] + 1, f"{theme_mode}/{lbl} テーマ/戦績ボタン重なり: {rects}"
+                                assert rects[1]["right"] <= rects[2]["left"] + 1, f"{theme_mode}/{lbl} 戦績/ヘルプボタン重なり: {rects}"
+
+                                # ヘルプモーダル＆クラウド競合モーダル
+                                page.click("#help-open-btn")
+                                page.wait_for_selector("#help-modal", state="visible", timeout=5000)
+                                ov_help = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })")
+                                assert ov_help["sw"] <= ov_help["cw"] + 1, f"{theme_mode}/help/{lbl} 横スクロール: {ov_help}"
+                                page.click("#help-close-btn")
+
+                                page.evaluate("() => { document.getElementById('cloud-conflict-modal').hidden = false; }")
+                                ov_cc = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })")
+                                assert ov_cc["sw"] <= ov_cc["cw"] + 1, f"{theme_mode}/cloud-modal/{lbl} 横スクロール: {ov_cc}"
+                                page.evaluate("() => { document.getElementById('cloud-conflict-modal').hidden = true; }")
+
+                            # 戦績画面4タブ＋図鑑両モード横スクロール確認（1280 & 375）
+                            page.set_viewport_size({"width": 375, "height": 812})
+                            page.click("#records-open-btn")
+                            page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                            for tab_sel in ("#br-tab-status", "#br-tab-daily", "#br-tab-dex", "#br-tab-questions"):
+                                page.click(tab_sel)
+                                ov_rec = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })")
+                                assert ov_rec["sw"] <= ov_rec["cw"] + 1, f"{theme_mode}/{tab_sel}/375px 横スクロール: {ov_rec}"
+
+                            # ダークモード時の未撃破ボスシルエット invert(1) ＆ <img> 0件 ＆ 印刷ライト強制
+                            if theme_mode == "dark":
+                                page.click("#br-tab-dex")
+                                page.click("#br-dex-bosses-btn")
+                                assert page.locator("#br-dex-grid img").count() == 0, "未撃破ボスに <img> が存在"
+                                dark_filter = page.evaluate(
+                                    "() => getComputedStyle(document.querySelector('.br-boss-art.is-silhouette svg')).filter"
+                                )
+                                assert "invert(1)" in dark_filter, f"ダーク時の未撃破シルエットフィルタ想定外: {dark_filter}"
+
+                                page.emulate_media(media="print")
+                                page.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                                page.wait_for_timeout(80)
+                                print_info = page.evaluate(
+                                    """() => ({
+                                        bg: getComputedStyle(document.body).backgroundColor,
+                                        color: getComputedStyle(document.body).color,
+                                        svgFilter: getComputedStyle(document.querySelector('.br-boss-art.is-silhouette svg')).filter
+                                    })"""
+                                )
+                                assert print_info["bg"] == "rgb(255, 255, 255)", f"印刷時背景が白でない: {print_info}"
+                                assert print_info["color"] == "rgb(17, 24, 39)", f"印刷時文字色が黒でない: {print_info}"
+                                assert "invert(1)" not in print_info["svgFilter"], f"印刷時シルエットinvertが残存: {print_info}"
+                                page.emulate_media(media="screen")
+
+                            # クイズ画面（選択式回答）と結果画面
+                            page.click("#records-back-setup-btn")
+                            page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+                            page.click("#start-quiz-btn")
+                            page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                            ov_quiz = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })")
+                            assert ov_quiz["sw"] <= ov_quiz["cw"] + 1, f"{theme_mode}/quiz/375px 横スクロール: {ov_quiz}"
+                    finally:
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        page.emulate_media(color_scheme="no-preference", media="screen")
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "ライト/ダーク × 375/768/1280px 全主要画面・3ボタン44px非重複・未撃破シルエット・印刷ライト出力",
+                    test_dark_mode_responsive_silhouette_and_print,
+                )
+
+                def test_wcag_aa_contrast_light_and_dark():
+                    contrast_js = """(selectors) => {
+                        function parseRgba(str) {
+                            const m = String(str || '').match(/rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:[,/\\s]+([\\d.]+))?\\s*\\)/i);
+                            if (!m) return null;
+                            return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+                        }
+                        function blend(fg, bg) {
+                            const a = fg[3];
+                            return [
+                                fg[0] * a + bg[0] * (1 - a),
+                                fg[1] * a + bg[1] * (1 - a),
+                                fg[2] * a + bg[2] * (1 - a),
+                                1,
+                            ];
+                        }
+                        function lum(c) {
+                            const ch = [c[0], c[1], c[2]].map((v) => {
+                                const s = v / 255;
+                                return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+                            });
+                            return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+                        }
+                        function ratio(fg, bg) {
+                            const l1 = lum(fg);
+                            const l2 = lum(bg);
+                            return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                        }
+                        function effectiveBgs(el) {
+                            const chain = [];
+                            let cur = el;
+                            while (cur && cur.nodeType === 1) {
+                                chain.push(cur);
+                                cur = cur.parentElement;
+                            }
+                            const isPrint = window.matchMedia && window.matchMedia('print').matches;
+                            const base = !isPrint && document.documentElement.dataset.theme === 'dark'
+                                ? [11, 17, 30, 1]
+                                : [255, 255, 255, 1];
+                            let bgs = [base];
+                            for (let i = chain.length - 1; i >= 0; i -= 1) {
+                                const cs = getComputedStyle(chain[i]);
+                                const bgCol = parseRgba(cs.backgroundColor);
+                                if (bgCol && bgCol[3] > 0) {
+                                    bgs = bgCol[3] >= 0.999 ? [bgCol] : bgs.map((b) => blend(bgCol, b));
+                                }
+                                const bgImg = cs.backgroundImage || '';
+                                if (bgImg.includes('linear-gradient')) {
+                                    const stops = (bgImg.match(/rgba?\\([^)]+\\)/gi) || [])
+                                        .map(parseRgba)
+                                        .filter((sc) => sc && sc[3] > 0);
+                                    if (stops.length > 0) {
+                                        const next = [];
+                                        for (const sc of stops) {
+                                            if (sc[3] >= 0.999) {
+                                                next.push(sc);
+                                            } else {
+                                                for (const b of bgs) next.push(blend(sc, b));
+                                            }
+                                        }
+                                        if (next.length > 0) bgs = next;
+                                    }
+                                }
+                            }
+                            return bgs;
+                        }
+                        return selectors.map((sel) => {
+                            const el = document.querySelector(sel);
+                            if (!el) return { sel, missing: true };
+                            const cs = getComputedStyle(el);
+                            const fgRaw = parseRgba(cs.color);
+                            const bgs = effectiveBgs(el);
+                            let minRatio = null;
+                            let worstBg = bgs[0];
+                            for (const bg of bgs) {
+                                const fg = fgRaw ? blend(fgRaw, bg) : [0, 0, 0, 1];
+                                const r = ratio(fg, bg);
+                                if (minRatio === null || r < minRatio) {
+                                    minRatio = r;
+                                    worstBg = bg;
+                                }
+                            }
+                            const minBgLum = Math.min(...bgs.map(lum));
+                            return { sel, ratio: Number(minRatio.toFixed(2)), bgLum: Number(minBgLum.toFixed(3)), fg: cs.color, bg: `rgb(${worstBg.slice(0,3).map(Math.round).join(',')})` };
+                        });
+                    }"""
+                    def set_media_and_wait(media_type):
+                        page.emulate_media(media=media_type)
+                        page.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                        page.wait_for_timeout(80)
+
+                    def assert_dark_print(selectors):
+                        try:
+                            set_media_and_wait("print")
+                            items = page.evaluate(contrast_js, selectors)
+                        finally:
+                            set_media_and_wait("screen")
+                        for item in items:
+                            assert not item.get("missing"), f"dark 印刷時要素未発見: {item['sel']}"
+                            assert item["bgLum"] >= 0.5, f"dark 印刷時暗背景残留 {item}"
+                            assert item["ratio"] >= 4.5, f"dark 印刷時コントラスト不足 {item}"
+
+                    try:
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        for theme_mode in ("light", "dark"):
+                            page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                            page.evaluate(
+                                """(m) => {
+                                    localStorage.clear();
+                                    localStorage.setItem('eigo_quest_settings_v1', JSON.stringify({ theme: m }));
+                                    const now = new Date();
+                                    const y = now.getUTCFullYear();
+                                    const mo = String(now.getUTCMonth() + 1).padStart(2, '0');
+                                    const daily = {};
+                                    daily[`${y}-${mo}-01`] = { a: 3, c: 2, f: 0 };
+                                    daily[`${y}-${mo}-02`] = { a: 15, c: 12, f: 1 };
+                                    daily[`${y}-${mo}-03`] = { a: 40, c: 32, f: 2 };
+                                    daily[`${y}-${mo}-04`] = { a: 70, c: 60, f: 3 };
+                                    localStorage.setItem('eigo_quest_battle_stats_v1', JSON.stringify({
+                                        v: 1,
+                                        totals: { clearedFloors: 6, totalBattles: 12, bestStreakBattles: 6, bossDefeats: 6, perfectClears: 2, defeats: 0, totalAnswered: 128, totalCorrect: 106 },
+                                        daily,
+                                        dungeons: { d001: { maxFloor: 3, clears: 1, firstAt: Date.now(), firstLv: 1 } },
+                                        bosses: {},
+                                        ranking: [{
+                                            id: 'print_top1',
+                                            endedAt: Date.now(),
+                                            clearedFloors: 6,
+                                            battles: 12,
+                                            bossDefeats: 6,
+                                            perfectClears: 2,
+                                            gainedExp: 320,
+                                            lastDungeonId: 'd001',
+                                            lastDungeonName: '冒険の洞窟',
+                                            lastFloorLabel: '地下6階',
+                                            endReason: 'return'
+                                        }]
+                                    }));
+                                }""",
+                                theme_mode,
+                            )
+                            page.reload(wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+
+                            # クラウドステータスをテスト表示
+                            page.evaluate("() => { document.getElementById('cloud-sync-controls').hidden = false; }")
+                            setup_selectors = [
+                                "body",
+                                ".panel-subtitle",
+                                "#start-quiz-btn",
+                                "#chapters-select-all",
+                                "#theme-toggle-btn",
+                                ".launch-count",
+                                ".launch-hint",
+                                "#cloud-sync-status",
+                            ]
+                            res = page.evaluate(contrast_js, setup_selectors)
+                            for item in res:
+                                assert not item.get("missing"), f"{theme_mode} 要素未発見: {item['sel']}"
+                                assert item["ratio"] >= 4.5, f"{theme_mode} コントラスト不足 {item}"
+
+                            for cls in ("is-synced", "is-syncing", "is-offline", "is-error"):
+                                page.evaluate(
+                                    "(c) => { const el = document.getElementById('cloud-sync-status'); el.className = 'cloud-sync-status ' + c; el.textContent = '状態'; }",
+                                    cls,
+                                )
+                                r = page.evaluate(contrast_js, ["#cloud-sync-status"])[0]
+                                assert r["ratio"] >= 4.5, f"{theme_mode} cloud {cls} コントラスト不足 {r}"
+
+                            if theme_mode == "dark":
+                                page.evaluate("() => { document.getElementById('autosave-banner').hidden = false; }")
+                                try:
+                                    assert_dark_print([
+                                        "#setup-match-hint",
+                                        ".autosave-banner",
+                                        ".autosave-banner-title",
+                                        ".autosave-banner-detail",
+                                    ])
+                                finally:
+                                    page.evaluate("() => { document.getElementById('autosave-banner').hidden = true; }")
+
+                            # 戦績画面（カレンダー 5段階 + ランキング1位 + 完全踏破カード + 未撃破シルエット + .btn-accent + ダーク時 .btn-danger-outline）
+                            page.click("#records-open-btn")
+                            page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                            page.click("#br-tab-daily")
+                            page.wait_for_selector("#br-cal-grid .br-cal-cell.is-lv4", state="visible", timeout=5000)
+                            cal_res = page.evaluate(
+                                contrast_js,
+                                [
+                                    ".br-cal-cell:not(.is-lv1):not(.is-lv2):not(.is-lv3):not(.is-lv4)",
+                                    ".br-cal-cell.is-lv1",
+                                    ".br-cal-cell.is-lv2",
+                                    ".br-cal-cell.is-lv3",
+                                    ".br-cal-cell.is-lv4",
+                                ],
+                            )
+                            for item in cal_res:
+                                assert not item.get("missing"), f"{theme_mode} カレンダーセル未発見: {item['sel']}"
+                                assert item["ratio"] >= 4.5, f"{theme_mode} カレンダーコントラスト不足 {item}"
+
+                            if theme_mode == "dark":
+                                page.wait_for_selector(".br-rank-card.is-top1", state="visible", timeout=5000)
+                                assert_dark_print([
+                                    ".br-cal-cell.is-lv1",
+                                    ".br-cal-cell.is-lv2",
+                                    ".br-rank-card.is-top1",
+                                ])
+
+                            page.click("#br-tab-dex")
+                            page.click("#br-dex-dungeons-btn")
+                            page.wait_for_selector(".br-dex-card.is-complete .br-dex-card-head", state="visible", timeout=5000)
+                            dex_head = page.evaluate(contrast_js, [".br-dex-card.is-complete .br-dex-card-head"])[0]
+                            assert not dex_head.get("missing"), f"{theme_mode} 完全踏破カードヘッダー未発見"
+                            assert dex_head["ratio"] >= 4.5, f"{theme_mode} 完全踏破カードヘッダーコントラスト不足 {dex_head}"
+
+                            if theme_mode == "dark":
+                                assert_dark_print([
+                                    ".br-dex-card.is-complete .br-dex-card-head",
+                                    ".br-dex-card.is-complete .br-dex-title",
+                                ])
+                                page.click("#br-dex-bosses-btn")
+                                page.wait_for_selector(".br-boss-art.is-silhouette svg", state="visible", timeout=5000)
+                                try:
+                                    set_media_and_wait("print")
+                                    print_sil_bg = page.evaluate(contrast_js, [".br-boss-art.is-silhouette"])[0]
+                                    print_sil_filter = page.evaluate(
+                                        "() => getComputedStyle(document.querySelector('.br-boss-art.is-silhouette svg')).filter"
+                                    )
+                                finally:
+                                    set_media_and_wait("screen")
+                                assert not print_sil_bg.get("missing"), "dark 印刷時 .br-boss-art.is-silhouette 未発見"
+                                assert print_sil_bg["bgLum"] >= 0.5, f"dark 印刷時シルエット暗背景残留: {print_sil_bg}"
+                                assert "invert(1)" not in print_sil_filter, f"dark 印刷時シルエットinvert(1)残留: {print_sil_filter}"
+
+                            page.click("#br-tab-questions")
+                            page.evaluate("() => { document.getElementById('records-practice-weak-btn').hidden = false; }")
+                            btn_sels = ["#records-practice-weak-btn"]
+                            if theme_mode == "dark":
+                                btn_sels.append("#records-reset-level-btn")
+                            btn_res = page.evaluate(contrast_js, btn_sels)
+                            for item in btn_res:
+                                assert item["ratio"] >= 4.5, f"{theme_mode} ボタンコントラスト不足 {item}"
+
+                            # クイズ画面（タグ・フラグON・フィードバックノート・EXPバッジ・ダーク時トースト/バフ）
+                            page.click("#records-back-setup-btn")
+                            page.click("#start-quiz-btn")
+                            page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                            page.evaluate(
+                                """() => {
+                                    document.getElementById('quiz-pos-tag').hidden = false;
+                                    document.getElementById('quiz-flag-btn').classList.add('is-flagged');
+                                    const note = document.getElementById('feedback-note');
+                                    document.getElementById('quiz-feedback-panel').hidden = false;
+                                    note.hidden = false;
+                                    note.textContent = 'テスト注記';
+                                    const badge = document.getElementById('judge-exp-badge');
+                                    badge.hidden = false;
+                                    badge.className = 'judge-exp-badge';
+                                    badge.textContent = '+10 EXP';
+                                    if (document.documentElement.dataset.theme === 'dark') {
+                                        const dt = document.getElementById('drop-toast');
+                                        dt.hidden = false;
+                                        dt.className = 'drop-toast is-rare';
+                                        const lt = document.getElementById('levelup-toast');
+                                        lt.hidden = false;
+                                        const buffs = document.getElementById('quiz-active-buffs');
+                                        buffs.innerHTML = '<span class="buff-pill is-overdrive">倍</span><span class="buff-pill is-streak">連</span>';
+                                    }
+                                }"""
+                            )
+                            quiz_sels = ["#quiz-chapter-tag", "#quiz-pos-tag", "#quiz-flag-btn", "#feedback-note", "#judge-exp-badge"]
+                            if theme_mode == "dark":
+                                quiz_sels.extend([
+                                    "#drop-toast",
+                                    "#levelup-toast",
+                                    ".levelup-toast .levelup-kicker",
+                                    ".buff-pill.is-overdrive",
+                                    ".buff-pill.is-streak",
+                                ])
+                            quiz_res = page.evaluate(contrast_js, quiz_sels)
+                            for item in quiz_res:
+                                assert not item.get("missing"), f"{theme_mode} クイズ要素未発見: {item['sel']}"
+                                assert item["ratio"] >= 4.5, f"{theme_mode} クイズ要素コントラスト不足 {item}"
+
+                            badge_variants = ["has-bonus"]
+                            if theme_mode == "dark":
+                                badge_variants.extend(["is-damage", "is-blocked"])
+                            for bcls in badge_variants:
+                                page.evaluate(
+                                    "(c) => { const b = document.getElementById('judge-exp-badge'); b.className = 'judge-exp-badge ' + c; }",
+                                    bcls,
+                                )
+                                br = page.evaluate(contrast_js, ["#judge-exp-badge"])[0]
+                                assert br["ratio"] >= 4.5, f"{theme_mode} #judge-exp-badge.{bcls} コントラスト不足 {br}"
+                                if theme_mode == "dark" and bcls in ("is-damage", "is-blocked"):
+                                    assert br["bg"] != "rgb(31, 42, 61)", f"dark #judge-exp-badge.{bcls} がベース色で上書きされている: {br}"
+                            page.evaluate(
+                                """() => {
+                                    const badge = document.getElementById('judge-exp-badge');
+                                    badge.hidden = true;
+                                    badge.className = 'judge-exp-badge';
+                                    document.getElementById('quiz-active-buffs').textContent = '';
+                                    document.getElementById('drop-toast').hidden = true;
+                                    document.getElementById('levelup-toast').hidden = true;
+                                }"""
+                            )
+                    finally:
+                        page.emulate_media(color_scheme="no-preference", media="screen")
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "WCAG AA 4.5:1 コントラスト比自動実測（ライト・ダーク双方）",
+                    test_wcag_aa_contrast_light_and_dark,
+                )
+
+                # -----------------------------------------------------------
+                # 8. 意図しない外部通信・pageerror 0 件確認
+                # -----------------------------------------------------------
+                print("\n[8] 外部通信・ランタイムエラー確認")
 
                 def test_no_unexpected_network():
                     assert len(unexpected_requests) == 0, (

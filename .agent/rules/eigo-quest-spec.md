@@ -15,12 +15,13 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
 - **用語統一**：「呪文」ではなく **「スペル」** を使用する。
 
 ## 2. アーキテクチャ
-- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `css/battle-record.css`, `data/chapters.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/storage.js`, `js/battle-stats.js`, `js/firebase-config.js`, `js/cloud-sync.js`, `js/grading.js`, `js/battle-record-ui.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `firestore.rules`）
+- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `css/battle-record.css`, `css/theme-dark.css`, `data/chapters.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/theme-init.js`, `js/storage.js`, `js/battle-stats.js`, `js/firebase-config.js`, `js/cloud-sync.js`, `js/grading.js`, `js/battle-record-ui.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `firestore.rules`）
 - **デプロイ**：GitHub Pages（`main` ブランチ `/`、`./` 相対パス統一、`sw.js` の `CACHE_NAME` を更新ごとにバンプ）
-- **データ永続化**：基本はブラウザの `localStorage` に保存（ゲストモード維持）。任意で Google ログイン（Firebase Authentication）すると、効果音 ON/OFF を除く全 8 種＋オートセーブを Cloud Firestore（`users/{uid}/save/profile`、本人 UID 限定アクセス、完全スナップショット上書き、Google の本名・メール等の個人情報は非保存）へ 300ms デバウンスで自動同期
+- **テーマ（ダークモード対応）**：`system`（OS設定連動・初期デフォルト）／`light`／`dark` の 3 択。街画面上部アクションバーの `#theme-toggle-btn`（`🌓 自動` → `🌙 ダーク` → `☀️ ライト`）で切替（クイズ画面は非設置）。`<head>` の外部同期 `./js/theme-init.js` で FOUC を防止し、`<meta name="theme-color">`（ライト `#1B62D6` / ダーク `#0F172A`）と `color-scheme` を動的更新、`@media not print` により印刷時はライト配色で出力する
+- **データ永続化**：基本はブラウザの `localStorage` に保存（ゲストモード維持）。任意で Google ログイン（Firebase Authentication）すると、効果音 ON/OFF およびテーマ設定を除く全 8 種＋オートセーブを Cloud Firestore（`users/{uid}/save/profile`、本人 UID 限定アクセス、完全スナップショット上書き、Google の本名・メール等の個人情報は非保存）へ 300ms デバウンスで自動同期
   - `eigo_quest_history_v1`: 過去10回の正誤履歴
   - `eigo_quest_flags_v1`: 問題ごとのフラグ（デフォルトON）
-  - `eigo_quest_settings_v1`: 出題設定・効果音ON/OFF（※効果音ON/OFFのみ端末ローカル専用）
+  - `eigo_quest_settings_v1`: 出題設定・効果音ON/OFF・テーマ設定 `theme`（※効果音ON/OFF・`theme` のみ端末ローカル専用・リセット時維持）
   - `eigo_quest_xp_v1`: 累計EXP
   - `eigo_quest_hp_v1`: 現在HP
   - `eigo_quest_items_v1`: 所持アイテム数

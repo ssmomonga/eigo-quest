@@ -9,6 +9,7 @@
   const Grading = global.EigoGrading;
   const BattleStats = global.EigoBattleStats || null;
   const BattleRecordUI = global.EigoBattleRecordUI || null;
+  const Theme = global.EigoTheme || null;
 
   // =========================================================================
   // Application State
@@ -45,6 +46,11 @@
     includeFlagged: saved.includeFlagged !== undefined ? Boolean(saved.includeFlagged) : true,
     includeUnflagged: saved.includeUnflagged !== undefined ? Boolean(saved.includeUnflagged) : true,
     soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
+    theme: Theme
+      ? Theme.getMode()
+      : saved.theme === 'dark' || saved.theme === 'light' || saved.theme === 'system'
+        ? saved.theme
+        : 'system',
     buffs: {
       overdrive: { active: false, guaranteedLeft: 0 },
       darkAegis: { active: false, guaranteedLeft: 0 },
@@ -70,6 +76,7 @@
       includeFlagged: state.includeFlagged,
       includeUnflagged: state.includeUnflagged,
       soundEnabled: state.soundEnabled,
+      theme: state.theme,
     });
   }
 
@@ -186,6 +193,7 @@
     resultBackSetupBtn: document.getElementById('result-back-setup-btn'),
     resultItemList: document.getElementById('result-item-list'),
 
+    themeToggleBtn: document.getElementById('theme-toggle-btn'),
     recordsOpenBtn: document.getElementById('records-open-btn'),
     recordsBackSetupBtn: document.getElementById('records-back-setup-btn'),
     recordsResetLevelBtn: document.getElementById('records-reset-level-btn'),
@@ -2479,6 +2487,24 @@
     els.quizSoundBtn.classList.toggle('is-muted', !state.soundEnabled);
   }
 
+  function updateThemeButton() {
+    if (!els.themeToggleBtn) return;
+    const mode = Theme ? Theme.getMode() : state.theme;
+    const effective = Theme ? Theme.getEffectiveTheme() : mode === 'dark' ? 'dark' : 'light';
+    const info = Theme
+      ? Theme.getToggleLabelInfo(mode, effective)
+      : {
+          mode,
+          text: mode === 'dark' ? '🌙 ダーク' : mode === 'light' ? '☀️ ライト' : '🌓 自動',
+          ariaLabel: `テーマ: ${mode}`,
+          title: `テーマ: ${mode}`,
+        };
+    els.themeToggleBtn.textContent = info.text;
+    els.themeToggleBtn.setAttribute('data-theme-mode', info.mode);
+    els.themeToggleBtn.setAttribute('aria-label', info.ariaLabel);
+    els.themeToggleBtn.title = info.title;
+  }
+
   function submitAnswer(isCorrect, userAnswer, chosenIndex, submitOpts) {
     const sess = state.session;
     if (!sess || sess.answered) return;
@@ -3436,6 +3462,26 @@
     });
   }
 
+  if (els.themeToggleBtn) {
+    els.themeToggleBtn.addEventListener('click', () => {
+      if (Theme) {
+        state.theme = Theme.cycleMode();
+      } else {
+        const order = ['system', 'dark', 'light'];
+        state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+      }
+      persistSettings();
+      updateThemeButton();
+    });
+  }
+
+  if (Theme && typeof Theme.subscribe === 'function') {
+    Theme.subscribe(({ mode }) => {
+      state.theme = mode;
+      updateThemeButton();
+    });
+  }
+
   // Pre-unlock AudioContext on user gesture so SE never drops on first answer
   ['pointerdown', 'keydown'].forEach((evt) => {
     document.addEventListener(
@@ -3541,7 +3587,8 @@
     );
     state.includeFlagged = latest.includeFlagged !== undefined ? Boolean(latest.includeFlagged) : true;
     state.includeUnflagged = latest.includeUnflagged !== undefined ? Boolean(latest.includeUnflagged) : true;
-    // 効果音ON/OFFは端末ローカル専用のため上書きせず保持
+    // 効果音ON/OFF・テーマ設定は端末ローカル専用のため上書きせず保持
+    updateThemeButton();
 
     if (BattleStats) {
       BattleStats.syncUnlockedTitles(Storage.getLevelInfo().level, { suppressNotify: true });
@@ -3697,6 +3744,7 @@
   }
 
   updateSoundButton();
+  updateThemeButton();
   renderSetupView();
   updateGlobalWeakBadge();
   setupCloudSync();
