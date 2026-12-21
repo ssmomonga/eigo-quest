@@ -235,8 +235,12 @@ const REQUIRED_IDS = [
   'start-quiz-btn',
   // クイズ画面
   'quiz-dungeon-pill',
+  'quiz-records-btn',
   'quiz-counter',
   'quiz-hp-hearts',
+  'quiz-low-hp-badge',
+  'low-hp-vignette',
+  'quiz-flag-group',
   'quiz-enemy-stage',
   'quiz-enemy-name',
   'quiz-enemy-art',

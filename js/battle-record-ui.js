@@ -27,6 +27,7 @@
     rankingSort: 'floors',
     dexMode: 'dungeons',
     dexTypeFilter: 'all',
+    dungeonLocked: false,
     initialized: false,
   };
 
@@ -66,6 +67,13 @@
   function collectElements() {
     els = {
       tabs: document.getElementById('br-tabs'),
+      tabQuestions: document.getElementById('br-tab-questions'),
+      dungeonLockBanner: document.getElementById('br-dungeon-lock-banner'),
+      questionsLockedNotice: document.getElementById('br-questions-locked-notice'),
+      questionsContent: document.getElementById('br-questions-content'),
+      resetLevelBtn: document.getElementById('records-reset-level-btn'),
+      resetBtn: document.getElementById('records-reset-btn'),
+      practiceWeakBtn: document.getElementById('records-practice-weak-btn'),
       panelStatus: document.getElementById('br-panel-status'),
       panelDaily: document.getElementById('br-panel-daily'),
       panelDex: document.getElementById('br-panel-dex'),
@@ -195,7 +203,7 @@
     if (els.statusHpHearts) {
       const renderHearts = hooks.renderHeartsHtml || defaultRenderHeartsHtml;
       els.statusHpHearts.innerHTML = renderHearts(hp, maxHp);
-      els.statusHpHearts.classList.toggle('is-low', hp > 0 && hp <= 3);
+      els.statusHpHearts.classList.toggle('is-low', hp === 1);
     }
     if (els.statusHpText) els.statusHpText.textContent = `${hp} / ${maxHp}`;
   }
@@ -666,7 +674,55 @@
     syncToggleGroup(els.tabs, 'data-br-tab', 'brTab', uiState.activeTab, 'is-active', 'aria-selected');
   }
 
+  function applyDungeonLockUi() {
+    const locked = Boolean(uiState.dungeonLocked);
+    if (els.tabQuestions) {
+      els.tabQuestions.disabled = locked;
+      els.tabQuestions.setAttribute('aria-disabled', String(locked));
+      els.tabQuestions.classList.toggle('is-locked', locked);
+      els.tabQuestions.textContent = locked ? '🔒 問題一覧' : '問題一覧';
+      els.tabQuestions.title = locked ? 'ダンジョン攻略中は閲覧できません' : '';
+    }
+    if (els.dungeonLockBanner) {
+      els.dungeonLockBanner.hidden = !locked;
+    }
+    if (els.questionsLockedNotice) {
+      els.questionsLockedNotice.hidden = !locked;
+    }
+    if (els.questionsContent) {
+      els.questionsContent.hidden = locked;
+    }
+    if (els.resetLevelBtn) {
+      els.resetLevelBtn.disabled = locked;
+      els.resetLevelBtn.hidden = locked;
+    }
+    if (els.resetBtn) {
+      els.resetBtn.disabled = locked;
+      els.resetBtn.hidden = locked;
+    }
+    if (els.practiceWeakBtn) {
+      if (locked) {
+        els.practiceWeakBtn.disabled = true;
+        els.practiceWeakBtn.hidden = true;
+      } else {
+        els.practiceWeakBtn.disabled = false;
+      }
+    }
+  }
+
+  function setDungeonLock(locked) {
+    uiState.dungeonLocked = Boolean(locked);
+    if (uiState.dungeonLocked && uiState.activeTab === 'questions') {
+      uiState.activeTab = 'status';
+    }
+    applyDungeonLockUi();
+  }
+
   function renderActiveTab() {
+    if (uiState.dungeonLocked && uiState.activeTab === 'questions') {
+      uiState.activeTab = 'status';
+    }
+    applyDungeonLockUi();
     applyTabVisibility();
     if (uiState.activeTab === 'status') {
       renderStatusTab();
@@ -674,7 +730,7 @@
       renderDailyTab();
     } else if (uiState.activeTab === 'dex') {
       renderDexTab();
-    } else if (uiState.activeTab === 'questions') {
+    } else if (uiState.activeTab === 'questions' && !uiState.dungeonLocked) {
       if (typeof hooks.onRenderQuestionsTab === 'function') {
         hooks.onRenderQuestionsTab();
       }
@@ -683,11 +739,24 @@
 
   function setActiveTab(tabId) {
     const valid = ['status', 'daily', 'dex', 'questions'];
-    uiState.activeTab = valid.includes(tabId) ? tabId : 'status';
+    let next = valid.includes(tabId) ? tabId : 'status';
+    if (uiState.dungeonLocked && next === 'questions') {
+      next = 'status';
+    }
+    uiState.activeTab = next;
     renderActiveTab();
   }
 
-  function openDefaultTab() {
+  function openDefaultTab(options) {
+    if (
+      options &&
+      typeof options === 'object' &&
+      Object.prototype.hasOwnProperty.call(options, 'dungeonLocked')
+    ) {
+      setDungeonLock(Boolean(options.dungeonLocked));
+    } else {
+      applyDungeonLockUi();
+    }
     resetCalendarToToday();
     uiState.activeTab = 'status';
     renderActiveTab();
@@ -697,7 +766,7 @@
     if (els.tabs) {
       els.tabs.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-br-tab]');
-        if (!btn) return;
+        if (!btn || btn.disabled) return;
         setActiveTab(btn.dataset.brTab);
       });
     }
@@ -813,6 +882,8 @@
     init,
     openDefaultTab,
     setActiveTab,
+    setDungeonLock,
+    isDungeonLocked: () => uiState.dungeonLocked,
     renderActiveTab,
     getActiveTab: () => uiState.activeTab,
   };

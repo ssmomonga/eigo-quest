@@ -210,11 +210,118 @@ html[data-theme="light"] {
     color: #fff;
   }
 
-  /* Flag & HP Hearts */
-  html[data-theme="dark"] .flag-btn.is-icon-only.is-flagged {
-    background: hsla(43, 96%, 56%, 0.2);
-    border-color: hsl(42, 92%, 62%);
-    color: hsl(42, 96%, 72%);
+  /* Choice Diff Underline (Task #36) */
+  html[data-theme="dark"] .choice-diff {
+    text-decoration-color: var(--primary-ink);
+  }
+
+  html[data-theme="dark"] .choice-btn.is-correct .choice-diff,
+  html[data-theme="dark"] .choice-btn.is-wrong .choice-diff,
+  html[data-theme="dark"] .choice-btn.is-dimmed .choice-diff {
+    text-decoration-color: currentColor;
+  }
+
+  /* Quiz Records Button (Task #37) */
+  html[data-theme="dark"] .quiz-records-btn {
+    background: var(--bg-surface);
+    border-color: var(--border-subtle);
+    color: var(--ink-primary);
+  }
+
+  html[data-theme="dark"] .quiz-records-btn:hover:not(:disabled) {
+    background: var(--primary-soft);
+    border-color: hsl(217, 82%, 58%);
+  }
+
+  /* 3-Level Flag Buttons & Filter Cards (Task #39) */
+  html[data-theme="dark"] .flag-level-btn {
+    color: #94a3b8;
+    background: #151f32;
+    border-color: #475569;
+  }
+
+  html[data-theme="dark"] .flag-level-btn:hover:not(.is-active) {
+    border-color: #94a3b8;
+    background: var(--bg-hover);
+  }
+
+  html[data-theme="dark"] .flag-level-btn.is-level-1.is-active {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.24);
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+  }
+
+  html[data-theme="dark"] .flag-level-btn.is-level-2.is-active {
+    color: #fde047;
+    background: rgba(245, 158, 11, 0.22);
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+  }
+
+  html[data-theme="dark"] .flag-level-btn.is-level-3.is-active {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.24);
+    border-color: #f87171;
+    box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.2);
+  }
+
+  html[data-theme="dark"] .flag-filter-card.is-flag-level-0 .flag-card-glyph {
+    color: #94a3b8;
+  }
+
+  html[data-theme="dark"] .flag-filter-card.is-flag-level-1.is-selected {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: #60a5fa;
+  }
+
+  html[data-theme="dark"] .flag-filter-card.is-flag-level-1 .flag-card-glyph {
+    color: #93c5fd;
+  }
+
+  html[data-theme="dark"] .flag-filter-card.is-flag-level-2.is-selected {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: #fbbf24;
+  }
+
+  html[data-theme="dark"] .flag-filter-card.is-flag-level-2 .flag-card-glyph {
+    color: #fde047;
+  }
+
+  html[data-theme="dark"] .flag-filter-card.is-flag-level-3.is-selected {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: #f87171;
+  }
+
+  html[data-theme="dark"] .flag-filter-card.is-flag-level-3 .flag-card-glyph {
+    color: #fca5a5;
+  }
+
+  /* Low HP Vignette & Badge (Task #40) */
+  html[data-theme="dark"] .low-hp-vignette.is-warn {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 58%,
+      rgba(239, 68, 68, 0.18) 84%,
+      rgba(185, 28, 28, 0.3) 100%
+    );
+    box-shadow: inset 0 0 42px rgba(239, 68, 68, 0.24);
+  }
+
+  html[data-theme="dark"] .low-hp-vignette.is-critical {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 48%,
+      rgba(239, 68, 68, 0.28) 78%,
+      rgba(153, 27, 27, 0.48) 100%
+    );
+    box-shadow: inset 0 0 64px rgba(220, 38, 38, 0.4);
+  }
+
+  html[data-theme="dark"] .low-hp-badge {
+    background: #991b1b;
+    color: #ffffff;
+    border-color: #fca5a5;
   }
 
   html[data-theme="dark"] .hp-heart.is-filled {
@@ -327,6 +434,20 @@ html[data-theme="light"] {
   /* Battle Record Screen (css/battle-record.css) */
   html[data-theme="dark"] .br-tab-btn.is-active {
     border-color: hsla(217, 82%, 62%, 0.45);
+  }
+
+  html[data-theme="dark"] .br-tab-btn.is-locked,
+  html[data-theme="dark"] .br-tab-btn:disabled {
+    color: var(--ink-muted);
+    background: var(--bg-subtle);
+    border-color: var(--border-subtle);
+  }
+
+  html[data-theme="dark"] .br-dungeon-lock-banner,
+  html[data-theme="dark"] .br-locked-notice {
+    background: var(--bg-subtle);
+    border-color: var(--border-strong);
+    color: var(--ink-secondary);
   }
 
   html[data-theme="dark"] .br-status-title-row {

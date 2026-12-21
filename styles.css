@@ -686,11 +686,73 @@ a:focus-visible {
 }
 
 /* Pattern Cards & Flag Filter Cards */
-.pattern-grid,
-.flag-filter-grid {
+.pattern-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.flag-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .flag-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.flag-card-glyph {
+  display: inline-block;
+  margin-right: 2px;
+}
+
+.flag-filter-card.is-flag-level-0 .flag-card-glyph {
+  color: #596577;
+}
+
+.flag-filter-card.is-flag-level-1.is-selected {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.flag-filter-card.is-flag-level-1.is-selected .check-box {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.flag-filter-card.is-flag-level-1 .flag-card-glyph {
+  color: #1e40af;
+}
+
+.flag-filter-card.is-flag-level-2.is-selected {
+  border-color: #d97706;
+  background: #fffbeb;
+}
+
+.flag-filter-card.is-flag-level-2.is-selected .check-box {
+  background: #b45309;
+  border-color: #b45309;
+}
+
+.flag-filter-card.is-flag-level-2 .flag-card-glyph {
+  color: #92400e;
+}
+
+.flag-filter-card.is-flag-level-3.is-selected {
+  border-color: #b91c1c;
+  background: #fef2f2;
+}
+
+.flag-filter-card.is-flag-level-3.is-selected .check-box {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.flag-filter-card.is-flag-level-3 .flag-card-glyph {
+  color: #991b1b;
 }
 
 .pattern-title {
@@ -760,6 +822,32 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.quiz-records-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  line-height: 1;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  touch-action: manipulation;
+}
+
+.quiz-records-btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.quiz-records-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .quiz-counter {
@@ -1018,6 +1106,21 @@ a:focus-visible {
   opacity: 0.52;
 }
 
+/* Task #36: Sentence choice symmetric diff underline */
+.choice-diff {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+  text-decoration-color: var(--primary);
+}
+
+.choice-btn.is-correct .choice-diff,
+.choice-btn.is-wrong .choice-diff,
+.choice-btn.is-dimmed .choice-diff {
+  text-decoration-color: currentColor;
+}
+
 /* Typing */
 .typing-form {
   display: flex;
@@ -1159,6 +1262,13 @@ a:focus-visible {
   justify-content: flex-end;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+/* Task #38: KO explanation revive action button */
+#quiz-next-btn.is-revive-next {
+  min-height: 44px;
+  white-space: nowrap;
+  padding: 10px 18px;
 }
 
 /* ==========================================================================
@@ -1900,6 +2010,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: nowrap;
   flex-shrink: 0;
 }
 
@@ -2513,6 +2624,10 @@ a:focus-visible {
     gap: 8px;
   }
 
+  .quiz-progress-meta {
+    gap: 6px;
+  }
+
   .quiz-status-left {
     flex: 1 0 100%;
   }
@@ -2535,6 +2650,10 @@ a:focus-visible {
 
   .quiz-card-meta {
     gap: 6px;
+  }
+
+  .quiz-meta-right {
+    gap: 8px;
   }
 
   .quiz-prompt {
@@ -2640,8 +2759,7 @@ a:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .chapter-grid,
-  .flag-filter-grid {
+  .chapter-grid {
     grid-template-columns: 1fr;
   }
 
@@ -3370,7 +3488,8 @@ a:focus-visible {
   .quiz-enemy-art,
   .quiz-enemy-stage.is-hit .quiz-enemy-art,
   .quiz-enemy-stage.is-defeated .quiz-enemy-art,
-  .quiz-enemy-stage.is-attacking .quiz-enemy-art {
+  .quiz-enemy-stage.is-attacking .quiz-enemy-art,
+  .hp-hearts.is-low .hp-heart.is-filled {
     animation: none;
   }
 }
@@ -3497,6 +3616,165 @@ a:focus-visible {
 @media (max-width: 480px) {
   .cloud-conflict-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Task #39: 3-Level Flag Buttons (Blue 1 / Amber 2 / Red 3)
+   ========================================================================== */
+
+.flag-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.flag-level-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px dashed #b8c0cc;
+  background: #ffffff;
+  color: #596577;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  touch-action: manipulation;
+  transition: background var(--transition), border-color var(--transition), color var(--transition),
+    transform var(--transition), box-shadow var(--transition);
+}
+
+.flag-level-btn:active {
+  transform: scale(0.95);
+}
+
+.flag-level-btn.is-icon-only {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.05rem;
+}
+
+.flag-level-btn-sm {
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 0.74rem;
+}
+
+.flag-level-btn:hover:not(.is-active) {
+  border-style: solid;
+  border-color: #64748b;
+  background: var(--bg-subtle);
+}
+
+.flag-level-btn.is-level-1.is-active {
+  color: #1e40af;
+  background: #dbeafe;
+  border: 2px solid #1d4ed8;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+}
+
+.flag-level-btn.is-level-2.is-active {
+  color: #92400e;
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.16);
+}
+
+.flag-level-btn.is-level-3.is-active {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 2px solid #b91c1c;
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.14);
+}
+
+/* ==========================================================================
+   Task #40: Low HP Danger Edge Vignette & Pinch Badge (Quiz View Only)
+   ========================================================================== */
+
+.low-hp-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.low-hp-vignette[hidden] {
+  display: none;
+}
+
+.low-hp-vignette.is-warn {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 58%,
+    rgba(220, 38, 38, 0.14) 84%,
+    rgba(185, 28, 28, 0.24) 100%
+  );
+  box-shadow: inset 0 0 42px rgba(220, 38, 38, 0.18);
+  opacity: 1;
+}
+
+.low-hp-vignette.is-critical {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 48%,
+    rgba(220, 38, 38, 0.24) 78%,
+    rgba(153, 27, 27, 0.4) 100%
+  );
+  box-shadow: inset 0 0 64px rgba(185, 28, 28, 0.32);
+  animation: lowHpVignettePulse 1800ms ease-in-out infinite;
+}
+
+.low-hp-vignette.is-ko {
+  animation: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .low-hp-vignette.is-critical {
+    animation: none;
+  }
+}
+
+@keyframes lowHpVignettePulse {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.low-hp-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.3;
+  background: #b91c1c;
+  color: #ffffff;
+  border: 1px solid #7f1d1d;
+}
+
+.low-hp-badge[hidden] {
+  display: none;
+}
+
+.low-hp-badge.is-critical {
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.32);
+}
+
+@media print {
+  .low-hp-vignette,
+  .low-hp-badge {
+    display: none !important;
   }
 }
 
