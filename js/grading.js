@@ -796,6 +796,158 @@
     };
   }
 
+  // =========================================================================
+  // 文章問題の4択対称差分ヘルパー（Task #36）
+  // =========================================================================
+
+  const CHOICE_DIFF_EN_RE = /([A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*|\s+|[^\sA-Za-z0-9])/gu;
+  const CHOICE_DIFF_LCS_CELL_LIMIT = 40000;
+
+  function isComparableChoiceToken(token) {
+    return !/^\s+$/.test(token);
+  }
+
+  function tokenizeForChoiceDiff(text, lang) {
+    const str = String(text === null || text === undefined ? '' : text);
+    if (!str) return [];
+    if (lang === 'en') {
+      CHOICE_DIFF_EN_RE.lastIndex = 0;
+      return str.match(CHOICE_DIFF_EN_RE) || [];
+    }
+    return Array.from(str);
+  }
+
+  function lcsTokens(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b)) return [];
+    const m = a.length;
+    const n = b.length;
+    if (m === 0 || n === 0 || m * n > CHOICE_DIFF_LCS_CELL_LIMIT) return [];
+
+    const dp = new Array(m + 1);
+    for (let i = 0; i <= m; i += 1) {
+      dp[i] = new Array(n + 1).fill(0);
+    }
+    for (let i = 1; i <= m; i += 1) {
+      const ai = a[i - 1];
+      for (let j = 1; j <= n; j += 1) {
+        if (ai === b[j - 1]) {
+          dp[i][j] = dp[i - 1][j - 1] + 1;
+        } else {
+          dp[i][j] = dp[i - 1][j] >= dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1];
+        }
+      }
+    }
+
+    const common = [];
+    let i = m;
+    let j = n;
+    while (i > 0 && j > 0) {
+      if (a[i - 1] === b[j - 1]) {
+        common.push(a[i - 1]);
+        i -= 1;
+        j -= 1;
+      } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+        i -= 1;
+      } else {
+        j -= 1;
+      }
+    }
+    common.reverse();
+    return common;
+  }
+
+  function appendChoiceSegment(segments, text, isDiff) {
+    if (!text) return;
+    const prev = segments[segments.length - 1];
+    if (prev && prev.isDiff === isDiff) {
+      prev.text += text;
+    } else {
+      segments.push({ text, isDiff });
+    }
+  }
+
+  function computeChoiceDiffSegments(choices, lang) {
+    if (!Array.isArray(choices) || choices.length < 2) return null;
+
+    const normalizedStrings = choices.map((c) => String(c === null || c === undefined ? '' : c));
+    const uniqueSorted = Array.from(new Set(normalizedStrings)).sort();
+    if (uniqueSorted.length < 2) return null;
+
+    const seqList = uniqueSorted.map((str) => tokenizeForChoiceDiff(str, lang).filter(isComparableChoiceToken));
+    const minLen = Math.min(...seqList.map((seq) => seq.length));
+
+    let prefixLen = 0;
+    while (prefixLen < minLen && seqList.every((seq) => seq[prefixLen] === seqList[0][prefixLen])) {
+      prefixLen += 1;
+    }
+
+    let suffixLen = 0;
+    while (
+      suffixLen < minLen - prefixLen &&
+      seqList.every(
+        (seq) => seq[seq.length - 1 - suffixLen] === seqList[0][seqList[0].length - 1 - suffixLen]
+      )
+    ) {
+      suffixLen += 1;
+    }
+
+    const middles = seqList.map((seq) => seq.slice(prefixLen, seq.length - suffixLen));
+    let commonMiddle = [];
+    if (middles.every((mid) => mid.length > 0)) {
+      commonMiddle = middles[0].slice();
+      for (let i = 1; i < middles.length; i += 1) {
+        if (commonMiddle.length * middles[i].length > CHOICE_DIFF_LCS_CELL_LIMIT) {
+          commonMiddle = [];
+          break;
+        }
+        commonMiddle = lcsTokens(commonMiddle, middles[i]);
+        if (commonMiddle.length === 0) break;
+      }
+    }
+
+    const commonCount = prefixLen + commonMiddle.length + suffixLen;
+    const tokenizedChoices = normalizedStrings.map((str) => tokenizeForChoiceDiff(str, lang));
+    const totalComparableLen = tokenizedChoices.reduce(
+      (sum, toks) => sum + toks.filter(isComparableChoiceToken).length,
+      0
+    );
+    // 共通率 50% 未満（整数比較で浮動小数点誤差を回避）なら下線なし
+    if (totalComparableLen === 0 || commonCount * choices.length * 2 < totalComparableLen) {
+      return null;
+    }
+
+    let hasAnyDiff = false;
+    const result = tokenizedChoices.map((toks) => {
+      const compTotal = toks.filter(isComparableChoiceToken).length;
+      const midEnd = compTotal - suffixLen;
+      const segments = [];
+      let compIdx = 0;
+      let midCursor = 0;
+
+      for (let k = 0; k < toks.length; k += 1) {
+        const tok = toks[k];
+        if (!isComparableChoiceToken(tok)) {
+          appendChoiceSegment(segments, tok, false);
+          continue;
+        }
+        let isDiff = false;
+        if (compIdx >= prefixLen && compIdx < midEnd) {
+          if (midCursor < commonMiddle.length && tok === commonMiddle[midCursor]) {
+            midCursor += 1;
+          } else {
+            isDiff = true;
+            hasAnyDiff = true;
+          }
+        }
+        appendChoiceSegment(segments, tok, isDiff);
+        compIdx += 1;
+      }
+      return segments;
+    });
+
+    return hasAnyDiff ? result : null;
+  }
+
   global.EigoGrading = {
     PATTERNS,
     PATTERN_ORDER,
@@ -810,5 +962,8 @@
     speakEnglish,
     calculateQuestionExp,
     calculateQuestionDamage,
+    tokenizeForChoiceDiff,
+    lcsTokens,
+    computeChoiceDiffSegments,
   };
 })(window);

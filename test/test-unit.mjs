@@ -1245,6 +1245,297 @@ test('EigoStorage: 設定比較のキー順非依存とプロトタイプ汚染�
 });
 
 // ---------------------------------------------------------------------------
+// 7. 文章問題の4択対称差分ヘルパー (Task #36)
+// ---------------------------------------------------------------------------
+console.log('\n[7] 文章問題4択対称差分ヘルパー（Task #36）');
+
+test('computeChoiceDiffSegments: EN/JA トークン分割の可逆性（空白・短縮形・句読点・サロゲートペア）', () => {
+  const { EigoGrading: g } = createSandbox();
+
+  const enSamples = [
+    "I don't know Emma.",
+    "Isn’t   that   Mr. Smith's bag?!",
+    'She plays tennis,  and  he swims.',
+    '',
+  ];
+  for (const text of enSamples) {
+    const tokens = g.tokenizeForChoiceDiff(text, 'en');
+    assert.equal(tokens.join(''), text, `EN トークン分割が可逆であること: "${text}"`);
+  }
+  const contractionTokens = g.tokenizeForChoiceDiff("I don't know.", 'en');
+  assert.ok(contractionTokens.includes("don't"), "短縮形 don't が単語単位で保持されること");
+
+  const jaSamples = ['私はケンです。', '絵文字😀と　全角スペース。', ''];
+  for (const text of jaSamples) {
+    const tokens = g.tokenizeForChoiceDiff(text, 'ja');
+    assert.equal(tokens.join(''), text, `JA トークン分割が可逆であること: "${text}"`);
+  }
+  assert.ok(g.tokenizeForChoiceDiff('A😀B', 'ja').includes('😀'), 'サロゲートペアを破壊しないこと');
+});
+
+test('computeChoiceDiffSegments: 4択全24順列で結果が完全一致（答え漏れなし）', () => {
+  const { EigoGrading: g } = createSandbox();
+  const base = [
+    'Do you play tennis?',
+    'Does he play tennis?',
+    'Did you play tennis?',
+    'Will you play tennis?',
+  ];
+
+  function permute(arr) {
+    if (arr.length <= 1) return [arr];
+    const out = [];
+    for (let i = 0; i < arr.length; i += 1) {
+      const rest = arr.slice(0, i).concat(arr.slice(i + 1));
+      for (const p of permute(rest)) {
+        out.push([arr[i]].concat(p));
+      }
+    }
+    return out;
+  }
+
+  const perms = permute(base);
+  assert.equal(perms.length, 24);
+
+  const mapByText = (choices, segList) => {
+    const m = {};
+    choices.forEach((c, idx) => {
+      m[c] = segList[idx];
+    });
+    return m;
+  };
+
+  const baselineSegs = g.computeChoiceDiffSegments(base, 'en');
+  assert.ok(Array.isArray(baselineSegs), '共通率50%以上なら差分配列が返る');
+  const expectedMap = mapByText(base, baselineSegs);
+
+  // 元テキストが欠落なく復元され、差分のみフラグされる
+  base.forEach((text) => {
+    assert.equal(expectedMap[text].map((s) => s.text).join(''), text);
+  });
+  const toPlain = (v) => JSON.parse(JSON.stringify(v));
+  const doDiffs = expectedMap['Do you play tennis?'].filter((s) => s.isDiff).map((s) => s.text);
+  assert.deepEqual(toPlain(doDiffs), ['Do', 'you']);
+  const doesDiffs = expectedMap['Does he play tennis?'].filter((s) => s.isDiff).map((s) => s.text);
+  assert.deepEqual(toPlain(doesDiffs), ['Does', 'he']);
+
+  for (const perm of perms) {
+    const res = g.computeChoiceDiffSegments(perm, 'en');
+    assert.deepEqual(toPlain(mapByText(perm, res)), toPlain(expectedMap), '順列が変わっても差分結果は100%同一');
+  }
+});
+
+test('computeChoiceDiffSegments: 共通率 0.5 境界・異常系・重複・250トークン超ガード・実データスモーク', () => {
+  const { EigoGrading: g, EIGO_QUEST_CHAPTERS: chapters } = createSandbox();
+  const toPlain = (v) => JSON.parse(JSON.stringify(v));
+
+  // 共通率ちょうど 0.5（長さ2のうち共通1）→ 下線あり
+  const exactHalf = g.computeChoiceDiffSegments(['ab', 'ac'], 'ja');
+  assert.ok(Array.isArray(exactHalf), '共通率 50% ちょうどは下線あり');
+  assert.deepEqual(toPlain(exactHalf[0]), [
+    { text: 'a', isDiff: false },
+    { text: 'b', isDiff: true },
+  ]);
+
+  // 共通率 0.4（長さ5のうち共通2）→ null（下線なし）
+  const belowHalf = g.computeChoiceDiffSegments(['abxxx', 'abyyy'], 'ja');
+  assert.equal(belowHalf, null, '共通率 50% 未満は null');
+
+  // 2〜3択・全同一・重複・空文字・非配列
+  assert.equal(g.computeChoiceDiffSegments(null, 'en'), null);
+  assert.equal(g.computeChoiceDiffSegments(['only one'], 'en'), null);
+  assert.equal(g.computeChoiceDiffSegments(['same', 'same'], 'ja'), null);
+  assert.equal(g.computeChoiceDiffSegments(['', ''], 'ja'), null);
+  const dupRes = g.computeChoiceDiffSegments(['私はケンです。', '私はケンです。', '私はケンでした。'], 'ja');
+  assert.ok(Array.isArray(dupRes));
+  assert.equal(dupRes.length, 3);
+  assert.ok(dupRes[0].some((s) => s.isDiff && s.text === 'す'));
+  assert.ok(dupRes[2].some((s) => s.isDiff && s.text === 'した'));
+
+  // 250トークン超の長文でも LCS セル上限ガード（40000）で例外なく高速処理
+  const longPrefix = Array.from({ length: 130 }, (_, i) => `p${i}`).join(' ');
+  const longMidA = Array.from({ length: 210 }, (_, i) => `a${i}`).join(' ');
+  const longMidB = Array.from({ length: 210 }, (_, i) => `b${i}`).join(' ');
+  const longSuffix = Array.from({ length: 130 }, (_, i) => `s${i}`).join(' ');
+  const longRes = g.computeChoiceDiffSegments(
+    [`${longPrefix} ${longMidA} ${longSuffix}`, `${longPrefix} ${longMidB} ${longSuffix}`],
+    'en'
+  );
+  assert.ok(Array.isArray(longRes));
+  assert.ok(longRes[0].some((s) => s.isDiff));
+
+  // 実データ data/chapters.js の文章問題スモーク
+  const pool = g.buildQuestionPool(
+    chapters,
+    chapters.map((c) => c.id),
+    ['en_to_ja_sentence', 'ja_to_en_sentence']
+  );
+  assert.ok(pool.length > 0);
+  for (const q of pool.slice(0, 12)) {
+    const choices = g.generateChoices(q, chapters, chapters.map((c) => c.id));
+    const segs = g.computeChoiceDiffSegments(choices, q.pattern.answerLang);
+    if (segs !== null) {
+      assert.equal(segs.length, choices.length);
+      choices.forEach((c, idx) => {
+        assert.equal(segs[idx].map((s) => s.text).join(''), c);
+      });
+    }
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 8. フラグ3段階化（4状態 0..3）・B案移行・同期・絞り込み (Task #39)
+// ---------------------------------------------------------------------------
+console.log('\n[8] フラグ3段階化・B案移行・クラウド同期・絞り込み（Task #39）');
+
+test('EigoStorage フラグ4状態: normalizeFlagLevel / B案移行 / 0保持 / 危険キー・配列除外', () => {
+  const { EigoStorage: st } = createSandbox({
+    eigo_quest_flags_v1:
+      '{"legacyTrue":true,"legacyFalse":false,"kept0":0,"kept1":1,"kept2":2,"kept3":3,"badStr":"0","badNum":4,"neg":-1,"flt":1.5,"nil":null,"__proto__":0,"constructor":1,"prototype":2}',
+  });
+
+  assert.equal(st.DEFAULT_FLAG_LEVEL, 3);
+  assert.deepEqual(Array.from(st.FLAG_LEVELS), [0, 1, 2, 3]);
+
+  // normalizeFlagLevel 単体
+  assert.equal(st.normalizeFlagLevel(0), 0);
+  assert.equal(st.normalizeFlagLevel(1), 1);
+  assert.equal(st.normalizeFlagLevel(2), 2);
+  assert.equal(st.normalizeFlagLevel(3), 3);
+  for (const bad of [true, false, undefined, null, NaN, -1, 4, 1.5, '0', {}]) {
+    assert.equal(st.normalizeFlagLevel(bad), 3, `不正値 ${String(bad)} は 3 へフォールバック`);
+  }
+
+  // B案移行と数値保持
+  assert.equal(st.getFlagLevel('unset_key'), 3);
+  assert.equal(st.getFlagLevel('legacyTrue'), 3);
+  assert.equal(st.getFlagLevel('legacyFalse'), 3);
+  assert.equal(st.getFlagLevel('kept0'), 0);
+  assert.equal(st.getFlagLevel('kept1'), 1);
+  assert.equal(st.getFlagLevel('kept2'), 2);
+  assert.equal(st.getFlagLevel('kept3'), 3);
+  assert.equal(st.getFlagLevel('badStr'), 3);
+  assert.equal(st.getFlagLevel('badNum'), 3);
+  assert.equal(st.getFlagLevel('neg'), 3);
+  assert.equal(st.getFlagLevel('flt'), 3);
+  assert.equal(st.getFlagLevel('nil'), 3);
+
+  // 危険キー拒否＆汚染なし
+  assert.equal(st.getFlagLevel('__proto__'), 3);
+  assert.equal(st.getFlagLevel('constructor'), 3);
+  assert.equal(st.getFlagLevel('prototype'), 3);
+  assert.equal(st.setFlagLevel('__proto__', 0), 3);
+  assert.equal(st.toggleFlagLevel('constructor', 1), 3);
+
+  // 配列 JSON 破損
+  const sbArr = createSandbox({ eigo_quest_flags_v1: '[1,2,0]' });
+  assert.equal(sbArr.EigoStorage.getFlagLevel('0'), 3, '配列 JSON は空マップ扱い');
+  assert.equal(Object.prototype.hasOwnProperty.call(sbArr.EigoStorage.exportCloudSnapshot().flags, '0'), false);
+});
+
+test('EigoStorage フラグ操作: toggleFlagLevel / リロード後0保持 / 既存API互換 / リセット保持', () => {
+  const sb = createSandbox();
+  const st = sb.EigoStorage;
+
+  assert.equal(st.getFlagLevel('q1'), 3);
+  assert.equal(st.toggleFlagLevel('q1', 1), 1, '3 -> 1');
+  assert.equal(st.toggleFlagLevel('q1', 1), 0, '1 -> 1 -> 0');
+  assert.equal(st.toggleFlagLevel('q1', 2), 2, '0 -> 2');
+  assert.equal(st.toggleFlagLevel('q1', 2), 0, '2 -> 2 -> 0');
+  assert.equal(st.toggleFlagLevel('q1', 3), 3, '0 -> 3');
+  assert.equal(st.toggleFlagLevel('q1', 3), 0, '3 -> 3 -> 0');
+  assert.equal(st.toggleFlagLevel('q1', 1), 1);
+  assert.equal(st.toggleFlagLevel('q1', 3), 3, '1 -> 3');
+  assert.equal(st.toggleFlagLevel('q1', 0), 0);
+
+  // リロード（別サンドボックス）で 0 が 3 に再上書きされないこと
+  const rawFlags = sb.localStorage.getItem('eigo_quest_flags_v1');
+  const sbReloaded = createSandbox({ eigo_quest_flags_v1: rawFlags });
+  assert.equal(sbReloaded.EigoStorage.getFlagLevel('q1'), 0, 'リロード後も 0 を維持');
+  assert.equal(sbReloaded.EigoStorage.isFlagged('q1'), false);
+
+  // 既存 API 互換
+  assert.equal(st.setFlag('q2', false), false);
+  assert.equal(st.getFlagLevel('q2'), 0);
+  assert.equal(st.isFlagged('q2'), false);
+  assert.equal(st.toggleFlag('q2'), true);
+  assert.equal(st.getFlagLevel('q2'), 3);
+  assert.equal(st.isFlagged('q2'), true);
+
+  // 履歴・戦績リセットでフラグが消えない
+  st.setFlagLevel('keep_zero', 0);
+  st.setFlagLevel('keep_one', 1);
+  st.clearAllHistory();
+  st.resetBattleRecord();
+  assert.equal(st.getFlagLevel('keep_zero'), 0);
+  assert.equal(st.getFlagLevel('keep_one'), 1);
+});
+
+test('EigoStorage フラグ同期: export/importCloudSnapshot・includedFlagLevels・matchesFlagFilter', () => {
+  const { EigoStorage: st } = createSandbox();
+  st.setFlagLevel('k0', 0);
+  st.setFlagLevel('k1', 1);
+  st.setFlagLevel('k2', 2);
+  st.setFlagLevel('k3', 3);
+  st.saveSettings({
+    selectedChapterIds: ['unit1'],
+    includedFlagLevels: [0, 2],
+    soundEnabled: false,
+    theme: 'dark',
+  });
+
+  const toPlain = (v) => JSON.parse(JSON.stringify(v));
+  const snap = st.exportCloudSnapshot();
+  assert.deepEqual(toPlain(snap.flags), { k0: 0, k1: 1, k2: 2, k3: 3 });
+  assert.deepEqual(toPlain(snap.settings.includedFlagLevels), [0, 2]);
+  assert.equal(Object.prototype.hasOwnProperty.call(snap.settings, 'theme'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(snap.settings, 'soundEnabled'), false);
+
+  // 別端末 import: 数値保持 + 旧 boolean 3 移行 + 危険キー除外
+  const { EigoStorage: st2 } = createSandbox();
+  st2.importCloudSnapshot({
+    flags: JSON.parse('{"k0":0,"k1":1,"k2":2,"oldT":true,"oldF":false,"__proto__":0,"constructor":2}'),
+    settings: { includedFlagLevels: [3, 1, 1], studyMode: 'weak' },
+  });
+  assert.equal(st2.getFlagLevel('k0'), 0);
+  assert.equal(st2.getFlagLevel('k1'), 1);
+  assert.equal(st2.getFlagLevel('k2'), 2);
+  assert.equal(st2.getFlagLevel('oldT'), 3);
+  assert.equal(st2.getFlagLevel('oldF'), 3);
+  assert.deepEqual(toPlain(st2.loadSettings().includedFlagLevels), [1, 3]);
+
+  // 配列 flags は空へサニタイズ
+  st2.importCloudSnapshot({ flags: [0, 1, 2], settings: { includedFlagLevels: [] } });
+  assert.deepEqual(toPlain(st2.loadSettings().includedFlagLevels), [], '意図的な全OFF [] を保持');
+
+  // normalizeIncludedFlagLevels 全パターン
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels(null)), [0, 1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({})), [0, 1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includedFlagLevels: [] })), []);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includedFlagLevels: 'bad' })), [0, 1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includedFlagLevels: [99, -1, '1'] })), [0, 1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includedFlagLevels: [2, 2, 0, 99] })), [0, 2]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includeFlagged: true, includeUnflagged: true })), [0, 1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includeFlagged: true, includeUnflagged: false })), [1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includeFlagged: false, includeUnflagged: true })), [0]);
+  assert.deepEqual(toPlain(st.normalizeIncludedFlagLevels({ includeFlagged: false, includeUnflagged: false })), []);
+
+  // matchesFlagFilter
+  assert.equal(st.matchesFlagFilter(0, 'all'), true);
+  assert.equal(st.matchesFlagFilter(0, '0'), true);
+  assert.equal(st.matchesFlagFilter(1, '0'), false);
+  assert.equal(st.matchesFlagFilter(1, '1'), true);
+  assert.equal(st.matchesFlagFilter(2, '2'), true);
+  assert.equal(st.matchesFlagFilter(3, '3'), true);
+  assert.equal(st.matchesFlagFilter(0, 'any'), false);
+  assert.equal(st.matchesFlagFilter(1, 'any'), true);
+  assert.equal(st.matchesFlagFilter(3, 'any'), true);
+  assert.equal(st.matchesFlagFilter(2, 'flagged'), true);
+  assert.equal(st.matchesFlagFilter(0, 'unflagged'), true);
+  assert.equal(st.matchesFlagFilter(1, 'unflagged'), false);
+});
+
+// ---------------------------------------------------------------------------
 // サマリー
 // ---------------------------------------------------------------------------
 console.log(`\n結果: ${passCount} PASS / ${failCount} FAIL`);

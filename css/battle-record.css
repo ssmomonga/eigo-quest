@@ -69,6 +69,40 @@
   box-shadow: var(--shadow-sm);
 }
 
+.br-tab-btn.is-locked,
+.br-tab-btn:disabled {
+  color: var(--ink-muted);
+  background: transparent;
+  border-color: transparent;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.br-tab-btn.is-locked:hover,
+.br-tab-btn:disabled:hover {
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.br-dungeon-lock-banner,
+.br-locked-notice {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.br-dungeon-lock-banner[hidden],
+.br-locked-notice[hidden],
+.br-questions-content[hidden] {
+  display: none;
+}
+
 .br-tabpanel {
   display: flex;
   flex-direction: column;

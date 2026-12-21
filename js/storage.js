@@ -19,6 +19,14 @@
   const LOCAL_ONLY_SETTINGS_KEYS = new Set(['soundEnabled', 'theme']);
   const UNSAFE_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
   const VALID_THEMES = new Set(['system', 'light', 'dark']);
+  const FLAG_LEVELS = Object.freeze([0, 1, 2, 3]);
+  const DEFAULT_FLAG_LEVEL = 3;
+  const FLAG_LABELS = Object.freeze({
+    0: 'フラグなし',
+    1: 'フラグ1',
+    2: 'フラグ2',
+    3: 'フラグ3',
+  });
   let lastCloudSettingsJson = null;
 
   function onChange(listener) {
@@ -73,12 +81,28 @@
     return historyCache;
   }
 
+  function normalizeFlagLevel(val) {
+    return typeof val === 'number' && Number.isInteger(val) && val >= 0 && val <= 3
+      ? val
+      : DEFAULT_FLAG_LEVEL;
+  }
+
+  function sanitizeFlagsMap(rawMap) {
+    const clean = {};
+    if (!rawMap || typeof rawMap !== 'object' || Array.isArray(rawMap)) return clean;
+    Object.keys(rawMap).forEach((key) => {
+      if (UNSAFE_OBJECT_KEYS.has(key)) return;
+      clean[key] = normalizeFlagLevel(rawMap[key]);
+    });
+    return clean;
+  }
+
   function loadFlagsMap() {
     if (flagsCache) return flagsCache;
     try {
       const raw = global.localStorage.getItem(FLAGS_STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : {};
-      flagsCache = parsed && typeof parsed === 'object' ? parsed : {};
+      flagsCache = sanitizeFlagsMap(parsed);
     } catch (_err) {
       flagsCache = {};
     }
@@ -210,20 +234,95 @@
     }
   }
 
-  function isFlagged(key) {
+  function getFlagLevel(key) {
+    if (typeof key !== 'string' || !key || UNSAFE_OBJECT_KEYS.has(key)) {
+      return DEFAULT_FLAG_LEVEL;
+    }
     const map = loadFlagsMap();
-    return Object.prototype.hasOwnProperty.call(map, key) ? Boolean(map[key]) : true;
+    return Object.prototype.hasOwnProperty.call(map, key)
+      ? normalizeFlagLevel(map[key])
+      : DEFAULT_FLAG_LEVEL;
+  }
+
+  function setFlagLevel(key, level) {
+    if (typeof key !== 'string' || !key || UNSAFE_OBJECT_KEYS.has(key)) {
+      return DEFAULT_FLAG_LEVEL;
+    }
+    const next = normalizeFlagLevel(level);
+    const map = loadFlagsMap();
+    map[key] = next;
+    persistFlagsMap();
+    return next;
+  }
+
+  function toggleFlagLevel(key, targetLevel) {
+    if (typeof key !== 'string' || !key || UNSAFE_OBJECT_KEYS.has(key)) {
+      return DEFAULT_FLAG_LEVEL;
+    }
+    const target = normalizeFlagLevel(targetLevel);
+    if (target === 0) {
+      return setFlagLevel(key, 0);
+    }
+    const current = getFlagLevel(key);
+    return setFlagLevel(key, current === target ? 0 : target);
+  }
+
+  function normalizeIncludedFlagLevels(settings) {
+    if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
+      return FLAG_LEVELS.slice();
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'includedFlagLevels')) {
+      const raw = settings.includedFlagLevels;
+      if (!Array.isArray(raw)) {
+        return FLAG_LEVELS.slice();
+      }
+      if (raw.length === 0) {
+        return [];
+      }
+      const validSet = new Set();
+      raw.forEach((v) => {
+        if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 3) {
+          validSet.add(v);
+        }
+      });
+      if (validSet.size === 0) {
+        return FLAG_LEVELS.slice();
+      }
+      return FLAG_LEVELS.filter((lv) => validSet.has(lv));
+    }
+    const hasLegacyFlagged = Object.prototype.hasOwnProperty.call(settings, 'includeFlagged');
+    const hasLegacyUnflagged = Object.prototype.hasOwnProperty.call(settings, 'includeUnflagged');
+    if (hasLegacyFlagged || hasLegacyUnflagged) {
+      const incUnflagged = hasLegacyUnflagged ? Boolean(settings.includeUnflagged) : true;
+      const incFlagged = hasLegacyFlagged ? Boolean(settings.includeFlagged) : true;
+      const next = [];
+      if (incUnflagged) next.push(0);
+      if (incFlagged) next.push(1, 2, 3);
+      return next;
+    }
+    return FLAG_LEVELS.slice();
+  }
+
+  function matchesFlagFilter(level, filterValue) {
+    const lv = normalizeFlagLevel(level);
+    const fv = filterValue === undefined || filterValue === null ? 'all' : String(filterValue);
+    if (fv === 'all') return true;
+    if (fv === 'any' || fv === 'flagged') return lv >= 1;
+    if (fv === '0' || fv === 'unflagged') return lv === 0;
+    if (fv === '1' || fv === '2' || fv === '3') return lv === Number(fv);
+    return true;
+  }
+
+  function isFlagged(key) {
+    return getFlagLevel(key) > 0;
   }
 
   function setFlag(key, flagged) {
-    const map = loadFlagsMap();
-    map[key] = Boolean(flagged);
-    persistFlagsMap();
-    return Boolean(flagged);
+    return setFlagLevel(key, flagged ? DEFAULT_FLAG_LEVEL : 0) > 0;
   }
 
   function toggleFlag(key) {
-    return setFlag(key, !isFlagged(key));
+    return setFlagLevel(key, isFlagged(key) ? 0 : DEFAULT_FLAG_LEVEL) > 0;
   }
 
   const EXP_STORAGE_KEY = 'eigo_quest_xp_v1';
@@ -711,11 +810,7 @@
       }
     });
 
-    const rawFlags = loadFlagsMap();
-    const safeFlags = {};
-    Object.keys(rawFlags).forEach((key) => {
-      safeFlags[key] = Boolean(rawFlags[key]);
-    });
+    const safeFlags = sanitizeFlagsMap(loadFlagsMap());
 
     const settings = stripLocalOnlySettings(loadSettings());
     if (lastCloudSettingsJson === null) {
@@ -824,14 +919,8 @@
         // ignore
       }
 
-      // 6. フラグ
-      const nextFlags = {};
-      if (snapshot.flags && typeof snapshot.flags === 'object') {
-        Object.keys(snapshot.flags).forEach((key) => {
-          nextFlags[key] = Boolean(snapshot.flags[key]);
-        });
-      }
-      flagsCache = nextFlags;
+      // 6. フラグ（4状態 0〜3 / 旧 boolean・不正値は 3 へ移行 / 危険キー・配列除外）
+      flagsCache = sanitizeFlagsMap(snapshot.flags);
       try {
         global.localStorage.setItem(FLAGS_STORAGE_KEY, JSON.stringify(flagsCache));
       } catch (_err) {
@@ -852,6 +941,15 @@
           : undefined;
       if (snapshot.settings && typeof snapshot.settings === 'object' && !Array.isArray(snapshot.settings)) {
         const merged = stripLocalOnlySettings(snapshot.settings) || {};
+        const hasFlagSetting =
+          Object.prototype.hasOwnProperty.call(snapshot.settings, 'includedFlagLevels') ||
+          Object.prototype.hasOwnProperty.call(snapshot.settings, 'includeFlagged') ||
+          Object.prototype.hasOwnProperty.call(snapshot.settings, 'includeUnflagged');
+        if (hasFlagSetting) {
+          merged.includedFlagLevels = normalizeIncludedFlagLevels(snapshot.settings);
+          delete merged.includeFlagged;
+          delete merged.includeUnflagged;
+        }
         if (preservedSound !== undefined) {
           merged.soundEnabled = preservedSound;
         }
@@ -953,6 +1051,16 @@
     overrideLastResult,
     getStats,
     clearAllHistory,
+    FLAG_LEVELS,
+    DEFAULT_FLAG_LEVEL,
+    FLAG_LABELS,
+    normalizeFlagLevel,
+    sanitizeFlagsMap,
+    getFlagLevel,
+    setFlagLevel,
+    toggleFlagLevel,
+    normalizeIncludedFlagLevels,
+    matchesFlagFilter,
     isFlagged,
     setFlag,
     toggleFlag,

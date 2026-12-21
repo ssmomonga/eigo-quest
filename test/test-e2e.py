@@ -527,17 +527,22 @@ def main() -> int:
                         assert mid["exp"] == 500, f"1撃目で累計EXPが変動しました: {mid['exp']}"
                         assert mid["autosave"]["bossAccumulatedExp"] > 0, "保留EXPが記録されていません"
 
-                        # 2撃目で不正解 → HP 0 強制帰還（保留EXP破棄・EXP -300・オートセーブクリア）
+                        # 2撃目で不正解 → 解説パネル表示 → 「復活して街へ戻る →」で #revive-overlay（保留EXP破棄・EXP -300・オートセーブクリア）
                         page.click("#quiz-next-btn")
                         page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
                         _answer_current_choice(False)
-                        page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
+                        page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
+                        page.wait_for_timeout(800)
+                        assert not page.locator("#revive-overlay").is_visible(), "HP0直後に #revive-overlay が自動表示されています"
+                        assert "復活して街へ戻る" in page.locator("#quiz-next-btn").inner_text()
 
                         after_ko = _get_player_snapshot()
                         assert after_ko["exp"] == 200, f"HP0ペナルティ後の累計EXP想定外: {after_ko['exp']} != 200"
                         assert after_ko["itemTotal"] == 0, f"途中敗北でアイテムが増えています: {after_ko['itemTotal']}"
                         assert after_ko["autosave"] is None, f"HP0後にオートセーブが残っています: {after_ko['autosave']}"
 
+                        page.click("#quiz-next-btn")
+                        page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
                         page.click("#revive-continue-btn")
                         page.wait_for_selector("#view-setup", state="visible", timeout=5000)
                     finally:
@@ -725,11 +730,11 @@ def main() -> int:
 
                         page.wait_for_selector("#view-result", state="visible", timeout=5000)
                         # 結果画面でフラグ切替して再描画しても二重カウントされないこと
-                        page.locator("#result-item-list [data-toggle-flag-key]").first.click()
+                        page.locator('#result-item-list [data-flag-level="1"]').first.click()
                         page.click("#result-back-setup-btn")
                         page.wait_for_selector("#view-setup", state="visible", timeout=5000)
 
-                        # 2. HP 1 で不正解 → HP 0 強制帰還（力尽きた回数 +1 & 💀力尽き ランキング記録）
+                        # 2. HP 1 で不正解 → 解説パネル → 「復活して街へ戻る →」→ HP 0 強制帰還（力尽きた回数 +1 & 💀力尽き ランキング記録）
                         page.evaluate("() => { localStorage.setItem('eigo_quest_hp_v1', '1'); }")
                         page.reload(wait_until="domcontentloaded", timeout=20000)
                         page.wait_for_selector("#view-setup", state="visible", timeout=10000)
@@ -739,6 +744,8 @@ def main() -> int:
                         page.click("#start-quiz-btn")
                         page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
                         _answer_current_choice(False)
+                        page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
+                        page.click("#quiz-next-btn")
                         page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
                         page.click("#revive-continue-btn")
                         page.wait_for_selector("#view-setup", state="visible", timeout=5000)
@@ -1302,14 +1309,29 @@ def main() -> int:
                             for item in btn_res:
                                 assert item["ratio"] >= 4.5, f"{theme_mode} ボタンコントラスト不足 {item}"
 
-                            # クイズ画面（タグ・フラグON・フィードバックノート・EXPバッジ・ダーク時トースト/バフ）
+                            # クイズ画面（タグ・3色フラグ・未選択フラグ・戦績ボタン・ピンチバッジ・フィードバックノート・EXPバッジ）
                             page.click("#records-back-setup-btn")
                             page.click("#start-quiz-btn")
                             page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                            # 未選択状態のフラグボタンを先に計測
+                            page.evaluate(
+                                """() => {
+                                    document.getElementById('quiz-flag-btn-1').classList.remove('is-active');
+                                    document.getElementById('quiz-flag-btn-2').classList.remove('is-active');
+                                    document.getElementById('quiz-flag-btn-3').classList.remove('is-active');
+                                }"""
+                            )
+                            unsel_flag = page.evaluate(contrast_js, ["#quiz-flag-btn-1"])[0]
+                            assert not unsel_flag.get("missing") and unsel_flag["ratio"] >= 4.5, (
+                                f"{theme_mode} 未選択フラグコントラスト不足 {unsel_flag}"
+                            )
                             page.evaluate(
                                 """() => {
                                     document.getElementById('quiz-pos-tag').hidden = false;
-                                    document.getElementById('quiz-flag-btn').classList.add('is-flagged');
+                                    document.getElementById('quiz-flag-btn-1').classList.add('is-active');
+                                    document.getElementById('quiz-flag-btn-2').classList.add('is-active');
+                                    document.getElementById('quiz-flag-btn-3').classList.add('is-active');
+                                    document.getElementById('quiz-low-hp-badge').hidden = false;
                                     const note = document.getElementById('feedback-note');
                                     document.getElementById('quiz-feedback-panel').hidden = false;
                                     note.hidden = false;
@@ -1329,7 +1351,17 @@ def main() -> int:
                                     }
                                 }"""
                             )
-                            quiz_sels = ["#quiz-chapter-tag", "#quiz-pos-tag", "#quiz-flag-btn", "#feedback-note", "#judge-exp-badge"]
+                            quiz_sels = [
+                                "#quiz-chapter-tag",
+                                "#quiz-pos-tag",
+                                "#quiz-records-btn",
+                                "#quiz-flag-btn-1",
+                                "#quiz-flag-btn-2",
+                                "#quiz-flag-btn-3",
+                                "#quiz-low-hp-badge",
+                                "#feedback-note",
+                                "#judge-exp-badge",
+                            ]
                             if theme_mode == "dark":
                                 quiz_sels.extend([
                                     "#drop-toast",
@@ -1360,6 +1392,7 @@ def main() -> int:
                                     const badge = document.getElementById('judge-exp-badge');
                                     badge.hidden = true;
                                     badge.className = 'judge-exp-badge';
+                                    document.getElementById('quiz-low-hp-badge').hidden = true;
                                     document.getElementById('quiz-active-buffs').textContent = '';
                                     document.getElementById('drop-toast').hidden = true;
                                     document.getElementById('levelup-toast').hidden = true;
@@ -1372,6 +1405,739 @@ def main() -> int:
                 runner.check(
                     "WCAG AA 4.5:1 コントラスト比自動実測（ライト・ダーク双方）",
                     test_wcag_aa_contrast_light_and_dark,
+                )
+
+                # -----------------------------------------------------------
+                # 7.5 Task #36〜#40 回帰・統合テスト
+                # -----------------------------------------------------------
+                print("\n[7.5] Task #36〜#40 回帰・統合テスト（差分下線・攻略中戦績・KO解説・3段階フラグ・ピンチ演出）")
+
+                def test_task36_choice_diff_underline():
+                    page.set_viewport_size({"width": 375, "height": 812})
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        def seed_and_resume_q(pattern_id, input_mode="choice", items=None):
+                            page.evaluate(
+                                """({ patternId, inputMode, items }) => {
+                                    localStorage.clear();
+                                    window.__xss = undefined;
+                                    localStorage.setItem('eigo_quest_hp_v1', '10');
+                                    if (items) localStorage.setItem('eigo_quest_items_v1', JSON.stringify(items));
+                                    const allQ = window.EigoGrading.buildQuestionPool(
+                                        window.EIGO_QUEST_CHAPTERS,
+                                        window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                        [patternId]
+                                    );
+                                    const q = allQ.find((cand) => {
+                                        if (inputMode === 'typing') return true;
+                                        const ch = window.EigoGrading.generateChoices(
+                                            cand,
+                                            window.EIGO_QUEST_CHAPTERS,
+                                            window.EIGO_QUEST_CHAPTERS.map((c) => c.id)
+                                        );
+                                        return window.EigoGrading.computeChoiceDiffSegments(ch, cand.pattern.answerLang) !== null;
+                                    }) || allQ[0];
+                                    const autosave = {
+                                        v: 1,
+                                        savedAt: Date.now(),
+                                        questionKeys: [q.key],
+                                        currentIndex: 0,
+                                        answered: false,
+                                        questionInputModes: [inputMode],
+                                        isMixedInputMode: false,
+                                        studyMode: 'normal',
+                                        recordHistory: false,
+                                        totalGainedExp: 0,
+                                        dungeonState: null,
+                                        dungeonStreak: 1,
+                                        buffs: {
+                                            overdrive: { active: false, guaranteedLeft: 0 },
+                                            darkAegis: { active: false, guaranteedLeft: 0 },
+                                        },
+                                        bossHp: 0,
+                                        bossMaxHp: 0,
+                                        bossAccumulatedExp: 0,
+                                        bossIntroShown: false,
+                                        bossEngaged: false,
+                                        questionMonsters: {},
+                                        results: [],
+                                    };
+                                    localStorage.setItem('eigo_quest_autosave_v1', JSON.stringify(autosave));
+                                }""",
+                                {"patternId": pattern_id, "inputMode": input_mode, "items": items},
+                            )
+                            page.reload(wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                            page.click("#autosave-resume-btn")
+
+                        # 1. 英文→和訳・和文→英訳で .choice-diff 表示＆スタイル確認
+                        for pat in ("en_to_ja_sentence", "ja_to_en_sentence"):
+                            seed_and_resume_q(pat, "choice", {"delete_half": 1})
+                            page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                            assert page.locator("#quiz-choices-area .choice-diff").count() > 0, f"{pat} に差分下線がありません"
+                            style_info = page.evaluate(
+                                """() => {
+                                    const el = document.querySelector('#quiz-choices-area .choice-diff');
+                                    const cs = getComputedStyle(el);
+                                    return {
+                                        line: cs.textDecorationLine,
+                                        thick: cs.textDecorationThickness,
+                                        offset: cs.textUnderlineOffset,
+                                    };
+                                }"""
+                            )
+                            assert "underline" in style_info["line"], f"下線なし: {style_info}"
+                            assert style_info["thick"] == "2px", f"下線太さ != 2px: {style_info}"
+                            assert style_info["offset"] == "3px", f"下線オフセット != 3px: {style_info}"
+
+                            # delete_half 中は下線の集合・件数が固定維持される
+                            before_diffs = page.evaluate(
+                                "() => Array.from(document.querySelectorAll('#quiz-choices-area .choice-diff')).map((e) => e.textContent)"
+                            )
+                            page.click("#quiz-item-toggle-btn")
+                            page.locator('[data-item-id="delete_half"]').click()
+                            page.wait_for_timeout(120)
+                            assert page.locator(".choice-btn.is-flash-eliminated").count() == 2
+                            during_diffs = page.evaluate(
+                                "() => Array.from(document.querySelectorAll('#quiz-choices-area .choice-diff')).map((e) => e.textContent)"
+                            )
+                            assert before_diffs == during_diffs, "delete_half 中に差分下線が変化しました"
+
+                            # 横スクロールなし
+                            overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
+                            assert not overflow, f"375px 幅で {pat} に横スクロール発生"
+
+                            # 回答後の currentColor 一致（ライト／ダーク両方）
+                            for mode in ("light", "dark"):
+                                page.evaluate("(m) => { document.documentElement.dataset.theme = m; }", mode)
+                                if mode == "light":
+                                    page.click("#choice-btn-1")
+                                    page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
+                                color_check = page.evaluate(
+                                    """() => Array.from(document.querySelectorAll('#quiz-choices-area .choice-diff')).map((el) => {
+                                        const cs = getComputedStyle(el);
+                                        return { deco: cs.textDecorationColor, color: cs.color };
+                                    })"""
+                                )
+                                assert all(c["deco"] == c["color"] for c in color_check), (
+                                    f"{mode} 回答後 currentColor 不一致: {color_check}"
+                                )
+
+                        # 2. 単語問題（選択式＆spell_rewrite後）は差分下線 0 件
+                        seed_and_resume_q("en_to_ja_word", "choice")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        assert page.locator("#quiz-choices-area .choice-diff").count() == 0, "単語選択式に下線が混入"
+
+                        seed_and_resume_q("ja_to_en_word", "typing", {"spell_rewrite": 1})
+                        page.wait_for_selector("#quiz-typing-input", state="visible", timeout=5000)
+                        page.click("#quiz-item-toggle-btn")
+                        page.locator('[data-item-id="spell_rewrite"]').click()
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        assert page.locator("#quiz-choices-area .choice-diff").count() == 0, "単語 spell_rewrite 後に下線が混入"
+
+                        # 3. 文章入力式＋spell_rewrite で生成4択と差分下線描画が一致すること
+                        seed_and_resume_q("ja_to_en_sentence", "typing", {"spell_rewrite": 1})
+                        page.wait_for_selector("#quiz-typing-input", state="visible", timeout=5000)
+                        page.click("#quiz-item-toggle-btn")
+                        page.locator('[data-item-id="spell_rewrite"]').click()
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        rewrite_check = page.evaluate(
+                            """() => {
+                                const btns = Array.from(document.querySelectorAll('#quiz-choices-area .choice-btn'));
+                                const texts = btns.map((b) => b.querySelector(':scope > span:last-child').textContent);
+                                const segs = window.EigoGrading.computeChoiceDiffSegments(texts, 'en');
+                                const expectedCount = segs
+                                    ? segs.reduce((sum, list) => sum + list.filter((s) => s.isDiff).length, 0)
+                                    : 0;
+                                const actualCount = document.querySelectorAll('#quiz-choices-area .choice-diff').length;
+                                return { expectedCount, actualCount, imgCount: document.querySelectorAll('#quiz-choices-area img').length };
+                            }"""
+                        )
+                        assert rewrite_check["expectedCount"] > 0, (
+                            f"spell_rewrite 後の差分下線期待件数が 0 件です: {rewrite_check}"
+                        )
+                        assert rewrite_check["actualCount"] == rewrite_check["expectedCount"], (
+                            f"spell_rewrite 後の差分下線数が不一致: {rewrite_check}"
+                        )
+                        assert rewrite_check["imgCount"] == 0, f"選択肢に img 要素が生成されました: {rewrite_check}"
+
+                        # 4. XSS ペイロードを実 DOM 描画（renderChoiceButtons → renderChoiceLabelHtml）へ通して安全確認
+                        seed_and_resume_q("ja_to_en_sentence", "typing", {"spell_rewrite": 1})
+                        page.wait_for_selector("#quiz-typing-input", state="visible", timeout=5000)
+                        xss_payload = "<img src=x onerror=window.__xss=1>"
+                        page.evaluate(
+                            """(payload) => {
+                                window.__xss = undefined;
+                                window.__origGenerateChoices = window.EigoGrading.generateChoices;
+                                window.EigoGrading.generateChoices = () => [
+                                    'I like ' + payload + '.',
+                                    'I hate ' + payload + '.',
+                                    'You like ' + payload + '.',
+                                    'We like ' + payload + '.',
+                                ];
+                            }""",
+                            xss_payload,
+                        )
+                        try:
+                            page.click("#quiz-item-toggle-btn")
+                            page.locator('[data-item-id="spell_rewrite"]').click()
+                            page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                            dom_xss_res = page.evaluate(
+                                """() => ({
+                                    imgCount: document.querySelectorAll('#quiz-choices-area img').length,
+                                    diffCount: document.querySelectorAll('#quiz-choices-area .choice-diff').length,
+                                    text: document.getElementById('quiz-choices-area').textContent || '',
+                                    xss: window.__xss,
+                                })"""
+                            )
+                            assert dom_xss_res["imgCount"] == 0, f"XSS ペイロードで img 要素が生成されました: {dom_xss_res}"
+                            assert dom_xss_res["xss"] is None, f"XSS ペイロードが実行されました: {dom_xss_res}"
+                            assert dom_xss_res["diffCount"] > 0, f"XSS テストで差分下線分岐を通っていません: {dom_xss_res}"
+                            assert xss_payload in dom_xss_res["text"], f"エスケープ後の元文字列が保持されていません: {dom_xss_res}"
+                        finally:
+                            page.evaluate(
+                                """() => {
+                                    if (window.__origGenerateChoices) {
+                                        window.EigoGrading.generateChoices = window.__origGenerateChoices;
+                                        delete window.__origGenerateChoices;
+                                    }
+                                }"""
+                            )
+                    finally:
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "Task #36: 文章4択の差分下線・単語除外・delete_half固定・回答後currentColor(ライト/ダーク)・XSS安全",
+                    test_task36_choice_diff_underline,
+                )
+
+                def test_task37_records_during_dungeon():
+                    page.set_viewport_size({"width": 375, "height": 812})
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        # 街画面で一旦タブ④「問題一覧」を開く → 戻る
+                        page.evaluate("() => { localStorage.setItem('eigo_quest_hp_v1', '2'); localStorage.setItem('eigo_quest_items_v1', JSON.stringify({ grimoire_flash: 1 })); }")
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        page.click("#records-open-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert "街に戻る" in page.locator("#records-back-setup-btn").inner_text()
+                        page.click("#br-tab-questions")
+                        page.wait_for_selector("#br-panel-questions", state="visible", timeout=5000)
+                        assert not page.locator("#br-tab-questions").is_disabled()
+                        page.click("#records-back-setup-btn")
+                        page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+
+                        # 文字入力式のみで開始して途中入力＋アイテム展開状態を検証
+                        if page.get_attribute("#input-choice-btn", "aria-pressed") == "true":
+                            page.click("#input-choice-btn")
+                        if page.get_attribute("#input-typing-btn", "aria-pressed") == "false":
+                            page.click("#input-typing-btn")
+                        page.click("#start-quiz-btn")
+                        page.wait_for_selector("#quiz-typing-input", state="visible", timeout=5000)
+
+                        # 375px タップ領域・横スクロール確認
+                        rec_btn_box = page.locator("#quiz-records-btn").bounding_box()
+                        assert rec_btn_box["width"] >= 44 and rec_btn_box["height"] >= 44, f"🏆ボタンサイズ不足: {rec_btn_box}"
+                        assert not page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
+                        assert page.locator("#low-hp-vignette").is_visible(), "HP2 クイズ画面でビネット非表示"
+                        assert page.locator("#quiz-low-hp-badge").is_visible(), "HP2 クイズ画面でピンチバッジ非表示"
+
+                        page.fill("#quiz-typing-input", "my draft answer")
+                        # grimoire_flash ポップアップ表示中に戦績遷移→即非表示も検証
+                        page.click("#quiz-item-toggle-btn")
+                        page.wait_for_selector("#quiz-item-dropdown", state="visible", timeout=5000)
+                        page.locator('[data-item-id="grimoire_flash"]').click()
+                        page.wait_for_selector("#hint-flash-popup", state="visible", timeout=5000)
+                        page.click("#quiz-item-toggle-btn")
+                        page.wait_for_selector("#quiz-item-dropdown", state="visible", timeout=5000)
+                        timer_before = page.locator("#quiz-timer-text").inner_text()
+
+                        # 🏆 戦績へ遷移
+                        page.click("#quiz-records-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert page.locator("#hint-flash-popup").is_hidden(), "戦績画面で grimoire_flash ポップアップが残留"
+                        assert page.locator("#br-panel-status").is_visible(), "前回タブ④でもステータスへ切替されていません"
+                        assert page.locator("#br-tab-questions").is_disabled(), "攻略中にタブ④がロックされていません"
+                        assert page.locator("#br-dungeon-lock-banner").is_visible(), "ロック案内バナー非表示"
+                        assert not page.locator("#records-reset-level-btn").is_visible()
+                        assert not page.locator("#records-reset-btn").is_visible()
+                        assert not page.locator("#records-practice-weak-btn").is_visible()
+                        assert "クイズに戻る" in page.locator("#records-back-setup-btn").inner_text()
+                        assert not page.locator("#low-hp-vignette").is_visible(), "戦績画面でビネットが残留"
+                        assert not page.locator("#quiz-low-hp-badge").is_visible(), "戦績画面でバッジが残留"
+
+                        # プログラム迂回で setActiveTab('questions') を呼んでもロック維持
+                        active_tab = page.evaluate("() => { window.EigoBattleRecordUI.setActiveTab('questions'); return window.EigoBattleRecordUI.getActiveTab(); }")
+                        assert active_tab == "status", f"攻略中に questions タブへ迂回できました: {active_tab}"
+                        assert not page.locator("#br-questions-content").is_visible()
+
+                        # 1.1秒待機してもタイマーが停止していること
+                        page.wait_for_timeout(1100)
+                        page.click("#records-back-setup-btn")
+                        page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                        assert page.locator("#quiz-item-dropdown").is_hidden(), "復帰後にアイテムプルダウンが開いたまま"
+                        assert page.locator("#hint-flash-popup").is_hidden(), "復帰後に grimoire_flash ポップアップが残留"
+                        assert page.input_value("#quiz-typing-input") == "my draft answer", "途中入力が消失"
+                        assert page.locator("#quiz-timer-text").inner_text() == timer_before, (
+                            f"戦績閲覧中にタイマーが進みました: {timer_before} -> {page.locator('#quiz-timer-text').inner_text()}"
+                        )
+                        assert page.locator("#low-hp-vignette").is_visible(), "クイズ復帰後にビネット未復帰"
+                        assert page.locator("#quiz-low-hp-badge").is_visible(), "クイズ復帰後にバッジ未復帰"
+
+                        # 復帰後にタイマーのカウントダウンが再開されること
+                        page.wait_for_timeout(2200)
+                        timer_resumed = page.locator("#quiz-timer-text").inner_text()
+                        assert timer_resumed != timer_before, (
+                            f"クイズ復帰後にタイマーが再開されていません: {timer_before} -> {timer_resumed}"
+                        )
+
+                        # 回答済みフィードバック表示中に戦績→復帰しても状態維持＆タイマー再開しない
+                        page.fill("#quiz-typing-input", "wrong answer for records check")
+                        page.click("#quiz-typing-submit")
+                        page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
+                        timer_answered = page.locator("#quiz-timer-text").inner_text()
+                        page.click("#quiz-records-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        page.wait_for_timeout(1100)
+                        page.click("#records-back-setup-btn")
+                        page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                        assert page.locator("#quiz-feedback-panel").is_visible(), "回答済みパネルが消失"
+                        assert page.locator("#quiz-timer-text").inner_text() == timer_answered, (
+                            f"回答済み復帰後にタイマーが変化しました: {timer_answered} -> {page.locator('#quiz-timer-text').inner_text()}"
+                        )
+
+                        # 768px / 1280px でも横スクロールなし
+                        for w in (375, 768, 1280):
+                            page.set_viewport_size({"width": w, "height": 800})
+                            assert not page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth"), f"{w}px 横スクロール発生"
+
+                        # delete_half 消去解除＆回答直後の 480ms 遅延 TTS 抑止（ja_to_en_sentence で確定検証）
+                        page.set_viewport_size({"width": 375, "height": 812})
+                        page.evaluate(
+                            """() => {
+                                localStorage.clear();
+                                localStorage.setItem('eigo_quest_hp_v1', '2');
+                                localStorage.setItem('eigo_quest_items_v1', JSON.stringify({ delete_half: 1 }));
+                                const allQ = window.EigoGrading.buildQuestionPool(
+                                    window.EIGO_QUEST_CHAPTERS,
+                                    window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                    ['ja_to_en_sentence']
+                                );
+                                const q = allQ[0];
+                                localStorage.setItem('eigo_quest_autosave_v1', JSON.stringify({
+                                    v: 1,
+                                    savedAt: Date.now(),
+                                    questionKeys: [q.key],
+                                    currentIndex: 0,
+                                    answered: false,
+                                    questionInputModes: ['choice'],
+                                    isMixedInputMode: false,
+                                    studyMode: 'normal',
+                                    recordHistory: false,
+                                    totalGainedExp: 0,
+                                    dungeonState: null,
+                                    dungeonStreak: 1,
+                                    buffs: {
+                                        overdrive: { active: false, guaranteedLeft: 0 },
+                                        darkAegis: { active: false, guaranteedLeft: 0 },
+                                    },
+                                    bossHp: 0,
+                                    bossMaxHp: 0,
+                                    bossAccumulatedExp: 0,
+                                    bossIntroShown: false,
+                                    bossEngaged: false,
+                                    questionMonsters: {},
+                                    results: [],
+                                }));
+                            }"""
+                        )
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                        page.click("#autosave-resume-btn")
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        page.click("#quiz-item-toggle-btn")
+                        page.locator('[data-item-id="delete_half"]').click()
+                        assert page.locator(".choice-btn.is-flash-eliminated").count() == 2, "delete_half の消去表示が出ませんでした"
+                        page.click("#quiz-records-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert page.locator(".choice-btn.is-flash-eliminated").count() == 0, "戦績遷移時に delete_half 表示が解除されていません"
+                        page.click("#records-back-setup-btn")
+                        page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                        assert page.locator(".choice-btn.is-flash-eliminated").count() == 0, "復帰後に delete_half 表示が残留しています"
+
+                        page.evaluate(
+                            """() => {
+                                window.__spoken = [];
+                                window.__origSpeakEnglish = window.EigoGrading.speakEnglish;
+                                window.EigoGrading.speakEnglish = (t) => window.__spoken.push(t);
+                            }"""
+                        )
+                        try:
+                            page.click("#choice-btn-1")
+                            page.click("#quiz-records-btn")
+                            page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                            page.wait_for_timeout(700)
+                            spoken = page.evaluate("() => window.__spoken")
+                            assert spoken == [], f"戦績画面へ移動後も 480ms 遅延 TTS が発火しました: {spoken}"
+                        finally:
+                            page.evaluate(
+                                """() => {
+                                    if (window.__origSpeakEnglish) {
+                                        window.EigoGrading.speakEnglish = window.__origSpeakEnglish;
+                                        delete window.__origSpeakEnglish;
+                                    }
+                                    delete window.__spoken;
+                                }"""
+                            )
+                    finally:
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "Task #37: 攻略中🏆遷移・タブ④ロック・迂回防止・タイマー停止/復帰・入力保持・#40ビネット隠蔽/復帰",
+                    test_task37_records_during_dungeon,
+                )
+
+                def test_task38_ko_explanation_before_revive():
+                    page.set_viewport_size({"width": 375, "height": 812})
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        def seed_hp1_question(pattern_id, input_mode="choice", require_note=True):
+                            q_key = page.evaluate(
+                                """({ patternId, inputMode, requireNote }) => {
+                                    localStorage.clear();
+                                    localStorage.setItem('eigo_quest_xp_v1', '500');
+                                    localStorage.setItem('eigo_quest_hp_v1', '1');
+                                    localStorage.setItem('eigo_quest_items_v1', JSON.stringify({ heal_drop: 1, genesis_elixir: 1 }));
+                                    const allQ = window.EigoGrading.buildQuestionPool(
+                                        window.EIGO_QUEST_CHAPTERS,
+                                        window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                        [patternId]
+                                    );
+                                    const q = allQ.find((cand) => (requireNote ? Boolean(cand.note) : !cand.note)) || allQ[0];
+                                    localStorage.setItem('eigo_quest_autosave_v1', JSON.stringify({
+                                        v: 1,
+                                        savedAt: Date.now(),
+                                        questionKeys: [q.key],
+                                        currentIndex: 0,
+                                        answered: false,
+                                        questionInputModes: [inputMode],
+                                        isMixedInputMode: false,
+                                        studyMode: 'normal',
+                                        recordHistory: true,
+                                        totalGainedExp: 0,
+                                        dungeonState: null,
+                                        dungeonStreak: 1,
+                                        buffs: {
+                                            overdrive: { active: false, guaranteedLeft: 0 },
+                                            darkAegis: { active: false, guaranteedLeft: 0 },
+                                        },
+                                        bossHp: 0,
+                                        bossMaxHp: 0,
+                                        bossAccumulatedExp: 0,
+                                        bossIntroShown: false,
+                                        bossEngaged: false,
+                                        questionMonsters: {},
+                                        results: [],
+                                    }));
+                                    return q.key;
+                                }""",
+                                {"patternId": pattern_id, "inputMode": input_mode, "requireNote": require_note},
+                            )
+                            page.reload(wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_selector("#autosave-resume-btn", state="visible", timeout=10000)
+                            page.click("#autosave-resume-btn")
+                            return q_key
+
+                        # 1. note あり文章和訳（4択）→ 不正解で HP 0 → 解説閲覧・0/10・ガード・フラグ有効・Escape無効・リロード確定
+                        q_key = seed_hp1_question("en_to_ja_sentence", "choice", True)
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        _answer_current_choice(False)
+                        page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
+                        page.wait_for_timeout(1000)
+                        assert not page.locator("#revive-overlay").is_visible(), "1秒待っても #revive-overlay は非表示であること"
+                        assert page.locator("#feedback-note").is_visible(), "ポイント：note が表示されていません"
+                        assert page.locator("#feedback-speak-btn").is_visible(), "KO 解説中に読み上げボタンが表示されていません"
+                        assert page.locator("#quiz-next-btn").inner_text().strip() == "復活して街へ戻る →"
+                        assert page.locator("#quiz-hp-hearts .hp-heart").count() == 10, "クイズ画面のハート総数が 10 ではありません"
+                        assert page.locator("#quiz-hp-hearts .hp-heart.is-filled").count() == 0, "KO 解説中の満タンハート数が 0 ではありません"
+                        assert page.locator("#quiz-hp-hearts .hp-heart.is-empty").count() == 10, "KO 解説中の空ハート数が 10 ではありません"
+                        assert not page.evaluate("() => document.getElementById('quiz-hp-hearts').classList.contains('is-low')"), "KO 解説中に .is-low が残留しています"
+                        assert page.evaluate("() => document.getElementById('low-hp-vignette').classList.contains('is-ko')"), "KO 解説中に .is-ko が付いていません"
+                        assert page.evaluate("() => getComputedStyle(document.getElementById('low-hp-vignette')).animationName") == "none", "KO 解説中のビネットが静止していません"
+                        assert page.locator("#quiz-low-hp-badge").inner_text().strip() == "⚠️ 力尽き…"
+                        assert not page.locator("#feedback-override-btn").is_visible(), "KO 解説中に自己採点ボタンが表示されています"
+                        assert page.locator("#quiz-item-toggle-btn").is_disabled(), "KO 解説中にアイテムボタンが有効です"
+                        assert page.locator("#quiz-records-btn").is_disabled(), "KO 解説中に戦績ボタンが有効です"
+                        assert not page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth"), "375px 幅で横スクロール発生"
+
+                        # Escape では街へ戻らない
+                        page.keyboard.press("Escape")
+                        page.wait_for_timeout(150)
+                        assert page.locator("#view-quiz").is_visible() and not page.locator("#revive-overlay").is_visible(), "KO 解説中の Escape で画面遷移しました"
+
+                        # 3色フラグ操作は KO 解説中も有効
+                        page.click("#quiz-flag-btn-1")
+                        assert page.evaluate("(k) => window.EigoStorage.getFlagLevel(k)", q_key) == 1, "KO 解説中にフラグ 1 が保存されませんでした"
+
+                        # ペナルティは即時確定済み（EXP -300 / HP 10 / autosave なし）
+                        snap = page.evaluate(
+                            "() => ({ exp: window.EigoStorage.getLevelInfo().totalExp, hp: window.EigoStorage.getHp(), autosave: window.EigoStorage.loadAutosave() })"
+                        )
+                        assert snap["exp"] == 200 and snap["hp"] == 10 and snap["autosave"] is None, f"即時確定NG: {snap}"
+
+                        # フラグボタンにフォーカス中の Enter はフラグをトグルするだけで #revive-overlay を開かない
+                        page.locator("#quiz-flag-btn-1").focus()
+                        page.keyboard.press("Enter")
+                        page.wait_for_timeout(150)
+                        assert not page.locator("#revive-overlay").is_visible(), "フラグボタン上の Enter で #revive-overlay が開きました"
+                        assert page.evaluate("(k) => window.EigoStorage.getFlagLevel(k)", q_key) == 0, "フラグボタン上の Enter でフラグが 0 になりませんでした"
+
+                        # 再度フラグ 1 に戻し、#quiz-next-btn フォーカス中の Enter で #revive-overlay 表示 → Escape で街帰還＆HP 10/10・ビネット解除
+                        page.click("#quiz-flag-btn-1")
+                        assert page.evaluate("(k) => window.EigoStorage.getFlagLevel(k)", q_key) == 1
+                        page.locator("#quiz-next-btn").focus()
+                        page.keyboard.press("Enter")
+                        page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
+                        page.keyboard.press("Escape")
+                        page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+                        assert page.locator("#setup-hp-hearts .hp-heart.is-filled").count() == 10, "街帰還後の HP ハート回復数が 10 ではありません"
+                        assert page.evaluate("() => window.EigoStorage.getHp()") == 10, "街帰還後の保存 HP が 10 ではありません"
+                        assert not page.locator("#low-hp-vignette").is_visible(), "街帰還後にビネットが残留しています"
+                        assert page.evaluate("(k) => window.EigoStorage.getFlagLevel(k)", q_key) == 1, "街帰還後にフラグ 1 が保持されていません"
+
+                        # 2. 時間切れによる HP 0 も同一フロー（Date.now ジャンプで実 setInterval 発火）
+                        seed_hp1_question("en_to_ja_word", "choice", False)
+                        page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        page.evaluate(
+                            """() => {
+                                window.__origNow = Date.now;
+                                const base = window.__origNow();
+                                Date.now = () => base + 65000;
+                            }"""
+                        )
+                        try:
+                            page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
+                        finally:
+                            page.evaluate("() => { if (window.__origNow) { Date.now = window.__origNow; delete window.__origNow; } }")
+                        assert not page.locator("#revive-overlay").is_visible()
+                        assert "タイムアップ" in page.locator("#feedback-badge").inner_text()
+                        assert not page.locator("#feedback-note").is_visible(), "note なし単語問題で #feedback-note が表示されています"
+                        assert page.locator("#quiz-next-btn").inner_text().strip() == "復活して街へ戻る →"
+                        page.click("#quiz-next-btn")
+                        page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
+                        page.click("#revive-continue-btn")
+                        page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+                    finally:
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "Task #38: KO解説表示→復活導線・0/10視覚・Escape/アイテム/戦績ガード・フラグ有効・時間切れHP0・noteなし単語",
+                    test_task38_ko_explanation_before_revive,
+                )
+
+                def test_task39_three_level_flags_and_xss():
+                    page.set_viewport_size({"width": 375, "height": 812})
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        # 1. 危険キー・XSSペイロード・破損 includedFlagLevels・旧 boolean 注入
+                        page.evaluate(
+                            """() => {
+                                localStorage.clear();
+                                window.__xss = undefined;
+                                localStorage.setItem(
+                                    'eigo_quest_flags_v1',
+                                    '{"__proto__":0,"constructor":1,"<img src=x onerror=window.__xss=1>":2,"legacyFalse":false}'
+                                );
+                                localStorage.setItem(
+                                    'eigo_quest_settings_v1',
+                                    JSON.stringify({ includedFlagLevels: 'bad' })
+                                );
+                            }"""
+                        )
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        assert page.evaluate("() => window.__xss") is None
+                        assert page.evaluate("() => ({}).polluted") is None
+                        assert page.evaluate("() => window.EigoStorage.getFlagLevel('legacyFalse')") == 3
+                        for lv in range(4):
+                            assert page.get_attribute(f"#setup-flag-level-{lv}-btn", "aria-pressed") == "true"
+                            assert "該当：" in page.locator(f"#setup-flag-level-{lv}-count").inner_text()
+
+                        # 2. 全4カード OFF → 出発無効＋案内文、リロード後も [] 保持
+                        for lv in range(4):
+                            page.click(f"#setup-flag-level-{lv}-btn")
+                        assert page.locator("#start-quiz-btn").is_disabled()
+                        assert "1つ以上選択" in page.locator("#setup-match-hint").inner_text()
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        assert page.locator("#start-quiz-btn").is_disabled(), "リロード後に全OFF [] が保持されていません"
+                        page.click("#flag-filter-select-all")
+                        assert not page.locator("#start-quiz-btn").is_disabled()
+
+                        # 3. 375px クイズ画面：文字ラベルなし・44px・横スクロールなし・3->1->0->2->2->0永続
+                        page.click("#start-quiz-btn")
+                        page.wait_for_selector("#quiz-flag-group", state="visible", timeout=5000)
+                        for lv in (1, 2, 3):
+                            btn = page.locator(f"#quiz-flag-btn-{lv}")
+                            assert btn.inner_text().strip() == "⚑", f"クイズフラグ{lv}に余計な文字あり: {btn.inner_text()}"
+                            box = btn.bounding_box()
+                            assert box["width"] >= 44 and box["height"] >= 44, f"クイズフラグ{lv}サイズ不足: {box}"
+                        assert not page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
+
+                        q_key = page.evaluate(
+                            "() => window.EigoGrading.buildQuestionPool(window.EIGO_QUEST_CHAPTERS, window.EIGO_QUEST_CHAPTERS.map(c => c.id), window.EigoGrading.PATTERN_ORDER).map(q => q.key)"
+                        )
+                        page.click("#quiz-flag-btn-1")
+                        assert page.get_attribute("#quiz-flag-btn-1", "aria-pressed") == "true"
+                        page.click("#quiz-flag-btn-1")
+                        assert page.get_attribute("#quiz-flag-btn-1", "aria-pressed") == "false"
+                        page.click("#quiz-flag-btn-2")
+                        assert page.get_attribute("#quiz-flag-btn-2", "aria-pressed") == "true"
+                        page.click("#quiz-flag-btn-3")
+                        assert page.get_attribute("#quiz-flag-btn-3", "aria-pressed") == "true"
+                        assert page.get_attribute("#quiz-flag-btn-2", "aria-pressed") == "false"
+                        # 2 -> 2 -> 0 を保存しリロード後も 0 が維持されることを確認
+                        page.evaluate("(k) => { window.EigoStorage.setFlagLevel(k, 2); }", q_key[0])
+                        assert page.evaluate("(k) => window.EigoStorage.toggleFlagLevel(k, 2)", q_key[0]) == 0
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        assert page.evaluate("(k) => window.EigoStorage.getFlagLevel(k)", q_key[0]) == 0
+
+                        # 4. 問題一覧 #filter-flag 6択と「絞り込んだ苦手を復習する」件数一致
+                        page.evaluate(
+                            """(keys) => {
+                                localStorage.clear();
+                                const flags = {};
+                                const hist = {};
+                                keys.slice(0, 4).forEach((k, idx) => {
+                                    flags[k] = idx; // 0, 1, 2, 3
+                                    hist[k] = [false];
+                                });
+                                keys.slice(4).forEach((k) => { flags[k] = 3; });
+                                localStorage.setItem('eigo_quest_flags_v1', JSON.stringify(flags));
+                                localStorage.setItem('eigo_quest_history_v1', JSON.stringify(hist));
+                            }""",
+                            q_key,
+                        )
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        page.click("#records-open-btn")
+                        page.click("#br-tab-questions")
+                        page.wait_for_selector("#filter-flag", state="visible", timeout=5000)
+                        expected_weak = {"all": 4, "0": 1, "1": 1, "2": 1, "3": 1, "any": 3}
+                        for opt, exp_cnt in expected_weak.items():
+                            page.select_option("#filter-flag", opt)
+                            actual = int(page.get_attribute("#records-practice-weak-btn", "data-weak-count"))
+                            assert actual == exp_cnt, f"#filter-flag={opt} 苦手復習件数不一致: {actual} != {exp_cnt}"
+                        assert page.evaluate("() => document.querySelectorAll('#filter-flag option').length") == 6
+                    finally:
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "Task #39: 3段階フラグ(4状態)・B案移行・全OFF出発無効・375px操作・#filter-flag 6択一致・XSS安全",
+                    test_task39_three_level_flags_and_xss,
+                )
+
+                def test_task40_low_hp_danger_effects():
+                    page.set_viewport_size({"width": 375, "height": 812})
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        def check_hp_state(hp, expect_level):
+                            page.evaluate(
+                                "(h) => { localStorage.clear(); localStorage.setItem('eigo_quest_hp_v1', String(h)); localStorage.setItem('eigo_quest_items_v1', JSON.stringify({ heal_drop: 1 })); }",
+                                hp,
+                            )
+                            page.reload(wait_until="domcontentloaded", timeout=20000)
+                            page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                            # 街画面ではビネット非表示＆.is-lowはHP1のみ
+                            assert not page.locator("#low-hp-vignette").is_visible()
+                            assert page.evaluate("() => document.getElementById('setup-hp-hearts').classList.contains('is-low')") == (hp == 1)
+
+                            page.click("#start-quiz-btn")
+                            page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                            vig = page.locator("#low-hp-vignette")
+                            badge = page.locator("#quiz-low-hp-badge")
+                            is_low = page.evaluate("() => document.getElementById('quiz-hp-hearts').classList.contains('is-low')")
+                            if expect_level == "none":
+                                assert not vig.is_visible() and not badge.is_visible() and not is_low
+                            elif expect_level == "warn":
+                                assert vig.is_visible() and badge.is_visible() and not is_low
+                                cls = page.evaluate("() => document.getElementById('low-hp-vignette').className")
+                                assert "is-warn" in cls and "is-critical" not in cls
+                                assert badge.inner_text().strip() == "⚠️ ピンチ！"
+                            elif expect_level == "critical":
+                                assert vig.is_visible() and badge.is_visible() and is_low
+                                cls = page.evaluate("() => document.getElementById('low-hp-vignette').className")
+                                assert "is-critical" in cls and "is-ko" not in cls
+                                assert badge.inner_text().strip() == "⚠️ ピンチ！"
+                            assert not page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
+
+                        check_hp_state(4, "none")
+                        check_hp_state(3, "warn")
+                        check_hp_state(2, "warn")
+                        check_hp_state(1, "critical")
+
+                        # z-index / pointer-events 確認
+                        vig_css = page.evaluate(
+                            "() => { const cs = getComputedStyle(document.getElementById('low-hp-vignette')); return { pe: cs.pointerEvents, z: Number(cs.zIndex) }; }"
+                        )
+                        assert vig_css["pe"] == "none" and vig_css["z"] < 40, f"ビネット CSS 規約違反: {vig_css}"
+
+                        # 戦績画面 #br-status-hp-hearts の .is-low は HP 1 で true
+                        page.click("#quiz-records-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert page.evaluate("() => document.getElementById('br-status-hp-hearts').classList.contains('is-low')")
+                        page.click("#records-back-setup-btn")
+                        page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+
+                        # prefers-reduced-motion: reduce で動き停止・要素は可視
+                        page.emulate_media(reduced_motion="reduce")
+                        assert page.locator("#low-hp-vignette").is_visible(), "prefers-reduced-motion 中にビネットが非表示になりました"
+                        vig_anim = page.evaluate("() => getComputedStyle(document.getElementById('low-hp-vignette')).animationName")
+                        assert vig_anim == "none", f"prefers-reduced-motion 中もビネットが点滅しています: animationName={vig_anim}"
+                        heart_anim = page.evaluate("() => getComputedStyle(document.querySelector('#quiz-hp-hearts.is-low .hp-heart.is-filled')).animationName")
+                        assert heart_anim == "none", f"prefers-reduced-motion 中もハートが鼓動しています: animationName={heart_anim}"
+                        page.emulate_media(reduced_motion="no-preference")
+
+                        # @media print で非表示
+                        page.emulate_media(media="print")
+                        assert not page.locator("#low-hp-vignette").is_visible(), "印刷メディアでビネットが非表示になりません"
+                        assert not page.locator("#quiz-low-hp-badge").is_visible(), "印刷メディアでピンチバッジが非表示になりません"
+                        page.emulate_media(media="screen")
+
+                        # heal_drop で HP 1 -> HP 4 即解除
+                        page.click("#quiz-item-toggle-btn")
+                        page.locator('[data-item-id="heal_drop"]').click()
+                        page.wait_for_timeout(120)
+                        assert not page.locator("#low-hp-vignette").is_visible(), "heal_drop 回復後にビネットが解除されません"
+                        assert not page.locator("#quiz-low-hp-badge").is_visible(), "heal_drop 回復後にピンチバッジが解除されません"
+                        assert not page.evaluate("() => document.getElementById('quiz-hp-hearts').classList.contains('is-low')"), "heal_drop 回復後に .is-low が解除されません"
+
+                        # 戦績画面の HP 2 で .is-low が false であること
+                        page.evaluate("() => { localStorage.setItem('eigo_quest_hp_v1', '2'); }")
+                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        page.click("#records-open-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert not page.evaluate("() => document.getElementById('br-status-hp-hearts').classList.contains('is-low')"), "戦績画面 HP 2 で .is-low が true になっています"
+                    finally:
+                        page.emulate_media(color_scheme="no-preference", media="screen", reduced_motion="no-preference")
+                        page.set_viewport_size({"width": 1280, "height": 800})
+                        page.evaluate("() => { localStorage.clear(); }")
+
+                runner.check(
+                    "Task #40: HP4/3/2/1の3段階ビネット・バッジ・鼓動統一・回復即解除・reduced-motion・印刷非表示・z-index",
+                    test_task40_low_hp_danger_effects,
                 )
 
                 # -----------------------------------------------------------

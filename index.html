@@ -205,11 +205,11 @@
         <div class="pattern-grid" id="pattern-list"></div>
       </section>
 
-      <!-- Flag Filter Multi-select -->
+      <!-- Flag Filter Multi-select (Task #39: 4 states 0..3) -->
       <section class="panel" aria-labelledby="flag-filter-section-title">
         <div class="panel-header">
           <div>
-            <h2 id="flag-filter-section-title" class="panel-title">4. フラグの有無を選択</h2>
+            <h2 id="flag-filter-section-title" class="panel-title">4. フラグで絞り込み</h2>
             <p class="panel-subtitle">複数選択できます（デフォルトはすべてON）</p>
           </div>
           <div class="panel-actions">
@@ -220,30 +220,58 @@
         <div class="flag-filter-grid" id="flag-filter-list">
           <button
             type="button"
-            class="select-card is-selected"
-            id="setup-flag-on-btn"
-            data-flag-option="flagged"
+            class="select-card flag-filter-card is-flag-level-0 is-selected"
+            id="setup-flag-level-0-btn"
+            data-flag-level="0"
             aria-pressed="true"
           >
             <div class="select-card-top">
-              <span class="pattern-title">⚑ フラグあり</span>
+              <span class="pattern-title"><span class="flag-card-glyph" aria-hidden="true">⚐</span> フラグなし</span>
               <span class="check-box" aria-hidden="true">✓</span>
             </div>
-            <span class="pattern-desc" id="setup-flag-on-count">該当：0問</span>
+            <span class="pattern-desc" id="setup-flag-level-0-count">該当：0問</span>
           </button>
 
           <button
             type="button"
-            class="select-card is-selected"
-            id="setup-flag-off-btn"
-            data-flag-option="unflagged"
+            class="select-card flag-filter-card is-flag-level-1 is-selected"
+            id="setup-flag-level-1-btn"
+            data-flag-level="1"
             aria-pressed="true"
           >
             <div class="select-card-top">
-              <span class="pattern-title">⚐ フラグなし</span>
+              <span class="pattern-title"><span class="flag-card-glyph" aria-hidden="true">⚑</span> フラグ1</span>
               <span class="check-box" aria-hidden="true">✓</span>
             </div>
-            <span class="pattern-desc" id="setup-flag-off-count">該当：0問</span>
+            <span class="pattern-desc" id="setup-flag-level-1-count">該当：0問</span>
+          </button>
+
+          <button
+            type="button"
+            class="select-card flag-filter-card is-flag-level-2 is-selected"
+            id="setup-flag-level-2-btn"
+            data-flag-level="2"
+            aria-pressed="true"
+          >
+            <div class="select-card-top">
+              <span class="pattern-title"><span class="flag-card-glyph" aria-hidden="true">⚑</span> フラグ2</span>
+              <span class="check-box" aria-hidden="true">✓</span>
+            </div>
+            <span class="pattern-desc" id="setup-flag-level-2-count">該当：0問</span>
+          </button>
+
+          <button
+            type="button"
+            class="select-card flag-filter-card is-flag-level-3 is-selected"
+            id="setup-flag-level-3-btn"
+            data-flag-level="3"
+            aria-pressed="true"
+          >
+            <div class="select-card-top">
+              <span class="pattern-title"><span class="flag-card-glyph" aria-hidden="true">⚑</span> フラグ3</span>
+              <span class="check-box" aria-hidden="true">✓</span>
+            </div>
+            <span class="pattern-desc" id="setup-flag-level-3-count">該当：0問</span>
           </button>
         </div>
       </section>
@@ -267,6 +295,15 @@
         <div class="quiz-topbar">
           <div class="quiz-dungeon-pill" id="quiz-dungeon-pill">🗺️ 冒険の洞窟（地下1階）</div>
           <div class="quiz-progress-meta">
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm quiz-records-btn"
+              id="quiz-records-btn"
+              aria-label="戦績を見る"
+              title="戦績を見る"
+            >
+              🏆
+            </button>
             <button
               type="button"
               class="btn btn-ghost btn-sm sound-toggle-btn"
@@ -295,6 +332,7 @@
           <div class="quiz-active-buffs" id="quiz-active-buffs"></div>
         </div>
         <div class="hp-gauge-wrap" aria-label="体力">
+          <span class="low-hp-badge" id="quiz-low-hp-badge" role="status" aria-live="polite" hidden>⚠️ ピンチ！</span>
           <div class="hp-hearts" id="quiz-hp-hearts"></div>
         </div>
       </div>
@@ -332,16 +370,41 @@
             <span class="tag tag-pos" id="quiz-pos-tag" hidden>名詞</span>
           </div>
           <div class="quiz-meta-right">
-            <button
-              type="button"
-              class="flag-btn is-icon-only"
-              id="quiz-flag-btn"
-              aria-pressed="false"
-              aria-label="フラグ切り替え"
-              title="この問題にフラグを立てる"
-            >
-              <span class="flag-icon" aria-hidden="true">⚐</span>
-            </button>
+            <div class="flag-group quiz-flag-group" id="quiz-flag-group" role="group" aria-label="フラグ設定">
+              <button
+                type="button"
+                class="flag-level-btn is-icon-only is-level-1"
+                id="quiz-flag-btn-1"
+                data-quiz-flag-level="1"
+                aria-pressed="false"
+                aria-label="フラグ1（青）"
+                title="フラグ1（青）"
+              >
+                <span class="flag-icon" aria-hidden="true">⚑</span>
+              </button>
+              <button
+                type="button"
+                class="flag-level-btn is-icon-only is-level-2"
+                id="quiz-flag-btn-2"
+                data-quiz-flag-level="2"
+                aria-pressed="false"
+                aria-label="フラグ2（黄）"
+                title="フラグ2（黄）"
+              >
+                <span class="flag-icon" aria-hidden="true">⚑</span>
+              </button>
+              <button
+                type="button"
+                class="flag-level-btn is-icon-only is-level-3"
+                id="quiz-flag-btn-3"
+                data-quiz-flag-level="3"
+                aria-pressed="false"
+                aria-label="フラグ3（赤）"
+                title="フラグ3（赤）"
+              >
+                <span class="flag-icon" aria-hidden="true">⚑</span>
+              </button>
+            </div>
             <div class="quiz-history-box" title="過去10回の正誤（○正解 / ●不正解・右ほど新しい）">
               <div class="history-strip" id="quiz-history-strip"></div>
             </div>
@@ -545,6 +608,10 @@
         </button>
       </nav>
 
+      <div class="br-dungeon-lock-banner" id="br-dungeon-lock-banner" role="note" hidden>
+        🔒 ダンジョン攻略中のため「問題一覧」とリセット・苦手復習はロックされています。
+      </div>
+
       <!-- Tab 1: Status & Totals -->
       <div class="br-tabpanel" id="br-panel-status" role="tabpanel" aria-labelledby="br-tab-status">
         <!-- Basic Status -->
@@ -729,6 +796,10 @@
 
       <!-- Tab 4: Question List (Existing Records View) -->
       <div class="br-tabpanel" id="br-panel-questions" role="tabpanel" aria-labelledby="br-tab-questions" hidden>
+        <div class="br-locked-notice" id="br-questions-locked-notice" role="note" hidden>
+          🔒 ダンジョン攻略中のため、問題一覧は閲覧できません。ダンジョンをクリアまたは帰還した後に確認してください。
+        </div>
+        <div class="br-questions-content" id="br-questions-content">
         <div class="records-header">
           <div>
             <h2 class="panel-title">学習記録・問題一覧</h2>
@@ -780,8 +851,11 @@
                 <span class="filter-label">フラグ</span>
                 <select id="filter-flag" class="select-input">
                   <option value="all">すべて</option>
-                  <option value="flagged">フラグあり</option>
-                  <option value="unflagged">フラグなし</option>
+                  <option value="0">フラグなし</option>
+                  <option value="1">フラグ1</option>
+                  <option value="2">フラグ2</option>
+                  <option value="3">フラグ3</option>
+                  <option value="any">フラグあり（1〜3）</option>
                 </select>
               </label>
             </div>
@@ -802,6 +876,7 @@
 
           <div class="records-list" id="records-list"></div>
         </section>
+        </div>
       </div>
     </section>
   </main>
@@ -816,6 +891,9 @@
 
   <!-- Rare Drop Screen Flash -->
   <div class="rare-flash-overlay" id="rare-flash-overlay" aria-hidden="true"></div>
+
+  <!-- Low HP Danger Edge Vignette (Task #40) -->
+  <div class="low-hp-vignette" id="low-hp-vignette" aria-hidden="true" hidden></div>
 
   <!-- Grimoire Flash Hint Popup -->
   <div class="hint-flash-popup" id="hint-flash-popup" role="status" aria-live="polite" hidden>
@@ -926,7 +1004,7 @@
         <details class="help-section">
           <summary>5. フラグ・過去10回成績・苦手判定</summary>
           <ul>
-            <li>問題右上の <strong>⚑ / ⚐</strong> でフラグのON/OFFを切り替えられ、設定画面から出題対象を絞り込めます。</li>
+            <li>問題右上の3つの <strong>⚑（青＝フラグ1 ／ 黄＝フラグ2 ／ 赤＝フラグ3）</strong> で重要度を切り替えられます。選択中のフラグをもう一度押すと <strong>フラグなし</strong> に戻ります（初期値はフラグ3）。街画面や問題一覧から段階ごとに絞り込めます。</li>
             <li>過去10回の成績は <strong>○（正解）／ ●（不正解）</strong> で右ほど新しく表示されます。</li>
             <li><strong>苦手判定</strong>：過去10回の正答率が 70%未満、または直近が不正解の問題が対象になります。</li>
           </ul>

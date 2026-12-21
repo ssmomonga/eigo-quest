@@ -43,8 +43,7 @@
     selectedInputModes: new Set(
       initialInputModes.length > 0 ? initialInputModes : ['choice', 'typing']
     ),
-    includeFlagged: saved.includeFlagged !== undefined ? Boolean(saved.includeFlagged) : true,
-    includeUnflagged: saved.includeUnflagged !== undefined ? Boolean(saved.includeUnflagged) : true,
+    includedFlagLevels: new Set(Storage.normalizeIncludedFlagLevels(saved)),
     soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
     theme: Theme
       ? Theme.getMode()
@@ -58,6 +57,8 @@
     dungeonState: null,
     dungeonStreak: 1,
     pendingTownReturn: false,
+    pendingReviveInfo: null,
+    recordsReturnView: 'setup',
     session: null,
     recordsFilter: {
       chapterId: 'all',
@@ -73,8 +74,7 @@
       selectedPatternIds: Array.from(state.selectedPatternIds),
       studyMode: state.studyMode,
       selectedInputModes: Array.from(state.selectedInputModes),
-      includeFlagged: state.includeFlagged,
-      includeUnflagged: state.includeUnflagged,
+      includedFlagLevels: Storage.FLAG_LEVELS.filter((lv) => state.includedFlagLevels.has(lv)),
       soundEnabled: state.soundEnabled,
       theme: state.theme,
     });
@@ -108,10 +108,6 @@
     patternsSelectAll: document.getElementById('patterns-select-all'),
     flagFilterList: document.getElementById('flag-filter-list'),
     flagFilterSelectAll: document.getElementById('flag-filter-select-all'),
-    setupFlagOnBtn: document.getElementById('setup-flag-on-btn'),
-    setupFlagOffBtn: document.getElementById('setup-flag-off-btn'),
-    setupFlagOnCount: document.getElementById('setup-flag-on-count'),
-    setupFlagOffCount: document.getElementById('setup-flag-off-count'),
     setupMatchSummary: document.getElementById('setup-match-summary'),
     setupMatchHint: document.getElementById('setup-match-hint'),
     startQuizBtn: document.getElementById('start-quiz-btn'),
@@ -127,12 +123,14 @@
     quizCard: document.getElementById('quiz-card'),
     quizQuitBtn: document.getElementById('quiz-quit-btn'),
     quizDungeonPill: document.getElementById('quiz-dungeon-pill'),
+    quizRecordsBtn: document.getElementById('quiz-records-btn'),
     quizSoundBtn: document.getElementById('quiz-sound-btn'),
     quizCounter: document.getElementById('quiz-counter'),
     quizModePill: document.getElementById('quiz-mode-pill'),
     quizLevelBadge: document.getElementById('quiz-level-badge'),
     quizLevelTitle: document.getElementById('quiz-level-title'),
     quizActiveBuffs: document.getElementById('quiz-active-buffs'),
+    quizLowHpBadge: document.getElementById('quiz-low-hp-badge'),
     quizHpHearts: document.getElementById('quiz-hp-hearts'),
     quizHpText: document.getElementById('quiz-hp-text'),
     quizItemToggleBtn: document.getElementById('quiz-item-toggle-btn'),
@@ -143,6 +141,7 @@
     judgeMark: document.getElementById('judge-mark'),
     judgeExpBadge: document.getElementById('judge-exp-badge'),
     rareFlashOverlay: document.getElementById('rare-flash-overlay'),
+    lowHpVignette: document.getElementById('low-hp-vignette'),
     hintFlashPopup: document.getElementById('hint-flash-popup'),
     hintFlashSec: document.getElementById('hint-flash-sec'),
     hintFlashBody: document.getElementById('hint-flash-body'),
@@ -160,7 +159,10 @@
     quizChapterTag: document.getElementById('quiz-chapter-tag'),
     quizPatternTag: document.getElementById('quiz-pattern-tag'),
     quizPosTag: document.getElementById('quiz-pos-tag'),
-    quizFlagBtn: document.getElementById('quiz-flag-btn'),
+    quizFlagGroup: document.getElementById('quiz-flag-group'),
+    quizFlagBtn1: document.getElementById('quiz-flag-btn-1'),
+    quizFlagBtn2: document.getElementById('quiz-flag-btn-2'),
+    quizFlagBtn3: document.getElementById('quiz-flag-btn-3'),
     quizHistoryStrip: document.getElementById('quiz-history-strip'),
     quizInstruction: document.getElementById('quiz-instruction'),
     quizPrompt: document.getElementById('quiz-prompt'),
@@ -628,7 +630,9 @@
   }
 
   function resumeQuestionTimer() {
-    if (!state.session || state.session.answered) return;
+    if (state.view !== 'quiz' || !state.session || state.session.answered || state.pendingTownReturn) {
+      return;
+    }
     questionTimerState.lastTickAt = Date.now();
     questionTimerState.paused = false;
   }
@@ -773,6 +777,9 @@
     state.dungeonState = savedRun.dungeonState || null;
     state.dungeonStreak = restoredStreak;
     state.pendingTownReturn = false;
+    state.pendingReviveInfo = null;
+    state.recordsReturnView = 'setup';
+    updateRecordsBackButton();
     state.session = {
       questions: restoredQuestions,
       currentIndex: Math.min(resumeIndex, restoredQuestions.length - 1),
@@ -835,7 +842,10 @@
     if (els.reviveOverlay) els.reviveOverlay.hidden = true;
     if (state.pendingTownReturn) {
       state.pendingTownReturn = false;
+      state.pendingReviveInfo = null;
+      state.recordsReturnView = 'setup';
       state.session = null;
+      updateRecordsBackButton();
       switchView('setup');
       showEffectToast('🏠 力尽きたため街へ帰還し、HPが全回復した！');
     }
@@ -849,12 +859,98 @@
     if (els.helpModal) els.helpModal.hidden = true;
   }
 
+  function updateRecordsBackButton() {
+    if (!els.recordsBackSetupBtn) return;
+    const backToQuiz = state.recordsReturnView === 'quiz' && Boolean(state.session);
+    els.recordsBackSetupBtn.textContent = backToQuiz ? '← クイズに戻る' : '← 街に戻る';
+    els.recordsBackSetupBtn.setAttribute('aria-label', backToQuiz ? 'クイズに戻る' : '街に戻る');
+    els.recordsBackSetupBtn.title = backToQuiz ? 'クイズに戻る' : '街に戻る';
+  }
+
+  function updateQuizRecordsButton() {
+    if (!els.quizRecordsBtn) return;
+    const blocked = Boolean(state.pendingTownReturn);
+    els.quizRecordsBtn.disabled = blocked;
+    els.quizRecordsBtn.setAttribute('aria-disabled', String(blocked));
+    const label = blocked ? '力尽きた後は戦績を開けません' : '戦績を見る';
+    els.quizRecordsBtn.title = label;
+    els.quizRecordsBtn.setAttribute('aria-label', label);
+  }
+
+  function openRecordsFromQuiz() {
+    if (!state.session || state.pendingTownReturn || state.view !== 'quiz') return;
+    closeItemDropdown({ skipResume: true });
+    clearQuestionItemTimers();
+    if (els.quizChoicesArea) {
+      els.quizChoicesArea.querySelectorAll('.choice-btn.is-flash-eliminated').forEach((btn) => {
+        btn.classList.remove('is-flash-eliminated');
+      });
+    }
+    state.recordsReturnView = 'quiz';
+    pauseQuestionTimer();
+    switchView('records');
+  }
+
+  function openRecordsFromSetup() {
+    state.recordsReturnView = 'setup';
+    switchView('records');
+  }
+
+  function returnFromRecords() {
+    if (state.recordsReturnView === 'quiz' && state.session) {
+      switchView('quiz');
+      const dropdownClosed = !els.quizItemDropdown || els.quizItemDropdown.hidden;
+      if (!state.session.answered && !state.pendingTownReturn && dropdownClosed) {
+        resumeQuestionTimer();
+      }
+      return;
+    }
+    state.recordsReturnView = 'setup';
+    updateRecordsBackButton();
+    switchView('setup');
+  }
+
+  function syncLowHpEffect() {
+    let level = 'none';
+    if (state.view === 'quiz' && state.session) {
+      if (state.pendingTownReturn) {
+        level = 'ko';
+      } else {
+        const hp = Storage.getHp();
+        if (hp === 1) {
+          level = 'critical';
+        } else if (hp === 2 || hp === 3) {
+          level = 'warn';
+        }
+      }
+    }
+    if (els.lowHpVignette) {
+      els.lowHpVignette.hidden = level === 'none';
+      els.lowHpVignette.classList.toggle('is-warn', level === 'warn');
+      els.lowHpVignette.classList.toggle('is-critical', level === 'critical' || level === 'ko');
+      els.lowHpVignette.classList.toggle('is-ko', level === 'ko');
+    }
+    if (els.quizLowHpBadge) {
+      els.quizLowHpBadge.hidden = level === 'none';
+      els.quizLowHpBadge.textContent = level === 'ko' ? '⚠️ 力尽き…' : '⚠️ ピンチ！';
+      els.quizLowHpBadge.classList.toggle('is-critical', level === 'critical' || level === 'ko');
+    }
+  }
+
   function switchView(viewName) {
     if (viewName !== 'quiz') {
-      stopQuestionTimer();
+      if (viewName === 'records' && state.recordsReturnView === 'quiz' && state.session) {
+        pauseQuestionTimer();
+      } else {
+        stopQuestionTimer();
+      }
     }
     if (viewName !== 'result') {
       stopClearBgm();
+    }
+    if (viewName === 'setup' || viewName === 'result') {
+      state.recordsReturnView = 'setup';
+      updateRecordsBackButton();
     }
     state.view = viewName;
     els.viewSetup.hidden = viewName !== 'setup';
@@ -872,12 +968,15 @@
     if (viewName === 'setup') {
       renderSetupView();
     } else if (viewName === 'records') {
+      const dungeonLocked = state.recordsReturnView === 'quiz' && Boolean(state.session);
+      updateRecordsBackButton();
       if (BattleRecordUI && typeof BattleRecordUI.openDefaultTab === 'function') {
-        BattleRecordUI.openDefaultTab();
+        BattleRecordUI.openDefaultTab({ dungeonLocked });
       } else {
         renderRecordsView();
       }
     }
+    syncLowHpEffect();
     updateGlobalWeakBadge();
     global.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -907,10 +1006,9 @@
   }
 
   function getSelectedPool() {
-    return getRawSelectedPool().filter((q) => {
-      const flagged = Storage.isFlagged(q.key);
-      return flagged ? state.includeFlagged : state.includeUnflagged;
-    });
+    return getRawSelectedPool().filter((q) =>
+      state.includedFlagLevels.has(Storage.getFlagLevel(q.key))
+    );
   }
 
   function getWeakQuestionsFromPool(pool) {
@@ -940,12 +1038,15 @@
     return html;
   }
 
-  function renderHpInto(heartsEl, textEl) {
-    const hp = Storage.getHp();
+  function renderHpInto(heartsEl, textEl, options) {
     const maxHp = Storage.MAX_HP;
+    const hp =
+      options && typeof options.overrideHp === 'number'
+        ? Math.min(maxHp, Math.max(0, Math.floor(options.overrideHp)))
+        : Storage.getHp();
     if (heartsEl) {
       heartsEl.innerHTML = renderHeartsHtml(hp, maxHp);
-      heartsEl.classList.toggle('is-low', hp > 0 && hp <= 3);
+      heartsEl.classList.toggle('is-low', hp === 1);
     }
     if (textEl) {
       textEl.textContent = `${hp} / ${maxHp}`;
@@ -1029,7 +1130,11 @@
       }
       els.quizActiveBuffs.innerHTML = pills.join('');
     }
-    renderHpInto(els.quizHpHearts, els.quizHpText);
+    renderHpInto(els.quizHpHearts, els.quizHpText, {
+      overrideHp: state.pendingTownReturn ? 0 : undefined,
+    });
+    updateQuizRecordsButton();
+    syncLowHpEffect();
   }
 
   function renderSetupView() {
@@ -1113,25 +1218,25 @@
       `;
     }).join('');
 
-    // Flag filter cards & counts
+    // Flag filter cards & counts (Task #39: 4 states 0..3)
     const rawPool = getRawSelectedPool();
-    let flaggedCount = 0;
-    let unflaggedCount = 0;
+    const flagCounts = [0, 0, 0, 0];
     for (const q of rawPool) {
-      if (Storage.isFlagged(q.key)) {
-        flaggedCount += 1;
-      } else {
-        unflaggedCount += 1;
-      }
+      flagCounts[Storage.getFlagLevel(q.key)] += 1;
     }
 
-    els.setupFlagOnBtn.classList.toggle('is-selected', state.includeFlagged);
-    els.setupFlagOnBtn.setAttribute('aria-pressed', String(state.includeFlagged));
-    els.setupFlagOnCount.textContent = `該当：${flaggedCount}問`;
-
-    els.setupFlagOffBtn.classList.toggle('is-selected', state.includeUnflagged);
-    els.setupFlagOffBtn.setAttribute('aria-pressed', String(state.includeUnflagged));
-    els.setupFlagOffCount.textContent = `該当：${unflaggedCount}問`;
+    Storage.FLAG_LEVELS.forEach((lv) => {
+      const btn = document.getElementById(`setup-flag-level-${lv}-btn`);
+      const countEl = document.getElementById(`setup-flag-level-${lv}-count`);
+      const isSelected = state.includedFlagLevels.has(lv);
+      if (btn) {
+        btn.classList.toggle('is-selected', isSelected);
+        btn.setAttribute('aria-pressed', String(isSelected));
+      }
+      if (countEl) {
+        countEl.textContent = `該当：${flagCounts[lv]}問`;
+      }
+    });
 
     // Summary & Weak count
     const pool = getSelectedPool();
@@ -1156,9 +1261,10 @@
       els.setupMatchHint.textContent =
         '和訳問題は選択式のみ対応しています。「選択式」をONにするか、英訳パターンを選択してください';
       els.startQuizBtn.disabled = true;
-    } else if (!state.includeFlagged && !state.includeUnflagged) {
+    } else if (state.includedFlagLevels.size === 0) {
       els.setupMatchSummary.textContent = '出題候補：0問';
-      els.setupMatchHint.textContent = '「フラグあり」「フラグなし」のどちらかをONにしてください';
+      els.setupMatchHint.textContent =
+        '「フラグなし」「フラグ1」「フラグ2」「フラグ3」から1つ以上選択してください';
       els.startQuizBtn.disabled = true;
     } else if (activePool.length === 0) {
       els.setupMatchSummary.textContent = state.studyMode === 'weak' ? '苦手問題：0問' : '出題候補：0問';
@@ -1176,11 +1282,11 @@
           ? '文字入力式（英訳のみ）'
           : '選択式';
       const flagText =
-        state.includeFlagged && state.includeUnflagged
+        state.includedFlagLevels.size === Storage.FLAG_LEVELS.length
           ? 'フラグすべて'
-          : state.includeFlagged
-          ? 'フラグありのみ'
-          : 'フラグなしのみ';
+          : `${Storage.FLAG_LEVELS.filter((lv) => state.includedFlagLevels.has(lv))
+              .map((lv) => Storage.FLAG_LABELS[lv])
+              .join('・')}のみ`;
       els.setupMatchSummary.textContent = `${limitNum}問を出題（候補 ${activePool.length}問）`;
       els.setupMatchHint.textContent = `${modeText}モード・${inputText}・${state.selectedChapterIds.size}章 / ${state.selectedPatternIds.size}パターン / ${flagText}`;
       els.startQuizBtn.disabled = false;
@@ -1229,6 +1335,9 @@
       state.dungeonStreak = 1;
     }
     state.pendingTownReturn = false;
+    state.pendingReviveInfo = null;
+    state.recordsReturnView = 'setup';
+    updateRecordsBackButton();
 
     const questionInputModes = questions.map((q) => {
       const eligible = getEligibleInputModesForPattern(q.pattern);
@@ -1269,29 +1378,62 @@
     renderCurrentQuestion();
   }
 
-  function updateQuizFlagButton(key) {
-    const flagged = Storage.isFlagged(key);
-    els.quizFlagBtn.classList.toggle('is-flagged', flagged);
-    els.quizFlagBtn.setAttribute('aria-pressed', String(flagged));
-    els.quizFlagBtn.title = flagged ? 'フラグを外す' : 'この問題にフラグを立てる';
-    els.quizFlagBtn.setAttribute('aria-label', flagged ? 'フラグ済み（タップで解除）' : 'フラグを立てる');
-    els.quizFlagBtn.innerHTML = `<span class="flag-icon" aria-hidden="true">${flagged ? '⚑' : '⚐'}</span>`;
+  const FLAG_COLOR_META = Object.freeze({
+    1: { label: 'フラグ1', colorName: '青' },
+    2: { label: 'フラグ2', colorName: '黄' },
+    3: { label: 'フラグ3', colorName: '赤' },
+  });
+
+  function getFlagAriaLabel(level, isActive) {
+    const meta = FLAG_COLOR_META[level];
+    if (!meta) return 'フラグ設定';
+    return isActive
+      ? `${meta.label}（${meta.colorName}・選択中、もう一度押すと解除）`
+      : `${meta.label}（${meta.colorName}）`;
   }
 
-  function renderFlagToggleButtonHtml(key) {
-    const flagged = Storage.isFlagged(key);
-    return `
-      <button
-        type="button"
-        class="flag-btn flag-btn-sm ${flagged ? 'is-flagged' : ''}"
-        data-toggle-flag-key="${escapeHtml(key)}"
-        aria-pressed="${flagged}"
-        title="${flagged ? 'フラグを外す' : 'フラグを立てる'}"
-      >
-        <span aria-hidden="true">${flagged ? '⚑' : '⚐'}</span>
-        <span>${flagged ? 'フラグ済み' : 'フラグ'}</span>
-      </button>
-    `;
+  function updateQuizFlagButtons(key) {
+    const activeLevel = Storage.getFlagLevel(key);
+    const buttons = [
+      { lv: 1, el: els.quizFlagBtn1 },
+      { lv: 2, el: els.quizFlagBtn2 },
+      { lv: 3, el: els.quizFlagBtn3 },
+    ];
+    buttons.forEach(({ lv, el }) => {
+      if (!el) return;
+      const isActive = activeLevel === lv;
+      const label = getFlagAriaLabel(lv, isActive);
+      el.classList.toggle('is-active', isActive);
+      el.setAttribute('aria-pressed', String(isActive));
+      el.setAttribute('aria-label', label);
+      el.title = label;
+    });
+  }
+
+  function renderFlagGroupHtml(key) {
+    const activeLevel = Storage.getFlagLevel(key);
+    const safeKey = escapeHtml(key);
+    const btns = [1, 2, 3]
+      .map((lv) => {
+        const isActive = activeLevel === lv;
+        const label = escapeHtml(getFlagAriaLabel(lv, isActive));
+        return `
+          <button
+            type="button"
+            class="flag-level-btn flag-level-btn-sm is-level-${lv}${isActive ? ' is-active' : ''}"
+            data-flag-key="${safeKey}"
+            data-flag-level="${lv}"
+            aria-pressed="${isActive}"
+            aria-label="${label}"
+            title="${label}"
+          >
+            <span class="flag-icon" aria-hidden="true">⚑</span>
+            <span>${lv}</span>
+          </button>
+        `;
+      })
+      .join('');
+    return `<div class="flag-group flag-group-sm" role="group" aria-label="フラグ設定">${btns}</div>`;
   }
 
   let deleteHalfTimer = null;
@@ -1319,6 +1461,17 @@
     }
   }
 
+  function renderChoiceLabelHtml(choiceText, segments) {
+    if (!Array.isArray(segments) || segments.length === 0) {
+      return escapeHtml(choiceText);
+    }
+    return segments
+      .map((seg) =>
+        seg.isDiff ? `<span class="choice-diff">${escapeHtml(seg.text)}</span>` : escapeHtml(seg.text)
+      )
+      .join('');
+  }
+
   function renderChoiceButtons(q, sess) {
     els.quizTypingForm.hidden = true;
     els.quizTypingInput.value = '';
@@ -1330,6 +1483,10 @@
       Array.from(state.selectedChapterIds)
     );
     sess.currentChoices = choices;
+    const diffSegmentsList =
+      q && q.kind === 'sentence' && typeof Grading.computeChoiceDiffSegments === 'function'
+        ? Grading.computeChoiceDiffSegments(choices, q.pattern && q.pattern.answerLang)
+        : null;
 
     els.quizChoicesArea.innerHTML = choices
       .map(
@@ -1341,7 +1498,7 @@
             id="choice-btn-${idx + 1}"
           >
             <span class="choice-key">${idx + 1}</span>
-            <span>${escapeHtml(choiceText)}</span>
+            <span>${renderChoiceLabelHtml(choiceText, diffSegmentsList ? diffSegmentsList[idx] : null)}</span>
           </button>
         `
       )
@@ -1349,7 +1506,7 @@
   }
 
   function canUseItemNow(def, sess) {
-    if (!sess) return false;
+    if (!sess || state.pendingTownReturn) return false;
     const count = Storage.getItemCount(def.id);
     if (count <= 0) return false;
 
@@ -1370,14 +1527,17 @@
     return true;
   }
 
-  function closeItemDropdown() {
+  function closeItemDropdown(options) {
+    const skipResume = Boolean(options && options.skipResume);
     if (els.quizItemDropdown) els.quizItemDropdown.hidden = true;
     if (els.quizItemToggleBtn) els.quizItemToggleBtn.setAttribute('aria-expanded', 'false');
-    resumeQuestionTimer();
+    if (!skipResume && state.view === 'quiz' && !state.pendingTownReturn) {
+      resumeQuestionTimer();
+    }
   }
 
   function toggleItemDropdown() {
-    if (!els.quizItemDropdown || !els.quizItemToggleBtn) return;
+    if (!els.quizItemDropdown || !els.quizItemToggleBtn || state.pendingTownReturn) return;
     const willOpen = els.quizItemDropdown.hidden;
     els.quizItemDropdown.hidden = !willOpen;
     els.quizItemToggleBtn.setAttribute('aria-expanded', String(willOpen));
@@ -1397,6 +1557,11 @@
 
     if (els.quizItemTotalBadge) {
       els.quizItemTotalBadge.textContent = String(totalCount);
+    }
+    if (els.quizItemToggleBtn) {
+      const blocked = Boolean(state.pendingTownReturn);
+      els.quizItemToggleBtn.disabled = blocked;
+      els.quizItemToggleBtn.setAttribute('aria-disabled', String(blocked));
     }
 
     if (!els.quizItemGroups) return;
@@ -1486,7 +1651,7 @@
     } else {
       els.quizPosTag.hidden = true;
     }
-    updateQuizFlagButton(q.key);
+    updateQuizFlagButtons(q.key);
     els.quizHistoryStrip.innerHTML = renderHistoryStripHtml(stats.history);
 
     // Instruction & Prompt
@@ -1502,9 +1667,12 @@
     els.quizPrompt.textContent = q.prompt;
     els.quizSpeakPromptBtn.hidden = q.pattern.promptLang !== 'en';
 
-    // Reset feedback
+    // Reset feedback & next button state
     els.quizFeedbackPanel.hidden = true;
     els.quizFeedbackPanel.classList.remove('is-correct', 'is-wrong');
+    if (els.quizNextBtn) {
+      els.quizNextBtn.classList.remove('is-revive-next');
+    }
 
     // Input area
     if (sess.inputMode === 'choice') {
@@ -2226,6 +2394,7 @@
   }
 
   function useBattleItem(itemId) {
+    if (state.pendingTownReturn) return;
     const sess = state.session;
     const def = Storage.ITEM_MAP[itemId];
     if (!sess || !def || !canUseItemNow(def, sess)) return;
@@ -2345,10 +2514,12 @@
       els.quizNextBtn.textContent = '→';
       els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
       els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
+      els.quizNextBtn.classList.remove('is-revive-next');
       els.quizNextBtn.focus();
 
       if (state.soundEnabled && q.en) {
         global.setTimeout(() => {
+          if (state.view !== 'quiz') return;
           Grading.speakEnglish(q.en);
         }, 480);
       }
@@ -2629,6 +2800,10 @@
           BattleStats.recordDefeatAndFinalizeRun();
         }
         state.pendingTownReturn = true;
+        state.pendingReviveInfo = {
+          penaltyRes: revivePenaltyRes,
+          lostStreak: lostStreakOnRevive,
+        };
       }
     }
 
@@ -2671,14 +2846,13 @@
     });
 
     if (revivePenaltyRes) {
-      global.setTimeout(() => {
-        showReviveOverlay(revivePenaltyRes, lostStreakOnRevive);
-      }, 650);
+      closeItemDropdown({ skipResume: true });
     }
 
     // 効果音のアタックが聞こえた直後（480ms後）に英語を自動読み上げして競合を防ぐ
     if (state.soundEnabled && (q.pattern.answerLang === 'en' || isTimeout) && q.en) {
       global.setTimeout(() => {
+        if (state.view !== 'quiz') return;
         Grading.speakEnglish(q.en);
       }, 480);
     }
@@ -2755,9 +2929,17 @@
     els.feedbackOverrideBtn.hidden = !canSelfGrade;
 
     const isLast = sess.currentIndex === sess.questions.length - 1 && !(isBoss && sess.bossHp > 0);
-    els.quizNextBtn.textContent = '→';
-    els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
-    els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
+    if (revivePenaltyRes) {
+      els.quizNextBtn.textContent = '復活して街へ戻る →';
+      els.quizNextBtn.setAttribute('aria-label', '復活して街へ戻る');
+      els.quizNextBtn.title = '復活して街へ戻る';
+      els.quizNextBtn.classList.add('is-revive-next');
+    } else {
+      els.quizNextBtn.textContent = '→';
+      els.quizNextBtn.setAttribute('aria-label', isLast ? '結果を見る' : '次の問題へ');
+      els.quizNextBtn.title = isLast ? '結果を見る' : '次の問題へ';
+      els.quizNextBtn.classList.remove('is-revive-next');
+    }
     els.quizNextBtn.focus();
 
     if (!revivePenaltyRes) {
@@ -2767,7 +2949,7 @@
 
   function handleOverrideCorrect() {
     const sess = state.session;
-    if (!sess || !sess.answered) return;
+    if (!sess || !sess.answered || state.pendingTownReturn) return;
 
     const lastResult = sess.results[sess.results.length - 1];
     if (!lastResult || lastResult.isCorrect) return;
@@ -2790,7 +2972,14 @@
   }
 
   function advanceQuiz() {
-    if (state.pendingTownReturn) return;
+    if (state.pendingTownReturn) {
+      if (els.reviveOverlay && els.reviveOverlay.hidden) {
+        const info = state.pendingReviveInfo || { penaltyRes: null, lostStreak: 1 };
+        showReviveOverlay(info.penaltyRes, info.lostStreak);
+        if (els.reviveContinueBtn) els.reviveContinueBtn.focus();
+      }
+      return;
+    }
     const sess = state.session;
     if (!sess || !sess.answered) return;
 
@@ -2889,7 +3078,7 @@
                 <span class="session-mark ${entry.isCorrect ? 'is-ok' : 'is-ng'}">${entry.isCorrect ? '○' : '×'}</span>
                 <span class="tag tag-chapter">${escapeHtml(q.chapterCode)}</span>
                 <span class="tag tag-pattern">${escapeHtml(q.pattern.shortLabel)}</span>
-                ${renderFlagToggleButtonHtml(q.key)}
+                ${renderFlagGroupHtml(q.key)}
               </div>
               <div class="record-prompt">${escapeHtml(q.prompt)}</div>
               <div class="record-answer">正解：${escapeHtml(q.answer)}</div>
@@ -2931,6 +3120,22 @@
     els.filterFlag.value = state.recordsFilter.flag;
   }
 
+  function matchesRecordsFilter(q, stats, flagLevel) {
+    if (state.recordsFilter.chapterId !== 'all' && q.chapterId !== state.recordsFilter.chapterId) {
+      return false;
+    }
+    if (state.recordsFilter.patternId !== 'all' && q.patternId !== state.recordsFilter.patternId) {
+      return false;
+    }
+    if (!Storage.matchesFlagFilter(flagLevel, state.recordsFilter.flag)) {
+      return false;
+    }
+    if (state.recordsFilter.status !== 'all' && stats.status !== state.recordsFilter.status) {
+      return false;
+    }
+    return true;
+  }
+
   function renderRecordsView() {
     populateRecordsFilters();
 
@@ -2950,7 +3155,7 @@
       }
       if (stats.isWeak) weakCount += 1;
       if (stats.status === 'mastered') masteredCount += 1;
-      return { q, stats, flagged: Storage.isFlagged(q.key) };
+      return { q, stats, flagLevel: Storage.getFlagLevel(q.key) };
     });
 
     els.statAttempted.textContent = `${attemptedCount} / ${allQuestions.length}`;
@@ -2965,27 +3170,13 @@
     });
 
     // Apply filters
-    const filtered = enriched.filter(({ q, stats, flagged }) => {
-      if (state.recordsFilter.chapterId !== 'all' && q.chapterId !== state.recordsFilter.chapterId) {
-        return false;
-      }
-      if (state.recordsFilter.patternId !== 'all' && q.patternId !== state.recordsFilter.patternId) {
-        return false;
-      }
-      if (state.recordsFilter.flag === 'flagged' && !flagged) {
-        return false;
-      }
-      if (state.recordsFilter.flag === 'unflagged' && flagged) {
-        return false;
-      }
-      if (state.recordsFilter.status !== 'all' && stats.status !== state.recordsFilter.status) {
-        return false;
-      }
-      return true;
-    });
+    const filtered = enriched.filter(({ q, stats, flagLevel }) =>
+      matchesRecordsFilter(q, stats, flagLevel)
+    );
 
     const filteredWeakQuestions = filtered.filter((e) => e.stats.isWeak).map((e) => e.q);
-    els.recordsPracticeWeakBtn.hidden = filteredWeakQuestions.length === 0;
+    els.recordsPracticeWeakBtn.hidden =
+      filteredWeakQuestions.length === 0 || state.recordsReturnView === 'quiz';
     els.recordsPracticeWeakBtn.textContent = `絞り込んだ苦手 ${filteredWeakQuestions.length}問 を復習する`;
     els.recordsPracticeWeakBtn.dataset.weakCount = String(filteredWeakQuestions.length);
 
@@ -3007,7 +3198,7 @@
                 <span class="tag tag-chapter">${escapeHtml(q.chapterCode)}</span>
                 <span class="tag tag-pattern">${escapeHtml(q.pattern.shortLabel)}</span>
                 ${q.pos ? `<span class="tag tag-pos">${escapeHtml(q.pos)}</span>` : ''}
-                ${renderFlagToggleButtonHtml(q.key)}
+                ${renderFlagGroupHtml(q.key)}
               </div>
               <div class="record-prompt">${escapeHtml(q.prompt)}</div>
               <div class="record-answer">答え：${escapeHtml(q.answer)}</div>
@@ -3114,23 +3305,23 @@
     renderSetupView();
   });
 
-  // Setup: Flag filter multi-select
+  // Setup: Flag filter multi-select (Task #39: 4 states 0..3)
   els.flagFilterList.addEventListener('click', (e) => {
-    const card = e.target.closest('[data-flag-option]');
+    const card = e.target.closest('[data-flag-level]');
     if (!card) return;
-    const option = card.dataset.flagOption;
-    if (option === 'flagged') {
-      state.includeFlagged = !state.includeFlagged;
-    } else if (option === 'unflagged') {
-      state.includeUnflagged = !state.includeUnflagged;
+    const lv = Number(card.dataset.flagLevel);
+    if (!Number.isInteger(lv) || lv < 0 || lv > 3) return;
+    if (state.includedFlagLevels.has(lv)) {
+      state.includedFlagLevels.delete(lv);
+    } else {
+      state.includedFlagLevels.add(lv);
     }
     persistSettings();
     renderSetupView();
   });
 
   els.flagFilterSelectAll.addEventListener('click', () => {
-    state.includeFlagged = true;
-    state.includeUnflagged = true;
+    state.includedFlagLevels = new Set(Storage.FLAG_LEVELS);
     persistSettings();
     renderSetupView();
   });
@@ -3146,13 +3337,22 @@
     });
   }
 
-  // Quiz: Flag toggle
-  els.quizFlagBtn.addEventListener('click', () => {
-    if (!state.session) return;
-    const q = state.session.questions[state.session.currentIndex];
-    Storage.toggleFlag(q.key);
-    updateQuizFlagButton(q.key);
-  });
+  // Quiz: Open records during dungeon (Task #37)
+  if (els.quizRecordsBtn) {
+    els.quizRecordsBtn.addEventListener('click', openRecordsFromQuiz);
+  }
+
+  // Quiz: 3-level Flag toggle (Task #39; stays enabled during KO explanation per Task #38)
+  if (els.quizFlagGroup) {
+    els.quizFlagGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-quiz-flag-level]');
+      if (!btn || !state.session) return;
+      const targetLevel = Number(btn.dataset.quizFlagLevel);
+      const q = state.session.questions[state.session.currentIndex];
+      Storage.toggleFlagLevel(q.key, targetLevel);
+      updateQuizFlagButtons(q.key);
+    });
+  }
 
   // Quiz: Speech
   els.quizSpeakPromptBtn.addEventListener('click', () => {
@@ -3239,10 +3439,19 @@
         }
       }
     } else if (state.session.answered && e.key === 'Enter') {
-      if (document.activeElement !== els.quizNextBtn && document.activeElement !== els.feedbackOverrideBtn) {
-        e.preventDefault();
-        advanceQuiz();
+      if (
+        (els.reviveOverlay && !els.reviveOverlay.hidden) ||
+        (els.helpModal && !els.helpModal.hidden) ||
+        (els.cloudConflictModal && !els.cloudConflictModal.hidden)
+      ) {
+        return;
       }
+      const activeEl = document.activeElement;
+      if (activeEl && typeof activeEl.closest === 'function' && activeEl.closest('button, a, input, select, textarea')) {
+        return;
+      }
+      e.preventDefault();
+      advanceQuiz();
     }
   });
 
@@ -3297,9 +3506,9 @@
   }
 
   els.resultItemList.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-toggle-flag-key]');
+    const btn = e.target.closest('[data-flag-key][data-flag-level]');
     if (!btn) return;
-    Storage.toggleFlag(btn.dataset.toggleFlagKey);
+    Storage.toggleFlagLevel(btn.dataset.flagKey, Number(btn.dataset.flagLevel));
     renderResultView();
   });
 
@@ -3327,29 +3536,19 @@
   });
 
   els.recordsList.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-toggle-flag-key]');
+    const btn = e.target.closest('[data-flag-key][data-flag-level]');
     if (!btn) return;
-    Storage.toggleFlag(btn.dataset.toggleFlagKey);
+    Storage.toggleFlagLevel(btn.dataset.flagKey, Number(btn.dataset.flagLevel));
     renderRecordsView();
   });
 
   els.recordsPracticeWeakBtn.addEventListener('click', () => {
+    if (state.recordsReturnView === 'quiz') return;
     const all = getAllQuestions();
     const targets = all.filter((q) => {
-      if (state.recordsFilter.chapterId !== 'all' && q.chapterId !== state.recordsFilter.chapterId) {
-        return false;
-      }
-      if (state.recordsFilter.patternId !== 'all' && q.patternId !== state.recordsFilter.patternId) {
-        return false;
-      }
-      const flagged = Storage.isFlagged(q.key);
-      if (state.recordsFilter.flag === 'flagged' && !flagged) {
-        return false;
-      }
-      if (state.recordsFilter.flag === 'unflagged' && flagged) {
-        return false;
-      }
-      return Storage.getStats(q.key).isWeak;
+      const stats = Storage.getStats(q.key);
+      if (!stats.isWeak) return false;
+      return matchesRecordsFilter(q, stats, Storage.getFlagLevel(q.key));
     });
     if (targets.length > 0) {
       startQuizSession(targets, 'weak');
@@ -3357,14 +3556,15 @@
   });
 
   if (els.recordsOpenBtn) {
-    els.recordsOpenBtn.addEventListener('click', () => switchView('records'));
+    els.recordsOpenBtn.addEventListener('click', openRecordsFromSetup);
   }
   if (els.recordsBackSetupBtn) {
-    els.recordsBackSetupBtn.addEventListener('click', () => switchView('setup'));
+    els.recordsBackSetupBtn.addEventListener('click', returnFromRecords);
   }
 
   if (els.recordsResetLevelBtn) {
     els.recordsResetLevelBtn.addEventListener('click', () => {
+      if (state.recordsReturnView === 'quiz') return;
       const ok = global.confirm(
         '戦績をリセットしますか？\nLv（Lv.1 / 0 EXP）・HP（10/10）・所持アイテム（すべて0個）・発動中バフ・累計戦績・連続ダンジョンランキング・図鑑・日別カレンダーがリセットされます。\n※過去10回の成績・フラグ・主人公名はそのまま残ります。'
       );
@@ -3383,6 +3583,7 @@
   }
 
   els.recordsResetBtn.addEventListener('click', () => {
+    if (state.recordsReturnView === 'quiz') return;
     const ok = global.confirm(
       '成績をリセットしますか？\nこれまでの過去10回分の正誤記録がすべて削除されます。\n※Lv・経験値・HP・所持アイテム・累計戦績・ランキング・図鑑はそのまま残ります。'
     );
@@ -3585,8 +3786,7 @@
     state.selectedInputModes = new Set(
       nextInputModes.length > 0 ? nextInputModes : ['choice', 'typing']
     );
-    state.includeFlagged = latest.includeFlagged !== undefined ? Boolean(latest.includeFlagged) : true;
-    state.includeUnflagged = latest.includeUnflagged !== undefined ? Boolean(latest.includeUnflagged) : true;
+    state.includedFlagLevels = new Set(Storage.normalizeIncludedFlagLevels(latest));
     // 効果音ON/OFF・テーマ設定は端末ローカル専用のため上書きせず保持
     updateThemeButton();
 
@@ -3595,7 +3795,12 @@
     }
     renderSetupView();
     updateGlobalWeakBadge();
-    if (state.view === 'records') {
+    if (state.view === 'quiz' && state.session) {
+      renderQuizStatusBar();
+      const curQ = state.session.questions[state.session.currentIndex];
+      if (curQ) updateQuizFlagButtons(curQ.key);
+      renderQuizItemDeck();
+    } else if (state.view === 'records') {
       if (BattleRecordUI && typeof BattleRecordUI.renderActiveTab === 'function') {
         BattleRecordUI.renderActiveTab();
       } else {
@@ -3710,7 +3915,9 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeHelpModal();
-      closeReviveOverlay();
+      if (els.reviveOverlay && !els.reviveOverlay.hidden) {
+        closeReviveOverlay();
+      }
       if (activeCloudConflict) {
         const conflict = activeCloudConflict;
         closeCloudConflictModal();
