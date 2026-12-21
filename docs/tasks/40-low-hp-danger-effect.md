@@ -1,6 +1,6 @@
 # Task #40: HP 3以下時のピンチ演出（画面色変化など）
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -199,5 +199,5 @@
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更内容**：クイズ画面（`#view-quiz`）表示中のみ有効な4辺半透明赤ビネット（`#low-hp-vignette`、`z-index: 30`、`pointer-events: none`）と `#quiz-low-hp-badge` を実装。HP 4+：通常／HP 2〜3：控えめビネット＋`⚠️ ピンチ！`（鼓動なし）／HP 1：強めビネット＋`⚠️ ピンチ！`＋ハート＆ビネット鼓動／KO 解説（視覚 `0/10`）：静的強ビネット＋`⚠️ 力尽き…`（鼓動なし）。`.is-low` 鼓動条件をアプリ全体（`js/app.js` / `js/battle-record-ui.js`）で `hp === 1` のみへ統一。`prefers-reduced-motion`・`@media print`・ダークモード対応、保存データ変更なし。
 - **変更ファイル**：`index.html`, `js/app.js`, `js/battle-record-ui.js`, `styles.css`, `css/theme-dark.css`, `sw.js`（`#36–#40` 一括 `eigo-quest-v28` → `eigo-quest-v29`）, `test/check-static.mjs`, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/40-low-hp-danger-effect.md`
-- **PR URL**: Step 5 ブランチ `feat/task-36-40-quiz-ux-flags-hp` → `main` で作成（Step 6 マージ直前に PR URL・`【リリース済み】` を確定）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/42 （`feat/task-36-40-quiz-ux-flags-hp` → `main`）
 - **備考**: ロールバック手順は `git revert <merge-commit>` ＋ `sw.js` バンプ。新規ファイル追加・ファイル削除なし。

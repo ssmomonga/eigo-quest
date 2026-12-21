@@ -1,6 +1,6 @@
 # Task #38: 力尽きた（HP 0）時に問題の解説を読めるようにする
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -198,5 +198,5 @@
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更内容**：650ms 自動 `#revive-overlay` を廃止し、`state.pendingReviveInfo` を追加。HP 0 到達時にペナルティ・敗北記録・HP 10 保存を即時確定しつつ、解説閲覧中は `overrideHp: 0` で視覚 `0/10`（鼓動なし）・`#quiz-next-btn`（`復活して街へ戻る →`）・静的強赤ビネット（`#40`）・`#quiz-records-btn` 無効（`#37`）を表示し、3色フラグ（`#39`）は有効維持。アイテム・自己採点・解説中 `Escape`・回答後 `Enter` 誤奪を多層ガード。保存データ変更なし。
 - **変更ファイル**：`js/app.js`, `styles.css`, `sw.js`（`#36–#40` 一括 `eigo-quest-v28` → `eigo-quest-v29`）, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/38-ko-explanation-before-revive.md`
-- **PR URL**: Step 5 ブランチ `feat/task-36-40-quiz-ux-flags-hp` → `main` で作成（Step 6 マージ直前に PR URL・`【リリース済み】` を確定）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/42 （`feat/task-36-40-quiz-ux-flags-hp` → `main`）
 - **備考**: ロールバック手順は `git revert <merge-commit>` ＋ `sw.js` バンプ。新規ファイル追加・ファイル削除なし。

@@ -1,6 +1,6 @@
 # Task #39: フラグの3段階化と出題・問題絞り込み条件の拡張
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -245,5 +245,5 @@
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更内容**：`eigo_quest_flags_v1` を整数4状態（`0`: フラグなし / `1`: フラグ1［青］ / `2`: フラグ2［黄・アンバー］ / `3`: フラグ3［赤］）へ拡張し、B案移行（未設定・旧 `true`/`false`・不正値 → `3`、保存済み数値 `0〜3` 保持）と `UNSAFE_OBJECT_KEYS`・`!Array.isArray` 防御を `loadFlagsMap` / `exportCloudSnapshot` / `importCloudSnapshot` へ統一実装。`eigo_quest_settings_v1` に `includedFlagLevels`（デフォルト `[0,1,2,3]`、Firebase 同期、`[]` 保持）を追加し、3画面の同一 `⚑` 3ボタン、街画面4カード＋`すべてON`、タブ④ `#filter-flag` 6択＋復習条件関数統一、`#help-modal` を同期。
 - **変更ファイル**：`js/storage.js`, `index.html`, `js/app.js`, `styles.css`, `css/theme-dark.css`, `sw.js`（`#36–#40` 一括 `eigo-quest-v28` → `eigo-quest-v29`）, `test/check-static.mjs`, `test/test-unit.mjs`, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/39-three-level-flags.md`
-- **PR URL**: Step 5 ブランチ `feat/task-36-40-quiz-ux-flags-hp` → `main` で作成（Step 6 マージ直前に PR URL・`【リリース済み】` を確定）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/42 （`feat/task-36-40-quiz-ux-flags-hp` → `main`）
 - **備考**: ロールバック手順は `git revert <merge-commit>` ＋ `sw.js` バンプ。新規ファイル追加・ファイル削除なし。

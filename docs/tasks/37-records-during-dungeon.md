@@ -1,6 +1,6 @@
 # Task #37: ダンジョン攻略中も戦績画面を開けるようにする
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -185,5 +185,5 @@
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更内容**：`#view-quiz` 右上 `.quiz-progress-meta` に 44×44px の `🏆` アイコンボタン（`#quiz-records-btn`、KO解説中は無効化）を追加。`js/battle-record-ui.js` に `dungeonLocked` / `setDungeonLock()` / タブ④ロック案内・迂回ガード、`js/app.js` に `recordsReturnView`（メモリのみ）・`openRecordsFromQuiz()` / `returnFromRecords()`・`closeItemDropdown({ skipResume })`・`switchView` タイマー一時停止分岐・遅延 TTS ガードを実装。復帰時は `renderCurrentQuestion()` を再実行せず途中状態を保持。保存データ変更なし。
 - **変更ファイル**：`index.html`, `js/battle-record-ui.js`, `js/app.js`, `styles.css`, `css/battle-record.css`, `css/theme-dark.css`, `sw.js`（`#36–#40` 一括 `eigo-quest-v28` → `eigo-quest-v29`）, `test/check-static.mjs`, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/37-records-during-dungeon.md`
-- **PR URL**: Step 5 ブランチ `feat/task-36-40-quiz-ux-flags-hp` → `main` で作成（Step 6 マージ直前に PR URL・`【リリース済み】` を確定）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/42 （`feat/task-36-40-quiz-ux-flags-hp` → `main`）
 - **備考**: ロールバック手順は `git revert <merge-commit>` ＋ `sw.js` バンプ。新規ファイル追加・ファイル削除なし。

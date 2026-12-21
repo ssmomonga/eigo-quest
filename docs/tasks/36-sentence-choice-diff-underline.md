@@ -1,6 +1,6 @@
 # Task #36: 文章問題の選択肢で差分（着目箇所）に下線を引く
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -178,5 +178,5 @@
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更内容**：`js/grading.js` に純粋ヘルパー `tokenizeForChoiceDiff` / `lcsTokens` / `computeChoiceDiffSegments` を追加し、`js/app.js` `renderChoiceButtons` / `renderChoiceLabelHtml` で文章4択（`spell_rewrite` 変換時含む・単語除外）に常時自動の対称差分下線を描画。`sess.currentChoices` はプレーン文字列のまま維持し、保存データ変更なし。`styles.css` / `css/theme-dark.css` で `underline 2px / offset 3px`・回答後 `currentColor` 追従を実装。
 - **変更ファイル**：`js/grading.js`, `js/app.js`, `styles.css`, `css/theme-dark.css`, `sw.js`（`#36–#40` 一括 `eigo-quest-v28` → `eigo-quest-v29`）, `test/test-unit.mjs`, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/36-sentence-choice-diff-underline.md`
-- **PR URL**: Step 5 ブランチ `feat/task-36-40-quiz-ux-flags-hp` → `main` で作成（Step 6 マージ直前に PR URL・`【リリース済み】` を確定）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/42 （`feat/task-36-40-quiz-ux-flags-hp` → `main`）
 - **備考**: ロールバック手順は `git revert <merge-commit>` ＋ `sw.js` バンプ。新規ファイル追加・ファイル削除なし。
