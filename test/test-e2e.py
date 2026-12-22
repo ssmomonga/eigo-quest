@@ -2140,6 +2140,573 @@ def main() -> int:
                     test_task40_low_hp_danger_effects,
                 )
 
+                def test_task33_global_cloud_ranking():
+                    page.set_viewport_size({"width": 375, "height": 812})
+                    page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                    page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                    try:
+                        # 戦績画面タブ②の初期選択は personal 維持
+                        page.click("#records-open-btn")
+                        page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        page.click("#br-tab-daily")
+                        page.wait_for_selector("#br-panel-daily", state="visible", timeout=5000)
+                        assert page.get_attribute("#br-ranking-mode-personal-btn", "aria-selected") == "true", "初期モードが personal ではありません"
+
+                        # 決定的なモックランキングプロバイダを注入（Top20 + 自分ランクイン + XSS文字列）
+                        page.evaluate(
+                            """() => {
+                                window.__xss33 = null;
+                                window.__rankingFetchCalls = [];
+                                const ownKey = 'selfkey_1234567890abcdef';
+                                window.EigoStorage.setRankingKey(ownKey);
+                                window.EigoStorage.setPlayerName('MyHero');
+                                window.__mockRankingMode = 'in_top20';
+                                window.__origRankingFetch = window.EigoRanking.fetchRanking;
+                                window.__origRankingOwn = window.EigoRanking.getOwnDisplaySummary;
+                                window.EigoRanking.getOwnDisplaySummary = () => ({
+                                    rankingKey: ownKey,
+                                    playerName: 'MyHero',
+                                    level: 8,
+                                    titleIndex: 1,
+                                    title: window.EigoStorage.LEVEL_TITLES[1],
+                                    clearedFloors: 3,
+                                    battles: 25,
+                                    bossDefeats: 1,
+                                    perfectClears: 0,
+                                    exp: 420,
+                                    updatedAtMs: 1700000000000,
+                                });
+                                window.EigoRanking.fetchRanking = (axis, opts) => {
+                                    window.__rankingFetchCalls.push({ axis, forceRefresh: Boolean(opts && opts.forceRefresh) });
+                                    if (window.__mockRankingMode === 'offline') {
+                                        return Promise.resolve({ ok: false, reason: 'offline', axis, entries: [], fetchedAt: null });
+                                    }
+                                    const entries = [];
+                                    for (let i = 0; i < 20; i += 1) {
+                                        const isSelf = window.__mockRankingMode === 'in_top20' && i === 1;
+                                        entries.push({
+                                            rankingKey: isSelf ? ownKey : `other_${String(i).padStart(16, '0')}`,
+                                            playerName: i === 0 ? '<img src=x onerror="window.__xss33=1">' : (isSelf ? 'MyHero' : `Player${i + 1}`),
+                                            level: Math.max(1, 30 - i),
+                                            titleIndex: Math.min(10, Math.floor(Math.max(1, 30 - i) / 5)),
+                                            title: window.EigoStorage.LEVEL_TITLES[Math.min(10, Math.floor(Math.max(1, 30 - i) / 5))],
+                                            clearedFloors: 100 - i * 3,
+                                            battles: 500 - i * 15,
+                                            bossDefeats: 30 - i,
+                                            perfectClears: 20 - Math.min(20, i),
+                                            exp: 10000 - i * 300,
+                                            updatedAtMs: 1700000000000 + i,
+                                        });
+                                    }
+                                    return Promise.resolve({ ok: true, axis, entries, fetchedAt: 1700000000000, fromCache: false });
+                                };
+                            }"""
+                        )
+
+                        # 🌍 みんなの順位へ切替
+                        page.click("#br-ranking-mode-global-btn")
+                        page.wait_for_selector("#br-ranking-list .br-rank-card", state="visible", timeout=5000)
+
+                        res_in_top = page.evaluate(
+                            """() => ({
+                                count: document.querySelectorAll('#br-ranking-list .br-rank-card').length,
+                                selfCount: document.querySelectorAll('#br-ranking-list .br-rank-card.is-self').length,
+                                selfBadgeCount: document.querySelectorAll('#br-ranking-list .br-rank-self-badge').length,
+                                ownCardHidden: document.getElementById('br-ranking-own-card').hidden,
+                                imgCount: document.querySelectorAll('#br-ranking-list img').length,
+                                xss: window.__xss33,
+                                text: document.getElementById('br-ranking-list').textContent || '',
+                            })"""
+                        )
+                        assert res_in_top["count"] == 20, f"上位20件が表示されていません: {res_in_top}"
+                        assert res_in_top["selfCount"] == 1 and res_in_top["selfBadgeCount"] == 1, f"自分強調バッジ不備: {res_in_top}"
+                        assert res_in_top["ownCardHidden"] is True, "Top20内なのに圏外カードが表示されています"
+                        assert res_in_top["imgCount"] == 0 and res_in_top["xss"] is None, f"XSS 発生: {res_in_top}"
+                        assert '<img src=x onerror="window.__xss33=1">' in res_in_top["text"], "XSS 文字列がテキスト表示されていません"
+
+                        # 更新ボタンのタップ領域と forceRefresh
+                        refresh_box = page.locator("#br-ranking-refresh-btn").bounding_box()
+                        assert refresh_box["height"] >= 44, f"更新ボタン高さ不足: {refresh_box}"
+                        page.click("#br-ranking-refresh-btn")
+                        page.wait_for_timeout(120)
+                        last_call = page.evaluate("() => window.__rankingFetchCalls[window.__rankingFetchCalls.length - 1]")
+                        assert last_call and last_call["forceRefresh"] is True, f"forceRefresh が渡されていません: {last_call}"
+
+                        # 5軸ソート切替 & 圏外下部固定カード表示
+                        page.evaluate("() => { window.__mockRankingMode = 'outside_top20'; }")
+                        page.click('#br-ranking-sort-group [data-rank-sort="exp"]')
+                        page.wait_for_selector("#br-ranking-own-card .br-rank-card.is-self", state="visible", timeout=5000)
+                        own_text = page.locator("#br-ranking-own-card").inner_text()
+                        assert "圏外（21位以下）" in own_text and "あなた" in own_text, f"圏外カード内容不足: {own_text}"
+
+                        # 375 / 768 / 1280px 横スクロール0 + ライト/ダーク WCAG AA チェック
+                        for width in (375, 768, 1280):
+                            page.set_viewport_size({"width": width, "height": 812})
+                            assert not page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth"), f"Task #33 {width}px で横スクロール発生"
+
+                        for theme_mode in ("light", "dark"):
+                            page.evaluate(f"() => document.documentElement.setAttribute('data-theme', '{theme_mode}')")
+                            page.wait_for_timeout(80)
+                            ratio = page.evaluate(
+                                """() => {
+                                    const badge = document.querySelector('#br-ranking-own-card .br-rank-self-badge');
+                                    if (!badge) return 0;
+                                    const cs = getComputedStyle(badge);
+                                    const parseRgb = (s) => {
+                                        const m = s.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+                                        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+                                    };
+                                    const lum = ([r, g, b]) => {
+                                        const c = [r, g, b].map((v) => {
+                                            const x = v / 255;
+                                            return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+                                        });
+                                        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+                                    };
+                                    const l1 = lum(parseRgb(cs.color));
+                                    const l2 = lum(parseRgb(cs.backgroundColor));
+                                    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                                }"""
+                            )
+                            assert ratio >= 4.5, f"Task #33 {theme_mode} あなたバッジコントラスト不足: {ratio:.2f}"
+
+                        # オフライン時のフォールバック表示
+                        page.evaluate("() => { window.__mockRankingMode = 'offline'; }")
+                        page.click("#br-ranking-refresh-btn")
+                        page.wait_for_selector("#br-ranking-list .br-ranking-error", state="visible", timeout=5000)
+                        assert "オフライン" in page.locator("#br-ranking-list").inner_text()
+                    finally:
+                        page.evaluate(
+                            """() => {
+                                if (window.__origRankingFetch) window.EigoRanking.fetchRanking = window.__origRankingFetch;
+                                if (window.__origRankingOwn) window.EigoRanking.getOwnDisplaySummary = window.__origRankingOwn;
+                                document.documentElement.removeAttribute('data-theme');
+                                localStorage.clear();
+                            }"""
+                        )
+                        page.set_viewport_size({"width": 1280, "height": 800})
+
+                runner.check(
+                    "Task #33: みんなの順位切替・上位20件・自分強調・圏外カード・5軸ソート・更新・XSS・オフライン・レスポンシブ・コントラスト",
+                    test_task33_global_cloud_ranking,
+                )
+
+                def test_task34_cloud_sync_settings_and_unique_name():
+                    t34_context = browser.new_context(viewport={"width": 375, "height": 812})
+                    t34_page = t34_context.new_page()
+                    t34_page.on("pageerror", lambda err: page_errors.append(str(err)))
+                    t34_page.on(
+                        "request",
+                        lambda req: (
+                            unexpected_requests.append(req.url)
+                            if not is_allowed_request_url(req.url)
+                            else None
+                        ),
+                    )
+                    t34_page.on("dialog", lambda dialog: dialog.accept())
+                    t34_page.route(
+                        "https://www.gstatic.com/firebasejs/**",
+                        lambda route: route.fulfill(
+                            status=200,
+                            content_type="application/javascript",
+                            body="/* mocked by E2E */",
+                        ),
+                    )
+                    t34_page.add_init_script(
+                        """(() => {
+                            const state = {
+                                offline: false,
+                                currentUser: null,
+                                nextSignInUser: { uid: 'e2e_uid_main' },
+                                authListeners: [],
+                                profiles: Object.create(null),
+                                playerNames: Object.create(null),
+                                rankingOwners: Object.create(null),
+                                rankings: Object.create(null),
+                                profileGetCalls: 0,
+                                profileSetCalls: 0,
+                                rankingSetCalls: 0,
+                                rankingOwnerSetCalls: 0,
+                                signOutCalls: 0,
+                            };
+
+                            function makeError(code, msg) {
+                                const err = new Error(msg || code);
+                                err.code = code;
+                                return err;
+                            }
+
+                            function ensureOnline() {
+                                if (state.offline) {
+                                    return Promise.reject(makeError('unavailable', 'offline'));
+                                }
+                                return Promise.resolve();
+                            }
+
+                            function notifyAuth(user) {
+                                state.currentUser = user;
+                                state.authListeners.slice().forEach((cb) => {
+                                    try { cb(user); } catch (_e) {}
+                                });
+                            }
+
+                            function makeOwnedDocRef(store, id, onSetCount) {
+                                return {
+                                    _store: store,
+                                    _id: id,
+                                    get: () => ensureOnline().then(() => {
+                                        const rec = store[id];
+                                        if (!rec) {
+                                            return { exists: () => false, data: () => null };
+                                        }
+                                        const uid = state.currentUser ? state.currentUser.uid : '';
+                                        if (rec.ownerUid !== uid) {
+                                            throw makeError('permission-denied', 'owned by another user');
+                                        }
+                                        return { exists: () => true, data: () => ({ ...rec }) };
+                                    }),
+                                    set: (data) => ensureOnline().then(() => {
+                                        if (store[id]) {
+                                            throw makeError('already-exists', 'already exists');
+                                        }
+                                        store[id] = JSON.parse(JSON.stringify(data));
+                                        if (onSetCount) onSetCount();
+                                    }),
+                                };
+                            }
+
+                            const firestoreInst = {
+                                enablePersistence: () => Promise.resolve(),
+                                runTransaction: (updateFn) => ensureOnline().then(() => {
+                                    const tx = {
+                                        get: (ref) => ref.get(),
+                                        set: (ref, data) => {
+                                            if (ref._store[ref._id]) {
+                                                throw makeError('already-exists', 'already exists');
+                                            }
+                                            ref._store[ref._id] = JSON.parse(JSON.stringify(data));
+                                            if (ref._store === state.rankingOwners) {
+                                                state.rankingOwnerSetCalls += 1;
+                                            }
+                                        },
+                                    };
+                                    return Promise.resolve(updateFn(tx));
+                                }),
+                                collection: (col) => {
+                                    if (col === 'player_names') {
+                                        return {
+                                            doc: (hash) => makeOwnedDocRef(state.playerNames, hash, null),
+                                        };
+                                    }
+                                    if (col === 'ranking_owners') {
+                                        return {
+                                            doc: (key) => makeOwnedDocRef(
+                                                state.rankingOwners,
+                                                key,
+                                                () => { state.rankingOwnerSetCalls += 1; }
+                                            ),
+                                        };
+                                    }
+                                    if (col === 'rankings') {
+                                        return {
+                                            doc: (key) => ({
+                                                set: (data) => ensureOnline().then(() => {
+                                                    state.rankingSetCalls += 1;
+                                                    state.rankings[key] = JSON.parse(JSON.stringify(data));
+                                                }),
+                                                delete: () => ensureOnline().then(() => {
+                                                    delete state.rankings[key];
+                                                }),
+                                            }),
+                                        };
+                                    }
+                                    return {
+                                        doc: (uid) => ({
+                                            collection: () => ({
+                                                doc: () => ({
+                                                    get: () => ensureOnline().then(() => {
+                                                        state.profileGetCalls += 1;
+                                                        const doc = state.profiles[uid] || null;
+                                                        return {
+                                                            exists: () => Boolean(doc),
+                                                            data: () => (doc ? JSON.parse(JSON.stringify(doc)) : null),
+                                                        };
+                                                    }),
+                                                    set: (snap) => ensureOnline().then(() => {
+                                                        state.profileSetCalls += 1;
+                                                        const prev = state.profiles[uid];
+                                                        if (
+                                                            prev &&
+                                                            Object.prototype.hasOwnProperty.call(prev, 'rankingKey') &&
+                                                            prev.rankingKey !== null &&
+                                                            snap.rankingKey !== prev.rankingKey
+                                                        ) {
+                                                            throw makeError('permission-denied', 'rankingKey immutable');
+                                                        }
+                                                        state.profiles[uid] = JSON.parse(JSON.stringify(snap));
+                                                    }),
+                                                }),
+                                            }),
+                                        }),
+                                    };
+                                },
+                            };
+
+                            const authInst = {
+                                getRedirectResult: () => Promise.resolve(null),
+                                onAuthStateChanged: (cb) => {
+                                    state.authListeners.push(cb);
+                                    Promise.resolve().then(() => cb(state.currentUser));
+                                    return () => {
+                                        state.authListeners = state.authListeners.filter((fn) => fn !== cb);
+                                    };
+                                },
+                                signInWithPopup: () => ensureOnline().then(() => {
+                                    const user = { ...state.nextSignInUser };
+                                    notifyAuth(user);
+                                    return { user };
+                                }),
+                                signOut: () => {
+                                    state.signOutCalls += 1;
+                                    notifyAuth(null);
+                                    return Promise.resolve();
+                                },
+                            };
+
+                            function GoogleAuthProvider() {}
+                            GoogleAuthProvider.prototype.setCustomParameters = function () {};
+
+                            const authFn = function () { return authInst; };
+                            authFn.GoogleAuthProvider = GoogleAuthProvider;
+
+                            const firestoreFn = function () { return firestoreInst; };
+                            firestoreFn.FieldValue = {
+                                serverTimestamp: () => Date.now(),
+                            };
+
+                            const mockApps = [];
+                            window.firebase = {
+                                apps: mockApps,
+                                initializeApp: (cfg) => {
+                                    const app = { options: cfg };
+                                    mockApps.push(app);
+                                    return app;
+                                },
+                                auth: authFn,
+                                firestore: firestoreFn,
+                            };
+
+                            window.__e2eFirebaseMock = {
+                                setOffline: (flag) => { state.offline = Boolean(flag); },
+                                setNextSignInUser: (user) => { state.nextSignInUser = { ...user }; },
+                                seedTakenName: async (rawName, ownerUid) => {
+                                    const trimmed = String(rawName || '').trim();
+                                    const buf = await window.crypto.subtle.digest(
+                                        'SHA-256',
+                                        new TextEncoder().encode(trimmed)
+                                    );
+                                    const hex = Array.from(new Uint8Array(buf))
+                                        .map((b) => b.toString(16).padStart(2, '0'))
+                                        .join('');
+                                    state.playerNames[hex] = {
+                                        ownerUid: ownerUid || 'other_user_uid',
+                                        createdAt: Date.now(),
+                                    };
+                                    return hex;
+                                },
+                                getStats: () => ({
+                                    profileGetCalls: state.profileGetCalls,
+                                    profileSetCalls: state.profileSetCalls,
+                                    rankingSetCalls: state.rankingSetCalls,
+                                    rankingOwnerSetCalls: state.rankingOwnerSetCalls,
+                                    signOutCalls: state.signOutCalls,
+                                    rankings: JSON.parse(JSON.stringify(state.rankings)),
+                                    profiles: JSON.parse(JSON.stringify(state.profiles)),
+                                }),
+                            };
+                        })();"""
+                    )
+
+                    try:
+                        # Phase A: ゲスト初期状態・注意文・予約名拒否
+                        t34_page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                        t34_page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        t34_page.wait_for_selector("#cloud-auth-btn", state="visible", timeout=5000)
+                        assert t34_page.locator("#cloud-sync-settings-btn").is_hidden()
+
+                        notice_text = t34_page.locator("#player-name-notice").inner_text()
+                        assert "ランキングに表示されます" in notice_text and "変更できません" in notice_text
+                        sub_notice_text = t34_page.locator("#player-name-sub-notice").inner_text()
+                        assert "未ログインで設定した名前" in sub_notice_text
+
+                        t34_page.fill("#player-name-input", "名もなき見習い")
+                        t34_page.click("#player-name-save-btn")
+                        t34_page.wait_for_selector("#player-name-error", state="visible", timeout=3000)
+                        assert "使用できません" in t34_page.locator("#player-name-error").inner_text()
+
+                        # Phase B: Googleログイン → ⚙️ 同期設定ボタン(44px以上)・モーダル・手動保存/読込・レスポンシブ・Esc閉じ
+                        t34_page.click("#cloud-auth-btn")
+                        t34_page.wait_for_selector("#cloud-sync-settings-btn", state="visible", timeout=5000)
+                        assert t34_page.locator("#cloud-auth-btn").is_hidden(), "ログイン中に Googleログインボタンが残っています"
+                        set_btn_box = t34_page.locator("#cloud-sync-settings-btn").bounding_box()
+                        assert set_btn_box["height"] >= 44, f"同期設定ボタン高さ不足: {set_btn_box}"
+
+                        t34_page.click("#cloud-sync-settings-btn")
+                        t34_page.wait_for_selector("#cloud-sync-settings-modal", state="visible", timeout=5000)
+                        modal_text = t34_page.locator("#cloud-sync-settings-modal").inner_text()
+                        assert "ON（常時）" in modal_text and "効果音 ON/OFF・ダークモード" in modal_text
+
+                        before_stats = t34_page.evaluate("() => window.__e2eFirebaseMock.getStats()")
+                        t34_page.click("#cloud-sync-manual-push-btn")
+                        t34_page.wait_for_selector("#cloud-sync-settings-feedback", state="visible", timeout=5000)
+                        t34_page.wait_for_function(
+                            "(prev) => window.__e2eFirebaseMock.getStats().profileSetCalls > prev",
+                            arg=before_stats["profileSetCalls"],
+                            timeout=5000,
+                        )
+                        t34_page.click("#cloud-sync-manual-pull-btn")
+                        t34_page.wait_for_function(
+                            "(prev) => window.__e2eFirebaseMock.getStats().profileGetCalls > prev",
+                            arg=before_stats["profileGetCalls"],
+                            timeout=5000,
+                        )
+
+                        for width in (375, 768, 1280):
+                            t34_page.set_viewport_size({"width": width, "height": 812})
+                            assert not t34_page.evaluate(
+                                "() => document.documentElement.scrollWidth > window.innerWidth"
+                            ), f"Task #34 同期設定モーダル {width}px で横スクロール発生"
+
+                        t34_page.keyboard.press("Escape")
+                        t34_page.wait_for_selector("#cloud-sync-settings-modal", state="hidden", timeout=5000)
+
+                        # Phase C: オフライン遷移（実 set_offline + 手動保存失敗で CloudSync='offline'）→ オンライン復帰で再有効化
+                        t34_page.set_viewport_size({"width": 375, "height": 812})
+                        t34_page.evaluate("() => window.__e2eFirebaseMock.setOffline(true)")
+                        t34_context.set_offline(True)
+                        t34_page.click("#cloud-sync-settings-btn")
+                        t34_page.wait_for_selector("#cloud-sync-settings-modal", state="visible", timeout=5000)
+                        t34_page.click("#cloud-sync-manual-push-btn")
+                        t34_page.wait_for_function(
+                            "() => window.EigoCloudSync && window.EigoCloudSync.getState().status === 'offline'",
+                            timeout=5000,
+                        )
+                        assert "オフライン待機中" in t34_page.locator("#cloud-sync-settings-state").inner_text()
+                        t34_page.keyboard.press("Escape")
+                        t34_page.wait_for_selector("#cloud-sync-settings-modal", state="hidden", timeout=5000)
+
+                        assert t34_page.locator("#player-name-save-btn").is_disabled(), "ログイン中オフラインで名前設定ボタンが無効化されていません"
+                        assert "通信できる場所で名前を設定してください" in t34_page.locator("#player-name-sub-notice").inner_text()
+
+                        t34_page.evaluate("() => window.__e2eFirebaseMock.setOffline(false)")
+                        t34_context.set_offline(False)
+                        t34_page.wait_for_function(
+                            "() => !document.getElementById('player-name-save-btn').disabled",
+                            timeout=5000,
+                        )
+                        assert t34_page.evaluate("() => window.EigoCloudSync.getState().status") == "synced"
+
+                        # Phase D: 重複名リネームモーダル実発火・12文字以内XSS防御・重複拒否・有効名変更＆再ロック＆ランキング反映
+                        t34_page.click("#cloud-sync-settings-btn")
+                        t34_page.wait_for_selector("#cloud-sync-settings-modal", state="visible", timeout=5000)
+                        t34_page.click("#cloud-sync-logout-btn")
+                        t34_page.wait_for_selector("#cloud-auth-btn", state="visible", timeout=5000)
+
+                        xss_name = "<img src=x>"
+                        t34_page.fill("#player-name-input", xss_name)
+                        t34_page.click("#player-name-save-btn")
+                        t34_page.wait_for_function(
+                            "(expected) => window.EigoStorage && window.EigoStorage.getPlayerName() === expected",
+                            arg=xss_name,
+                            timeout=5000,
+                        )
+
+                        t34_page.evaluate(
+                            """async ([n1, n2]) => {
+                                await window.__e2eFirebaseMock.seedTakenName(n1, 'other_uid_1');
+                                await window.__e2eFirebaseMock.seedTakenName(n2, 'other_uid_2');
+                                window.__e2eFirebaseMock.setNextSignInUser({ uid: 'e2e_uid_dup' });
+                            }""",
+                            [xss_name, "TakenHero"],
+                        )
+                        t34_page.click("#cloud-auth-btn")
+                        t34_page.wait_for_selector("#player-name-rename-modal", state="visible", timeout=5000)
+
+                        xss_check = t34_page.evaluate(
+                            """() => ({
+                                imgCount: document.querySelectorAll('#player-name-rename-modal img').length,
+                                currentText: document.getElementById('player-name-rename-current').textContent,
+                            })"""
+                        )
+                        assert xss_check["imgCount"] == 0, f"リネームモーダルで XSS img 要素生成: {xss_check}"
+                        assert xss_check["currentText"] == xss_name, f"重複元表示不一致: {xss_check}"
+
+                        # 重複名 'TakenHero' は拒否されモーダル継続
+                        t34_page.fill("#player-name-rename-input", "TakenHero")
+                        t34_page.click("#player-name-rename-submit-btn")
+                        t34_page.wait_for_selector("#player-name-rename-error", state="visible", timeout=5000)
+                        assert "すでに他の冒険者が使用しています" in t34_page.locator("#player-name-rename-error").inner_text()
+                        assert t34_page.locator("#player-name-rename-modal").is_visible()
+
+                        # 一意名 'UniqueHero' で確定 → モーダル閉じ・再ロック・ranking_owners予約＆rankings更新
+                        t34_page.fill("#player-name-rename-input", "UniqueHero")
+                        t34_page.click("#player-name-rename-submit-btn")
+                        t34_page.wait_for_selector("#player-name-rename-modal", state="hidden", timeout=5000)
+                        rename_state = t34_page.evaluate(
+                            """() => {
+                                const name = window.EigoStorage.getPlayerName();
+                                const relock = window.EigoStorage.setPlayerName('Blocked');
+                                const rKey = window.EigoStorage.getRankingKey();
+                                const stats = window.__e2eFirebaseMock.getStats();
+                                return { name, relock, rKey, stats };
+                            }"""
+                        )
+                        assert rename_state["name"] == "UniqueHero", f"変更後名前不一致: {rename_state}"
+                        assert rename_state["relock"]["ok"] is False and rename_state["relock"]["locked"] is True, "変更後に再ロックされていません"
+                        assert rename_state["stats"]["rankingOwnerSetCalls"] >= 1, "ranking_owners 所有権予約が未実行"
+                        assert rename_state["stats"]["rankings"][rename_state["rKey"]]["playerName"] == "UniqueHero", "rankings 公開名が未更新"
+
+                        # Phase E: 重複名モーダルでキャンセル → ログアウト
+                        t34_page.evaluate("() => localStorage.clear()")
+                        t34_page.reload(wait_until="domcontentloaded", timeout=20000)
+                        t34_page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        t34_page.wait_for_selector("#cloud-auth-btn", state="visible", timeout=5000)
+
+                        t34_page.fill("#player-name-input", "TakenHero")
+                        t34_page.click("#player-name-save-btn")
+                        t34_page.wait_for_function(
+                            "() => window.EigoStorage && window.EigoStorage.getPlayerName() === 'TakenHero'",
+                            timeout=5000,
+                        )
+                        t34_page.evaluate(
+                            """async () => {
+                                await window.__e2eFirebaseMock.seedTakenName('TakenHero', 'other_uid_cancel');
+                                window.__e2eFirebaseMock.setNextSignInUser({ uid: 'e2e_uid_cancel' });
+                            }"""
+                        )
+                        t34_page.click("#cloud-auth-btn")
+                        t34_page.wait_for_selector("#player-name-rename-modal", state="visible", timeout=5000)
+                        t34_page.click("#player-name-rename-cancel-btn")
+                        t34_page.wait_for_selector("#player-name-rename-modal", state="hidden", timeout=5000)
+                        t34_page.wait_for_selector("#cloud-auth-btn", state="visible", timeout=5000)
+
+                        cancel_state = t34_page.evaluate(
+                            """() => ({
+                                signedIn: window.EigoCloudSync.getState().signedIn,
+                                signOutCalls: window.__e2eFirebaseMock.getStats().signOutCalls,
+                            })"""
+                        )
+                        assert cancel_state["signedIn"] is False, f"キャンセル後もログイン継続: {cancel_state}"
+                        assert cancel_state["signOutCalls"] >= 1, f"キャンセル時に signOut が呼ばれていません: {cancel_state}"
+                    finally:
+                        t34_context.set_offline(False)
+                        t34_context.close()
+
+                runner.check(
+                    "Task #34: 同期設定モーダル(ON常時/手動保存読込/Esc)・オフライン→オンライン復帰・重複リネーム/XSS/再ロック/キャンセル・レスポンシブ",
+                    test_task34_cloud_sync_settings_and_unique_name,
+                )
+
                 # -----------------------------------------------------------
                 # 8. 意図しない外部通信・pageerror 0 件確認
                 # -----------------------------------------------------------

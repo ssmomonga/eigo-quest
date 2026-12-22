@@ -1535,6 +1535,1061 @@ test('EigoStorage フラグ同期: export/importCloudSnapshot・includedFlagLeve
   assert.equal(st.matchesFlagFilter(1, 'unflagged'), false);
 });
 
+async function asyncTest(name, fn) {
+  try {
+    await fn();
+    passCount += 1;
+    console.log(`  [PASS] ${name}`);
+  } catch (err) {
+    failCount += 1;
+    console.error(`  [FAIL] ${name}`);
+    console.error(`         ${err.message}`);
+  }
+}
+
+function loadCloudAndRankingSandbox(initialStorage = {}, options = {}) {
+  const sb = createSandbox(initialStorage);
+  sb.Promise = Promise;
+  sb.setTimeout = setTimeout;
+  sb.clearTimeout = clearTimeout;
+  sb.TextEncoder = TextEncoder;
+  sb.Uint8Array = Uint8Array;
+  sb.crypto = options.noCrypto ? undefined : globalThis.crypto;
+  if (options.navigator) {
+    sb.navigator = options.navigator;
+  }
+  const eventListeners = new Map();
+  sb.addEventListener = (type, fn) => {
+    if (!eventListeners.has(type)) eventListeners.set(type, new Set());
+    eventListeners.get(type).add(fn);
+  };
+  sb.removeEventListener = (type, fn) => {
+    if (eventListeners.has(type)) eventListeners.get(type).delete(fn);
+  };
+  sb.dispatchEvent = (type) => {
+    const set = eventListeners.get(type);
+    if (!set) return;
+    for (const fn of Array.from(set)) fn({ type });
+  };
+  const cloudCode = fs.readFileSync(path.join(ROOT, 'js/cloud-sync.js'), 'utf8');
+  vm.runInContext(cloudCode, sb, { filename: 'js/cloud-sync.js' });
+  const rankingCode = fs.readFileSync(path.join(ROOT, 'js/ranking.js'), 'utf8');
+  vm.runInContext(rankingCode, sb, { filename: 'js/ranking.js' });
+  return sb;
+}
+
+// ---------------------------------------------------------------------------
+// 9. 全プレイヤーランキング（Task #33）
+// ---------------------------------------------------------------------------
+console.log('\n[9] 全プレイヤーランキング（Task #33）');
+
+test('EigoStorage: rankingKey 生成・検証・スナップショット往復・破損フォールバック', () => {
+  const { EigoStorage: st } = createSandbox({
+    eigo_quest_ranking_key_v1: 'bad!short',
+  });
+  assert.equal(st.getRankingKey(), '', '不正な rankingKey は空文字へフォールバック');
+  assert.equal(st.isValidRankingKey('abc'), false);
+  assert.equal(st.isValidRankingKey('a'.repeat(32)), true);
+
+  const key = st.ensureRankingKey();
+  assert.equal(st.isValidRankingKey(key), true, 'ensureRankingKey は有効なランダムIDを生成');
+  assert.equal(st.ensureRankingKey(), key, '再呼び出し時は同一キーを維持');
+
+  const snap = st.exportCloudSnapshot();
+  assert.equal(snap.rankingKey, key, 'exportCloudSnapshot に rankingKey が含まれる');
+
+  // 別端末で復元
+  const { EigoStorage: st2 } = createSandbox();
+  st2.importCloudSnapshot(snap);
+  assert.equal(st2.getRankingKey(), key, 'importCloudSnapshot で rankingKey が復元される');
+
+  // 旧クラウド（rankingKey無し）をインポートしてもローカル有効キーを維持
+  st2.importCloudSnapshot({ playerName: 'Alice', exp: 50 });
+  assert.equal(st2.getRankingKey(), key, '旧クラウドで既存 rankingKey が消えない');
+
+  st2.clearRankingKey();
+  assert.equal(st2.getRankingKey(), '', 'clearRankingKey でローカルのキーのみ消去');
+});
+
+test('EigoRanking: buildOwnRankingPayload / sanitizeRankingEntry / 5軸タイブレーク比較', () => {
+  const sb = loadCloudAndRankingSandbox();
+  const st = sb.EigoStorage;
+  const bs = sb.EigoBattleStats;
+  const rk = sb.EigoRanking;
+
+  let signedIn = false;
+  rk.init({
+    getAuthState: () => ({ signedIn, user: signedIn ? { uid: 'uid_secret_123' } : null }),
+    getServerTimestamp: () => 'SERVER_TS',
+  });
+
+  // ゲスト・名前未設定は参加不可
+  assert.equal(rk.buildOwnRankingPayload(), null, '未ログインは null');
+  signedIn = true;
+  assert.equal(rk.buildOwnRankingPayload(), null, '名前未設定は null');
+
+  st.setPlayerName('Hero1');
+  st.addExp(st.LEVEL_THRESHOLDS[9]); // Lv.10 -> titleIndex 2
+  for (let i = 0; i < 10; i += 1) {
+    bs.recordBattle({ dungeon: { id: 'd01', name: '洞窟' }, floorLabel: '地下1階' });
+  }
+  bs.recordBossDefeat('b_d01', 'd01', 10);
+  bs.recordFloorClear({
+    dungeonId: 'd01',
+    dungeonName: '洞窟',
+    floorNum: 1,
+    floorLabel: '地下1階',
+    isPerfect: true,
+    playerLevel: 10,
+  });
+
+  const payload = rk.buildOwnRankingPayload();
+  assert.ok(payload, 'ログイン＋名前設定済みでペイロード生成');
+  const keys = Object.keys(payload).sort();
+  assert.deepEqual(keys, [
+    'battles',
+    'bossDefeats',
+    'clearedFloors',
+    'exp',
+    'level',
+    'perfectClears',
+    'playerName',
+    'titleIndex',
+    'updatedAt',
+  ], '許可9フィールドのみ（UID・個人情報なし）');
+  assert.equal(payload.playerName, 'Hero1');
+  assert.equal(payload.level, 10);
+  assert.equal(payload.titleIndex, 2);
+  assert.equal(payload.clearedFloors, 1);
+  assert.equal(payload.battles, 10);
+  assert.equal(payload.bossDefeats, 1);
+  assert.equal(payload.perfectClears, 1);
+  assert.equal(payload.updatedAt, 'SERVER_TS');
+
+  // sanitizeRankingEntry 異常データ・XSS・称号ローカル参照
+  const san = rk.sanitizeRankingEntry('rk_1234567890abcdef', {
+    playerName: '<img src=x>',
+    level: 999,
+    titleIndex: 99,
+    title: '偽装称号',
+    clearedFloors: 5,
+    battles: -10,
+    bossDefeats: NaN,
+    perfectClears: 100,
+    exp: Infinity,
+    updatedAt: { seconds: 1700000000 },
+  });
+  assert.equal(san.level, 50, 'level 上限 50');
+  assert.equal(san.titleIndex, 10, 'titleIndex 上限 10');
+  assert.equal(san.title, st.LEVEL_TITLES[10], '称号はローカル LEVEL_TITLES から解決');
+  assert.equal(san.battles, 0, '負数は 0 にクランプ');
+  assert.equal(san.bossDefeats, 0, 'NaN は 0 にクランプ');
+  assert.equal(san.perfectClears, 5, 'perfectClears は clearedFloors 以下にクランプ');
+  assert.equal(san.exp, 0, 'Infinity は 0 にクランプ');
+  assert.equal(san.playerName, '<img src=x>', 'サニタイズ後も生テキスト保持（描画時 escapeHtml）');
+
+  // タイブレーク: clearedFloors 同率 → battles 降順 → updatedAtMs 昇順
+  const e1 = rk.sanitizeRankingEntry('rk_a', { playerName: 'A', clearedFloors: 10, battles: 50, exp: 100, updatedAt: 2000 });
+  const e2 = rk.sanitizeRankingEntry('rk_b', { playerName: 'B', clearedFloors: 10, battles: 80, exp: 100, updatedAt: 3000 });
+  const e3 = rk.sanitizeRankingEntry('rk_c', { playerName: 'C', clearedFloors: 10, battles: 80, exp: 100, updatedAt: 1000 });
+  const sorted = [e1, e2, e3].sort((a, b) => rk.compareGlobalEntries(a, b, 'floors'));
+  assert.deepEqual(sorted.map((e) => e.playerName), ['C', 'B', 'A'], '主軸→副次軸→先着順でタイブレーク');
+});
+
+await asyncTest('EigoRanking: 60秒キャッシュ・forceRefresh・書き込み順序保証・戦績リセット削除', async () => {
+  const sb = loadCloudAndRankingSandbox();
+  const st = sb.EigoStorage;
+  const rk = sb.EigoRanking;
+  st.setPlayerName('RankHero');
+
+  let clock = 100000;
+  let queryCalls = 0;
+  const ops = [];
+  const mockDocs = [
+    { id: 'rk_other_1234567890', data: () => ({ playerName: 'Other', level: 5, titleIndex: 1, clearedFloors: 12, battles: 120, bossDefeats: 4, perfectClears: 2, exp: 300, updatedAt: 500 }) },
+  ];
+  const mockDb = {
+    collection(col) {
+      assert.equal(col, 'rankings');
+      return {
+        orderBy() {
+          return {
+            limit() {
+              return {
+                get: async () => {
+                  queryCalls += 1;
+                  return { docs: mockDocs };
+                },
+              };
+            },
+          };
+        },
+        doc(id) {
+          return {
+            set: async (data) => {
+              ops.push({ type: 'ranking_set', id, data });
+            },
+            delete: async () => {
+              ops.push({ type: 'ranking_delete', id });
+            },
+          };
+        },
+      };
+    },
+  };
+
+  rk.init({
+    getFirestore: () => mockDb,
+    getAuthState: () => ({ signedIn: true, user: { uid: 'u1' } }),
+    getServerTimestamp: () => 'TS',
+    ensureProfileSynced: async () => {
+      st.ensureRankingKey();
+      ops.push({ type: 'profile_sync' });
+      return true;
+    },
+    now: () => clock,
+  });
+
+  // キャッシュヒット・期限切れ・forceRefresh
+  const r1 = await rk.fetchRanking('floors');
+  assert.equal(r1.ok, true);
+  assert.equal(r1.fromCache, false);
+  assert.equal(queryCalls, 1);
+
+  clock += 30000; // 30秒後 → キャッシュヒット
+  const r2 = await rk.fetchRanking('floors');
+  assert.equal(r2.fromCache, true);
+  assert.equal(queryCalls, 1);
+
+  clock += 35000; // 65秒後 → 期限切れで再取得
+  const r3 = await rk.fetchRanking('floors');
+  assert.equal(r3.fromCache, false);
+  assert.equal(queryCalls, 2);
+
+  const r4 = await rk.fetchRanking('floors', { forceRefresh: true });
+  assert.equal(r4.fromCache, false);
+  assert.equal(queryCalls, 3);
+
+  // publishOwnRanking: profile_sync → ranking_set の順序保証 & キャッシュ無効化
+  const pubRes = await rk.publishOwnRanking();
+  assert.equal(pubRes.ok, true);
+  assert.deepEqual(ops.map((o) => o.type), ['profile_sync', 'ranking_set'], 'profile同期後にrankingsへ書込');
+  const r5 = await rk.fetchRanking('floors');
+  assert.equal(r5.fromCache, false, 'publish後はキャッシュ無効化');
+
+  // deleteOwnRanking（戦績リセット時）
+  const delRes = await rk.deleteOwnRanking();
+  assert.equal(delRes.ok, true);
+  assert.equal(ops[ops.length - 1].type, 'ranking_delete');
+});
+
+// ---------------------------------------------------------------------------
+// 10. クラウド同期設定・主人公名一意制約（Task #34）
+// ---------------------------------------------------------------------------
+console.log('\n[10] クラウド同期設定・主人公名一意制約（Task #34）');
+
+test('EigoStorage: 主人公名サニタイズ・前後空白のみ除去・NG/予約名拒否・例外変更と再ロック', () => {
+  const { EigoStorage: st } = createSandbox();
+
+  // 前後 ASCII/全角スペース除去、大小文字・全半角・途中スペースは保持
+  assert.equal(st.sanitizePlayerName('  Ken  '), 'Ken');
+  assert.equal(st.sanitizePlayerName('　Ken　'), 'Ken');
+  assert.equal(st.sanitizePlayerName('K e n'), 'K e n');
+  assert.equal(st.sanitizePlayerName('Ｋｅｎ'), 'Ｋｅｎ');
+  assert.equal(st.sanitizePlayerName('ke\u200Bn\u0007'), 'ken', '制御文字・ゼロ幅文字を除去');
+
+  // validatePlayerName 境界・拒否
+  assert.equal(st.validatePlayerName('   ').reason, 'empty');
+  assert.equal(st.validatePlayerName('\u200B\uFEFF').reason, 'empty');
+  assert.equal(st.validatePlayerName('Hero12345678').ok, true, '12文字ちょうどはOK');
+  assert.equal(st.validatePlayerName('Hero123456789').reason, 'too_long', '13文字は拒否');
+  assert.equal(st.validatePlayerName('名もなき見習い').reason, 'reserved');
+  assert.equal(st.validatePlayerName('test@mail').reason, 'ng_word');
+  assert.equal(st.validatePlayerName('09012345678').reason, 'ng_word');
+  assert.equal(st.validatePlayerName('ばか勇者').reason, 'ng_word');
+
+  // 通常ロック＆例外変更で再ロック維持
+  const first = st.setPlayerName('Ken');
+  assert.equal(first.ok, true);
+  assert.equal(st.setPlayerName('Other').ok, false, '通常APIでは変更不可');
+  const dupRes = st.renamePlayerNameForDuplicate('Ken2');
+  assert.equal(dupRes.ok, true);
+  assert.equal(dupRes.locked, true);
+  assert.equal(st.getPlayerName(), 'Ken2');
+  assert.equal(st.setPlayerName('Ken3').ok, false, '例外変更後も即座に再ロック');
+});
+
+await asyncTest('EigoCloudSync: SHA-256 ハッシュ区別・一意予約・重複例外変更/キャンセル・ローカル設定隔離', async () => {
+  const sb = loadCloudAndRankingSandbox();
+  const cs = sb.EigoCloudSync;
+  const st = sb.EigoStorage;
+
+  // ハッシュ区別: " Ken " == "Ken", ただし "Ken" != "ken" != "Ｋｅｎ" != "K e n"
+  const hKen = await cs.hashPlayerName(st.sanitizePlayerName(' Ken '));
+  const hKenTrim = await cs.hashPlayerName('Ken');
+  const hLower = await cs.hashPlayerName('ken');
+  const hFull = await cs.hashPlayerName('Ｋｅｎ');
+  const hSpace = await cs.hashPlayerName('K e n');
+  assert.equal(hKen.length, 64);
+  assert.equal(hKen, hKenTrim, '前後スペース除去後は同一ハッシュ');
+  assert.notEqual(hKen, hLower, '大小文字は別ハッシュ');
+  assert.notEqual(hKen, hFull, '全半角は別ハッシュ');
+  assert.notEqual(hKen, hSpace, '途中スペースは別ハッシュ');
+
+  // Web Crypto 不在時の安全エラー
+  const sbNoCrypto = loadCloudAndRankingSandbox({}, { noCrypto: true });
+  await assert.rejects(
+    () => sbNoCrypto.EigoCloudSync.hashPlayerName('Ken'),
+    (err) => err && err.code === 'web_crypto_unavailable'
+  );
+
+  // モック Firestore でレイジー移行・重複検知・変更＆再ロック・キャンセル→ログアウト・sound/theme 隔離
+  const playerNamesDb = new Map();
+  playerNamesDb.set(hKen, { ownerUid: 'other_user' }); // "Ken" は他人が占有済み
+  const rankingOwnersDb = new Map();
+
+  let profileDoc = null;
+  let signedOutCount = 0;
+  let duplicateEvent = null;
+  let rankingPublished = 0;
+
+  const mockSdk = {
+    apps: [{}],
+    initializeApp() {},
+    auth() {
+      return {
+        onAuthStateChanged(cb) {
+          this._cb = cb;
+          return () => {};
+        },
+        triggerUser(user) {
+          if (this._cb) this._cb(user);
+        },
+        signOut: async () => {
+          signedOutCount += 1;
+        },
+      };
+    },
+    firestore() {
+      return {
+        collection(col) {
+          if (col === 'player_names') {
+            return {
+              doc(hash) {
+                return {
+                  get: async () => {
+                    const rec = playerNamesDb.get(hash);
+                    if (!rec) return { exists: () => false, data: () => null };
+                    if (rec.ownerUid !== currentUid) {
+                      const err = new Error('permission-denied');
+                      err.code = 'permission-denied';
+                      throw err;
+                    }
+                    return { exists: () => true, data: () => rec };
+                  },
+                  set: async (data) => {
+                    if (playerNamesDb.has(hash)) {
+                      const err = new Error('already-exists');
+                      err.code = 'already-exists';
+                      throw err;
+                    }
+                    playerNamesDb.set(hash, data);
+                  },
+                };
+              },
+            };
+          }
+          if (col === 'ranking_owners') {
+            return {
+              doc(key) {
+                return {
+                  get: async () => {
+                    const rec = rankingOwnersDb.get(key);
+                    if (!rec) return { exists: () => false, data: () => null };
+                    if (rec.ownerUid !== currentUid) {
+                      const err = new Error('permission-denied');
+                      err.code = 'permission-denied';
+                      throw err;
+                    }
+                    return { exists: () => true, data: () => rec };
+                  },
+                  set: async (data) => {
+                    if (rankingOwnersDb.has(key)) {
+                      const err = new Error('already-exists');
+                      err.code = 'already-exists';
+                      throw err;
+                    }
+                    rankingOwnersDb.set(key, data);
+                  },
+                };
+              },
+            };
+          }
+          if (col === 'rankings') {
+            return {
+              doc() {
+                return {
+                  set: async () => {
+                    rankingPublished += 1;
+                  },
+                };
+              },
+            };
+          }
+          return {
+            doc() {
+              return {
+                collection() {
+                  return {
+                    doc() {
+                      return {
+                        get: async () => ({
+                          exists: () => Boolean(profileDoc),
+                          data: () => profileDoc,
+                        }),
+                        set: async (snap) => {
+                          profileDoc = JSON.parse(JSON.stringify(snap));
+                        },
+                      };
+                    },
+                  };
+                },
+              };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  let currentUid = 'uid_me';
+  const authInst = mockSdk.auth();
+  mockSdk.auth = () => authInst;
+
+  // ローカルに soundEnabled=false, theme='dark', playerName='Ken'（重複）をセット
+  st.saveSettings({ soundEnabled: false, theme: 'dark', studyMode: 'normal' });
+  st.setPlayerName('Ken');
+
+  cs.init({
+    firebaseSdk: mockSdk,
+    config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+    onNameDuplicate: (dup) => {
+      duplicateEvent = dup;
+    },
+  });
+
+  // ログイン発火 → "Ken" が重複のため onNameDuplicate 発火
+  authInst.triggerUser({ uid: 'uid_me' });
+  await new Promise((r) => setTimeout(r, 30));
+  assert.ok(duplicateEvent, '重複名ログインで onNameDuplicate が発火');
+  assert.equal(duplicateEvent.currentName, 'Ken');
+
+  // 重複名へリネームしようとすると taken で拒否
+  const takenAttempt = await duplicateEvent.rename('Ken');
+  assert.equal(takenAttempt.ok, false);
+  assert.equal(takenAttempt.status, 'taken');
+
+  // 別名 'KenNew' へリネーム成功 → 再ロック＋profile更新＋ranking_owners予約＋ranking更新
+  const okRename = await duplicateEvent.rename('KenNew');
+  assert.equal(okRename.ok, true);
+  assert.equal(st.getPlayerName(), 'KenNew');
+  assert.equal(st.setPlayerName('Another').ok, false, '変更後に再ロック');
+  assert.equal(profileDoc.playerName, 'KenNew');
+  assert.equal(rankingPublished, 1, 'リネーム後にランキング名も更新');
+  assert.equal(rankingOwnersDb.get(st.getRankingKey()).ownerUid, 'uid_me', 'ranking_owners に本人UIDで所有権予約');
+  assert.equal(Object.prototype.hasOwnProperty.call(profileDoc.settings || {}, 'soundEnabled'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(profileDoc.settings || {}, 'theme'), false);
+
+  // 手動保存・手動読込後も soundEnabled / theme がローカル保持される
+  const pushRes = await cs.manualPush();
+  assert.equal(pushRes.ok, true);
+  const pullRes = await cs.manualPull();
+  assert.equal(pullRes.ok, true);
+  assert.equal(st.loadSettings().soundEnabled, false, 'soundEnabled ローカル保持');
+  assert.equal(st.loadSettings().theme, 'dark', 'theme ローカル保持');
+
+  // signOut でローカル rankingKey が消去される
+  assert.ok(st.getRankingKey(), 'ログイン中は rankingKey あり');
+  await cs.signOut();
+  assert.equal(st.getRankingKey(), '', 'ログアウト後はローカル rankingKey クリア');
+  assert.equal(signedOutCount, 1);
+});
+
+await asyncTest('EigoRanking: 進行中フェッチのキャッシュ汚染防止（invalidateCache / forceRefresh）＆ clampInt/toMillis 堅牢化', async () => {
+  const sb = loadCloudAndRankingSandbox();
+  const rk = sb.EigoRanking;
+
+  // clampInt: null / '' / false は fallback を返す（0 は 0 のまま）
+  const sanNull = rk.sanitizeRankingEntry('rk_1234567890abcdef', {
+    playerName: 'Hero',
+    level: 25,
+    titleIndex: null,
+    updatedAt: { toMillis() { throw new Error('boom'); } },
+  });
+  assert.equal(sanNull.titleIndex, 5, 'titleIndex: null は defaultTitleIdx (5) にフォールバック');
+  assert.equal(sanNull.updatedAtMs, 0, 'toMillis() 例外でも 0 にフォールバックして例外を投げない');
+
+  const sanEmpty = rk.sanitizeRankingEntry('rk_1234567890abcdef', {
+    playerName: 'Hero',
+    level: 25,
+    titleIndex: '   ',
+  });
+  assert.equal(sanEmpty.titleIndex, 5, 'titleIndex: 空白文字列は defaultTitleIdx にフォールバック');
+
+  const sanBool = rk.sanitizeRankingEntry('rk_1234567890abcdef', {
+    playerName: 'Hero',
+    level: 25,
+    titleIndex: false,
+  });
+  assert.equal(sanBool.titleIndex, 5, 'titleIndex: false は defaultTitleIdx にフォールバック');
+
+  const sanZero = rk.sanitizeRankingEntry('rk_1234567890abcdef', {
+    playerName: 'Hero',
+    level: 25,
+    titleIndex: 0,
+  });
+  assert.equal(sanZero.titleIndex, 0, 'titleIndex: 0 はそのまま 0 を維持');
+
+  // 非同期レース検証用の遅延キュー
+  let clock = 10000;
+  const pendingResolvers = [];
+  const mockDb = {
+    collection() {
+      return {
+        orderBy() {
+          return {
+            limit() {
+              return {
+                get: () =>
+                  new Promise((resolve) => {
+                    pendingResolvers.push(resolve);
+                  }),
+              };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  rk.init({
+    getFirestore: () => mockDb,
+    now: () => clock,
+  });
+
+  // Race 2A: req1 進行中に invalidateCache() → req1 解決後も古いキャッシュは書き込まれない
+  const req1 = rk.fetchRanking('floors');
+  await Promise.resolve();
+  assert.equal(pendingResolvers.length, 1);
+  rk.invalidateCache();
+  pendingResolvers.shift()({
+    docs: [{ id: 'rk_stale', data: () => ({ playerName: 'STALE', clearedFloors: 1 }) }],
+  });
+  await req1;
+  const req2 = rk.fetchRanking('floors');
+  await Promise.resolve();
+  assert.equal(pendingResolvers.length, 1, 'invalidateCache 後の再取得はキャッシュヒットせず再フェッチ');
+  pendingResolvers.shift()({
+    docs: [{ id: 'rk_fresh', data: () => ({ playerName: 'FRESH', clearedFloors: 9 }) }],
+  });
+  const res2 = await req2;
+  assert.equal(res2.fromCache, false);
+  assert.equal(res2.entries[0].playerName, 'FRESH');
+
+  // Race 2B: reqA 進行中に forceRefresh の reqB が先に解決 → 後から解決した reqA が FRESH を上書きしない
+  const reqA = rk.fetchRanking('battles');
+  const reqB = rk.fetchRanking('battles', { forceRefresh: true });
+  await Promise.resolve();
+  assert.equal(pendingResolvers.length, 2);
+  const resolveA = pendingResolvers.shift();
+  const resolveB = pendingResolvers.shift();
+  resolveB({
+    docs: [{ id: 'rk_b_fresh', data: () => ({ playerName: 'B_FRESH', battles: 99 }) }],
+  });
+  await reqB;
+  resolveA({
+    docs: [{ id: 'rk_a_stale', data: () => ({ playerName: 'A_STALE', battles: 1 }) }],
+  });
+  await reqA;
+  const cachedAfterRace = await rk.fetchRanking('battles');
+  assert.equal(cachedAfterRace.fromCache, true);
+  assert.equal(cachedAfterRace.entries[0].playerName, 'B_FRESH', '古い reqA が新しい reqB のキャッシュを汚染しない');
+
+  // Race 2B-reverse: reqC 進行中に forceRefresh の reqD を開始 → reqC が先に解決しても reqD の inFlight を消さない
+  const reqC = rk.fetchRanking('exp');
+  const reqD = rk.fetchRanking('exp', { forceRefresh: true });
+  await Promise.resolve();
+  assert.equal(pendingResolvers.length, 2);
+  const resolveC = pendingResolvers.shift();
+  const resolveD = pendingResolvers.shift();
+  resolveC({
+    docs: [{ id: 'rk_c_stale', data: () => ({ playerName: 'C_STALE', exp: 10 }) }],
+  });
+  await reqC;
+  const reqDJoined = rk.fetchRanking('exp');
+  await Promise.resolve();
+  assert.equal(pendingResolvers.length, 0, 'reqC 完了後も reqD の inFlight に合流し追加クエリを出さない');
+  resolveD({
+    docs: [{ id: 'rk_d_fresh', data: () => ({ playerName: 'D_FRESH', exp: 500 }) }],
+  });
+  const [resD, resDJoined] = await Promise.all([reqD, reqDJoined]);
+  assert.equal(resD.entries[0].playerName, 'D_FRESH');
+  assert.equal(resDJoined.entries[0].playerName, 'D_FRESH');
+});
+
+await asyncTest('EigoCloudSync: ranking_owners 所有権予約（claimed / owned / taken / invalid）＆ ensureProfileSynced 検証', async () => {
+  const sb = loadCloudAndRankingSandbox();
+  const cs = sb.EigoCloudSync;
+  const st = sb.EigoStorage;
+
+  const rankingOwnersDb = new Map();
+  const stolenKey = '11112222333344445555666677778888';
+  const ownKey = 'aaaa1111bbbb2222cccc3333dddd4444';
+  rankingOwnersDb.set(stolenKey, { ownerUid: 'victim_uid' });
+
+  let profileDoc = null;
+  let activeUid = 'uid_owner';
+  const authInst = {
+    onAuthStateChanged(cb) {
+      this._cb = cb;
+      return () => {};
+    },
+    triggerUser(user) {
+      if (this._cb) this._cb(user);
+    },
+    signOut: async () => {},
+  };
+  const mockSdk = {
+    apps: [{}],
+    initializeApp() {},
+    auth: () => authInst,
+    firestore() {
+      return {
+        collection(col) {
+          if (col === 'ranking_owners') {
+            return {
+              doc(key) {
+                return {
+                  get: async () => {
+                    const rec = rankingOwnersDb.get(key);
+                    if (!rec) return { exists: () => false, data: () => null };
+                    if (rec.ownerUid !== activeUid) {
+                      const err = new Error('permission-denied');
+                      err.code = 'permission-denied';
+                      throw err;
+                    }
+                    return { exists: () => true, data: () => rec };
+                  },
+                  set: async (data) => {
+                    if (rankingOwnersDb.has(key)) {
+                      const err = new Error('already-exists');
+                      err.code = 'already-exists';
+                      throw err;
+                    }
+                    rankingOwnersDb.set(key, data);
+                  },
+                };
+              },
+            };
+          }
+          return {
+            doc() {
+              return {
+                collection() {
+                  return {
+                    doc() {
+                      return {
+                        get: async () => ({ exists: () => Boolean(profileDoc), data: () => profileDoc }),
+                        set: async (snap) => {
+                          profileDoc = JSON.parse(JSON.stringify(snap));
+                        },
+                      };
+                    },
+                  };
+                },
+              };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  cs.init({
+    firebaseSdk: mockSdk,
+    config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+  });
+  authInst.triggerUser({ uid: activeUid });
+  await new Promise((r) => setTimeout(r, 20));
+
+  const badRes = await cs.claimRankingKeyOwner('short');
+  assert.equal(badRes.ok, false);
+  assert.equal(badRes.status, 'invalid');
+
+  const claim1 = await cs.claimRankingKeyOwner(ownKey);
+  assert.equal(claim1.ok, true);
+  assert.equal(claim1.status, 'claimed');
+
+  const claim2 = await cs.claimRankingKeyOwner(ownKey);
+  assert.equal(claim2.ok, true);
+  assert.equal(claim2.status, 'owned');
+
+  const takenRes = await cs.claimRankingKeyOwner(stolenKey);
+  assert.equal(takenRes.ok, false);
+  assert.equal(takenRes.status, 'taken');
+
+  // ローカルが他人の rankingKey を指している場合、ensureProfileSynced() は false を返す
+  st.setRankingKey(stolenKey);
+  const syncedTaken = await cs.ensureProfileSynced();
+  assert.equal(syncedTaken, false, '他人の rankingKey では ensureProfileSynced が失敗する');
+});
+
+await asyncTest('EigoCloudSync: onConflict -> useLocal で cloudData.rankingKey を継承し firestore.rules 不変性を維持', async () => {
+  const existingKey = 'aaaa1111bbbb2222cccc3333dddd4444';
+
+  async function runConflictScenario({ initialCloudDoc, localName, takenNames = [] }) {
+    const sb = loadCloudAndRankingSandbox();
+    const cs = sb.EigoCloudSync;
+    const st = sb.EigoStorage;
+
+    const playerNamesDb = new Map();
+    for (const n of takenNames) {
+      const h = await cs.hashPlayerName(st.sanitizePlayerName(n));
+      playerNamesDb.set(h, { ownerUid: 'other_user' });
+    }
+    const rankingOwnersDb = new Map();
+    if (initialCloudDoc && initialCloudDoc.rankingKey) {
+      rankingOwnersDb.set(initialCloudDoc.rankingKey, { ownerUid: 'uid_conflict' });
+    }
+
+    let profileDoc = initialCloudDoc ? JSON.parse(JSON.stringify(initialCloudDoc)) : null;
+    let rankingDoc = null;
+    let signOutCalls = 0;
+    let conflictEvt = null;
+    let dupEvt = null;
+
+    const authInst = {
+      onAuthStateChanged(cb) {
+        this._cb = cb;
+        return () => {};
+      },
+      triggerUser(user) {
+        if (this._cb) this._cb(user);
+      },
+      signOut: async () => {
+        signOutCalls += 1;
+      },
+    };
+    const mockSdk = {
+      apps: [{}],
+      initializeApp() {},
+      auth: () => authInst,
+      firestore() {
+        return {
+          collection(col) {
+            if (col === 'player_names') {
+              return {
+                doc(hash) {
+                  return {
+                    get: async () => {
+                      const rec = playerNamesDb.get(hash);
+                      if (!rec) return { exists: () => false, data: () => null };
+                      if (rec.ownerUid !== 'uid_conflict') {
+                        const err = new Error('permission-denied');
+                        err.code = 'permission-denied';
+                        throw err;
+                      }
+                      return { exists: () => true, data: () => rec };
+                    },
+                    set: async (data) => {
+                      if (playerNamesDb.has(hash)) {
+                        const err = new Error('already-exists');
+                        err.code = 'already-exists';
+                        throw err;
+                      }
+                      playerNamesDb.set(hash, data);
+                    },
+                  };
+                },
+              };
+            }
+            if (col === 'ranking_owners') {
+              return {
+                doc(key) {
+                  return {
+                    get: async () => {
+                      const rec = rankingOwnersDb.get(key);
+                      if (!rec) return { exists: () => false, data: () => null };
+                      if (rec.ownerUid !== 'uid_conflict') {
+                        const err = new Error('permission-denied');
+                        err.code = 'permission-denied';
+                        throw err;
+                      }
+                      return { exists: () => true, data: () => rec };
+                    },
+                    set: async (data) => {
+                      if (rankingOwnersDb.has(key)) {
+                        const err = new Error('already-exists');
+                        err.code = 'already-exists';
+                        throw err;
+                      }
+                      rankingOwnersDb.set(key, data);
+                    },
+                  };
+                },
+              };
+            }
+            if (col === 'rankings') {
+              return {
+                doc(key) {
+                  return {
+                    set: async (data) => {
+                      rankingDoc = { key, data };
+                    },
+                  };
+                },
+              };
+            }
+            return {
+              doc() {
+                return {
+                  collection() {
+                    return {
+                      doc() {
+                        return {
+                          get: async () => ({
+                            exists: () => Boolean(profileDoc),
+                            data: () => profileDoc,
+                          }),
+                          set: async (snap) => {
+                            // firestore.rules の rankingKey 不変性を厳格にシミュレート
+                            if (
+                              profileDoc &&
+                              Object.prototype.hasOwnProperty.call(profileDoc, 'rankingKey') &&
+                              profileDoc.rankingKey !== null &&
+                              snap.rankingKey !== profileDoc.rankingKey
+                            ) {
+                              const err = new Error('permission-denied: rankingKey immutable');
+                              err.code = 'permission-denied';
+                              throw err;
+                            }
+                            profileDoc = JSON.parse(JSON.stringify(snap));
+                          },
+                        };
+                      },
+                    };
+                  },
+                };
+              },
+            };
+          },
+        };
+      },
+    };
+
+    st.addExp(120);
+    st.setPlayerName(localName);
+    assert.equal(st.getRankingKey(), '', 'ゲスト端末では rankingKey 未所持');
+
+    cs.init({
+      firebaseSdk: mockSdk,
+      config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+      onConflict: (c) => {
+        conflictEvt = c;
+      },
+      onNameDuplicate: (d) => {
+        dupEvt = d;
+      },
+    });
+    authInst.triggerUser({ uid: 'uid_conflict' });
+    await new Promise((r) => setTimeout(r, 30));
+    assert.ok(conflictEvt, 'onConflict が発火');
+
+    return {
+      st,
+      cs,
+      conflictEvt,
+      getDup: () => dupEvt,
+      getProfile: () => profileDoc,
+      getRanking: () => rankingDoc,
+      getSignOutCalls: () => signOutCalls,
+    };
+  }
+
+  // Subcase 1: 通常の useLocal で既存 cloudData.rankingKey を継承して保存＆ランキング公開
+  const s1 = await runConflictScenario({
+    initialCloudDoc: { playerName: 'CloudHero', exp: 50, hp: 10, rankingKey: existingKey },
+    localName: 'LocalHero',
+  });
+  await s1.conflictEvt.useLocal();
+  assert.equal(s1.st.getRankingKey(), existingKey, 'cloudData.rankingKey を継承');
+  assert.equal(s1.getProfile().rankingKey, existingKey, 'profileDoc.rankingKey 不変');
+  assert.equal(s1.getProfile().playerName, 'LocalHero');
+  assert.equal(s1.cs.getState().status, 'synced');
+  assert.equal(s1.getRanking().key, existingKey, '同一 rankingKey でランキング更新');
+
+  // Subcase 2: useLocal + 重複名 → rename('FreshLocal') でも同一 rankingKey で保存成功
+  const s2 = await runConflictScenario({
+    initialCloudDoc: { playerName: 'CloudHero', exp: 50, hp: 10, rankingKey: existingKey },
+    localName: 'TakenHero',
+    takenNames: ['TakenHero'],
+  });
+  await s2.conflictEvt.useLocal();
+  assert.ok(s2.getDup(), 'useLocal 後に重複名モーダルが発火');
+  const renameRes = await s2.getDup().rename('FreshLocal');
+  assert.equal(renameRes.ok, true);
+  assert.equal(renameRes.pushed, true);
+  assert.equal(s2.getProfile().rankingKey, existingKey);
+  assert.equal(s2.getProfile().playerName, 'FreshLocal');
+  assert.equal(s2.getRanking().key, existingKey);
+
+  // Subcase 3: useLocal + 重複名 → cancel() で signOut ＆ ローカル rankingKey クリア
+  const s3 = await runConflictScenario({
+    initialCloudDoc: { playerName: 'CloudHero', exp: 50, hp: 10, rankingKey: existingKey },
+    localName: 'TakenHero',
+    takenNames: ['TakenHero'],
+  });
+  await s3.conflictEvt.useLocal();
+  await s3.getDup().cancel();
+  assert.equal(s3.getSignOutCalls(), 1);
+  assert.equal(s3.st.getRankingKey(), '', 'キャンセル時は継承済み rankingKey をクリア');
+
+  // Subcase 4: 旧クラウド（rankingKey なし）→ useLocal で新規 32桁 rankingKey を生成して保存
+  const s4 = await runConflictScenario({
+    initialCloudDoc: { playerName: 'LegacyHero', exp: 50, hp: 10 },
+    localName: 'NewLocalHero',
+  });
+  await s4.conflictEvt.useLocal();
+  assert.equal(s4.st.isValidRankingKey(s4.st.getRankingKey()), true);
+  assert.equal(s4.getProfile().rankingKey, s4.st.getRankingKey());
+  assert.equal(s4.cs.getState().status, 'synced');
+});
+
+await asyncTest('EigoCloudSync: オフライン失敗後の online イベントで offline 状態を解除し再initでもリークしない', async () => {
+  const sb = loadCloudAndRankingSandbox({}, { navigator: { onLine: false } });
+  const cs = sb.EigoCloudSync;
+
+  const authInst = {
+    onAuthStateChanged(cb) {
+      this._cb = cb;
+      return () => {};
+    },
+    triggerUser(user) {
+      if (this._cb) this._cb(user);
+    },
+    signOut: async () => {},
+  };
+  const mockSdk = {
+    apps: [{}],
+    initializeApp() {},
+    auth: () => authInst,
+    firestore() {
+      return {
+        collection() {
+          return {
+            doc() {
+              return {
+                collection() {
+                  return {
+                    doc() {
+                      return {
+                        get: async () => {
+                          const err = new Error('unavailable');
+                          err.code = 'unavailable';
+                          throw err;
+                        },
+                        set: async () => {
+                          const err = new Error('unavailable');
+                          err.code = 'unavailable';
+                          throw err;
+                        },
+                      };
+                    },
+                  };
+                },
+              };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  const stateLog = [];
+  cs.init({
+    firebaseSdk: mockSdk,
+    config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+    onStateChange: (st) => stateLog.push(st.status),
+  });
+  authInst.triggerUser({ uid: 'uid_off' });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(cs.getState().status, 'offline');
+  assert.equal(cs.getState().signedIn, true);
+
+  // navigator.onLine === false のまま online イベントが来ても復帰しない
+  sb.dispatchEvent('online');
+  assert.equal(cs.getState().status, 'offline');
+
+  // オンライン復帰で status === 'synced' に回復
+  sb.navigator.onLine = true;
+  sb.dispatchEvent('online');
+  assert.equal(cs.getState().status, 'synced');
+  assert.equal(cs.getState().signedIn, true);
+
+  // 再 init しても古い online リスナーがリークしない
+  let syncedCount = 0;
+  sb.navigator.onLine = false;
+  cs.init({
+    firebaseSdk: mockSdk,
+    config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+    onStateChange: (st) => {
+      if (st.status === 'synced') syncedCount += 1;
+    },
+  });
+  authInst.triggerUser({ uid: 'uid_off' });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(cs.getState().status, 'offline');
+  sb.navigator.onLine = true;
+  sb.dispatchEvent('online');
+  assert.equal(syncedCount, 1, '再 init 後の online 復帰通知は1回のみ');
+});
+
+await asyncTest('EigoCloudSync: 外部 onAuthStateChanged(null) でローカル rankingKey をクリア', async () => {
+  const sb = loadCloudAndRankingSandbox({
+    eigo_quest_ranking_key_v1: 'cccc1111dddd2222eeee3333ffff4444',
+  });
+  const cs = sb.EigoCloudSync;
+  const st = sb.EigoStorage;
+
+  assert.equal(st.getRankingKey(), 'cccc1111dddd2222eeee3333ffff4444');
+
+  const authInst = {
+    onAuthStateChanged(cb) {
+      this._cb = cb;
+      return () => {};
+    },
+    triggerUser(user) {
+      if (this._cb) this._cb(user);
+    },
+    signOut: async () => {},
+  };
+  const mockSdk = {
+    apps: [{}],
+    initializeApp() {},
+    auth: () => authInst,
+    firestore: () => ({ collection: () => ({}) }),
+  };
+
+  cs.init({
+    firebaseSdk: mockSdk,
+    config: { apiKey: 'k', authDomain: 'd', projectId: 'p' },
+  });
+  authInst.triggerUser(null);
+  assert.equal(st.getRankingKey(), '', 'signOut() を経由しない外部認証失効でもローカル rankingKey をクリア');
+  assert.equal(cs.getState().status, 'signed_out');
+  assert.equal(cs.getState().signedIn, false);
+});
+
 // ---------------------------------------------------------------------------
 // サマリー
 // ---------------------------------------------------------------------------

@@ -24,11 +24,30 @@
     calYear: 2026,
     calMonth: 1, // 1..12
     selectedDateKey: null,
+    rankingMode: 'personal',
     rankingSort: 'floors',
+    globalRankingRequestSeq: 0,
     dexMode: 'dungeons',
     dexTypeFilter: 'all',
     dungeonLocked: false,
     initialized: false,
+  };
+
+  const RANKING_SORT_LABELS = {
+    personal: {
+      floors: 'クリア階層数順',
+      battles: '連続戦闘数順',
+      bosses: 'ボス撃破数順',
+      perfects: 'パーフェクト回数順',
+      exp: '獲得EXP順',
+    },
+    global: {
+      floors: '累計クリア階層順',
+      battles: '累計戦闘数順',
+      bosses: 'ボス撃破累計順',
+      perfects: 'パーフェクト回数順',
+      exp: '累計EXP順',
+    },
   };
 
   let hooks = {
@@ -106,8 +125,14 @@
       calDetailAnswered: document.getElementById('br-cal-detail-answered'),
       calDetailAccuracy: document.getElementById('br-cal-detail-accuracy'),
       calDetailFloors: document.getElementById('br-cal-detail-floors'),
+      rankingHeading: document.getElementById('br-ranking-heading'),
+      rankingModeGroup: document.getElementById('br-ranking-mode-group'),
+      rankingGlobalBar: document.getElementById('br-ranking-global-bar'),
+      rankingGlobalStatus: document.getElementById('br-ranking-global-status'),
+      rankingRefreshBtn: document.getElementById('br-ranking-refresh-btn'),
       rankingSortGroup: document.getElementById('br-ranking-sort-group'),
       rankingList: document.getElementById('br-ranking-list'),
+      rankingOwnCard: document.getElementById('br-ranking-own-card'),
 
       dexModeGroup: document.getElementById('br-dex-mode-group'),
       dexProgressText: document.getElementById('br-dex-progress-text'),
@@ -417,11 +442,111 @@
     renderCalendarDetail(stats.daily);
   }
 
-  function renderRanking() {
+  function updateRankingHeaderAndSortLabels() {
+    const isGlobal = uiState.rankingMode === 'global';
+    if (els.rankingHeading) {
+      els.rankingHeading.textContent = isGlobal
+        ? '🌍 みんなの順位（全プレイヤー・累計戦績 Top 20）'
+        : '🔥 連続ダンジョンランキング（歴代ベスト10）';
+    }
+    syncToggleGroup(
+      els.rankingModeGroup,
+      'data-rank-mode',
+      'rankMode',
+      uiState.rankingMode,
+      'is-active',
+      'aria-selected'
+    );
+    if (els.rankingSortGroup) {
+      const labels = RANKING_SORT_LABELS[isGlobal ? 'global' : 'personal'];
+      els.rankingSortGroup.querySelectorAll('[data-rank-sort]').forEach((btn) => {
+        const key = btn.dataset.rankSort;
+        if (labels[key]) {
+          btn.textContent = labels[key];
+        }
+      });
+    }
+    syncToggleGroup(
+      els.rankingSortGroup,
+      'data-rank-sort',
+      'rankSort',
+      uiState.rankingSort,
+      'is-selected',
+      'aria-pressed'
+    );
+    if (els.rankingGlobalBar) {
+      els.rankingGlobalBar.hidden = !isGlobal;
+    }
+    if (!isGlobal && els.rankingOwnCard) {
+      els.rankingOwnCard.hidden = true;
+      els.rankingOwnCard.innerHTML = '';
+    }
+  }
+
+  function formatTimeHms(ms) {
+    if (!ms || !Number.isFinite(ms)) return '';
+    const d = new Date(ms);
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  }
+
+  function getGlobalParticipationText() {
+    const Storage = global.EigoStorage;
+    const CloudSync = global.EigoCloudSync;
+    const syncState = CloudSync && typeof CloudSync.getState === 'function' ? CloudSync.getState() : null;
+    const signedIn = Boolean(syncState && syncState.signedIn);
+    const named = Boolean(Storage && typeof Storage.hasPlayerName === 'function' && Storage.hasPlayerName());
+    if (signedIn && named) return '参加中（自動登録）';
+    if (signedIn) return '主人公名を設定すると参加できます';
+    return 'ゲスト閲覧中（ログイン＆名前設定で参加）';
+  }
+
+  function renderGlobalRankingCard(entry, rankNum, isSelf) {
+    const medals = ['🥇', '🥈', '🥉'];
+    const isOutOfTop = !rankNum || rankNum <= 0;
+    const posLabel = isOutOfTop
+      ? '圏外（21位以下）'
+      : rankNum <= 3
+        ? `${medals[rankNum - 1]} ${rankNum}位`
+        : `${rankNum}位`;
+    const topCls = !isOutOfTop && rankNum <= 3 ? `is-top${rankNum}` : '';
+    const selfCls = isSelf ? 'is-self' : '';
+
+    const pills = [
+      { key: 'floors', text: `累計クリア ${entry.clearedFloors}階層` },
+      { key: 'battles', text: `累計戦闘 ${entry.battles}体` },
+      { key: 'bosses', text: `ボス撃破 ${entry.bossDefeats}体` },
+      { key: 'perfects', text: `パーフェクト ${entry.perfectClears}回` },
+      { key: 'exp', text: `累計 ${entry.exp} EXP` },
+    ];
+
+    return `
+      <article class="br-rank-card ${topCls} ${selfCls}">
+        <div class="br-rank-top">
+          <div class="br-rank-pos-group">
+            <span class="br-rank-pos">${escapeHtml(posLabel)}</span>
+            <span class="br-rank-player-name">${escapeHtml(entry.playerName)}</span>
+            ${isSelf ? '<span class="br-rank-self-badge">あなた</span>' : ''}
+          </div>
+          <div class="br-rank-meta">
+            <span class="br-rank-level">Lv.${entry.level}</span>
+          </div>
+        </div>
+        <div class="br-rank-title-text">🏅 ${escapeHtml(entry.title)}</div>
+        <div class="br-rank-stats">
+          ${pills
+            .map(
+              (p) =>
+                `<span class="br-rank-pill ${uiState.rankingSort === p.key ? 'is-highlight' : ''}">${escapeHtml(p.text)}</span>`
+            )
+            .join('')}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPersonalRanking() {
     const BattleStats = global.EigoBattleStats;
     if (!BattleStats || !els.rankingList) return;
-
-    syncToggleGroup(els.rankingSortGroup, 'data-rank-sort', 'rankSort', uiState.rankingSort, 'is-selected', 'aria-pressed');
 
     const list = BattleStats.getSortedRanking(uiState.rankingSort);
     if (list.length === 0) {
@@ -474,6 +599,111 @@
         `;
       })
       .join('');
+  }
+
+  function renderOwnRankingCard(Ranking, hideCard) {
+    if (!els.rankingOwnCard) return;
+    const ownSummary =
+      !hideCard && Ranking && typeof Ranking.getOwnDisplaySummary === 'function'
+        ? Ranking.getOwnDisplaySummary()
+        : null;
+    if (ownSummary) {
+      els.rankingOwnCard.innerHTML = `
+        <div class="br-ranking-own-label">あなたの現在の記録</div>
+        ${renderGlobalRankingCard(ownSummary, null, true)}
+      `;
+      els.rankingOwnCard.hidden = false;
+    } else {
+      els.rankingOwnCard.hidden = true;
+      els.rankingOwnCard.innerHTML = '';
+    }
+  }
+
+  function renderGlobalRanking(options) {
+    const Ranking = global.EigoRanking;
+    const Storage = global.EigoStorage;
+    if (!els.rankingList) return;
+
+    const partText = getGlobalParticipationText();
+    if (els.rankingGlobalStatus) {
+      els.rankingGlobalStatus.textContent = `${partText} ／ 読み込み中…`;
+    }
+
+    if (!Ranking || typeof Ranking.fetchRanking !== 'function') {
+      els.rankingList.innerHTML =
+        '<div class="br-empty-state">みんなの順位は現在利用できません。</div>';
+      renderOwnRankingCard(null, true);
+      return;
+    }
+
+    const reqSeq = uiState.globalRankingRequestSeq + 1;
+    uiState.globalRankingRequestSeq = reqSeq;
+    const forceRefresh = Boolean(options && options.forceRefresh);
+    if (els.rankingRefreshBtn) {
+      els.rankingRefreshBtn.disabled = true;
+    }
+    els.rankingList.innerHTML =
+      '<div class="br-empty-state">🌍 みんなの順位を読み込み中…</div>';
+
+    Ranking.fetchRanking(uiState.rankingSort, { forceRefresh }).then((res) => {
+      if (reqSeq !== uiState.globalRankingRequestSeq || uiState.rankingMode !== 'global') {
+        return;
+      }
+      if (els.rankingRefreshBtn) {
+        els.rankingRefreshBtn.disabled = false;
+      }
+
+      const entries = res && Array.isArray(res.entries) ? res.entries : [];
+      const timeLabel = res && res.fetchedAt ? `（${formatTimeHms(res.fetchedAt)} 取得）` : '';
+
+      if (!res || !res.ok) {
+        const errMsg =
+          res && res.reason === 'offline'
+            ? 'オフラインのためみんなの順位を取得できません。通信できる場所で「更新」を押してください。'
+            : res && res.reason === 'disabled'
+              ? 'クラウド機能が未設定のため、みんなの順位を表示できません。'
+              : 'みんなの順位の取得に失敗しました。しばらくしてから「更新」を押してください。';
+
+        if (els.rankingGlobalStatus) {
+          els.rankingGlobalStatus.textContent = `${partText}${timeLabel} ／ 取得失敗`;
+        }
+        if (entries.length === 0) {
+          els.rankingList.innerHTML = `<div class="br-empty-state br-ranking-error">${escapeHtml(errMsg)}</div>`;
+          renderOwnRankingCard(null, true);
+          return;
+        }
+      } else if (els.rankingGlobalStatus) {
+        els.rankingGlobalStatus.textContent = `${partText}${timeLabel}`;
+      }
+
+      if (entries.length === 0) {
+        els.rankingList.innerHTML =
+          '<div class="br-empty-state">まだみんなの順位データがありません。Googleログインして冒険しよう！</div>';
+        renderOwnRankingCard(Ranking, false);
+        return;
+      }
+
+      const ownKey = Storage && typeof Storage.getRankingKey === 'function' ? Storage.getRankingKey() : '';
+      let foundSelfInTop = false;
+      els.rankingList.innerHTML = entries
+        .map((entry, idx) => {
+          const isSelf = Boolean(ownKey && entry.rankingKey && entry.rankingKey === ownKey);
+          if (isSelf) foundSelfInTop = true;
+          return renderGlobalRankingCard(entry, idx + 1, isSelf);
+        })
+        .join('');
+
+      renderOwnRankingCard(Ranking, foundSelfInTop);
+    });
+  }
+
+  function renderRanking(options) {
+    updateRankingHeaderAndSortLabels();
+    if (uiState.rankingMode === 'global') {
+      renderGlobalRanking(options);
+    } else {
+      renderPersonalRanking();
+    }
   }
 
   function renderDailyTab() {
@@ -814,6 +1044,22 @@
       });
     }
 
+    if (els.rankingModeGroup) {
+      els.rankingModeGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rank-mode]');
+        if (!btn) return;
+        uiState.rankingMode = btn.dataset.rankMode === 'global' ? 'global' : 'personal';
+        renderRanking();
+      });
+    }
+
+    if (els.rankingRefreshBtn) {
+      els.rankingRefreshBtn.addEventListener('click', () => {
+        if (uiState.rankingMode !== 'global') return;
+        renderRanking({ forceRefresh: true });
+      });
+    }
+
     if (els.rankingSortGroup) {
       els.rankingSortGroup.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-rank-sort]');
@@ -862,6 +1108,13 @@
     }
   }
 
+  function setRankingMode(mode) {
+    uiState.rankingMode = mode === 'global' ? 'global' : 'personal';
+    if (uiState.activeTab === 'daily') {
+      renderRanking();
+    }
+  }
+
   function init(options) {
     if (options && typeof options === 'object') {
       if (typeof options.onRenderQuestionsTab === 'function') {
@@ -886,5 +1139,7 @@
     isDungeonLocked: () => uiState.dungeonLocked,
     renderActiveTab,
     getActiveTab: () => uiState.activeTab,
+    setRankingMode,
+    getRankingMode: () => uiState.rankingMode,
   };
 })(window);

@@ -214,7 +214,15 @@ const REQUIRED_IDS = [
   'theme-toggle-btn',
   'cloud-sync-controls',
   'cloud-auth-btn',
+  'cloud-sync-settings-btn',
   'cloud-conflict-modal',
+  'cloud-sync-settings-modal',
+  'cloud-sync-manual-push-btn',
+  'cloud-sync-manual-pull-btn',
+  'cloud-sync-logout-btn',
+  'player-name-rename-modal',
+  'player-name-rename-form',
+  'player-name-rename-input',
   'help-open-btn',
   'help-modal',
   'help-close-btn',
@@ -252,13 +260,17 @@ const REQUIRED_IDS = [
   'quiz-next-btn',
   'quiz-item-toggle-btn',
   'quiz-item-dropdown',
-  // 結果・記録・戦績・復活モーダル
+  // 結果・記録・戦績・ランキング・復活モーダル
   'records-open-btn',
   'records-back-setup-btn',
   'result-percent',
   'result-retry-same-btn',
   'result-back-setup-btn',
   'records-list',
+  'br-ranking-mode-group',
+  'br-ranking-global-bar',
+  'br-ranking-refresh-btn',
+  'br-ranking-own-card',
   'revive-overlay',
 ];
 
@@ -446,12 +458,12 @@ if (!precacheMatch) {
   } else {
     fail('sw.js の PRECACHE_ASSETS に問題あり', badAssets.join(', ') || '配列が空');
   }
-  const requiredThemeAssets = ['./css/theme-dark.css', './js/theme-init.js'];
+  const requiredThemeAssets = ['./css/theme-dark.css', './js/theme-init.js', './js/ranking.js'];
   const missingThemeAssets = requiredThemeAssets.filter((a) => !assets.includes(a));
   if (missingThemeAssets.length === 0) {
-    pass('sw.js の PRECACHE_ASSETS にダークモード資産が登録済み');
+    pass('sw.js の PRECACHE_ASSETS にダークモード・ランキング資産が登録済み');
   } else {
-    fail('sw.js の PRECACHE_ASSETS にダークモード資産が未登録', missingThemeAssets.join(', '));
+    fail('sw.js の PRECACHE_ASSETS に必須資産が未登録', missingThemeAssets.join(', '));
   }
 }
 
@@ -479,6 +491,61 @@ if (helpStartIdx === -1 || nextModalIdx === -1) {
     pass('ヘルプモーダルにアイテムのレア度表記なし');
   } else {
     fail('ヘルプモーダルにレア度表記が混入', `検出語: "${match[0]}"`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 8. Task #33 / #34 モーダル配置 ＆ firestore.rules セキュリティ制約チェック
+// ---------------------------------------------------------------------------
+console.log('\n[7] firestore.rules ＆ モーダル配置チェック（Task #33 / #34）');
+const settingsModalIdx = htmlContent.indexOf('id="cloud-sync-settings-modal"');
+const renameModalIdx = htmlContent.indexOf('id="player-name-rename-modal"');
+if (nextModalIdx !== -1 && settingsModalIdx > nextModalIdx && renameModalIdx > nextModalIdx) {
+  pass('#cloud-sync-settings-modal / #player-name-rename-modal は #cloud-conflict-modal の後ろに配置');
+} else {
+  fail('新規モーダルが #cloud-conflict-modal の後ろに配置されていません');
+}
+
+const rulesPath = path.join(ROOT, 'firestore.rules');
+if (!fs.existsSync(rulesPath)) {
+  fail('firestore.rules が見つかりません');
+} else {
+  const rulesText = fs.readFileSync(rulesPath, 'utf8');
+  const requiredRuleSnippets = [
+    'match /users/{userId}/save/{docId}',
+    'request.resource.data.rankingKey == resource.data.rankingKey',
+    'match /ranking_owners/{rankingKey}',
+    'ranking_owners/$(key)',
+    "rankingKey.matches('^[a-zA-Z0-9_-]{16,64}$')",
+    'match /rankings/{rankingKey}',
+    'ownsRankingKey(',
+    'keys().hasOnly(',
+    'perfectClears <= data.clearedFloors',
+    'match /player_names/{nameHash}',
+    'allow list: if false;',
+    '^[0-9a-f]{64}$',
+    'allow update, delete: if false;',
+  ];
+  const missingSnippets = requiredRuleSnippets.filter((s) => !rulesText.includes(s));
+  if (missingSnippets.length === 0) {
+    pass('firestore.rules に #33 / #34 の必須セキュリティ制約がすべて含まれている', `${requiredRuleSnippets.length} 項目`);
+  } else {
+    fail('firestore.rules に必須セキュリティ制約が不足', missingSnippets.join(', '));
+  }
+
+  if (
+    !/allow\s+read,\s*create,\s*delete\s*:/.test(rulesText) &&
+    /allow\s+delete\s*:[\s\S]*?docId\s*!=\s*'profile'/.test(rulesText)
+  ) {
+    pass("firestore.rules が users/{userId}/save/profile の削除を禁止している");
+  } else {
+    fail("firestore.rules で users/{userId}/save/profile の削除禁止ルールが不足しています");
+  }
+
+  if (/function\s+ownsRankingKey\([\s\S]*?ranking_owners\/\$\(key\)[\s\S]*?save\/profile/.test(rulesText)) {
+    pass('firestore.rules の ownsRankingKey が ranking_owners と save/profile を二重検証している');
+  } else {
+    fail('firestore.rules の ownsRankingKey が ranking_owners と save/profile の二重検証になっていません');
   }
 }
 

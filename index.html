@@ -37,6 +37,9 @@
           <button type="button" class="btn btn-ghost btn-sm cloud-auth-btn" id="cloud-auth-btn" aria-label="Googleログインでクラウド同期">
             ☁️ Googleログイン
           </button>
+          <button type="button" class="btn btn-ghost btn-sm cloud-sync-settings-btn" id="cloud-sync-settings-btn" aria-label="クラウド同期設定を開く" hidden>
+            ⚙️ 同期設定
+          </button>
         </div>
         <div class="setup-top-actions-right">
           <button
@@ -78,17 +81,24 @@
             <span class="player-name-value" id="setup-player-name">名もなき見習い</span>
           </div>
           <form class="player-name-form" id="player-name-setup-form" autocomplete="off">
-            <input
-              type="text"
-              id="player-name-input"
-              class="player-name-input"
-              maxlength="12"
-              placeholder="主人公の名前（12文字まで）"
-              aria-label="主人公の名前"
-            />
-            <button type="submit" class="btn btn-primary btn-sm" id="player-name-save-btn">
-              決定（変更不可）
-            </button>
+            <div class="player-name-form-row">
+              <input
+                type="text"
+                id="player-name-input"
+                class="player-name-input"
+                maxlength="12"
+                placeholder="主人公の名前（12文字まで）"
+                aria-label="主人公の名前"
+              />
+              <button type="submit" class="btn btn-primary btn-sm" id="player-name-save-btn">
+                決定（変更不可）
+              </button>
+            </div>
+            <p class="player-name-notice" id="player-name-notice">
+              ランキングに表示されます。本名・学校名・連絡先は入力しないでください。一度設定すると変更できません（クラウド同期時に重複していた場合のみ変更可）。
+            </p>
+            <p class="player-name-sub-notice" id="player-name-sub-notice" hidden></p>
+            <p class="player-name-error" id="player-name-error" role="alert" hidden></p>
           </form>
         </div>
         <div class="level-card-top">
@@ -746,10 +756,24 @@
           </div>
         </section>
 
-        <!-- Streak Dungeon Ranking (Top 10) -->
+        <!-- Streak Dungeon Ranking (Personal Top 10 / Global Cumulative Top 20) -->
         <section class="panel" aria-labelledby="br-ranking-heading">
           <div class="panel-header br-section-header">
             <h2 id="br-ranking-heading" class="panel-title">🔥 連続ダンジョンランキング（歴代ベスト10）</h2>
+          </div>
+          <div class="br-dex-toggle br-ranking-mode-group" id="br-ranking-mode-group" role="tablist" aria-label="ランキングの種類">
+            <button type="button" class="br-dex-mode-btn is-active" id="br-ranking-mode-personal-btn" data-rank-mode="personal" role="tab" aria-selected="true">
+              👤 自分の記録
+            </button>
+            <button type="button" class="br-dex-mode-btn" id="br-ranking-mode-global-btn" data-rank-mode="global" role="tab" aria-selected="false">
+              🌍 みんなの順位
+            </button>
+          </div>
+          <div class="br-ranking-global-bar" id="br-ranking-global-bar" hidden>
+            <div class="br-ranking-global-status" id="br-ranking-global-status" aria-live="polite"></div>
+            <button type="button" class="btn btn-ghost btn-sm br-ranking-refresh-btn" id="br-ranking-refresh-btn" aria-label="みんなの順位を最新に更新">
+              🔄 更新
+            </button>
           </div>
           <div class="chip-group br-ranking-sort-group" id="br-ranking-sort-group" role="group" aria-label="ランキング並び替え">
             <button type="button" class="chip is-selected" data-rank-sort="floors" aria-pressed="true">クリア階層数順</button>
@@ -759,6 +783,7 @@
             <button type="button" class="chip" data-rank-sort="exp" aria-pressed="false">獲得EXP順</button>
           </div>
           <div class="br-ranking-list" id="br-ranking-list"></div>
+          <div class="br-ranking-own-card" id="br-ranking-own-card" aria-label="自分の順位" hidden></div>
         </section>
       </div>
 
@@ -1048,6 +1073,85 @@
     </div>
   </div>
 
+  <!-- Cloud Sync Settings Modal (#34) -->
+  <div class="help-modal-backdrop" id="cloud-sync-settings-modal" role="dialog" aria-modal="true" aria-labelledby="cloud-sync-settings-title" hidden>
+    <div class="help-modal-panel cloud-settings-card">
+      <div class="help-modal-header">
+        <h2 class="help-modal-title" id="cloud-sync-settings-title">⚙️ クラウド同期設定</h2>
+        <button type="button" class="btn btn-ghost btn-sm help-close-btn" id="cloud-sync-settings-close-btn" aria-label="同期設定を閉じる">
+          ✕ 閉じる
+        </button>
+      </div>
+      <div class="help-modal-body cloud-settings-body">
+        <ul class="cloud-settings-status-list">
+          <li class="cloud-settings-status-item">
+            <span class="cloud-settings-status-label">自動クラウド同期</span>
+            <strong class="cloud-settings-status-value is-on" id="cloud-sync-settings-state">ON（常時）</strong>
+          </li>
+          <li class="cloud-settings-status-item">
+            <span class="cloud-settings-status-label">みんなの順位（ランキング）</span>
+            <strong class="cloud-settings-status-value" id="cloud-sync-settings-ranking-status">参加中（強制）</strong>
+          </li>
+          <li class="cloud-settings-status-item">
+            <span class="cloud-settings-status-label">端末ローカル専用</span>
+            <span class="cloud-settings-status-note">効果音 ON/OFF・ダークモード</span>
+          </li>
+        </ul>
+        <p class="cloud-settings-desc">
+          Googleログイン中は自動クラウド同期とランキング参加が常にONになります。同期を停止したい場合はログアウトしてください。
+        </p>
+        <div class="cloud-settings-actions">
+          <button type="button" class="btn btn-primary" id="cloud-sync-manual-push-btn">
+            ☁️ 今すぐクラウドへ保存
+          </button>
+          <button type="button" class="btn btn-secondary" id="cloud-sync-manual-pull-btn">
+            ⬇️ クラウドから最新を読み込む
+          </button>
+          <button type="button" class="btn btn-danger-ghost" id="cloud-sync-logout-btn">
+            ログアウト（クラウド同期を終了）
+          </button>
+        </div>
+        <p class="cloud-settings-feedback" id="cloud-sync-settings-feedback" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player Name Duplicate Rename Modal (#34) -->
+  <div class="help-modal-backdrop" id="player-name-rename-modal" role="dialog" aria-modal="true" aria-labelledby="player-name-rename-title" hidden>
+    <div class="help-modal-panel cloud-rename-card">
+      <div class="help-modal-header">
+        <h2 class="help-modal-title" id="player-name-rename-title">🧙 主人公名の変更が必要です</h2>
+      </div>
+      <div class="help-modal-body cloud-rename-body">
+        <p class="cloud-rename-desc">
+          現在の名前「<strong id="player-name-rename-current">-</strong>」は、すでに他の冒険者が使用しています。クラウド同期を続けるには別の名前に変更してください。
+        </p>
+        <p class="player-name-notice">
+          ランキングに表示されます。本名・学校名・連絡先は入力しないでください。変更後は再びロックされます。
+        </p>
+        <form class="cloud-rename-form" id="player-name-rename-form" autocomplete="off">
+          <input
+            type="text"
+            id="player-name-rename-input"
+            class="player-name-input"
+            maxlength="12"
+            placeholder="新しい主人公の名前（12文字まで）"
+            aria-label="新しい主人公の名前"
+          />
+          <p class="player-name-error" id="player-name-rename-error" role="alert" hidden></p>
+          <div class="cloud-conflict-actions">
+            <button type="submit" class="btn btn-primary" id="player-name-rename-submit-btn">
+              この名前で決定して同期する
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="player-name-rename-cancel-btn">
+              キャンセル（ログアウト）
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Eigo Quest — 学習履歴はこのブラウザに保存されます（Googleログインでクラウド同期対応）</span>
@@ -1064,6 +1168,7 @@
   <script src="./js/battle-stats.js"></script>
   <script src="./js/firebase-config.js"></script>
   <script src="./js/cloud-sync.js"></script>
+  <script src="./js/ranking.js"></script>
   <script src="./js/grading.js"></script>
   <script src="./js/battle-record-ui.js"></script>
   <script src="./js/app.js"></script>
