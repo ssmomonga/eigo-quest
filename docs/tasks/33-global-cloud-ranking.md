@@ -1,6 +1,6 @@
 # Task #33: 戦績のクラウド共有と全プレイヤー対象ランキング
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 - **関連タスク**: [`Task #34`（同時リリース）](./34-cloud-sync-settings-and-unique-name.md)
 
@@ -300,6 +300,6 @@
   - `index.html`, `styles.css`, `css/battle-record.css`, `css/theme-dark.css`, `sw.js`（`eigo-quest-v30`）
   - `test/check-static.mjs`, `test/test-unit.mjs`, `test/test-e2e.py`
   - `TaskList.md`, `.agent/rules/eigo-quest-spec.md`, `docs/tasks/33-global-cloud-ranking.md`, `docs/tasks/34-cloud-sync-settings-and-unique-name.md`
-- **PR URL**: （PR 作成後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/43
 - **備考（マージ後必須の手動作業）**：
   - **【必須】Firebase Console での `firestore.rules` 手動公開（Publish）**：GitHub の `main` マージだけでは Firestore ルールは本番反映されません。マージ後、Firebase Console（Cloud Firestore → ルール）へ最新 `firestore.rules`（`users/{userId}/save/{docId}`・`ranking_owners/{rankingKey}`・`rankings/{rankingKey}`・`player_names/{nameHash}` を含む）をコピー＆ペーストして **公開（Publish）** してください。

@@ -1,6 +1,6 @@
 # Task #34: クラウド同期設定の変更 ＆ 主人公名の一意制約（重複時の変更許可）
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 - **関連タスク**: [`Task #33`（同時リリース）](./33-global-cloud-ranking.md)
 
@@ -226,6 +226,6 @@
   - `index.html`, `styles.css`, `css/battle-record.css`, `css/theme-dark.css`, `sw.js`（`eigo-quest-v30`）
   - `test/check-static.mjs`, `test/test-unit.mjs`, `test/test-e2e.py`
   - `TaskList.md`, `.agent/rules/eigo-quest-spec.md`, `docs/tasks/33-global-cloud-ranking.md`, `docs/tasks/34-cloud-sync-settings-and-unique-name.md`
-- **PR URL**: （PR 作成後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/43
 - **備考（マージ後必須の手動作業）**：
   - **【必須】Firebase Console での `firestore.rules` 手動公開（Publish）**：GitHub の `main` マージだけでは Firestore ルールは本番反映されません（未公開のままだと `player_names` および `ranking_owners` の操作が `permission-denied` となり重複扱い・ランキング更新不可になります）。マージ後、Firebase Console（Cloud Firestore → ルール）へ最新 `firestore.rules` をコピー＆ペーストして **公開（Publish）** してください。
