@@ -1,9 +1,94 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 認証済み本人（uid 一致）のみ自分のセーブデータへ読み書き可能
+    // 1. ユーザー個別セーブデータ（本人専用・rankingKey 作成後の改変/profile削除防止）
     match /users/{userId}/save/{docId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, create: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null
+        && request.auth.uid == userId
+        && docId != 'profile';
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && (
+          docId != 'profile'
+          || !('rankingKey' in resource.data)
+          || resource.data.rankingKey == null
+          || request.resource.data.rankingKey == resource.data.rankingKey
+        );
+    }
+
+    // 2. rankingKey の非公開所有権予約（#33: 他人による rankingKey なりすまし防止・作成のみ）
+    match /ranking_owners/{rankingKey} {
+      allow list: if false;
+      allow get: if request.auth != null
+        && (resource == null || resource.data.ownerUid == request.auth.uid);
+      allow create: if request.auth != null
+        && rankingKey.matches('^[a-zA-Z0-9_-]{16,64}$')
+        && request.resource.data.keys().hasOnly(['ownerUid', 'createdAt'])
+        && request.resource.data.keys().hasAll(['ownerUid', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // 3. 全プレイヤー累計戦績ランキング（#33: ゲスト閲覧可・UID非露出・本人rankingKey二重検証）
+    function ownsRankingKey(key) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/ranking_owners/$(key))
+        && get(/databases/$(database)/documents/ranking_owners/$(key)).data.ownerUid == request.auth.uid
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/save/profile)
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)/save/profile).data.rankingKey == key;
+    }
+
+    function validRankingData(data) {
+      return data.keys().hasOnly([
+          'playerName', 'level', 'titleIndex',
+          'clearedFloors', 'battles', 'bossDefeats', 'perfectClears', 'exp', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'playerName', 'level', 'titleIndex',
+          'clearedFloors', 'battles', 'bossDefeats', 'perfectClears', 'exp', 'updatedAt'
+        ])
+        && data.playerName is string
+        && data.playerName.size() >= 1 && data.playerName.size() <= 12
+        && data.playerName != '名もなき見習い'
+        && data.level is int && data.level >= 1 && data.level <= 50
+        && data.titleIndex is int && data.titleIndex >= 0 && data.titleIndex <= 10
+        && data.clearedFloors is int && data.clearedFloors >= 0 && data.clearedFloors <= 999999
+        && data.battles is int && data.battles >= 0 && data.battles <= 999999
+        && data.bossDefeats is int && data.bossDefeats >= 0 && data.bossDefeats <= 999999
+        && data.perfectClears is int && data.perfectClears >= 0 && data.perfectClears <= data.clearedFloors
+        && data.exp is int && data.exp >= 0 && data.exp <= 9999999
+        && data.updatedAt == request.time;
+    }
+
+    match /rankings/{rankingKey} {
+      allow read: if true;
+      allow create: if ownsRankingKey(rankingKey)
+        && rankingKey.matches('^[a-zA-Z0-9_-]{16,64}$')
+        && validRankingData(request.resource.data);
+      allow update: if ownsRankingKey(rankingKey)
+        && validRankingData(request.resource.data)
+        && (
+          request.resource.data.playerName != resource.data.playerName
+          || !(resource.data.updatedAt is timestamp)
+          || request.time >= resource.data.updatedAt + duration.value(2, 's')
+        );
+      allow delete: if ownsRankingKey(rankingKey);
+    }
+
+    // 3. 主人公名の一意予約（#34: 一覧列挙禁止・他人ownerUid非露出・更新削除禁止）
+    match /player_names/{nameHash} {
+      allow list: if false;
+      allow get: if request.auth != null
+        && (resource == null || resource.data.ownerUid == request.auth.uid);
+      allow create: if request.auth != null
+        && nameHash.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasOnly(['ownerUid', 'createdAt'])
+        && request.resource.data.keys().hasAll(['ownerUid', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
     }
   }
 }

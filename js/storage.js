@@ -398,6 +398,7 @@
       level,
       maxLevel,
       title,
+      titleIndex,
       totalExp,
       currentFloor,
       nextCeiling,
@@ -732,14 +733,66 @@
   }
 
   const PLAYER_NAME_STORAGE_KEY = 'eigo_quest_player_name_v1';
+  const RANKING_KEY_STORAGE_KEY = 'eigo_quest_ranking_key_v1';
   const DEFAULT_PLAYER_NAME = '名もなき見習い';
+  const PLAYER_NAME_MAX_LENGTH = 12;
+  const RANKING_KEY_REGEX = /^[a-zA-Z0-9_-]{16,64}$/;
+  const CONTROL_AND_INVISIBLE_CHARS_REGEX = /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD\u034F\u180E]/g;
+  const PLAYER_NAME_NG_PATTERNS = [
+    /[@＠]/,
+    /https?:\/\/|www\./i,
+    /\d{10,}/,
+    /0\d{1,3}-\d{2,4}-\d{3,4}/,
+    /死ね|しね|シネ|ばか|バカ|あほ|アホ|くそ|クソ|ころす|殺す/i,
+    /\b(?:fuck|shit|bitch|asshole|cunt)\b/i,
+  ];
   let playerNameCache = null;
+  let rankingKeyCache = null;
+
+  function sanitizePlayerName(rawName) {
+    if (rawName === null || rawName === undefined) return '';
+    return String(rawName).replace(CONTROL_AND_INVISIBLE_CHARS_REGEX, '').trim();
+  }
+
+  function validatePlayerName(rawName) {
+    const name = sanitizePlayerName(rawName);
+    if (!name) {
+      return { ok: false, reason: 'empty', name: '', message: '名前を入力してください。' };
+    }
+    if (name.length > PLAYER_NAME_MAX_LENGTH || Array.from(name).length > PLAYER_NAME_MAX_LENGTH) {
+      return {
+        ok: false,
+        reason: 'too_long',
+        name,
+        message: `名前は${PLAYER_NAME_MAX_LENGTH}文字以内で入力してください。`,
+      };
+    }
+    if (name === DEFAULT_PLAYER_NAME) {
+      return {
+        ok: false,
+        reason: 'reserved',
+        name,
+        message: `「${DEFAULT_PLAYER_NAME}」は使用できません。別の名前を入力してください。`,
+      };
+    }
+    for (let i = 0; i < PLAYER_NAME_NG_PATTERNS.length; i += 1) {
+      if (PLAYER_NAME_NG_PATTERNS[i].test(name)) {
+        return {
+          ok: false,
+          reason: 'ng_word',
+          name,
+          message: '使用できない文字または言葉が含まれています。別の名前を入力してください。',
+        };
+      }
+    }
+    return { ok: true, name };
+  }
 
   function getPlayerName() {
     if (playerNameCache !== null) return playerNameCache;
     try {
       const raw = global.localStorage.getItem(PLAYER_NAME_STORAGE_KEY);
-      playerNameCache = raw ? String(raw).trim().slice(0, 12) : '';
+      playerNameCache = raw ? sanitizePlayerName(raw).slice(0, PLAYER_NAME_MAX_LENGTH) : '';
     } catch (_err) {
       playerNameCache = '';
     }
@@ -758,18 +811,107 @@
     if (hasPlayerName()) {
       return { ok: false, locked: true, name: getPlayerName() };
     }
-    const cleaned = String(rawName || '').trim().slice(0, 12);
-    if (!cleaned) {
-      return { ok: false, locked: false, name: '' };
+    const truncated = sanitizePlayerName(rawName).slice(0, PLAYER_NAME_MAX_LENGTH);
+    const validated = validatePlayerName(truncated);
+    if (!validated.ok) {
+      return {
+        ok: false,
+        locked: false,
+        name: '',
+        reason: validated.reason,
+        message: validated.message,
+      };
     }
-    playerNameCache = cleaned;
+    playerNameCache = validated.name;
     try {
-      global.localStorage.setItem(PLAYER_NAME_STORAGE_KEY, cleaned);
+      global.localStorage.setItem(PLAYER_NAME_STORAGE_KEY, validated.name);
     } catch (_err) {
       // ignore
     }
     notifyChange('playerName');
-    return { ok: true, locked: true, name: cleaned };
+    return { ok: true, locked: true, name: validated.name };
+  }
+
+  function renamePlayerNameForDuplicate(rawName, options) {
+    const validated = validatePlayerName(rawName);
+    if (!validated.ok) {
+      return {
+        ok: false,
+        locked: hasPlayerName(),
+        name: getPlayerName(),
+        reason: validated.reason,
+        message: validated.message,
+      };
+    }
+    playerNameCache = validated.name;
+    try {
+      global.localStorage.setItem(PLAYER_NAME_STORAGE_KEY, validated.name);
+    } catch (_err) {
+      // ignore
+    }
+    if (!options || !options.suppressNotify) {
+      notifyChange('playerName');
+    }
+    return { ok: true, locked: true, name: validated.name };
+  }
+
+  function isValidRankingKey(key) {
+    return typeof key === 'string' && RANKING_KEY_REGEX.test(key);
+  }
+
+  function generateRankingKey() {
+    if (global.crypto && typeof global.crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(16);
+      global.crypto.getRandomValues(bytes);
+      let hex = '';
+      for (let i = 0; i < bytes.length; i += 1) {
+        hex += bytes[i].toString(16).padStart(2, '0');
+      }
+      return hex;
+    }
+    const chars = '0123456789abcdef';
+    let out = '';
+    for (let i = 0; i < 32; i += 1) {
+      out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return out;
+  }
+
+  function getRankingKey() {
+    if (rankingKeyCache !== null) return rankingKeyCache;
+    try {
+      const raw = global.localStorage.getItem(RANKING_KEY_STORAGE_KEY);
+      rankingKeyCache = isValidRankingKey(raw) ? raw : '';
+    } catch (_err) {
+      rankingKeyCache = '';
+    }
+    return rankingKeyCache;
+  }
+
+  function setRankingKey(key) {
+    if (!isValidRankingKey(key)) return '';
+    rankingKeyCache = key;
+    try {
+      global.localStorage.setItem(RANKING_KEY_STORAGE_KEY, key);
+    } catch (_err) {
+      // ignore
+    }
+    return rankingKeyCache;
+  }
+
+  function ensureRankingKey() {
+    const existing = getRankingKey();
+    if (isValidRankingKey(existing)) return existing;
+    return setRankingKey(generateRankingKey());
+  }
+
+  function clearRankingKey() {
+    rankingKeyCache = '';
+    try {
+      global.localStorage.removeItem(RANKING_KEY_STORAGE_KEY);
+    } catch (_err) {
+      // ignore
+    }
   }
 
   function resetBattleRecord() {
@@ -822,9 +964,11 @@
         ? global.EigoBattleStats.exportSnapshot()
         : null;
 
+    const rankingKey = getRankingKey();
     return {
       schemaVersion: 1,
       playerName: getPlayerName() || null,
+      rankingKey: isValidRankingKey(rankingKey) ? rankingKey : null,
       exp: getTotalExp(),
       hp: getHp(),
       items: getItems(),
@@ -849,7 +993,7 @@
       // 1. 主人公名
       const nextName =
         typeof snapshot.playerName === 'string'
-          ? snapshot.playerName.trim().slice(0, 12)
+          ? sanitizePlayerName(snapshot.playerName).slice(0, PLAYER_NAME_MAX_LENGTH)
           : '';
       playerNameCache = nextName;
       try {
@@ -860,6 +1004,11 @@
         }
       } catch (_err) {
         // ignore
+      }
+
+      // 1b. rankingKey（有効値のみ復元。旧クラウドに無い場合はローカルの有効値を維持）
+      if (isValidRankingKey(snapshot.rankingKey)) {
+        setRankingKey(snapshot.rankingKey);
       }
 
       // 2. EXP
@@ -1022,9 +1171,10 @@
     const historyCount = snapshot && snapshot.history && typeof snapshot.history === 'object'
       ? Object.keys(snapshot.history).filter((k) => Array.isArray(snapshot.history[k]) && snapshot.history[k].length > 0).length
       : 0;
-    const name = snapshot && typeof snapshot.playerName === 'string' && snapshot.playerName.trim()
-      ? snapshot.playerName.trim().slice(0, 12)
-      : DEFAULT_PLAYER_NAME;
+    const rawName = snapshot && typeof snapshot.playerName === 'string'
+      ? sanitizePlayerName(snapshot.playerName).slice(0, PLAYER_NAME_MAX_LENGTH)
+      : '';
+    const name = rawName || DEFAULT_PLAYER_NAME;
     return {
       playerName: name,
       level: lvl.level,
@@ -1045,6 +1195,7 @@
     ITEM_DEFS,
     ITEM_MAP,
     DEFAULT_PLAYER_NAME,
+    PLAYER_NAME_MAX_LENGTH,
     makeQuestionKey,
     getHistory,
     recordResult,
@@ -1085,10 +1236,19 @@
     saveAutosave,
     loadAutosave,
     clearAutosave,
+    sanitizePlayerName,
+    validatePlayerName,
     getPlayerName,
     hasPlayerName,
     getDisplayPlayerName,
     setPlayerName,
+    renamePlayerNameForDuplicate,
+    isValidRankingKey,
+    generateRankingKey,
+    getRankingKey,
+    setRankingKey,
+    ensureRankingKey,
+    clearRankingKey,
     onChange,
     notifyExternalChange,
     exportCloudSnapshot,

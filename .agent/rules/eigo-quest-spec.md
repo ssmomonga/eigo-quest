@@ -15,10 +15,10 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
 - **用語統一**：「呪文」ではなく **「スペル」** を使用する。
 
 ## 2. アーキテクチャ
-- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `css/battle-record.css`, `css/theme-dark.css`, `data/chapters.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/theme-init.js`, `js/storage.js`, `js/battle-stats.js`, `js/firebase-config.js`, `js/cloud-sync.js`, `js/grading.js`, `js/battle-record-ui.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `firestore.rules`）
+- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `css/battle-record.css`, `css/theme-dark.css`, `data/chapters.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/theme-init.js`, `js/storage.js`, `js/battle-stats.js`, `js/firebase-config.js`, `js/cloud-sync.js`, `js/ranking.js`, `js/grading.js`, `js/battle-record-ui.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `firestore.rules`）
 - **デプロイ**：GitHub Pages（`main` ブランチ `/`、`./` 相対パス統一、`sw.js` の `CACHE_NAME` を更新ごとにバンプ）
 - **テーマ（ダークモード対応）**：`system`（OS設定連動・初期デフォルト）／`light`／`dark` の 3 択。街画面上部アクションバーの `#theme-toggle-btn`（`🌓 自動` → `🌙 ダーク` → `☀️ ライト`）で切替（クイズ画面は非設置）。`<head>` の外部同期 `./js/theme-init.js` で FOUC を防止し、`<meta name="theme-color">`（ライト `#1B62D6` / ダーク `#0F172A`）と `color-scheme` を動的更新、`@media not print` により印刷時はライト配色で出力する
-- **データ永続化**：基本はブラウザの `localStorage` に保存（ゲストモード維持）。任意で Google ログイン（Firebase Authentication）すると、効果音 ON/OFF およびテーマ設定を除く全 8 種＋オートセーブを Cloud Firestore（`users/{uid}/save/profile`、本人 UID 限定アクセス、完全スナップショット上書き、Google の本名・メール等の個人情報は非保存）へ 300ms デバウンスで自動同期
+- **データ永続化・クラウド同期（#28, #33, #34）**：基本はブラウザの `localStorage` に保存（ゲストモード維持）。Google ログイン（Firebase Authentication）中は **自動クラウド同期（強制 ON）** かつ **全プレイヤーランキング強制参加（主人公名設定済み時）** とし、効果音 ON/OFF（`soundEnabled`）およびテーマ設定（`theme`）を除く全 8 種＋オートセーブ＋`rankingKey` を Cloud Firestore（`users/{uid}/save/profile`、本人 UID 限定アクセス・`profile` 削除不可・`rankingKey` 不変、Google の本名・メール等の個人情報は非保存）へ 300ms デバウンスで自動同期する。街画面の `⚙️ 同期設定`（`#cloud-sync-settings-modal`）から同期状態・対象の確認および手動保存／手動読込／ログアウトが可能。さらに `player_names/{sha256(trimmedName)}` で主人公名の一意性を担保（`allow list: if false`・他人 `ownerUid` 非露出、前後空白のみ除去し大小文字・全半角・途中スペースは区別、ログイン中オフライン時は初回設定無効化、既存ユーザーはログイン先着順でレイジー移行、重複検知時のみ `#player-name-rename-modal` で例外変更→再ロック［キャンセル時はログアウト］）、公開ランキングは `rankings/{rankingKey}` ＋本人所有権台帳 `ranking_owners/{rankingKey}` の二重検証により Auth UID を一切露出せず安全に公開する
   - `eigo_quest_history_v1`: 過去10回の正誤履歴
   - `eigo_quest_flags_v1`: 問題ごとの3段階フラグ（`0`: フラグなし / `1`: フラグ1［青］ / `2`: フラグ2［黄・アンバー］ / `3`: フラグ3［赤］の整数4状態排他。B案移行：未設定・旧 `true`/`false`・不正値は `3`、保存済み数値 `0〜3` は保持。リセット時保持）
   - `eigo_quest_settings_v1`: 出題設定（`includedFlagLevels` 含む：デフォルト `[0, 1, 2, 3]`、`[]` 保持、Firebase 同期対象）・効果音ON/OFF・テーマ設定 `theme`（※効果音ON/OFF・`theme` のみ端末ローカル専用・リセット時維持）
@@ -26,9 +26,10 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
   - `eigo_quest_hp_v1`: 現在HP
   - `eigo_quest_items_v1`: 所持アイテム数
   - `eigo_quest_autosave_v1`: ダンジョン挑戦中のオートセーブデータ
-  - `eigo_quest_player_name_v1`: 主人公の名前（最大12文字・一度設定すると変更不可）
+  - `eigo_quest_player_name_v1`: 主人公の名前（最大12文字・前後空白のみ除去・クラウド上一意制約・一度設定すると変更不可［同期時の重複検知時のみ `#player-name-rename-modal` で例外変更→再ロック］）
   - `eigo_quest_battle_stats_v1`: 戦績データ（累計戦績6項目・累計解答/正解数・解放済み称号・JST日別カレンダー［最大1,095日］・連続ダンジョンランキング［上位10件］・ダンジョン100種／ボス100体図鑑［初回日時JST＆初回Lv］・進行中ラン）
   - `eigo_quest_cloud_uid_v1`: 同一ブラウザ再同期判定用の最終同期 UID（個人情報なし）
+  - `eigo_quest_ranking_key_v1`: 公開ランキング紐付け用のランダム生成 ID（`rankings/{rankingKey}` 照合用・`signOut()`／外部ログアウト時にローカル消去、同一アカウント再ログイン時は `users/{uid}/save/profile` から復元）
 - **データセット**：現在は仮の中1データ（Unit 1〜6、48文・60単語・計216問）。将来的に教科書画像から作成したデータへ差し替えやすい構造を維持する。
 
 ## 3. 出題・学習仕様
@@ -125,11 +126,11 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
 - **街画面（`#view-setup`）の簡略化と導線**：街画面のステータスカードは **Lv・称号・主人公名・HP** のみ表示（名前未設定時の入力フォームは維持）。上部アクションバーに **`🏆 戦績`** ボタンを配置し、戦績画面（`#view-records`）へ遷移する（街からは上部 **`← 街に戻る`**）。ダンジョン攻略中（`#view-quiz`）も右上 `🏆` アイコンボタンから閲覧可（KO解説閲覧中は無効）で、その場合は上部 **`← クイズに戻る`** としタブ④ロック＋リセット・苦手復習を無効／非表示とする（#37）。
 - **戦績画面の4タブ構成（スマホ 375px 対応）**：
   1. **① ステータス**：基本ステータス（名前・Lv・称号・累計EXP・次Lvまで＋バー／MAX表示・HP・全8種所持アイテム［レア度非表示］）、累計戦績6項目（クリア階層数・戦闘数［雑魚1/ボス1・ダークワープ除外］・最高連続戦闘数・ボス撃破累計数・パーフェクトクリア回数・力尽きた回数）、学習サマリー（累計解答数・通算正答率・挑戦済み問題数・直近10回平均正答率・マスター数・苦手数）、解放済み称号リスト（全11段階・未解放は`？？？`・次称号まで必要Lv非表示・Lvダウン時も保持）
-  2. **② 日別・順位**：日本時間（JST）カレンダー形式の日別記録（最大1,095日、解いた問題数・正答率・クリア階層数）＋連続ダンジョンランキング（自分の歴代上位10件・累計戦績全項目表示・5軸ソート切替対応）
+  2. **② 日別・順位**：日本時間（JST）カレンダー形式の日別記録（最大1,095日、解いた問題数・正答率・クリア階層数）＋ランキング2択切替：①`👤 自分の記録（歴代ベスト10）`（1回連続冒険ベスト10・5軸ソート）および②`🌍 みんなの順位（全プレイヤー・累計戦績）`（#33：ゲスト閲覧可、Google ログイン＋主人公名設定済み［`名もなき見習い` 除外］で強制参加、5軸単一フィールド `orderBy(axis, 'desc').limit(20)`＋クライアント側タイブレーク、上位20件＋`あなた` 強調＋圏外時下部固定カード、60秒インメモリキャッシュ＋手動更新ボタン、攻略中閲覧可）
   3. **③ 図鑑**：ダンジョン踏破図鑑（100種・3階層全踏破で👑）＆ボス撃破図鑑（100体・撃破済みはWebP/SD-SVG＋名前＋回数＋出現ダンジョン、未撃破はWebP通信せずSVGシルエット＋`？？？`、敵Lv数値非表示）。いずれも初回踏破／撃破日時（JST）および初回時のプレイヤーLvを記録・表示
   4. **④ 問題一覧**：問題別の過去10回成績（`○`/`●`）一覧・3段階フラグ操作・絞り込み（`#filter-flag` 6択：`all` / `0` / `1` / `2` / `3` / `any`、「絞り込んだ苦手を復習する」と条件判定関数を統一）・リセットボタン（攻略中はロック・非表示）
-- **「成績をリセット」**：過去10回分の学習記録（正誤履歴）をリセット（Lv・EXP・HP・アイテム・フラグ・累計戦績・ランキング・図鑑・日別カレンダーは保持）
-- **「戦績をリセット」**：Lv・EXP（Lv.1 / 0 EXP）、HP（10/10）、所持アイテム（すべて0個）、発動中バフ、オートセーブに加え、累計戦績・連続ダンジョンランキング・ダンジョン／ボス図鑑・日別カレンダー・解放済み称号をリセット（過去10回学習記録・フラグ・主人公名は保持）
+- **「成績をリセット」**：過去10回分の学習記録（正誤履歴）をリセット（Lv・EXP・HP・アイテム・フラグ・累計戦績・ランキング・公開ランキング・図鑑・日別カレンダーは保持）
+- **「戦績をリセット」**：Lv・EXP（Lv.1 / 0 EXP）、HP（10/10）、所持アイテム（すべて0個）、発動中バフ、オートセーブに加え、累計戦績・連続ダンジョンランキング・ダンジョン／ボス図鑑・日別カレンダー・解放済み称号をリセットし、公開ランキングドキュメント（`rankings/{rankingKey}`）も削除する（過去10回学習記録・フラグ・主人公名は保持。ログアウト時は公開ランキングを保持）
 
 ## 9. タスク管理
 - 開発タスクと進捗ステータス（`【仕様未検討】` → `【仕様検討済み】` → `【計画済み】` → `【実装済み】` → `【試験済み】` → `【PR作成済み】` → `【リリース済み】`）は [TaskList.md](../../TaskList.md) で一元管理する。
