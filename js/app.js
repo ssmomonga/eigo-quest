@@ -261,32 +261,6 @@
     helpModal: document.getElementById('help-modal'),
     helpCloseBtn: document.getElementById('help-close-btn'),
 
-    cloudSyncControls: document.getElementById('cloud-sync-controls'),
-    cloudSyncStatus: document.getElementById('cloud-sync-status'),
-    cloudAuthBtn: document.getElementById('cloud-auth-btn'),
-    cloudSyncSettingsBtn: document.getElementById('cloud-sync-settings-btn'),
-    cloudConflictModal: document.getElementById('cloud-conflict-modal'),
-    cloudConflictCloudDetail: document.getElementById('cloud-conflict-cloud-detail'),
-    cloudConflictLocalDetail: document.getElementById('cloud-conflict-local-detail'),
-    cloudUseCloudBtn: document.getElementById('cloud-use-cloud-btn'),
-    cloudUseLocalBtn: document.getElementById('cloud-use-local-btn'),
-    cloudConflictCancelBtn: document.getElementById('cloud-conflict-cancel-btn'),
-    cloudSyncSettingsModal: document.getElementById('cloud-sync-settings-modal'),
-    cloudSyncSettingsCloseBtn: document.getElementById('cloud-sync-settings-close-btn'),
-    cloudSyncSettingsState: document.getElementById('cloud-sync-settings-state'),
-    cloudSyncSettingsRankingStatus: document.getElementById('cloud-sync-settings-ranking-status'),
-    cloudSyncManualPushBtn: document.getElementById('cloud-sync-manual-push-btn'),
-    cloudSyncManualPullBtn: document.getElementById('cloud-sync-manual-pull-btn'),
-    cloudSyncLogoutBtn: document.getElementById('cloud-sync-logout-btn'),
-    cloudSyncSettingsFeedback: document.getElementById('cloud-sync-settings-feedback'),
-    playerNameRenameModal: document.getElementById('player-name-rename-modal'),
-    playerNameRenameCurrent: document.getElementById('player-name-rename-current'),
-    playerNameRenameForm: document.getElementById('player-name-rename-form'),
-    playerNameRenameInput: document.getElementById('player-name-rename-input'),
-    playerNameRenameError: document.getElementById('player-name-rename-error'),
-    playerNameRenameSubmitBtn: document.getElementById('player-name-rename-submit-btn'),
-    playerNameRenameCancelBtn: document.getElementById('player-name-rename-cancel-btn'),
-
     autosaveBanner: document.getElementById('autosave-banner'),
     autosaveBannerDetail: document.getElementById('autosave-banner-detail'),
     autosaveResumeBtn: document.getElementById('autosave-resume-btn'),
@@ -311,11 +285,6 @@
     reviveContinueBtn: document.getElementById('revive-continue-btn'),
 
     setupPlayerName: document.getElementById('setup-player-name'),
-    playerNameSetupForm: document.getElementById('player-name-setup-form'),
-    playerNameInput: document.getElementById('player-name-input'),
-    playerNameSaveBtn: document.getElementById('player-name-save-btn'),
-    playerNameSubNotice: document.getElementById('player-name-sub-notice'),
-    playerNameError: document.getElementById('player-name-error'),
     quizPlayerName: document.getElementById('quiz-player-name'),
   };
 
@@ -1150,10 +1119,7 @@
     if (els.setupPlayerName) {
       els.setupPlayerName.textContent = Storage.getDisplayPlayerName();
     }
-    if (els.playerNameSetupForm) {
-      els.playerNameSetupForm.hidden = Storage.hasPlayerName();
-      updatePlayerNameFormState();
-    }
+    callCloudSyncUI('updatePlayerNameFormState');
     if (els.setupLevelBadge) {
       els.setupLevelBadge.textContent = info.isMax ? `Lv.${info.level} MAX` : `Lv.${info.level}`;
     }
@@ -2933,9 +2899,7 @@
       if (
         (els.reviveOverlay && !els.reviveOverlay.hidden) ||
         (els.helpModal && !els.helpModal.hidden) ||
-        (els.cloudConflictModal && !els.cloudConflictModal.hidden) ||
-        (els.cloudSyncSettingsModal && !els.cloudSyncSettingsModal.hidden) ||
-        (els.playerNameRenameModal && !els.playerNameRenameModal.hidden)
+        Boolean(callCloudSyncUI('hasOpenModal'))
       ) {
         return;
       }
@@ -2977,77 +2941,6 @@
       showEffectToast('🏠 街の宿屋で休み、HPが全回復した！');
     }
   });
-
-  if (els.playerNameSetupForm) {
-    els.playerNameSetupForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (Storage.hasPlayerName()) return;
-      setInlineError(els.playerNameError, '');
-
-      const raw = els.playerNameInput ? els.playerNameInput.value : '';
-      const validated = Storage.validatePlayerName(raw);
-      if (!validated.ok) {
-        setInlineError(els.playerNameError, validated.message);
-        if (els.playerNameInput) els.playerNameInput.focus();
-        return;
-      }
-
-      const CloudSync = global.EigoCloudSync;
-      const syncState = CloudSync && typeof CloudSync.getState === 'function' ? CloudSync.getState() : null;
-      const isSignedIn = Boolean(syncState && syncState.signedIn);
-      const isOffline = isCloudOffline(syncState);
-
-      if (isSignedIn && isOffline) {
-        setInlineError(els.playerNameError, '通信できる場所で名前を設定してください。');
-        updatePlayerNameFormState();
-        return;
-      }
-
-      const confirmMsg = isSignedIn
-        ? `主人公の名前を「${validated.name}」に決定しますか？\n※ランキングに表示されます。本名・学校名・連絡先は入力しないでください。\n※一度設定すると変更できません（クラウド同期時に重複していた場合のみ変更可）。`
-        : `主人公の名前を「${validated.name}」に決定しますか？\n※ランキングに表示されます。本名・学校名・連絡先は入力しないでください。\n※一度設定すると変更できません（後からGoogleログインした際に他の冒険者と重複していた場合のみ変更可）。`;
-      const ok = global.confirm(confirmMsg);
-      if (!ok) return;
-
-      if (!isSignedIn || !CloudSync || typeof CloudSync.reservePlayerName !== 'function') {
-        const res = Storage.setPlayerName(validated.name);
-        if (res.ok) {
-          renderLevelCard();
-          showEffectToast(`🧙 主人公「${res.name}」が誕生した！`);
-        } else if (res.message) {
-          setInlineError(els.playerNameError, res.message);
-        }
-        return;
-      }
-
-      if (els.playerNameSaveBtn) els.playerNameSaveBtn.disabled = true;
-      CloudSync.reservePlayerName(validated.name)
-        .then((reserveRes) => {
-          if (!reserveRes || !reserveRes.ok) {
-            setInlineError(els.playerNameError, getNameReserveErrorMessage(reserveRes));
-            if (els.playerNameInput) els.playerNameInput.focus();
-            return;
-          }
-          const saved = Storage.setPlayerName(validated.name);
-          if (!saved.ok) {
-            setInlineError(els.playerNameError, saved.message || '名前の保存に失敗しました。');
-            return;
-          }
-          renderLevelCard();
-          showEffectToast(`🧙 主人公「${saved.name}」が誕生した！`);
-          if (typeof CloudSync.pushNow === 'function') {
-            CloudSync.pushNow().then((pushed) => {
-              if (pushed) publishOwnRankingSafe();
-            });
-          } else {
-            publishOwnRankingSafe();
-          }
-        })
-        .finally(() => {
-          updatePlayerNameFormState();
-        });
-    });
-  }
 
   els.resultItemList.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-flag-key][data-flag-level]');
@@ -3271,196 +3164,38 @@
     els.reviveContinueBtn.addEventListener('click', closeReviveOverlay);
   }
   // =========================================================================
-  // Cloud Sync (Firebase Authentication + Cloud Firestore) & Ranking (#33/#34)
+  // Cloud Sync UI Delegation & State Reload (#33/#34/#42)
   // =========================================================================
 
-  let activeCloudConflict = null;
-  let activeNameDuplicate = null;
+  function callCloudSyncUI(methodName, ...args) {
+    const api = global.EigoCloudSyncUI;
+    if (api && typeof api[methodName] === 'function') {
+      return api[methodName](...args);
+    }
+    return undefined;
+  }
+
+  function invokeRankingFallback(methodName) {
+    const api = global.EigoCloudSyncUI;
+    if (api && typeof api[methodName] === 'function') {
+      return api[methodName]();
+    }
+    if (global.EigoRanking && typeof global.EigoRanking[methodName] === 'function') {
+      try {
+        return Promise.resolve(global.EigoRanking[methodName]()).catch(() => {});
+      } catch (_err) {
+        return undefined;
+      }
+    }
+    return undefined;
+  }
 
   function publishOwnRankingSafe() {
-    if (global.EigoRanking && typeof global.EigoRanking.publishOwnRanking === 'function') {
-      global.EigoRanking.publishOwnRanking().catch(() => {});
-    }
+    return invokeRankingFallback('publishOwnRanking');
   }
 
   function deleteOwnRankingSafe() {
-    if (global.EigoRanking && typeof global.EigoRanking.deleteOwnRanking === 'function') {
-      global.EigoRanking.deleteOwnRanking().catch(() => {});
-    }
-  }
-
-  function setInlineError(el, message) {
-    if (!el) return;
-    if (message) {
-      el.textContent = message;
-      el.hidden = false;
-    } else {
-      el.textContent = '';
-      el.hidden = true;
-    }
-  }
-
-  function getNameReserveErrorMessage(res) {
-    if (!res) return '名前の登録に失敗しました。しばらくしてからもう一度お試しください。';
-    if (res.status === 'taken') {
-      return 'この名前はすでに他の冒険者が使用しています。別の名前を入力してください。';
-    }
-    if (res.status === 'offline') {
-      return '通信できる場所で名前を設定してください。';
-    }
-    if (res.status === 'invalid' && res.message) {
-      return res.message;
-    }
-    if (res.status === 'web_crypto_unavailable') {
-      return 'お使いの環境では名前の確認ができません。HTTPS接続または対応ブラウザでお試しください。';
-    }
-    return '名前の登録に失敗しました。しばらくしてからもう一度お試しください。';
-  }
-
-  function isCloudOffline(syncState) {
-    return (
-      (typeof navigator !== 'undefined' && navigator.onLine === false) ||
-      Boolean(syncState && syncState.status === 'offline')
-    );
-  }
-
-  function updatePlayerNameFormState() {
-    if (!els.playerNameSetupForm || Storage.hasPlayerName()) {
-      setInlineError(els.playerNameError, '');
-      return;
-    }
-    const CloudSync = global.EigoCloudSync;
-    const syncState = CloudSync && typeof CloudSync.getState === 'function' ? CloudSync.getState() : null;
-    const isSignedIn = Boolean(syncState && syncState.signedIn);
-    const isOffline = isCloudOffline(syncState);
-
-    if (isSignedIn && isOffline) {
-      if (els.playerNameSaveBtn) els.playerNameSaveBtn.disabled = true;
-      if (els.playerNameSubNotice) {
-        els.playerNameSubNotice.textContent = '通信できる場所で名前を設定してください。';
-        els.playerNameSubNotice.classList.add('is-offline-warning');
-        els.playerNameSubNotice.hidden = false;
-      }
-    } else if (!isSignedIn) {
-      if (els.playerNameSaveBtn) els.playerNameSaveBtn.disabled = false;
-      if (els.playerNameSubNotice) {
-        els.playerNameSubNotice.textContent =
-          '※未ログインで設定した名前は、後からGoogleログインした際に他の冒険者と重複していた場合のみ変更が必要になります。';
-        els.playerNameSubNotice.classList.remove('is-offline-warning');
-        els.playerNameSubNotice.hidden = false;
-      }
-    } else {
-      if (els.playerNameSaveBtn) els.playerNameSaveBtn.disabled = false;
-      if (els.playerNameSubNotice) {
-        els.playerNameSubNotice.textContent = '';
-        els.playerNameSubNotice.classList.remove('is-offline-warning');
-        els.playerNameSubNotice.hidden = true;
-      }
-    }
-  }
-
-  function formatCloudSummaryText(summary) {
-    if (!summary) return '-';
-    const lines = [
-      `主人公：${summary.playerName}`,
-      `Lv.${summary.level}（${summary.exp} EXP）`,
-      `学習記録：${summary.historyCount}問`,
-      `中断データ：${summary.hasAutosave ? 'あり' : 'なし'}`,
-    ];
-    return lines.join('\n');
-  }
-
-  function closeCloudConflictModal() {
-    if (els.cloudConflictModal) {
-      els.cloudConflictModal.hidden = true;
-    }
-    activeCloudConflict = null;
-  }
-
-  function openCloudConflictModal(conflict) {
-    activeCloudConflict = conflict;
-    if (els.cloudConflictCloudDetail) {
-      els.cloudConflictCloudDetail.textContent = formatCloudSummaryText(conflict.cloudSummary);
-    }
-    if (els.cloudConflictLocalDetail) {
-      els.cloudConflictLocalDetail.textContent = formatCloudSummaryText(conflict.localSummary);
-    }
-    if (els.cloudConflictModal) {
-      els.cloudConflictModal.hidden = false;
-    }
-  }
-
-  function setCloudSettingsFeedback(message, isError) {
-    if (!els.cloudSyncSettingsFeedback) return;
-    if (!message) {
-      els.cloudSyncSettingsFeedback.textContent = '';
-      els.cloudSyncSettingsFeedback.hidden = true;
-      els.cloudSyncSettingsFeedback.classList.remove('is-error');
-      return;
-    }
-    els.cloudSyncSettingsFeedback.textContent = message;
-    els.cloudSyncSettingsFeedback.classList.toggle('is-error', Boolean(isError));
-    els.cloudSyncSettingsFeedback.hidden = false;
-  }
-
-  function updateCloudSyncSettingsModal() {
-    const CloudSync = global.EigoCloudSync;
-    const syncState = CloudSync && typeof CloudSync.getState === 'function' ? CloudSync.getState() : null;
-    if (els.cloudSyncSettingsState) {
-      const isOffline = isCloudOffline(syncState);
-      els.cloudSyncSettingsState.textContent = isOffline
-        ? 'ON（常時・オフライン待機中）'
-        : 'ON（常時）';
-    }
-    if (els.cloudSyncSettingsRankingStatus) {
-      els.cloudSyncSettingsRankingStatus.textContent = Storage.hasPlayerName()
-        ? '参加中（強制）'
-        : '主人公名を設定すると自動参加';
-    }
-  }
-
-  function openCloudSyncSettingsModal() {
-    if (!els.cloudSyncSettingsModal) return;
-    updateCloudSyncSettingsModal();
-    setCloudSettingsFeedback('', false);
-    els.cloudSyncSettingsModal.hidden = false;
-  }
-
-  function closeCloudSyncSettingsModal() {
-    if (els.cloudSyncSettingsModal) {
-      els.cloudSyncSettingsModal.hidden = true;
-    }
-  }
-
-  function closePlayerNameRenameModal() {
-    if (els.playerNameRenameModal) {
-      els.playerNameRenameModal.hidden = true;
-    }
-    setInlineError(els.playerNameRenameError, '');
-    if (els.playerNameRenameSubmitBtn) {
-      els.playerNameRenameSubmitBtn.disabled = false;
-    }
-    activeNameDuplicate = null;
-  }
-
-  function openPlayerNameRenameModal(dup) {
-    activeNameDuplicate = dup;
-    if (els.playerNameRenameCurrent) {
-      els.playerNameRenameCurrent.textContent = dup && dup.currentName ? dup.currentName : '-';
-    }
-    if (els.playerNameRenameInput) {
-      els.playerNameRenameInput.value = '';
-    }
-    setInlineError(els.playerNameRenameError, '');
-    if (els.playerNameRenameSubmitBtn) {
-      els.playerNameRenameSubmitBtn.disabled = false;
-    }
-    if (els.playerNameRenameModal) {
-      els.playerNameRenameModal.hidden = false;
-    }
-    if (els.playerNameRenameInput) {
-      els.playerNameRenameInput.focus();
-    }
+    return invokeRankingFallback('deleteOwnRanking');
   }
 
   function reloadStateFromStorage() {
@@ -3494,9 +3229,6 @@
     }
     renderSetupView();
     updateGlobalWeakBadge();
-    if (els.cloudSyncSettingsModal && !els.cloudSyncSettingsModal.hidden) {
-      updateCloudSyncSettingsModal();
-    }
     if (state.view === 'quiz' && state.session) {
       renderQuizStatusBar();
       const curQ = state.session.questions[state.session.currentIndex];
@@ -3511,264 +3243,13 @@
     }
   }
 
-  function renderCloudSyncUI(syncState) {
-    if (!els.cloudSyncControls) return;
-    if (!syncState || syncState.status === 'disabled') {
-      els.cloudSyncControls.hidden = true;
-      closeCloudSyncSettingsModal();
-      updatePlayerNameFormState();
-      return;
-    }
-    els.cloudSyncControls.hidden = false;
-
-    if (els.cloudSyncStatus) {
-      els.cloudSyncStatus.classList.remove('is-synced', 'is-syncing', 'is-offline', 'is-error');
-      if (syncState.status === 'synced') {
-        els.cloudSyncStatus.classList.add('is-synced');
-        els.cloudSyncStatus.textContent = '☁️ 同期済み';
-      } else if (syncState.status === 'syncing' || syncState.status === 'signing_in') {
-        els.cloudSyncStatus.classList.add('is-syncing');
-        els.cloudSyncStatus.textContent = `⏳ ${syncState.message || '同期中…'}`;
-      } else if (syncState.status === 'offline') {
-        els.cloudSyncStatus.classList.add('is-offline');
-        els.cloudSyncStatus.textContent = '⚠️ オフライン保存中';
-      } else if (syncState.status === 'error') {
-        els.cloudSyncStatus.classList.add('is-error');
-        els.cloudSyncStatus.textContent = `⚠️ ${syncState.message || '同期エラー'}`;
-      } else {
-        els.cloudSyncStatus.textContent = '💾 この端末のみ';
-      }
-    }
-
-    if (els.cloudAuthBtn) {
-      const busy = syncState.status === 'signing_in';
-      els.cloudAuthBtn.disabled = busy;
-      els.cloudAuthBtn.hidden = Boolean(syncState.signedIn);
-      if (!syncState.signedIn) {
-        els.cloudAuthBtn.classList.remove('is-signed-in');
-        els.cloudAuthBtn.textContent = '☁️ Googleログイン';
-        els.cloudAuthBtn.setAttribute('aria-label', 'Googleログインでクラウド同期');
-      }
-    }
-
-    if (els.cloudSyncSettingsBtn) {
-      els.cloudSyncSettingsBtn.hidden = !syncState.signedIn;
-    }
-    if (!syncState.signedIn) {
-      closeCloudSyncSettingsModal();
-    } else if (els.cloudSyncSettingsModal && !els.cloudSyncSettingsModal.hidden) {
-      updateCloudSyncSettingsModal();
-    }
-
-    updatePlayerNameFormState();
-  }
-
-  function setupCloudSync() {
-    const CloudSync = global.EigoCloudSync;
-    if (!CloudSync) return;
-
-    if (els.cloudAuthBtn) {
-      els.cloudAuthBtn.addEventListener('click', () => {
-        const cur = CloudSync.getState();
-        if (!cur.signedIn) {
-          CloudSync.signInWithGoogle();
-        }
-      });
-    }
-
-    if (els.cloudSyncSettingsBtn) {
-      els.cloudSyncSettingsBtn.addEventListener('click', openCloudSyncSettingsModal);
-    }
-    if (els.cloudSyncSettingsCloseBtn) {
-      els.cloudSyncSettingsCloseBtn.addEventListener('click', closeCloudSyncSettingsModal);
-    }
-    if (els.cloudSyncSettingsModal) {
-      els.cloudSyncSettingsModal.addEventListener('click', (e) => {
-        if (e.target === els.cloudSyncSettingsModal) closeCloudSyncSettingsModal();
-      });
-    }
-    if (els.cloudSyncManualPushBtn) {
-      els.cloudSyncManualPushBtn.addEventListener('click', () => {
-        if (typeof CloudSync.manualPush !== 'function') return;
-        els.cloudSyncManualPushBtn.disabled = true;
-        setCloudSettingsFeedback('クラウドへ保存中…', false);
-        CloudSync.manualPush()
-          .then((res) => {
-            if (res && res.ok) {
-              setCloudSettingsFeedback('✅ クラウドへ最新データを保存しました。', false);
-            } else if (res && res.reason === 'offline') {
-              setCloudSettingsFeedback('⚠️ オフラインのため保存できません。通信できる場所でお試しください。', true);
-            } else {
-              setCloudSettingsFeedback('⚠️ クラウドへの保存に失敗しました。', true);
-            }
-          })
-          .finally(() => {
-            els.cloudSyncManualPushBtn.disabled = false;
-          });
-      });
-    }
-    if (els.cloudSyncManualPullBtn) {
-      els.cloudSyncManualPullBtn.addEventListener('click', () => {
-        if (typeof CloudSync.manualPull !== 'function') return;
-        els.cloudSyncManualPullBtn.disabled = true;
-        setCloudSettingsFeedback('クラウドから読み込み中…', false);
-        CloudSync.manualPull()
-          .then((res) => {
-            if (res && res.ok) {
-              setCloudSettingsFeedback('✅ クラウドから最新データを読み込みました。', false);
-            } else if (res && res.reason === 'no_cloud_data') {
-              setCloudSettingsFeedback('クラウドにまだ保存データがありません。', false);
-            } else if (res && res.reason === 'offline') {
-              setCloudSettingsFeedback('⚠️ オフラインのため読み込めません。通信できる場所でお試しください。', true);
-            } else {
-              setCloudSettingsFeedback('⚠️ クラウドからの読み込みを完了できませんでした。', true);
-            }
-          })
-          .finally(() => {
-            els.cloudSyncManualPullBtn.disabled = false;
-          });
-      });
-    }
-    if (els.cloudSyncLogoutBtn) {
-      els.cloudSyncLogoutBtn.addEventListener('click', () => {
-        const ok = global.confirm(
-          'クラウド同期を停止してログアウトしますか？（この端末のデータはそのまま残ります）'
-        );
-        if (!ok) return;
-        closeCloudSyncSettingsModal();
-        CloudSync.signOut();
-      });
-    }
-
-    if (els.playerNameRenameForm) {
-      els.playerNameRenameForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const dup = activeNameDuplicate;
-        if (!dup || typeof dup.rename !== 'function') return;
-        setInlineError(els.playerNameRenameError, '');
-        const raw = els.playerNameRenameInput ? els.playerNameRenameInput.value : '';
-        const validated = Storage.validatePlayerName(raw);
-        if (!validated.ok) {
-          setInlineError(els.playerNameRenameError, validated.message);
-          if (els.playerNameRenameInput) els.playerNameRenameInput.focus();
-          return;
-        }
-        if (els.playerNameRenameSubmitBtn) {
-          els.playerNameRenameSubmitBtn.disabled = true;
-        }
-        dup
-          .rename(validated.name)
-          .then((res) => {
-            if (res && res.ok) {
-              closePlayerNameRenameModal();
-              renderLevelCard();
-              showEffectToast(`🧙 主人公名を「${res.name}」に変更して同期しました！`);
-            } else {
-              if (els.playerNameRenameSubmitBtn) {
-                els.playerNameRenameSubmitBtn.disabled = false;
-              }
-              setInlineError(els.playerNameRenameError, getNameReserveErrorMessage(res));
-              if (els.playerNameRenameInput) els.playerNameRenameInput.focus();
-            }
-          })
-          .catch(() => {
-            if (els.playerNameRenameSubmitBtn) {
-              els.playerNameRenameSubmitBtn.disabled = false;
-            }
-            setInlineError(els.playerNameRenameError, '名前の変更に失敗しました。');
-          });
-      });
-    }
-
-    if (els.playerNameRenameCancelBtn) {
-      els.playerNameRenameCancelBtn.addEventListener('click', () => {
-        const dup = activeNameDuplicate;
-        closePlayerNameRenameModal();
-        if (dup && typeof dup.cancel === 'function') {
-          dup.cancel();
-        }
-      });
-    }
-
-    if (els.cloudUseCloudBtn) {
-      els.cloudUseCloudBtn.addEventListener('click', () => {
-        const conflict = activeCloudConflict;
-        closeCloudConflictModal();
-        if (conflict && typeof conflict.useCloud === 'function') {
-          conflict.useCloud();
-        }
-      });
-    }
-
-    if (els.cloudUseLocalBtn) {
-      els.cloudUseLocalBtn.addEventListener('click', () => {
-        const conflict = activeCloudConflict;
-        closeCloudConflictModal();
-        if (conflict && typeof conflict.useLocal === 'function') {
-          conflict.useLocal();
-        }
-      });
-    }
-
-    if (els.cloudConflictCancelBtn) {
-      els.cloudConflictCancelBtn.addEventListener('click', () => {
-        const conflict = activeCloudConflict;
-        closeCloudConflictModal();
-        if (conflict && typeof conflict.cancel === 'function') {
-          conflict.cancel();
-        }
-      });
-    }
-
-    global.addEventListener('online', () => {
-      updatePlayerNameFormState();
-      if (els.cloudSyncSettingsModal && !els.cloudSyncSettingsModal.hidden) {
-        updateCloudSyncSettingsModal();
-      }
-    });
-    global.addEventListener('offline', () => {
-      updatePlayerNameFormState();
-      if (els.cloudSyncSettingsModal && !els.cloudSyncSettingsModal.hidden) {
-        updateCloudSyncSettingsModal();
-      }
-    });
-
-    CloudSync.init({
-      onStateChange: renderCloudSyncUI,
-      onDataApplied: () => {
-        reloadStateFromStorage();
-      },
-      onConflict: (conflict) => {
-        openCloudConflictModal(conflict);
-      },
-      onNameDuplicate: (dup) => {
-        closeCloudSyncSettingsModal();
-        openPlayerNameRenameModal(dup);
-      },
-    });
-  }
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeHelpModal();
-      closeCloudSyncSettingsModal();
       if (els.reviveOverlay && !els.reviveOverlay.hidden) {
         closeReviveOverlay();
       }
-      if (activeCloudConflict) {
-        const conflict = activeCloudConflict;
-        closeCloudConflictModal();
-        if (typeof conflict.cancel === 'function') {
-          conflict.cancel();
-        }
-      }
-      if (activeNameDuplicate) {
-        const dup = activeNameDuplicate;
-        closePlayerNameRenameModal();
-        if (typeof dup.cancel === 'function') {
-          dup.cancel();
-        }
-      }
+      callCloudSyncUI('handleEscapeKey');
     }
   });
 
@@ -3799,5 +3280,9 @@
   updateThemeButton();
   renderSetupView();
   updateGlobalWeakBadge();
-  setupCloudSync();
+  callCloudSyncUI('init', {
+    onDataApplied: reloadStateFromStorage,
+    onRenderLevelCard: renderLevelCard,
+    onShowToast: showEffectToast,
+  });
 })(window);
