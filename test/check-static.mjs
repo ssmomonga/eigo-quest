@@ -311,6 +311,14 @@ if (badScripts.length === 0) {
   fail('index.html の <script> に規約違反あり', badScripts.join(' / '));
 }
 
+const audioScriptIdx = scriptSrcs.indexOf('./js/audio.js');
+const appScriptIdx = scriptSrcs.indexOf('./js/app.js');
+if (audioScriptIdx !== -1 && appScriptIdx !== -1 && audioScriptIdx < appScriptIdx) {
+  pass('index.html 読み込み順 OK: ./js/audio.js が ./js/app.js より前');
+} else {
+  fail('index.html 読み込み順 NG: ./js/audio.js が ./js/app.js より前になっていません');
+}
+
 const linkHrefs = [...htmlContent.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
 const badLinks = [];
 const warnLinks = [];
@@ -464,6 +472,11 @@ if (!precacheMatch) {
     pass('sw.js の PRECACHE_ASSETS にダークモード・ランキング資産が登録済み');
   } else {
     fail('sw.js の PRECACHE_ASSETS に必須資産が未登録', missingThemeAssets.join(', '));
+  }
+  if (assets.includes('./js/audio.js')) {
+    pass('sw.js の PRECACHE_ASSETS に ./js/audio.js が登録済み');
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に ./js/audio.js が未登録');
   }
 }
 

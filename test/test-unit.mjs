@@ -2591,6 +2591,788 @@ await asyncTest('EigoCloudSync: 外部 onAuthStateChanged(null) でローカル 
 });
 
 // ---------------------------------------------------------------------------
+// 11. Web Audio モジュールテスト (EigoAudio / Task #41)
+// ---------------------------------------------------------------------------
+console.log('\n[11] Web Audio モジュール（EigoAudio / Task #41）');
+
+function createVirtualTimers() {
+  let now = 0;
+  let nextId = 1;
+  const tasks = new Map();
+  return {
+    setTimeout(fn, delay = 0) {
+      const id = nextId;
+      nextId += 1;
+      tasks.set(id, { id, fn, due: now + Math.max(0, Number(delay) || 0) });
+      return id;
+    },
+    clearTimeout(id) {
+      tasks.delete(id);
+    },
+    advance(ms) {
+      const target = now + Math.max(0, ms);
+      while (true) {
+        let earliest = null;
+        for (const task of tasks.values()) {
+          if (task.due <= target && (!earliest || task.due < earliest.due || (task.due === earliest.due && task.id < earliest.id))) {
+            earliest = task;
+          }
+        }
+        if (!earliest) break;
+        tasks.delete(earliest.id);
+        now = earliest.due;
+        earliest.fn();
+      }
+      now = target;
+    },
+    pendingCount() {
+      return tasks.size;
+    },
+  };
+}
+
+function createMockAudioContextClass(options = {}) {
+  const instances = [];
+
+  function createAudioParam() {
+    const events = [];
+    return {
+      events,
+      setValueAtTime(value, time) {
+        events.push({ op: 'setValueAtTime', value, time });
+      },
+      linearRampToValueAtTime(value, time) {
+        events.push({ op: 'linearRampToValueAtTime', value, time });
+      },
+      exponentialRampToValueAtTime(value, time) {
+        events.push({ op: 'exponentialRampToValueAtTime', value, time });
+      },
+    };
+  }
+
+  class MockAudioContext {
+    constructor() {
+      if (options.throwOnConstruct) {
+        throw new Error('AudioContext construct error');
+      }
+      this.currentTime = options.currentTime ?? 1.0;
+      this.sampleRate = options.sampleRate ?? 44100;
+      this.state = options.initialState ?? 'running';
+      this.destination = { kind: 'destination' };
+      this.oscillators = [];
+      this.gains = [];
+      this.filters = [];
+      this.buffers = [];
+      this.bufferSources = [];
+      this.resumeCalls = 0;
+      this._pendingResumes = [];
+      instances.push(this);
+    }
+
+    resume() {
+      this.resumeCalls += 1;
+      if (options.throwOnResumeSync) {
+        throw new Error('sync resume failure');
+      }
+      if (options.manualResume) {
+        return new Promise((resolve, reject) => {
+          this._pendingResumes.push({ resolve, reject });
+        });
+      }
+      if (options.rejectResume) {
+        return Promise.reject(new Error('resume rejected'));
+      }
+      this.state = 'running';
+      return Promise.resolve();
+    }
+
+    resolveNextResume() {
+      const next = this._pendingResumes.shift();
+      if (!next) return false;
+      this.state = 'running';
+      next.resolve();
+      return true;
+    }
+
+    rejectNextResume(err = new Error('resume failed')) {
+      const next = this._pendingResumes.shift();
+      if (!next) return false;
+      next.reject(err);
+      return true;
+    }
+
+    createOscillator() {
+      if (options.throwOnSynth) {
+        throw new Error('synth error');
+      }
+      const osc = {
+        kind: 'oscillator',
+        type: 'sine',
+        frequency: createAudioParam(),
+        connectedTo: [],
+        startedAt: null,
+        stoppedAt: null,
+        stopCalls: 0,
+        disconnectCalls: 0,
+        connect(dest) {
+          this.connectedTo.push(dest);
+        },
+        start(t) {
+          this.startedAt = t;
+        },
+        stop(t) {
+          this.stopCalls += 1;
+          if (t !== undefined) this.stoppedAt = t;
+        },
+        disconnect() {
+          this.disconnectCalls += 1;
+        },
+      };
+      this.oscillators.push(osc);
+      return osc;
+    }
+
+    createGain() {
+      if (options.throwOnSynth) {
+        throw new Error('synth error');
+      }
+      const gain = {
+        kind: 'gain',
+        gain: createAudioParam(),
+        connectedTo: [],
+        disconnectCalls: 0,
+        connect(dest) {
+          this.connectedTo.push(dest);
+        },
+        disconnect() {
+          this.disconnectCalls += 1;
+        },
+      };
+      this.gains.push(gain);
+      return gain;
+    }
+
+    createBiquadFilter() {
+      const filter = {
+        kind: 'filter',
+        type: 'lowpass',
+        frequency: createAudioParam(),
+        Q: createAudioParam(),
+        connectedTo: [],
+        connect(dest) {
+          this.connectedTo.push(dest);
+        },
+      };
+      this.filters.push(filter);
+      return filter;
+    }
+
+    createBuffer(channels, length, sampleRate) {
+      const data = new Float32Array(length);
+      const buf = {
+        channels,
+        length,
+        sampleRate,
+        getChannelData() {
+          return data;
+        },
+      };
+      this.buffers.push(buf);
+      return buf;
+    }
+
+    createBufferSource() {
+      const src = {
+        kind: 'bufferSource',
+        buffer: null,
+        connectedTo: [],
+        startedAt: null,
+        connect(dest) {
+          this.connectedTo.push(dest);
+        },
+        start(t) {
+          this.startedAt = t;
+        },
+      };
+      this.bufferSources.push(src);
+      return src;
+    }
+
+    resetRecords() {
+      this.oscillators.length = 0;
+      this.gains.length = 0;
+      this.filters.length = 0;
+      this.buffers.length = 0;
+      this.bufferSources.length = 0;
+    }
+  }
+
+  return { MockAudioContext, instances };
+}
+
+function loadAudioSandbox(options = {}) {
+  const timers = createVirtualTimers();
+  const mockAudio = createMockAudioContextClass(options.audioOptions || {});
+  const sandboxMath = Object.create(Math);
+  if (typeof options.randomFn === 'function') {
+    sandboxMath.random = options.randomFn;
+  }
+
+  // DOM (document) や localStorage を一切含めない純粋環境で検証
+  const sandbox = {
+    console,
+    Math: sandboxMath,
+    Number,
+    String,
+    Boolean,
+    Array,
+    Object,
+    Promise,
+    Error,
+    Float32Array,
+    setTimeout: timers.setTimeout,
+    clearTimeout: timers.clearTimeout,
+  };
+
+  if (options.mode === 'webkitOnly') {
+    sandbox.webkitAudioContext = mockAudio.MockAudioContext;
+  } else if (options.mode !== 'noWebAudio') {
+    sandbox.AudioContext = mockAudio.MockAudioContext;
+  }
+
+  sandbox.window = sandbox;
+  sandbox.self = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+
+  const code = fs.readFileSync(path.join(ROOT, 'js/audio.js'), 'utf8');
+  vm.runInContext(code, sandbox, { filename: 'js/audio.js' });
+
+  return {
+    sandbox,
+    audio: sandbox.EigoAudio,
+    timers,
+    instances: mockAudio.instances,
+    setRandom(fn) {
+      sandboxMath.random = fn;
+    },
+  };
+}
+
+test('EigoAudio: DOM/localStorage 非依存ロードと定数・公開 API 一式', () => {
+  const { audio, sandbox } = loadAudioSandbox();
+  assert.equal(sandbox.document, undefined, 'document 不在でロード可能であること');
+  assert.equal(sandbox.localStorage, undefined, 'localStorage 不在でロード可能であること');
+  assert.ok(audio && typeof audio === 'object');
+  assert.equal(audio.SE_SPEECH_DELAY_MS, 480);
+  assert.equal(audio.CLEAR_BGM_DELAY_MS, 250);
+  assert.equal(audio.NORMAL_CLEAR_TRACK_COUNT, 4);
+
+  const expectedMethods = [
+    'configure',
+    'getAudioContext',
+    'unlock',
+    'playCorrectSound',
+    'playDamageSound',
+    'playShieldBlockSound',
+    'playHealSound',
+    'playItemUseSound',
+    'playWarpSound',
+    'playDropSound',
+    'playLevelUpSound',
+    'playTimerTickSound',
+    'playBossAppearSound',
+    'playReviveSound',
+    'playClearBgm',
+    'scheduleClearBgm',
+    'stopClearBgm',
+    'getLastClearTrackIndex',
+    'scheduleSpeechAfterSe',
+    'cancelScheduledSpeech',
+  ];
+  for (const name of expectedMethods) {
+    assert.equal(typeof audio[name], 'function', `公開メソッド不足: ${name}`);
+  }
+  assert.equal(audio.getLastClearTrackIndex(), -1);
+});
+
+test('EigoAudio: 全 11 効果音（全分岐）の波形・周波数・フィルタ・バッファ・接続検証', () => {
+  const { audio } = loadAudioSandbox();
+  const ctx = audio.getAudioContext();
+  assert.ok(ctx);
+
+  // 1. playCorrectSound
+  ctx.resetRecords();
+  audio.playCorrectSound();
+  assert.equal(ctx.oscillators.length, 2);
+  assert.deepEqual(ctx.oscillators.map((o) => o.type), ['sine', 'sine']);
+  assert.deepEqual(
+    ctx.oscillators.map((o) => o.frequency.events[0].value),
+    [987.77, 1318.51]
+  );
+  assert.ok(ctx.gains.every((g) => g.connectedTo[0] === ctx.destination));
+  assert.ok(ctx.oscillators.every((o) => o.startedAt !== null && o.stoppedAt > o.startedAt));
+
+  // 2a. playDamageSound(false)
+  ctx.resetRecords();
+  audio.playDamageSound(false);
+  assert.equal(ctx.buffers.length, 1);
+  assert.equal(ctx.bufferSources.length, 1);
+  assert.equal(ctx.bufferSources[0].startedAt, ctx.currentTime);
+  assert.equal(ctx.filters.length, 2);
+  assert.equal(ctx.filters[0].type, 'bandpass');
+  assert.equal(ctx.filters[0].frequency.events[0].value, 1400);
+  assert.equal(ctx.filters[0].Q.events[0].value, 0.8);
+  assert.equal(ctx.filters[1].type, 'lowpass');
+  assert.equal(ctx.oscillators.length, 2);
+  assert.deepEqual(ctx.oscillators.map((o) => o.type), ['sawtooth', 'triangle']);
+  assert.equal(ctx.oscillators[0].frequency.events[0].value, 260);
+  assert.equal(ctx.oscillators[0].frequency.events[1].value, 72);
+  assert.equal(ctx.oscillators[1].frequency.events[0].value, 140);
+  assert.equal(ctx.oscillators[1].frequency.events[1].value, 42);
+  assert.equal(ctx.gains.length, 3);
+  assert.ok(ctx.gains.every((g) => g.connectedTo[0] === ctx.destination));
+
+  // 2b. playDamageSound(true) - critical
+  ctx.resetRecords();
+  audio.playDamageSound(true);
+  assert.equal(ctx.filters[0].frequency.events[0].value, 1100);
+  assert.equal(ctx.oscillators[0].frequency.events[0].value, 220);
+  assert.equal(ctx.oscillators[0].frequency.events[1].value, 55);
+  assert.equal(ctx.gains[0].gain.events[0].value, 0.48);
+
+  // 3. playShieldBlockSound
+  ctx.resetRecords();
+  audio.playShieldBlockSound();
+  assert.equal(ctx.oscillators.length, 2);
+  assert.deepEqual(ctx.oscillators.map((o) => o.type), ['triangle', 'triangle']);
+  assert.deepEqual(ctx.oscillators.map((o) => o.frequency.events[0].value), [880, 1480]);
+
+  // 4. playHealSound
+  ctx.resetRecords();
+  audio.playHealSound();
+  assert.equal(ctx.oscillators.length, 4);
+  assert.ok(ctx.oscillators.every((o) => o.type === 'sine'));
+  assert.deepEqual(
+    ctx.oscillators.map((o) => o.frequency.events[0].value),
+    [523.25, 659.25, 783.99, 1046.5]
+  );
+
+  // 5. playItemUseSound
+  ctx.resetRecords();
+  audio.playItemUseSound();
+  assert.equal(ctx.oscillators.length, 2);
+  assert.deepEqual(ctx.oscillators.map((o) => o.type), ['triangle', 'triangle']);
+  assert.deepEqual(ctx.oscillators.map((o) => o.frequency.events[0].value), [660, 990]);
+
+  // 6. playWarpSound
+  ctx.resetRecords();
+  audio.playWarpSound();
+  assert.equal(ctx.oscillators.length, 1);
+  assert.equal(ctx.oscillators[0].type, 'sine');
+  assert.deepEqual(
+    ctx.oscillators[0].frequency.events.map((e) => e.value),
+    [620, 180, 920]
+  );
+
+  // 7. playDropSound (common / uncommon / rare)
+  ctx.resetRecords();
+  audio.playDropSound('common');
+  assert.equal(ctx.oscillators.length, 2);
+  assert.ok(ctx.oscillators.every((o) => o.type === 'sine'));
+
+  ctx.resetRecords();
+  audio.playDropSound('uncommon');
+  assert.equal(ctx.oscillators.length, 3);
+  assert.ok(ctx.oscillators.every((o) => o.type === 'sine'));
+
+  ctx.resetRecords();
+  audio.playDropSound('rare');
+  assert.equal(ctx.oscillators.length, 5);
+  assert.ok(ctx.oscillators.every((o) => o.type === 'triangle'));
+
+  // 8. playLevelUpSound (+0.12s 遅延開始)
+  ctx.resetRecords();
+  audio.playLevelUpSound();
+  assert.equal(ctx.oscillators.length, 4);
+  assert.ok(ctx.oscillators.every((o) => o.type === 'triangle'));
+  assert.ok(Math.abs(ctx.oscillators[0].startedAt - (ctx.currentTime + 0.12)) < 1e-9);
+
+  // 9. playTimerTickSound
+  ctx.resetRecords();
+  audio.playTimerTickSound();
+  assert.equal(ctx.oscillators.length, 1);
+  assert.equal(ctx.oscillators[0].type, 'sine');
+  assert.equal(ctx.oscillators[0].frequency.events[0].value, 980);
+  assert.ok(Math.abs(ctx.oscillators[0].stoppedAt - (ctx.currentTime + 0.09)) < 1e-9);
+
+  // 10. playBossAppearSound
+  ctx.resetRecords();
+  audio.playBossAppearSound();
+  assert.equal(ctx.oscillators.length, 4);
+  assert.deepEqual(ctx.oscillators.map((o) => o.type), ['sawtooth', 'sawtooth', 'sawtooth', 'triangle']);
+  assert.deepEqual(
+    ctx.oscillators.map((o) => o.frequency.events[0].value),
+    [146.83, 138.59, 110.0, 220.0]
+  );
+
+  // 11. playReviveSound
+  ctx.resetRecords();
+  audio.playReviveSound();
+  assert.equal(ctx.oscillators.length, 5);
+  assert.ok(ctx.oscillators.every((o) => o.type === 'triangle'));
+  assert.deepEqual(
+    ctx.oscillators.map((o) => o.frequency.events[0].value),
+    [392.0, 493.88, 587.33, 783.99, 1046.5]
+  );
+});
+
+test('EigoAudio: クリア BGM（P2 36音 / 通常4曲非連続・各音数 / 250ms遅延 / 即時停止とノード例外耐性）', () => {
+  const { audio, timers, setRandom } = loadAudioSandbox();
+  const ctx = audio.getAudioContext();
+
+  // P2（100% クリア）: master gain 0.85・36音・lastClearTrackIndex 非更新
+  ctx.resetRecords();
+  audio.playClearBgm(true);
+  assert.equal(ctx.oscillators.length, 36, 'P2 は 36 音生成されること');
+  assert.equal(ctx.gains[0].gain.events[0].value, 0.85, 'master gain は 0.85');
+  assert.equal(ctx.gains[0].connectedTo[0], ctx.destination);
+  assert.equal(audio.getLastClearTrackIndex(), -1, 'P2 は通常曲インデックスを更新しない');
+
+  // 通常 4 曲（案 A〜D）の各音数確認（A:29 / B:28 / C:20 / D:28）
+  const expectedCounts = [29, 28, 20, 28];
+  const randomForTrack = [0.0, 0.26, 0.51, 0.76];
+  for (let i = 0; i < 4; i += 1) {
+    setRandom(() => randomForTrack[i]);
+    ctx.resetRecords();
+    audio.playClearBgm(false);
+    assert.equal(audio.getLastClearTrackIndex(), i, `トラック ${i} が選択されること`);
+    assert.equal(ctx.oscillators.length, expectedCounts[i], `トラック ${i} の音数が一致`);
+  }
+
+  // P2 を挟んでも直近通常トラックインデックスが保持されること
+  const beforePerfectIdx = audio.getLastClearTrackIndex();
+  audio.playClearBgm(true);
+  assert.equal(audio.getLastClearTrackIndex(), beforePerfectIdx);
+
+  // 決定論的 Math.random = () => 0 で連続再生しても同一トラックが連続しない
+  setRandom(() => 0);
+  let prev = audio.getLastClearTrackIndex();
+  for (let i = 0; i < 10; i += 1) {
+    audio.playClearBgm(false);
+    const curr = audio.getLastClearTrackIndex();
+    assert.notEqual(curr, prev, '決定論的乱数でも直前と同一トラックが連続しない');
+    prev = curr;
+  }
+
+  // 疑似ランダムで連続 40 回再生しても同一トラックが連続しない
+  let seed = 42;
+  setRandom(() => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  });
+  for (let i = 0; i < 40; i += 1) {
+    audio.playClearBgm(false);
+    const curr = audio.getLastClearTrackIndex();
+    assert.notEqual(curr, prev, '40回連続再生で同一トラックが連続しない');
+    assert.ok(curr >= 0 && curr < 4);
+    prev = curr;
+  }
+
+  // 250ms 遅延（scheduleClearBgm）: 249ms は未再生、250ms で発火
+  audio.stopClearBgm();
+  ctx.resetRecords();
+  audio.scheduleClearBgm(true);
+  timers.advance(249);
+  assert.equal(ctx.oscillators.length, 0, '250ms 未満ではまだ発火しない');
+  timers.advance(1);
+  assert.equal(ctx.oscillators.length, 36, '250ms 到達で P2 が発火');
+
+  // 遅延途中の stopClearBgm で発火阻止
+  audio.stopClearBgm();
+  ctx.resetRecords();
+  audio.scheduleClearBgm(true);
+  timers.advance(100);
+  audio.stopClearBgm();
+  timers.advance(300);
+  assert.equal(ctx.oscillators.length, 0, '途中 stopClearBgm で遅延発火を阻止');
+
+  // 連続予約で古い予約が上書きキャンセルされる
+  ctx.resetRecords();
+  audio.scheduleClearBgm(false, 100);
+  audio.scheduleClearBgm(true, 250);
+  timers.advance(150);
+  assert.equal(ctx.oscillators.length, 0, '古い 100ms 予約はキャンセルされている');
+  timers.advance(100);
+  assert.equal(ctx.oscillators.length, 36, '新しい 250ms 予約のみ発火');
+
+  // stopClearBgm で全アクティブノード停止・切断（一部ノード例外でも残り全ノード処理）
+  const activeOscs = [...ctx.oscillators];
+  const activeGains = [...ctx.gains];
+  activeOscs[0].stop = () => {
+    throw new Error('already stopped');
+  };
+  activeOscs[1].disconnect = () => {
+    throw new Error('already disconnected');
+  };
+  audio.stopClearBgm();
+  for (let i = 1; i < activeOscs.length; i += 1) {
+    assert.equal(activeOscs[i].stopCalls, 2, '各 osc が stop() される（予約 stop + 即時 stop）');
+  }
+  for (let i = 0; i < activeOscs.length; i += 1) {
+    if (i !== 1) assert.equal(activeOscs[i].disconnectCalls, 1);
+  }
+  assert.ok(activeGains.every((g) => g.disconnectCalls === 1), '全 gain（master 含む）が disconnect() される');
+});
+
+await asyncTest('EigoAudio: 非同期 ctx.resume() 世代キャンセル・ミュート連動・unlock 挙動', async () => {
+  // 1. suspended で playClearBgm -> resume 解決前に stopClearBgm -> 解決後も鳴り出さない
+  {
+    const { audio } = loadAudioSandbox({
+      audioOptions: { initialState: 'suspended', manualResume: true },
+    });
+    audio.configure({
+      isSoundEnabled: () => true,
+      canPlayClearBgm: () => true,
+    });
+    audio.playClearBgm(true);
+    const ctx = audio.getAudioContext();
+    assert.equal(ctx.resumeCalls, 1);
+    audio.stopClearBgm();
+    ctx.resolveNextResume();
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(ctx.oscillators.length, 0, '世代トークンにより古い resume 解決後の発音を阻止');
+  }
+
+  // 2. suspended で playClearBgm 連続呼出 -> 古い世代は遮断され新しい P2 のみ再生
+  {
+    const { audio } = loadAudioSandbox({
+      audioOptions: { initialState: 'suspended', manualResume: true },
+    });
+    audio.playClearBgm(false);
+    audio.playClearBgm(true);
+    const ctx = audio.getAudioContext();
+    assert.equal(ctx.resumeCalls, 2);
+    ctx.resolveNextResume(); // 古い通常曲側が先に解決
+    ctx.resolveNextResume(); // 新しい P2 側が解決
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(ctx.oscillators.length, 36, '古い呼出は破棄され最新 P2 (36音) のみ再生');
+  }
+
+  // 3. resume 解決前に canPlayClearBgm / isSoundEnabled が false になったら鳴り出さない
+  {
+    const { audio } = loadAudioSandbox({
+      audioOptions: { initialState: 'suspended', manualResume: true },
+    });
+    let onResult = true;
+    audio.configure({
+      isSoundEnabled: () => true,
+      canPlayClearBgm: () => onResult,
+    });
+    audio.playClearBgm(true);
+    onResult = false;
+    audio.getAudioContext().resolveNextResume();
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(audio.getAudioContext().oscillators.length, 0, '画面遷移後は resume 解決でも鳴らない');
+  }
+
+  {
+    const { audio } = loadAudioSandbox({
+      audioOptions: { initialState: 'suspended', manualResume: true },
+    });
+    let enabled = true;
+    audio.configure({ isSoundEnabled: () => enabled });
+    audio.playCorrectSound();
+    enabled = false;
+    audio.getAudioContext().resolveNextResume();
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(audio.getAudioContext().oscillators.length, 0, 'ミュート後は resume 解決でも鳴らない');
+  }
+
+  // 4. resume() reject でも未処理エラーにならず安全に無音フォールバック
+  {
+    const { audio } = loadAudioSandbox({
+      audioOptions: { initialState: 'suspended', rejectResume: true },
+    });
+    audio.playCorrectSound();
+    audio.playClearBgm(true);
+    audio.unlock();
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(audio.getAudioContext().oscillators.length, 0);
+  }
+
+  // 5. unlock(): ミュート OFF 時は AudioContext を生成しない／ON+suspended のみ resume()
+  {
+    const { audio, instances } = loadAudioSandbox({
+      audioOptions: { initialState: 'suspended' },
+    });
+    let enabled = false;
+    audio.configure({ isSoundEnabled: () => enabled });
+    audio.unlock();
+    assert.equal(instances.length, 0, 'ミュート OFF の unlock() で AudioContext を生成しない');
+
+    enabled = true;
+    audio.unlock();
+    assert.equal(instances.length, 1);
+    assert.equal(instances[0].resumeCalls, 1, 'suspended 時に resume() される');
+    audio.unlock();
+    assert.equal(instances[0].resumeCalls, 1, 'running 遷移後は不要な resume() を呼ばない');
+  }
+
+  // 6. isSoundEnabled === false のとき全 11 SE・BGM・遅延読み上げが発火しない
+  {
+    const { audio, timers, instances } = loadAudioSandbox();
+    audio.configure({ isSoundEnabled: () => false });
+    audio.playCorrectSound();
+    audio.playDamageSound(false);
+    audio.playDamageSound(true);
+    audio.playShieldBlockSound();
+    audio.playHealSound();
+    audio.playItemUseSound();
+    audio.playWarpSound();
+    audio.playDropSound('rare');
+    audio.playLevelUpSound();
+    audio.playTimerTickSound();
+    audio.playBossAppearSound();
+    audio.playReviveSound();
+    audio.playClearBgm(true);
+    audio.scheduleClearBgm(false);
+    let spoken = 0;
+    const timerId = audio.scheduleSpeechAfterSe(() => {
+      spoken += 1;
+    });
+    timers.advance(1000);
+    assert.equal(timerId, null);
+    assert.equal(spoken, 0);
+    assert.equal(instances.length, 0, 'ミュート中は AudioContext 自体を生成しない');
+  }
+
+  // 7. configure コールバックが例外を投げた場合は安全側 false 扱い
+  {
+    const { audio, instances } = loadAudioSandbox();
+    audio.configure({
+      isSoundEnabled: () => {
+        throw new Error('broken predicate');
+      },
+    });
+    audio.playCorrectSound();
+    assert.equal(instances.length, 0);
+  }
+});
+
+test('EigoAudio: 480ms 遅延読み上げスケジューラ（遅延・キャンセル・上書き・条件再検証）', () => {
+  const { audio, timers } = loadAudioSandbox();
+  let soundOn = true;
+  let inQuiz = true;
+  audio.configure({
+    isSoundEnabled: () => soundOn,
+    canAutoSpeak: () => inQuiz,
+  });
+
+  // 479ms で未発火、480ms で 1 回発火
+  const log = [];
+  const id = audio.scheduleSpeechAfterSe(() => log.push('first'));
+  assert.notEqual(id, null);
+  timers.advance(479);
+  assert.deepEqual(log, []);
+  timers.advance(1);
+  assert.deepEqual(log, ['first']);
+
+  // cancelScheduledSpeech で中止
+  audio.scheduleSpeechAfterSe(() => log.push('canceled'));
+  timers.advance(200);
+  audio.cancelScheduledSpeech();
+  timers.advance(500);
+  assert.deepEqual(log, ['first']);
+
+  // 連続スケジュールで古い方が上書きキャンセル
+  audio.scheduleSpeechAfterSe(() => log.push('old'), { delayMs: 200 });
+  audio.scheduleSpeechAfterSe(() => log.push('new'), { delayMs: 480 });
+  timers.advance(300);
+  assert.deepEqual(log, ['first'], '古い予約は上書きキャンセル済み');
+  timers.advance(180);
+  assert.deepEqual(log, ['first', 'new']);
+
+  // 発火直前に canAutoSpeak が false なら未発火
+  audio.scheduleSpeechAfterSe(() => log.push('left-quiz'));
+  timers.advance(200);
+  inQuiz = false;
+  timers.advance(400);
+  assert.deepEqual(log, ['first', 'new']);
+  inQuiz = true;
+
+  // 発火直前に isSoundEnabled が false なら未発火
+  audio.scheduleSpeechAfterSe(() => log.push('muted'));
+  timers.advance(200);
+  soundOn = false;
+  timers.advance(400);
+  assert.deepEqual(log, ['first', 'new']);
+  soundOn = true;
+
+  // 非関数・speakFn 例外でも安全
+  assert.equal(audio.scheduleSpeechAfterSe(null), null);
+  audio.scheduleSpeechAfterSe(() => {
+    throw new Error('tts error');
+  });
+  timers.advance(500);
+  assert.deepEqual(log, ['first', 'new']);
+});
+
+test('EigoAudio: Web Audio 非対応・webkitAudioContext・コンストラクタ/合成例外・closed 再生成耐性', () => {
+  // 1. AudioContext / webkitAudioContext 未定義環境
+  {
+    const { audio, timers } = loadAudioSandbox({ mode: 'noWebAudio' });
+    assert.equal(audio.getAudioContext(), null);
+    audio.unlock();
+    audio.playCorrectSound();
+    audio.playDamageSound(true);
+    audio.playClearBgm(true);
+    audio.scheduleClearBgm(false);
+    timers.advance(300);
+    audio.stopClearBgm();
+  }
+
+  // 2. webkitAudioContext のみの旧 Safari 互換環境
+  {
+    const { audio, instances } = loadAudioSandbox({ mode: 'webkitOnly' });
+    audio.playCorrectSound();
+    assert.equal(instances.length, 1);
+    assert.equal(instances[0].oscillators.length, 2);
+  }
+
+  // 3. コンストラクタ例外環境
+  {
+    const { audio } = loadAudioSandbox({ audioOptions: { throwOnConstruct: true } });
+    assert.equal(audio.getAudioContext(), null);
+    audio.unlock();
+    audio.playCorrectSound();
+    audio.playClearBgm(false);
+  }
+
+  // 4. 合成メソッド例外環境
+  {
+    const { audio } = loadAudioSandbox({ audioOptions: { throwOnSynth: true } });
+    audio.playCorrectSound();
+    audio.playClearBgm(true);
+    audio.stopClearBgm();
+  }
+
+  // 5. AudioContext が closed 状態なら次回 getAudioContext() で再生成
+  {
+    const { audio, instances } = loadAudioSandbox();
+    const ctx1 = audio.getAudioContext();
+    ctx1.state = 'closed';
+    const ctx2 = audio.getAudioContext();
+    assert.notEqual(ctx1, ctx2);
+    assert.equal(instances.length, 2);
+  }
+});
+
+// ---------------------------------------------------------------------------
 // サマリー
 // ---------------------------------------------------------------------------
 console.log(`\n結果: ${passCount} PASS / ${failCount} FAIL`);

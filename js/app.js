@@ -10,6 +10,7 @@
   const BattleStats = global.EigoBattleStats || null;
   const BattleRecordUI = global.EigoBattleRecordUI || null;
   const Theme = global.EigoTheme || null;
+  const Audio = global.EigoAudio || null;
 
   // =========================================================================
   // Application State
@@ -67,6 +68,51 @@
       status: 'all',
     },
   };
+
+  let fallbackSpeechTimer = null;
+
+  function getAudioApi() {
+    return global.EigoAudio || Audio || null;
+  }
+
+  function callAudio(methodName, ...args) {
+    const api = getAudioApi();
+    if (api && typeof api[methodName] === 'function') {
+      return api[methodName](...args);
+    }
+    return undefined;
+  }
+
+  function cancelScheduledAutoSpeech() {
+    if (fallbackSpeechTimer !== null) {
+      global.clearTimeout(fallbackSpeechTimer);
+      fallbackSpeechTimer = null;
+    }
+    callAudio('cancelScheduledSpeech');
+  }
+
+  function scheduleAutoSpeechAfterSe(text) {
+    if (!state.soundEnabled || !text) return;
+    const api = getAudioApi();
+    if (api && typeof api.scheduleSpeechAfterSe === 'function') {
+      api.scheduleSpeechAfterSe(() => {
+        Grading.speakEnglish(text);
+      });
+      return;
+    }
+    cancelScheduledAutoSpeech();
+    fallbackSpeechTimer = global.setTimeout(() => {
+      fallbackSpeechTimer = null;
+      if (state.view !== 'quiz' || !state.soundEnabled) return;
+      Grading.speakEnglish(text);
+    }, 480);
+  }
+
+  callAudio('configure', {
+    isSoundEnabled: () => Boolean(state.soundEnabled),
+    canPlayClearBgm: () => state.view === 'result',
+    canAutoSpeak: () => state.view === 'quiz',
+  });
 
   function persistSettings() {
     Storage.saveSettings({
@@ -633,7 +679,7 @@
       if (whole !== questionTimerState.lastWholeSec) {
         questionTimerState.lastWholeSec = whole;
         if (whole > 0 && whole <= 3) {
-          playTimerTickSound();
+          callAudio('playTimerTickSound');
         }
       }
 
@@ -848,6 +894,7 @@
   // =========================================================================
 
   function showReviveOverlay(penaltyRes, lostStreak) {
+    cancelScheduledAutoSpeech();
     if (!els.reviveOverlay) return;
     if (els.revivePenaltyText) {
       const lost = penaltyRes ? penaltyRes.lost : 0;
@@ -860,7 +907,7 @@
       els.revivePenaltyText.textContent = `復活の代償：累計 EXP -${lost}${lvText}${streakText}`;
     }
     els.reviveOverlay.hidden = false;
-    playReviveSound();
+    callAudio('playReviveSound');
   }
 
   function closeReviveOverlay() {
@@ -964,6 +1011,7 @@
 
   function switchView(viewName) {
     if (viewName !== 'quiz') {
+      cancelScheduledAutoSpeech();
       if (viewName === 'records' && state.recordsReturnView === 'quiz' && state.session) {
         pauseQuestionTimer();
       } else {
@@ -971,7 +1019,7 @@
       }
     }
     if (viewName !== 'result') {
-      stopClearBgm();
+      callAudio('stopClearBgm');
     }
     if (viewName === 'setup' || viewName === 'result') {
       state.recordsReturnView = 'setup';
@@ -1627,6 +1675,7 @@
 
     closeItemDropdown();
     clearQuestionItemTimers();
+    cancelScheduledAutoSpeech();
     renderQuizStatusBar();
 
     const q = sess.questions[sess.currentIndex];
@@ -1727,7 +1776,7 @@
     const activeMonster = renderEnemyStage(sess, isBoss);
     if (isBoss && !sess.bossIntroShown) {
       sess.bossIntroShown = true;
-      playBossAppearSound();
+      callAudio('playBossAppearSound');
       showBossAppearOverlay(activeMonster ? activeMonster.name : getBossProfile(sess).name);
     }
 
@@ -1744,585 +1793,8 @@
   }
 
   // =========================================================================
-  // Game Feedback: Sound Effects (Web Audio API) & Animations
+  // Game Feedback: Animations & Toasts (Audio delegated to window.EigoAudio)
   // =========================================================================
-
-  let audioCtx = null;
-
-  function getAudioContext() {
-    if (audioCtx) {
-      return audioCtx;
-    }
-    const Ctx = global.AudioContext || global.webkitAudioContext;
-    if (!Ctx) return null;
-    try {
-      audioCtx = new Ctx();
-      return audioCtx;
-    } catch (_err) {
-      return null;
-    }
-  }
-
-  function withAudioCtx(fn) {
-    if (!state.soundEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    if (ctx.state === 'suspended') {
-      ctx
-        .resume()
-        .then(() => {
-          fn(ctx);
-        })
-        .catch(() => {});
-    } else {
-      fn(ctx);
-    }
-  }
-
-  function playCorrectSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      // クイズの「ピンポーン♪」（B5 → E6 の2音チャイム）
-      const notes = [
-        { freq: 987.77, start: 0, dur: 0.13, peak: 0.24 },
-        { freq: 1318.51, start: 0.11, dur: 0.44, peak: 0.28 },
-      ];
-
-      notes.forEach((n) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-
-        gain.gain.setValueAtTime(0.0001, now + n.start);
-        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.02);
-      });
-    });
-  }
-
-  function playDamageSound(isCritical) {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      const dur = isCritical ? 0.36 : 0.26;
-
-      // 1. 打撃ノイズ（バシッ！と聞こえる中高域アタック）
-      const noiseDur = isCritical ? 0.24 : 0.17;
-      const sampleCount = Math.floor(ctx.sampleRate * noiseDur);
-      const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < sampleCount; i += 1) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.32));
-      }
-
-      const noiseSrc = ctx.createBufferSource();
-      noiseSrc.buffer = buffer;
-      const noiseFilter = ctx.createBiquadFilter();
-      noiseFilter.type = 'bandpass';
-      noiseFilter.frequency.setValueAtTime(isCritical ? 1100 : 1400, now);
-      noiseFilter.Q.setValueAtTime(0.8, now);
-
-      const noiseGain = ctx.createGain();
-      noiseGain.gain.setValueAtTime(isCritical ? 0.48 : 0.38, now);
-      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + noiseDur);
-
-      noiseSrc.connect(noiseFilter);
-      noiseFilter.connect(noiseGain);
-      noiseGain.connect(ctx.destination);
-      noiseSrc.start(now);
-
-      // 2. RPG被弾の重み（「ガツン！」と下がる鋸歯状波＋ローパス）
-      const crunchOsc = ctx.createOscillator();
-      const crunchFilter = ctx.createBiquadFilter();
-      const crunchGain = ctx.createGain();
-      crunchOsc.type = 'sawtooth';
-      crunchOsc.frequency.setValueAtTime(isCritical ? 220 : 260, now);
-      crunchOsc.frequency.exponentialRampToValueAtTime(isCritical ? 55 : 72, now + dur);
-
-      crunchFilter.type = 'lowpass';
-      crunchFilter.frequency.setValueAtTime(1500, now);
-      crunchFilter.frequency.exponentialRampToValueAtTime(260, now + dur);
-
-      crunchGain.gain.setValueAtTime(0.0001, now);
-      crunchGain.gain.linearRampToValueAtTime(isCritical ? 0.38 : 0.3, now + 0.012);
-      crunchGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      crunchOsc.connect(crunchFilter);
-      crunchFilter.connect(crunchGain);
-      crunchGain.connect(ctx.destination);
-      crunchOsc.start(now);
-      crunchOsc.stop(now + dur + 0.02);
-
-      // 3. 低音の衝撃（ドスッ）
-      const thudOsc = ctx.createOscillator();
-      const thudGain = ctx.createGain();
-      thudOsc.type = 'triangle';
-      thudOsc.frequency.setValueAtTime(140, now);
-      thudOsc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
-
-      thudGain.gain.setValueAtTime(0.0001, now);
-      thudGain.gain.linearRampToValueAtTime(isCritical ? 0.42 : 0.32, now + 0.01);
-      thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
-
-      thudOsc.connect(thudGain);
-      thudGain.connect(ctx.destination);
-      thudOsc.start(now);
-      thudOsc.stop(now + 0.26);
-    });
-  }
-
-  function playShieldBlockSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      // 結界で攻撃を弾く金属的な「キィン！」
-      [
-        { freq: 880, start: 0, dur: 0.16, peak: 0.22 },
-        { freq: 1480, start: 0.04, dur: 0.28, peak: 0.2 },
-      ].forEach((n) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-        gain.gain.setValueAtTime(0.0001, now + n.start);
-        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.02);
-      });
-    });
-  }
-
-  function playHealSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        const t = now + idx * 0.065;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.linearRampToValueAtTime(0.18, t + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.24);
-      });
-    });
-  }
-
-  function playItemUseSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      [660, 990].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        const t = now + idx * 0.055;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.linearRampToValueAtTime(0.18, t + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.18);
-      });
-    });
-  }
-
-  function playWarpSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(620, now);
-      osc.frequency.exponentialRampToValueAtTime(180, now + 0.12);
-      osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.32);
-    });
-  }
-
-  function playDropSound(rarity) {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      const seq =
-        rarity === 'rare'
-          ? [
-              { freq: 587.33, start: 0, dur: 0.11, peak: 0.2 },
-              { freq: 783.99, start: 0.09, dur: 0.11, peak: 0.22 },
-              { freq: 987.77, start: 0.18, dur: 0.12, peak: 0.24 },
-              { freq: 1174.66, start: 0.27, dur: 0.14, peak: 0.25 },
-              { freq: 1567.98, start: 0.38, dur: 0.55, peak: 0.28 },
-            ]
-          : rarity === 'uncommon'
-          ? [
-              { freq: 659.25, start: 0, dur: 0.12, peak: 0.18 },
-              { freq: 880, start: 0.09, dur: 0.14, peak: 0.2 },
-              { freq: 1318.51, start: 0.18, dur: 0.34, peak: 0.22 },
-            ]
-          : [
-              { freq: 783.99, start: 0, dur: 0.11, peak: 0.16 },
-              { freq: 1046.5, start: 0.09, dur: 0.24, peak: 0.18 },
-            ];
-      seq.forEach((n) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = rarity === 'rare' ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-        gain.gain.setValueAtTime(0.0001, now + n.start);
-        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.02);
-      });
-    });
-  }
-
-  function playLevelUpSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime + 0.12;
-      // レベルアップのファンファーレ（C5 → E5 → G5 → C6）
-      const notes = [
-        { freq: 523.25, start: 0, dur: 0.13, peak: 0.22 },
-        { freq: 659.25, start: 0.11, dur: 0.13, peak: 0.22 },
-        { freq: 783.99, start: 0.22, dur: 0.14, peak: 0.24 },
-        { freq: 1046.5, start: 0.35, dur: 0.55, peak: 0.28 },
-      ];
-
-      notes.forEach((n) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-
-        gain.gain.setValueAtTime(0.0001, now + n.start);
-        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.02);
-      });
-    });
-  }
-
-  function playTimerTickSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(980, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.14, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.09);
-    });
-  }
-
-  function playBossAppearSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      const seq = [
-        { freq: 146.83, start: 0, dur: 0.28, peak: 0.34, type: 'sawtooth' },
-        { freq: 138.59, start: 0.24, dur: 0.32, peak: 0.36, type: 'sawtooth' },
-        { freq: 110.0, start: 0.5, dur: 0.65, peak: 0.42, type: 'sawtooth' },
-        { freq: 220.0, start: 0.5, dur: 0.65, peak: 0.22, type: 'triangle' },
-      ];
-      seq.forEach((n) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = n.type;
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-        gain.gain.setValueAtTime(0.0001, now + n.start);
-        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.03);
-      });
-    });
-  }
-
-  function playReviveSound() {
-    withAudioCtx((ctx) => {
-      const now = ctx.currentTime;
-      const notes = [
-        { freq: 392.0, start: 0, dur: 0.22, peak: 0.22 },
-        { freq: 493.88, start: 0.1, dur: 0.24, peak: 0.24 },
-        { freq: 587.33, start: 0.2, dur: 0.26, peak: 0.26 },
-        { freq: 783.99, start: 0.32, dur: 0.45, peak: 0.3 },
-        { freq: 1046.5, start: 0.46, dur: 0.65, peak: 0.32 },
-      ];
-      notes.forEach((n) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-        gain.gain.setValueAtTime(0.0001, now + n.start);
-        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.03);
-      });
-    });
-  }
-
-  // Task #20: ダンジョンクリアBGM（Web Audio API 合成・通常4曲ランダム＋100%専用P2）
-  let clearBgmDelayTimer = null;
-  let activeClearBgmNodes = [];
-  let lastClearTrackIndex = -1;
-
-  function stopClearBgm() {
-    if (clearBgmDelayTimer) {
-      global.clearTimeout(clearBgmDelayTimer);
-      clearBgmDelayTimer = null;
-    }
-    if (activeClearBgmNodes.length > 0) {
-      const nodes = activeClearBgmNodes;
-      activeClearBgmNodes = [];
-      nodes.forEach((node) => {
-        try {
-          if (typeof node.stop === 'function') node.stop();
-        } catch (_err) {
-          // already stopped
-        }
-        try {
-          if (typeof node.disconnect === 'function') node.disconnect();
-        } catch (_err) {
-          // ignore
-        }
-      });
-    }
-  }
-
-  function playClearBgm(isPerfect) {
-    stopClearBgm();
-    if (!state.soundEnabled) return;
-    withAudioCtx((ctx) => {
-      if (state.view !== 'result' || !state.soundEnabled) return;
-      const now = ctx.currentTime + 0.02;
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.85, now);
-      master.connect(ctx.destination);
-      activeClearBgmNodes.push(master);
-
-      const note = (freq, start, dur, type, peak) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now + start);
-        gain.gain.setValueAtTime(0.0001, now + start);
-        gain.gain.linearRampToValueAtTime(peak, now + start + 0.018);
-        gain.gain.setValueAtTime(peak * 0.78, now + start + Math.max(0.02, dur * 0.65));
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-        osc.connect(gain);
-        gain.connect(master);
-        osc.start(now + start);
-        osc.stop(now + start + dur + 0.03);
-        activeClearBgmNodes.push(osc, gain);
-      };
-
-      if (isPerfect) {
-        // 100% パーフェクト専用曲 P2: 禁呪完全詠唱・創造神の覚醒 (E Major / 約5.4秒)
-        const harp = [329.63, 415.3, 493.88, 659.25, 830.61, 987.77, 1318.51];
-        harp.forEach((f, i) => note(f, 0.0 + i * 0.075, 0.45, 'sine', 0.13));
-
-        const melody = [
-          { f: 659.25, t: 0.56, d: 0.46 },
-          { f: 830.61, t: 1.06, d: 0.44 },
-          { f: 987.77, t: 1.54, d: 0.56 },
-          { f: 1108.73, t: 2.16, d: 0.34 },
-          { f: 987.77, t: 2.54, d: 0.34 },
-          { f: 1244.51, t: 2.92, d: 0.46 },
-          { f: 1318.51, t: 3.44, d: 1.45 },
-        ];
-        const choir = [
-          { f: 329.63, t: 0.56, d: 1.5 },
-          { f: 415.3, t: 0.56, d: 1.5 },
-          { f: 440.0, t: 2.16, d: 0.72 },
-          { f: 493.88, t: 2.92, d: 0.48 },
-          { f: 659.25, t: 3.44, d: 1.45 },
-          { f: 830.61, t: 3.44, d: 1.45 },
-          { f: 987.77, t: 3.44, d: 1.45 },
-        ];
-        const bass = [
-          { f: 164.81, t: 0.56, d: 1.5 },
-          { f: 110.0, t: 2.16, d: 0.72 },
-          { f: 123.47, t: 2.92, d: 0.48 },
-          { f: 164.81, t: 3.44, d: 1.5 },
-        ];
-        melody.forEach((n) => {
-          note(n.f, n.t, n.d, 'sawtooth', 0.08);
-          note(n.f, n.t, n.d, 'sine', 0.16);
-        });
-        choir.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.11));
-        bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.2));
-
-        [1318.51, 1661.22, 1975.53, 2637.02].forEach((f, i) => {
-          note(f, 3.8 + i * 0.12, 0.85, 'sine', 0.11);
-        });
-        return;
-      }
-
-      // 通常クリア曲（4曲からランダム再生・直前と同じ曲を避ける）
-      const normalTracks = [
-        // 案A: 王道ファンタジー・凱旋ファンファーレ (G Major)
-        () => {
-          const melody = [
-            { f: 392.0, t: 0.0, d: 0.16 },
-            { f: 493.88, t: 0.17, d: 0.16 },
-            { f: 587.33, t: 0.34, d: 0.28 },
-            { f: 783.99, t: 0.65, d: 0.44 },
-            { f: 739.99, t: 1.12, d: 0.18 },
-            { f: 783.99, t: 1.32, d: 0.18 },
-            { f: 880.0, t: 1.52, d: 0.36 },
-            { f: 659.25, t: 1.92, d: 0.22 },
-            { f: 783.99, t: 2.16, d: 0.22 },
-            { f: 880.0, t: 2.4, d: 0.22 },
-            { f: 987.77, t: 2.64, d: 0.34 },
-            { f: 1174.66, t: 3.02, d: 0.95 },
-          ];
-          const bass = [
-            { f: 196.0, t: 0.0, d: 1.05 },
-            { f: 146.83, t: 1.12, d: 0.76 },
-            { f: 164.81, t: 1.92, d: 0.46 },
-            { f: 196.0, t: 2.4, d: 0.58 },
-            { f: 196.0, t: 3.02, d: 1.0 },
-          ];
-          melody.forEach((n) => {
-            note(n.f, n.t, n.d, 'triangle', 0.2);
-            note(n.f, n.t, n.d, 'square', 0.06);
-          });
-          bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.18));
-        },
-        // 案B: 魔導・エイゴ詠唱クリア風 (D Dorian -> D Major)
-        () => {
-          const melody = [
-            { f: 587.33, t: 0.0, d: 0.22 },
-            { f: 698.46, t: 0.24, d: 0.22 },
-            { f: 880.0, t: 0.48, d: 0.42 },
-            { f: 783.99, t: 0.94, d: 0.24 },
-            { f: 880.0, t: 1.2, d: 0.24 },
-            { f: 1046.5, t: 1.46, d: 0.46 },
-            { f: 987.77, t: 1.98, d: 0.24 },
-            { f: 880.0, t: 2.24, d: 0.24 },
-            { f: 987.77, t: 2.5, d: 0.28 },
-            { f: 1174.66, t: 2.82, d: 0.32 },
-            { f: 1479.98, t: 3.18, d: 1.05 },
-          ];
-          const pad = [
-            { f: 293.66, t: 0.0, d: 0.9 },
-            { f: 261.63, t: 0.94, d: 0.98 },
-            { f: 246.94, t: 1.98, d: 0.8 },
-            { f: 293.66, t: 2.82, d: 1.4 },
-            { f: 369.99, t: 3.18, d: 1.05 },
-            { f: 440.0, t: 3.18, d: 1.05 },
-          ];
-          melody.forEach((n) => {
-            note(n.f, n.t, n.d, 'sine', 0.2);
-            note(n.f, n.t, n.d, 'triangle', 0.11);
-          });
-          pad.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.13));
-        },
-        // 案C: ポップ＆チップチューン・ステージクリア風 (F Major)
-        () => {
-          const melody = [
-            { f: 698.46, t: 0.0, d: 0.12 },
-            { f: 880.0, t: 0.13, d: 0.12 },
-            { f: 1046.5, t: 0.26, d: 0.18 },
-            { f: 880.0, t: 0.46, d: 0.12 },
-            { f: 932.33, t: 0.6, d: 0.14 },
-            { f: 1174.66, t: 0.76, d: 0.24 },
-            { f: 1046.5, t: 1.04, d: 0.14 },
-            { f: 932.33, t: 1.2, d: 0.14 },
-            { f: 880.0, t: 1.36, d: 0.14 },
-            { f: 783.99, t: 1.52, d: 0.22 },
-            { f: 880.0, t: 1.8, d: 0.14 },
-            { f: 1046.5, t: 1.96, d: 0.14 },
-            { f: 1174.66, t: 2.12, d: 0.16 },
-            { f: 1318.51, t: 2.3, d: 0.18 },
-            { f: 1396.91, t: 2.52, d: 0.9 },
-          ];
-          const bass = [
-            { f: 174.61, t: 0.0, d: 0.56 },
-            { f: 233.08, t: 0.6, d: 0.4 },
-            { f: 261.63, t: 1.04, d: 0.72 },
-            { f: 174.61, t: 1.8, d: 0.66 },
-            { f: 174.61, t: 2.52, d: 0.92 },
-          ];
-          melody.forEach((n) => note(n.f, n.t, n.d, 'square', 0.1));
-          bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.18));
-        },
-        // 案D: ダンジョン制覇・荘厳ブラス風 (Eb Major)
-        () => {
-          const melody = [
-            { f: 466.16, t: 0.0, d: 0.24 },
-            { f: 622.25, t: 0.26, d: 0.44 },
-            { f: 587.33, t: 0.74, d: 0.24 },
-            { f: 622.25, t: 1.0, d: 0.24 },
-            { f: 783.99, t: 1.26, d: 0.52 },
-            { f: 698.46, t: 1.84, d: 0.34 },
-            { f: 783.99, t: 2.22, d: 0.34 },
-            { f: 932.33, t: 2.6, d: 0.46 },
-            { f: 1244.51, t: 3.12, d: 1.15 },
-          ];
-          const brass = [
-            { f: 311.13, t: 0.26, d: 0.96 },
-            { f: 392.0, t: 1.26, d: 0.52 },
-            { f: 349.23, t: 1.84, d: 0.72 },
-            { f: 466.16, t: 2.6, d: 0.46 },
-            { f: 622.25, t: 3.12, d: 1.15 },
-            { f: 783.99, t: 3.12, d: 1.15 },
-          ];
-          const bass = [
-            { f: 155.56, t: 0.0, d: 1.2 },
-            { f: 130.81, t: 1.26, d: 0.52 },
-            { f: 116.54, t: 1.84, d: 1.22 },
-            { f: 155.56, t: 3.12, d: 1.2 },
-          ];
-          melody.forEach((n) => {
-            note(n.f, n.t, n.d, 'sawtooth', 0.09);
-            note(n.f, n.t, n.d, 'triangle', 0.14);
-          });
-          brass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.12));
-          bass.forEach((n) => note(n.f, n.t, n.d, 'triangle', 0.2));
-        },
-      ];
-
-      let idx = Math.floor(Math.random() * normalTracks.length);
-      if (normalTracks.length > 1 && idx === lastClearTrackIndex) {
-        idx = (idx + 1 + Math.floor(Math.random() * (normalTracks.length - 1))) % normalTracks.length;
-      }
-      lastClearTrackIndex = idx;
-      normalTracks[idx]();
-    });
-  }
 
   let judgeTimer = null;
   let levelUpTimer = null;
@@ -2444,7 +1916,7 @@
       });
       const toHide = Grading.shuffleArray(wrongBtns).slice(0, 2);
       toHide.forEach((btn) => btn.classList.add('is-flash-eliminated'));
-      playItemUseSound();
+      callAudio('playItemUseSound');
       showEffectToast('👁️ 刹那の二択眼《デリート・ハーフ》発動！不正解を2つ消した！');
       if (deleteHalfTimer) global.clearTimeout(deleteHalfTimer);
       deleteHalfTimer = global.setTimeout(() => {
@@ -2452,7 +1924,7 @@
         deleteHalfTimer = null;
       }, 1000);
     } else if (itemId === 'grimoire_flash') {
-      playItemUseSound();
+      callAudio('playItemUseSound');
       showGrimoireFlashPopup(Grading.buildHint(q));
       if (sess.inputMode === 'typing' && els.quizTypingInput) {
         els.quizTypingInput.focus();
@@ -2475,16 +1947,16 @@
             : '通常';
         els.quizModePill.textContent = `${modeLabel}・選択式（改変）`;
       }
-      playItemUseSound();
+      callAudio('playItemUseSound');
       showEffectToast('📖 スペル改変の禁書発動！4択に書き換えた！');
     } else if (itemId === 'heal_drop') {
       const res = Storage.healHp(3);
-      playHealSound();
+      callAudio('playHealSound');
       renderQuizStatusBar();
       showEffectToast(`🧪 蒼き生命の雫！ HPが ${res.healed} 回復した！`);
     } else if (itemId === 'genesis_elixir') {
       Storage.healHp(Storage.MAX_HP);
-      playHealSound();
+      callAudio('playHealSound');
       renderQuizStatusBar();
       showEffectToast('✨ 創世の完全秘薬！ HPが全回復した！');
     } else if (itemId === 'dark_warp') {
@@ -2492,7 +1964,7 @@
       stopQuestionTimer();
       clearQuestionItemTimers();
       sess.answered = true;
-      playWarpSound();
+      callAudio('playWarpSound');
       showEffectToast('🌀 漆黒の次元転移！ノーダメージで回避した！');
 
       if (sess.inputMode === 'choice') {
@@ -2543,23 +2015,20 @@
       els.quizNextBtn.classList.remove('is-revive-next');
       els.quizNextBtn.focus();
 
-      if (state.soundEnabled && q.en) {
-        global.setTimeout(() => {
-          if (state.view !== 'quiz') return;
-          Grading.speakEnglish(q.en);
-        }, 480);
+      if (q.en) {
+        scheduleAutoSpeechAfterSe(q.en);
       }
       renderQuizItemDeck();
       saveCurrentAutosave();
       return;
     } else if (itemId === 'overdrive') {
       state.buffs.overdrive = { active: true, guaranteedLeft: 2 };
-      playItemUseSound();
+      callAudio('playItemUseSound');
       renderQuizStatusBar();
       showEffectToast('🔥 オーバードライブ発動！獲得EXPが2倍になる！');
     } else if (itemId === 'dark_aegis') {
       state.buffs.darkAegis = { active: true, guaranteedLeft: 2 };
-      playItemUseSound();
+      callAudio('playItemUseSound');
       renderQuizStatusBar();
       showEffectToast('🛡️ ダーク・イージス発動！ダメージを無効化する！');
     }
@@ -2600,11 +2069,11 @@
       feedbackMeta && typeof feedbackMeta.bossMaxHp === 'number' ? feedbackMeta.bossMaxHp : BOSS_MAX_HP;
 
     if (isCorrect) {
-      playCorrectSound();
+      callAudio('playCorrectSound');
     } else if (blockedByAegis) {
-      playShieldBlockSound();
+      callAudio('playShieldBlockSound');
     } else {
-      playDamageSound(Boolean(dmgInfo && dmgInfo.damage >= 3));
+      callAudio('playDamageSound', Boolean(dmgInfo && dmgInfo.damage >= 3));
     }
 
     // 1. 画面中央に大きな ○ / × と獲得EXP or ダメージを表示
@@ -2786,7 +2255,7 @@
           BattleStats.syncUnlockedTitles(expResult.after.level);
         }
         if (expResult.leveledUp) {
-          playLevelUpSound();
+          callAudio('playLevelUpSound');
           const titleChanged = expResult.after.title !== expResult.before.title;
           showLevelUpToast(expResult.before.level, expResult.after.level, expResult.after.title, titleChanged);
         }
@@ -2794,7 +2263,7 @@
         const dropResult = Storage.rollItemDrop();
         if (dropResult.dropped) {
           global.setTimeout(() => {
-            playDropSound(dropResult.item.rarity);
+            callAudio('playDropSound', dropResult.item.rarity);
             showDropToast(dropResult);
             renderQuizItemDeck();
           }, 320);
@@ -2877,11 +2346,8 @@
     }
 
     // 効果音のアタックが聞こえた直後（480ms後）に英語を自動読み上げして競合を防ぐ
-    if (state.soundEnabled && (q.pattern.answerLang === 'en' || isTimeout) && q.en) {
-      global.setTimeout(() => {
-        if (state.view !== 'quiz') return;
-        Grading.speakEnglish(q.en);
-      }, 480);
+    if ((q.pattern.answerLang === 'en' || isTimeout) && q.en) {
+      scheduleAutoSpeechAfterSe(q.en);
     }
 
     // Update 10-slot history strip immediately
@@ -3043,12 +2509,8 @@
       });
     }
 
-    if (options && options.playBgm && state.soundEnabled) {
-      stopClearBgm();
-      clearBgmDelayTimer = global.setTimeout(() => {
-        clearBgmDelayTimer = null;
-        playClearBgm(percent === 100);
-      }, 250);
+    if (options && options.playBgm) {
+      callAudio('scheduleClearBgm', percent === 100);
     }
 
     els.resultRing.style.setProperty('--score-deg', `${Math.round((percent / 100) * 360)}deg`);
@@ -3384,12 +2846,14 @@
   // Quiz: Speech
   els.quizSpeakPromptBtn.addEventListener('click', () => {
     if (!state.session) return;
+    cancelScheduledAutoSpeech();
     const q = state.session.questions[state.session.currentIndex];
     Grading.speakEnglish(q.en);
   });
 
   els.feedbackSpeakBtn.addEventListener('click', () => {
     if (!state.session) return;
+    cancelScheduledAutoSpeech();
     const q = state.session.questions[state.session.currentIndex];
     Grading.speakEnglish(q.en);
   });
@@ -3506,7 +2970,7 @@
     state.dungeonState = null;
     if (needHeal) {
       Storage.healHp(Storage.MAX_HP);
-      playHealSound();
+      callAudio('playHealSound');
     }
     switchView('setup');
     if (needHeal) {
@@ -3737,9 +3201,10 @@
       persistSettings();
       updateSoundButton();
       if (state.soundEnabled) {
-        playCorrectSound();
+        callAudio('playCorrectSound');
       } else {
-        stopClearBgm();
+        callAudio('stopClearBgm');
+        cancelScheduledAutoSpeech();
       }
     });
   }
@@ -3769,11 +3234,7 @@
     document.addEventListener(
       evt,
       () => {
-        if (!state.soundEnabled) return;
-        const ctx = getAudioContext();
-        if (ctx && ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
+        callAudio('unlock');
       },
       { passive: true }
     );

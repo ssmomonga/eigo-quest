@@ -158,3 +158,20 @@
   - **同期設定 UI**：Google ログイン中の自動クラウド同期・ランキング参加は **強制 ON（OFF 不可）**、効果音・テーマは端末ローカル専用維持。街画面 `#cloud-sync-controls` に `⚙️ 同期設定` ボタン＋`#cloud-sync-settings-modal`（状態・対象明示、手動保存／手動読込／ログアウト）を配置（`#33` と同時リリース・`firestore.rules` 一括公開）
   - **主人公名の一意制約**：前後空白のみ除去（`trim()`）し、大文字/小文字・全角/半角・途中スペースの違いは別名区別。制御文字・ゼロ幅文字除去、1〜12文字、予約名・簡易NG禁止。`player_names/{sha256(trimmedName)}` で一意確保（`allow list: if false`・他人 `ownerUid` 非露出）＋ランキング表示・個人情報禁止の注意文を明記
   - **重複時の例外変更・移行**：重複検知時（ゲスト後ログイン・ローカル優先・既存データ衝突）のみ `#player-name-rename-modal` で例外変更→再ロック（キャンセル時はログアウト）。ログイン中オフライン時は初回名前設定ボタンを無効化＋案内、既存ユーザーはログイン先着順でレイジー移行
+
+## 5. リファクタリング・コード品質
+- [ ] **41. リファクタリング：`js/app.js` から Web Audio 効果音・BGM を `js/audio.js` へ分離** `【PR作成済み】` — [詳細・Plan](./docs/tasks/41-refactor-audio-module.md)
+  - `js/app.js`（4,343行）から純粋な Web Audio API 効果音 11 種・クリアファンファーレ BGM（通常 4 曲非連続ランダム＋100% 専用 P2＋250ms 遅延タイマー）・`AudioContext` 事前アンロック・480ms TTS 競合回避スケジューラ（L1746〜2325 中心・約 580 行）を新設 `js/audio.js`（`window.EigoAudio`・DOM/状態非依存・設定コールバック注入）へ切り出す（L2327〜3020 の DOM トースト・判定演出・バトルロジックは `js/app.js` へ残置、TTS 実体 `window.EigoGrading.speakEnglish` は不変維持）
+  - 振る舞い不変・後方互換 100%・機能追加と混ぜない（1 PR＝1 責務）。`index.html` 読み込み順と `sw.js`（`PRECACHE_ASSETS` 追加＋`CACHE_NAME` バンプ）をセット更新し、前後で `node test/check-all.mjs` 全件 PASS を確認する
+- [ ] **42. リファクタリング：`js/app.js` からクラウド同期・ランキング・名前変更モーダル UI を `js/cloud-sync-ui.js` へ分離** `【仕様未検討】`
+  - `js/app.js` から Firebase ログイン／競合モーダル／同期設定モーダル／重複時リネームモーダル／ランキング連動 UI（約 500 行）を新設 `js/cloud-sync-ui.js`（`window.EigoCloudSyncUI`）へ切り出す
+  - 振る舞い不変・単方向依存維持。`index.html` 読み込み順と `sw.js` バンプ＆プリキャッシュ登録をセット更新し、前後で `node test/check-all.mjs` 全件 PASS を確認する
+- [ ] **43. リファクタリング：`js/app.js` のタイマー・オートセーブ・演出／画面描画の整理分割** `【仕様未検討】`
+  - #41・#42 完了後の `js/app.js` からタイマー・オートセーブ・ボス／復活／ヘルプ等の独立領域を責務別に切り出し、各 JS ファイルを規約目安（500〜1,000 行）へスリム化する
+  - 振る舞い不変・`localStorage` / Cloud Firestore / 主要 DOM ID / 公開 `window.*` API の後方互換を 100% 維持し、`index.html`・`sw.js` 更新および前後 `node test/check-all.mjs` 全件 PASS を確認する
+- [ ] **44. リファクタリング：`styles.css` の重複・未使用・末尾上書きルールの整理** `【仕様未検討】`
+  - 肥大化した `styles.css`（3,977 行）の重複セレクタ・未使用ルール・末尾に積み重なった上書きルールを整理・統合する（必要に応じて画面別 CSS 分割も検討）
+  - 見た目・振る舞い不変。ライト／ダーク両テーマ × 375px / 768px / 1280px でレイアウト崩れ・横スクロール・コントラスト退行がないことを Playwright（`node test/check-all.mjs`）で確認する
+- [ ] **45. リファクタリング：`js/storage.js` の内部整理・責務見直し** `【仕様未検討】`
+  - 1,000 行を超過している `js/storage.js`（1,260 行）について、公開 `window.EigoStorage` API と `localStorage` / Cloud Firestore 保存構造の互換性を 100% 維持したまま内部整理・重複削減を行う
+  - 振る舞い不変・前後で `node test/check-all.mjs` 全件 PASS を確認する
