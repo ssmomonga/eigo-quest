@@ -1,6 +1,6 @@
 # Task #41: リファクタリング：`js/app.js` から Web Audio 効果音・BGM を `js/audio.js` へ分離
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---

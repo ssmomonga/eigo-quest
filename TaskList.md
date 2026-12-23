@@ -160,7 +160,7 @@
   - **重複時の例外変更・移行**：重複検知時（ゲスト後ログイン・ローカル優先・既存データ衝突）のみ `#player-name-rename-modal` で例外変更→再ロック（キャンセル時はログアウト）。ログイン中オフライン時は初回名前設定ボタンを無効化＋案内、既存ユーザーはログイン先着順でレイジー移行
 
 ## 5. リファクタリング・コード品質
-- [ ] **41. リファクタリング：`js/app.js` から Web Audio 効果音・BGM を `js/audio.js` へ分離** `【PR作成済み】` — [詳細・Plan](./docs/tasks/41-refactor-audio-module.md)
+- [x] **41. リファクタリング：`js/app.js` から Web Audio 効果音・BGM を `js/audio.js` へ分離** `【リリース済み】` — [詳細・Plan](./docs/tasks/41-refactor-audio-module.md)
   - `js/app.js`（4,343行）から純粋な Web Audio API 効果音 11 種・クリアファンファーレ BGM（通常 4 曲非連続ランダム＋100% 専用 P2＋250ms 遅延タイマー）・`AudioContext` 事前アンロック・480ms TTS 競合回避スケジューラ（L1746〜2325 中心・約 580 行）を新設 `js/audio.js`（`window.EigoAudio`・DOM/状態非依存・設定コールバック注入）へ切り出す（L2327〜3020 の DOM トースト・判定演出・バトルロジックは `js/app.js` へ残置、TTS 実体 `window.EigoGrading.speakEnglish` は不変維持）
   - 振る舞い不変・後方互換 100%・機能追加と混ぜない（1 PR＝1 責務）。`index.html` 読み込み順と `sw.js`（`PRECACHE_ASSETS` 追加＋`CACHE_NAME` バンプ）をセット更新し、前後で `node test/check-all.mjs` 全件 PASS を確認する
 - [ ] **42. リファクタリング：`js/app.js` からクラウド同期・ランキング・名前変更モーダル UI を `js/cloud-sync-ui.js` へ分離** `【仕様未検討】`
