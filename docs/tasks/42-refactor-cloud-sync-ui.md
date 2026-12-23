@@ -1,6 +1,6 @@
 # Task #42: リファクタリング：`js/app.js` からクラウド同期・ランキング・名前変更モーダル UI を `js/cloud-sync-ui.js` へ分離
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -331,6 +331,6 @@
 - **変更ファイル**：
   - 新設：`js/cloud-sync-ui.js`（763 行、`window.EigoCloudSyncUI`、全 44 関数中最大 43 行、`innerHTML` ゼロ・`textContent` 徹底）、`docs/tasks/42-refactor-cloud-sync-ui.md`
   - 更新：`js/app.js`（3,803 行 → **3,288 行、-515 行**）、`index.html`（`./js/cloud-sync-ui.js` 追加）、`sw.js`（`eigo-quest-v31 → eigo-quest-v32`・`PRECACHE_ASSETS` 追加）、`test/check-static.mjs`、`test/test-unit.mjs`、`.agent/rules/eigo-quest-spec.md`、`TaskList.md`
-- **PR URL**: （PR 作成直後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/45
 - **備考**: 完全な振る舞い不変・`localStorage` / Cloud Firestore / DOM ID / 公開 `window.*` API 後方互換 100% 維持・ファイル削除 0 件。
 
