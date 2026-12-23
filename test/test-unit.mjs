@@ -3373,6 +3373,1115 @@ test('EigoAudio: Web Audio 非対応・webkitAudioContext・コンストラク�
 });
 
 // ---------------------------------------------------------------------------
+// 12. クラウド同期・名前変更 UI モジュール（EigoCloudSyncUI / Task #42）
+// ---------------------------------------------------------------------------
+console.log('\n[12] クラウド同期・名前変更 UI モジュール（EigoCloudSyncUI / Task #42）');
+
+function createMockClassList() {
+  const set = new Set();
+  return {
+    add(...names) {
+      for (const n of names) set.add(String(n));
+    },
+    remove(...names) {
+      for (const n of names) set.delete(String(n));
+    },
+    toggle(name, force) {
+      const key = String(name);
+      if (force === undefined) {
+        if (set.has(key)) {
+          set.delete(key);
+          return false;
+        }
+        set.add(key);
+        return true;
+      }
+      if (force) {
+        set.add(key);
+        return true;
+      }
+      set.delete(key);
+      return false;
+    },
+    contains(name) {
+      return set.has(String(name));
+    },
+    values() {
+      return [...set];
+    },
+  };
+}
+
+function createMockElement(id, initialHidden = false, htmlSpy = null) {
+  const listeners = new Map();
+  const attrs = new Map();
+  const el = {
+    id,
+    hidden: initialHidden,
+    disabled: false,
+    value: '',
+    textContent: '',
+    focusCount: 0,
+    classList: createMockClassList(),
+    focus() {
+      this.focusCount += 1;
+    },
+    setAttribute(name, val) {
+      attrs.set(String(name), String(val));
+    },
+    getAttribute(name) {
+      return attrs.has(String(name)) ? attrs.get(String(name)) : null;
+    },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push(fn);
+    },
+    dispatchEvent(event) {
+      const ev = typeof event === 'string' ? { type: event } : { ...event };
+      if (!('target' in ev)) ev.target = el;
+      ev.defaultPrevented = false;
+      ev.preventDefault = () => {
+        ev.defaultPrevented = true;
+      };
+      const list = listeners.get(ev.type) || [];
+      for (const fn of list) {
+        fn(ev);
+      }
+      return ev;
+    },
+    listenerCount(type) {
+      return (listeners.get(type) || []).length;
+    },
+    insertAdjacentHTML() {
+      if (htmlSpy) htmlSpy.push(`${id}.insertAdjacentHTML`);
+      throw new Error(`insertAdjacentHTML forbidden on ${id}`);
+    },
+  };
+  Object.defineProperty(el, 'innerHTML', {
+    get() {
+      return '';
+    },
+    set() {
+      if (htmlSpy) htmlSpy.push(`${id}.innerHTML`);
+      throw new Error(`innerHTML forbidden on ${id}`);
+    },
+    enumerable: true,
+    configurable: true,
+  });
+  Object.defineProperty(el, 'outerHTML', {
+    get() {
+      return '';
+    },
+    set() {
+      if (htmlSpy) htmlSpy.push(`${id}.outerHTML`);
+      throw new Error(`outerHTML forbidden on ${id}`);
+    },
+    enumerable: true,
+    configurable: true,
+  });
+  return el;
+}
+
+function loadCloudSyncUISandbox(options = {}) {
+  const sb = createSandbox(options.initialStorage || {});
+  sb.Promise = Promise;
+  sb.setTimeout = setTimeout;
+  sb.clearTimeout = clearTimeout;
+  sb.navigator = { onLine: options.onLine !== undefined ? options.onLine : true };
+
+  const htmlSinkCalls = [];
+  const hiddenByDefault = new Set([
+    'cloud-sync-controls',
+    'cloud-sync-settings-btn',
+    'cloud-conflict-modal',
+    'cloud-sync-settings-modal',
+    'cloud-sync-settings-feedback',
+    'player-name-rename-modal',
+    'player-name-rename-error',
+    'player-name-sub-notice',
+    'player-name-error',
+  ]);
+  const allIds = [
+    'cloud-sync-controls',
+    'cloud-sync-status',
+    'cloud-auth-btn',
+    'cloud-sync-settings-btn',
+    'cloud-conflict-modal',
+    'cloud-conflict-cloud-detail',
+    'cloud-conflict-local-detail',
+    'cloud-use-cloud-btn',
+    'cloud-use-local-btn',
+    'cloud-conflict-cancel-btn',
+    'cloud-sync-settings-modal',
+    'cloud-sync-settings-close-btn',
+    'cloud-sync-settings-state',
+    'cloud-sync-settings-ranking-status',
+    'cloud-sync-manual-push-btn',
+    'cloud-sync-manual-pull-btn',
+    'cloud-sync-logout-btn',
+    'cloud-sync-settings-feedback',
+    'player-name-rename-modal',
+    'player-name-rename-current',
+    'player-name-rename-form',
+    'player-name-rename-input',
+    'player-name-rename-error',
+    'player-name-rename-submit-btn',
+    'player-name-rename-cancel-btn',
+    'player-name-setup-form',
+    'player-name-input',
+    'player-name-save-btn',
+    'player-name-sub-notice',
+    'player-name-error',
+  ];
+
+  const domMap = new Map();
+  for (const id of allIds) {
+    domMap.set(id, createMockElement(id, hiddenByDefault.has(id), htmlSinkCalls));
+  }
+  sb.document = {
+    getElementById(id) {
+      return domMap.get(id) || null;
+    },
+  };
+
+  const windowListeners = new Map();
+  sb.addEventListener = (type, fn) => {
+    if (!windowListeners.has(type)) windowListeners.set(type, []);
+    windowListeners.get(type).push(fn);
+  };
+  sb.removeEventListener = (type, fn) => {
+    const arr = windowListeners.get(type);
+    if (!arr) return;
+    const idx = arr.indexOf(fn);
+    if (idx !== -1) arr.splice(idx, 1);
+  };
+  sb.dispatchWindowEvent = (type) => {
+    const arr = windowListeners.get(type) || [];
+    for (const fn of [...arr]) fn({ type });
+  };
+  sb.windowListenerCount = (type) => (windowListeners.get(type) || []).length;
+
+  const confirmQueue = [];
+  const confirmMessages = [];
+  let defaultConfirmResult = true;
+  sb.confirm = (msg) => {
+    confirmMessages.push(String(msg));
+    return confirmQueue.length > 0 ? confirmQueue.shift() : defaultConfirmResult;
+  };
+
+  if (options.cloudSync !== undefined) {
+    sb.EigoCloudSync = options.cloudSync;
+  }
+  if (options.ranking !== undefined) {
+    sb.EigoRanking = options.ranking;
+  }
+
+  const code = fs.readFileSync(path.join(ROOT, 'js/cloud-sync-ui.js'), 'utf8');
+  vm.runInContext(code, sb, { filename: 'js/cloud-sync-ui.js' });
+
+  return {
+    sb,
+    ui: sb.EigoCloudSyncUI,
+    storage: sb.EigoStorage,
+    el: (id) => domMap.get(id),
+    htmlSinkCalls,
+    confirmMessages,
+    pushConfirm: (...results) => confirmQueue.push(...results),
+    setDefaultConfirm: (val) => {
+      defaultConfirmResult = Boolean(val);
+    },
+  };
+}
+
+function flushMicrotasks() {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+test('EigoCloudSyncUI: 純粋ヘルパー（isCloudOffline / formatCloudSummaryText / getNameReserveErrorMessage）', () => {
+  const { sb, ui } = loadCloudSyncUISandbox({ onLine: true });
+
+  // isCloudOffline
+  assert.equal(ui.isCloudOffline(null), false);
+  assert.equal(ui.isCloudOffline({ status: 'synced' }), false);
+  assert.equal(ui.isCloudOffline({ status: 'offline' }), true);
+  sb.navigator.onLine = false;
+  assert.equal(ui.isCloudOffline({ status: 'synced' }), true);
+  assert.equal(ui.isCloudOffline(null), true);
+  sb.navigator.onLine = true;
+
+  // formatCloudSummaryText
+  assert.equal(ui.formatCloudSummaryText(null), '-');
+  assert.equal(ui.formatCloudSummaryText(undefined), '-');
+  assert.equal(
+    ui.formatCloudSummaryText({
+      playerName: 'Ken',
+      level: 12,
+      exp: 1450,
+      historyCount: 84,
+      hasAutosave: true,
+    }),
+    '主人公：Ken\nLv.12（1450 EXP）\n学習記録：84問\n中断データ：あり'
+  );
+  assert.equal(
+    ui.formatCloudSummaryText({
+      playerName: '名もなき見習い',
+      level: 1,
+      exp: 0,
+      historyCount: 0,
+      hasAutosave: false,
+    }),
+    '主人公：名もなき見習い\nLv.1（0 EXP）\n学習記録：0問\n中断データ：なし'
+  );
+
+  // getNameReserveErrorMessage
+  assert.equal(
+    ui.getNameReserveErrorMessage({ status: 'taken' }),
+    'この名前はすでに他の冒険者が使用しています。別の名前を入力してください。'
+  );
+  assert.equal(
+    ui.getNameReserveErrorMessage({ status: 'offline' }),
+    '通信できる場所で名前を設定してください。'
+  );
+  assert.equal(
+    ui.getNameReserveErrorMessage({ status: 'invalid', message: 'カスタム不正理由' }),
+    'カスタム不正理由'
+  );
+  assert.equal(
+    ui.getNameReserveErrorMessage({ status: 'invalid' }),
+    '名前の登録に失敗しました。しばらくしてからもう一度お試しください。'
+  );
+  assert.equal(
+    ui.getNameReserveErrorMessage({ status: 'web_crypto_unavailable' }),
+    'お使いの環境では名前の確認ができません。HTTPS接続または対応ブラウザでお試しください。'
+  );
+  assert.equal(
+    ui.getNameReserveErrorMessage(null),
+    '名前の登録に失敗しました。しばらくしてからもう一度お試しください。'
+  );
+  assert.equal(
+    ui.getNameReserveErrorMessage({ status: 'unknown_err' }),
+    '名前の登録に失敗しました。しばらくしてからもう一度お試しください。'
+  );
+});
+
+test('EigoCloudSyncUI: 同期バー描画（renderCloudSyncUI 全状態・init 前耐性・設定モーダル連動）', () => {
+  let currentSyncState = { status: 'signed_out', signedIn: false };
+  const { ui, el, storage } = loadCloudSyncUISandbox({
+    cloudSync: {
+      getState: () => currentSyncState,
+      init: () => true,
+    },
+  });
+
+  // init() 前に呼んでも ensureElements() により例外なく動作する
+  assert.equal(ui.hasOpenModal(), false);
+  ui.updatePlayerNameFormState();
+  assert.equal(el('player-name-setup-form').hidden, false);
+
+  // disabled / null
+  ui.openCloudSyncSettingsModal();
+  assert.equal(el('cloud-sync-settings-modal').hidden, false);
+  ui.renderCloudSyncUI({ status: 'disabled', signedIn: false });
+  assert.equal(el('cloud-sync-controls').hidden, true);
+  assert.equal(el('cloud-sync-settings-modal').hidden, true);
+
+  ui.renderCloudSyncUI(null);
+  assert.equal(el('cloud-sync-controls').hidden, true);
+
+  // signed_out
+  currentSyncState = { status: 'signed_out', signedIn: false };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-controls').hidden, false);
+  assert.equal(el('cloud-sync-status').textContent, '💾 この端末のみ');
+  assert.deepEqual(el('cloud-sync-status').classList.values(), []);
+  assert.equal(el('cloud-auth-btn').hidden, false);
+  assert.equal(el('cloud-auth-btn').disabled, false);
+  assert.equal(el('cloud-auth-btn').textContent, '☁️ Googleログイン');
+  assert.equal(el('cloud-auth-btn').getAttribute('aria-label'), 'Googleログインでクラウド同期');
+  assert.equal(el('cloud-sync-settings-btn').hidden, true);
+
+  // signing_in
+  currentSyncState = { status: 'signing_in', signedIn: false, message: 'ログイン中…' };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-status').classList.contains('is-syncing'), true);
+  assert.equal(el('cloud-sync-status').textContent, '⏳ ログイン中…');
+  assert.equal(el('cloud-auth-btn').disabled, true);
+
+  // syncing（message 省略時デフォルト）
+  currentSyncState = { status: 'syncing', signedIn: true };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-status').classList.contains('is-syncing'), true);
+  assert.equal(el('cloud-sync-status').textContent, '⏳ 同期中…');
+  assert.equal(el('cloud-auth-btn').hidden, true);
+  assert.equal(el('cloud-sync-settings-btn').hidden, false);
+
+  // synced + 同期設定モーダル表示中の連動更新
+  ui.openCloudSyncSettingsModal();
+  assert.equal(el('cloud-sync-settings-ranking-status').textContent, '主人公名を設定すると自動参加');
+  storage.setPlayerName('HeroSync');
+  currentSyncState = { status: 'synced', signedIn: true };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-status').classList.contains('is-synced'), true);
+  assert.equal(el('cloud-sync-status').textContent, '☁️ 同期済み');
+  assert.equal(el('cloud-sync-settings-state').textContent, 'ON（常時）');
+  assert.equal(el('cloud-sync-settings-ranking-status').textContent, '参加中（強制）');
+
+  // offline
+  currentSyncState = { status: 'offline', signedIn: true };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-status').classList.contains('is-offline'), true);
+  assert.equal(el('cloud-sync-status').textContent, '⚠️ オフライン保存中');
+  assert.equal(el('cloud-sync-settings-state').textContent, 'ON（常時・オフライン待機中）');
+
+  // error
+  currentSyncState = { status: 'error', signedIn: true, message: '通信失敗' };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-status').classList.contains('is-error'), true);
+  assert.equal(el('cloud-sync-status').textContent, '⚠️ 通信失敗');
+
+  currentSyncState = { status: 'error', signedIn: true };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-status').textContent, '⚠️ 同期エラー');
+
+  // ログアウト遷移時に開いていた同期設定モーダルが自動で閉じる
+  currentSyncState = { status: 'signed_out', signedIn: false };
+  ui.renderCloudSyncUI(currentSyncState);
+  assert.equal(el('cloud-sync-settings-modal').hidden, true);
+});
+
+await asyncTest('EigoCloudSyncUI: 主人公名フォーム（EigoCloudSync 未ロード/disabled ゲスト登録・ログイン中オフライン/オンライン・reject 復帰）', async () => {
+  // 1. EigoCloudSync 未ロード時のゲスト主人公名登録
+  {
+    const { ui, el, storage, pushConfirm, confirmMessages } = loadCloudSyncUISandbox();
+    let renderCalls = 0;
+    const toasts = [];
+    const initOk = ui.init({
+      onRenderLevelCard: () => {
+        renderCalls += 1;
+      },
+      onShowToast: (msg) => {
+        toasts.push(msg);
+      },
+    });
+    assert.equal(initOk, false, 'EigoCloudSync 未ロード時は false');
+    assert.equal(el('cloud-sync-controls').hidden, true);
+    assert.equal(el('player-name-save-btn').disabled, false);
+    assert.equal(el('player-name-sub-notice').hidden, false);
+    assert.match(el('player-name-sub-notice').textContent, /未ログインで設定した名前/);
+
+    // バリデーション失敗（空白）
+    el('player-name-input').value = '   ';
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(el('player-name-error').hidden, false);
+    assert.equal(el('player-name-input').focusCount, 1);
+    assert.equal(confirmMessages.length, 0);
+
+    // confirm キャンセル → 保存されない
+    el('player-name-input').value = 'GuestHero';
+    pushConfirm(false);
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(confirmMessages.length, 1);
+    assert.match(confirmMessages[0], /後からGoogleログイン/);
+    assert.equal(storage.hasPlayerName(), false);
+
+    // confirm 承認 → ローカル保存・フォーム非表示・コールバック発火
+    pushConfirm(true);
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(storage.getPlayerName(), 'GuestHero');
+    assert.equal(el('player-name-setup-form').hidden, true);
+    assert.equal(renderCalls, 1);
+    assert.deepEqual(toasts, ['🧙 主人公「GuestHero」が誕生した！']);
+  }
+
+  // 2. EigoCloudSync が disabled 状態でもゲスト登録可能
+  {
+    const { ui, el, storage } = loadCloudSyncUISandbox({
+      cloudSync: {
+        getState: () => ({ status: 'disabled', signedIn: false }),
+        init: (cbs) => {
+          cbs.onStateChange({ status: 'disabled', signedIn: false });
+          return false;
+        },
+      },
+    });
+    assert.equal(ui.init(), false);
+    assert.equal(el('cloud-sync-controls').hidden, true);
+    el('player-name-input').value = 'DisabledOk';
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(storage.getPlayerName(), 'DisabledOk');
+    assert.equal(el('player-name-setup-form').hidden, true);
+  }
+
+  // 3. ログイン中＋オフライン制御・online/offline 追従・予約失敗/reject/成功→pushNow→publishOwnRanking
+  {
+    let syncState = { status: 'offline', signedIn: true };
+    let reserveHandler = async () => ({ ok: true });
+    let pushNowResult = true;
+    let publishCalls = 0;
+
+    const { sb, ui, el, storage } = loadCloudSyncUISandbox({
+      onLine: false,
+      cloudSync: {
+        getState: () => syncState,
+        init: (cbs) => {
+          cbs.onStateChange(syncState);
+          return true;
+        },
+        reservePlayerName: (name) => reserveHandler(name),
+        pushNow: async () => pushNowResult,
+      },
+      ranking: {
+        publishOwnRanking: async () => {
+          publishCalls += 1;
+        },
+      },
+    });
+
+    let renderCalls = 0;
+    const toasts = [];
+    ui.init({
+      onRenderLevelCard: () => {
+        renderCalls += 1;
+      },
+      onShowToast: (msg) => {
+        toasts.push(msg);
+      },
+    });
+
+    // ログイン＋オフライン時は決定ボタン無効＆警告
+    assert.equal(el('player-name-save-btn').disabled, true);
+    assert.equal(el('player-name-sub-notice').classList.contains('is-offline-warning'), true);
+    assert.equal(el('player-name-sub-notice').textContent, '通信できる場所で名前を設定してください。');
+
+    // オフライン送信はブロック
+    el('player-name-input').value = 'CloudHero';
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(el('player-name-error').hidden, false);
+    assert.equal(el('player-name-error').textContent, '通信できる場所で名前を設定してください。');
+
+    // 同期設定モーダルを開いた状態で online イベント発火 → フォームとモーダル双方を即時更新
+    ui.openCloudSyncSettingsModal();
+    assert.equal(el('cloud-sync-settings-state').textContent, 'ON（常時・オフライン待機中）');
+    sb.navigator.onLine = true;
+    syncState = { status: 'synced', signedIn: true };
+    sb.dispatchWindowEvent('online');
+    assert.equal(el('player-name-save-btn').disabled, false);
+    assert.equal(el('player-name-sub-notice').hidden, true);
+    assert.equal(el('cloud-sync-settings-state').textContent, 'ON（常時）');
+
+    // offline イベント発火で再び無効化
+    sb.navigator.onLine = false;
+    sb.dispatchWindowEvent('offline');
+    assert.equal(el('player-name-save-btn').disabled, true);
+    assert.equal(el('cloud-sync-settings-state').textContent, 'ON（常時・オフライン待機中）');
+
+    // オンラインへ戻して reservePlayerName 失敗（taken）→ エラー表示＆ボタン復帰
+    sb.navigator.onLine = true;
+    sb.dispatchWindowEvent('online');
+    reserveHandler = async () => ({ ok: false, status: 'taken' });
+    el('player-name-input').value = 'TakenName';
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(el('player-name-save-btn').disabled, true, '予約実行中はボタン無効');
+    await flushMicrotasks();
+    assert.equal(el('player-name-save-btn').disabled, false, '失敗後にボタン復帰');
+    assert.match(el('player-name-error').textContent, /すでに他の冒険者が使用/);
+    assert.equal(storage.hasPlayerName(), false);
+
+    // reservePlayerName Promise reject → エラー表示＆ボタン復帰
+    reserveHandler = () => Promise.reject(new Error('network boom'));
+    el('player-name-input').value = 'RejectName';
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(el('player-name-save-btn').disabled, true);
+    await flushMicrotasks();
+    assert.equal(el('player-name-save-btn').disabled, false, 'reject 後もボタン復帰');
+    assert.equal(el('player-name-error').hidden, false);
+    assert.equal(storage.hasPlayerName(), false);
+
+    // reservePlayerName 成功 → 保存・トースト・pushNow → publishOwnRanking
+    reserveHandler = async () => ({ ok: true });
+    pushNowResult = true;
+    el('player-name-input').value = 'CloudHero';
+    el('player-name-setup-form').dispatchEvent('submit');
+    await flushMicrotasks();
+    assert.equal(storage.getPlayerName(), 'CloudHero');
+    assert.equal(el('player-name-setup-form').hidden, true);
+    assert.equal(renderCalls, 1);
+    assert.deepEqual(toasts, ['🧙 主人公「CloudHero」が誕生した！']);
+    assert.equal(publishCalls, 1);
+  }
+
+  // 4. pushNow が false を返す場合は publishOwnRanking 非呼出／pushNow 非関数の場合は直接呼出
+  {
+    let publishCalls = 0;
+    const { ui, el } = loadCloudSyncUISandbox({
+      cloudSync: {
+        getState: () => ({ status: 'synced', signedIn: true }),
+        init: () => true,
+        reservePlayerName: async () => ({ ok: true }),
+        pushNow: async () => false,
+      },
+      ranking: {
+        publishOwnRanking: async () => {
+          publishCalls += 1;
+        },
+      },
+    });
+    ui.init();
+    el('player-name-input').value = 'NoPushHero';
+    el('player-name-setup-form').dispatchEvent('submit');
+    await flushMicrotasks();
+    assert.equal(publishCalls, 0, 'pushNow が false なら publishOwnRanking は呼ばれない');
+  }
+  {
+    let publishCalls = 0;
+    const { ui, el } = loadCloudSyncUISandbox({
+      cloudSync: {
+        getState: () => ({ status: 'synced', signedIn: true }),
+        init: () => true,
+        reservePlayerName: async () => ({ ok: true }),
+      },
+      ranking: {
+        publishOwnRanking: async () => {
+          publishCalls += 1;
+        },
+      },
+    });
+    ui.init();
+    el('player-name-input').value = 'DirectPub';
+    el('player-name-setup-form').dispatchEvent('submit');
+    await flushMicrotasks();
+    assert.equal(publishCalls, 1, 'pushNow 未定義時は直接 publishOwnRanking が呼ばれる');
+  }
+});
+
+await asyncTest('EigoCloudSyncUI: 3モーダル動作（競合解決・同期設定・重複リネーム）とバックドロップ制御', async () => {
+  let cloudCallbacks = null;
+  let manualPushHandler = async () => ({ ok: true });
+  let manualPullHandler = async () => ({ ok: true });
+  let signOutCalls = 0;
+  let signInCalls = 0;
+  let syncState = { status: 'synced', signedIn: true };
+
+  const { ui, el, storage, pushConfirm } = loadCloudSyncUISandbox({
+    cloudSync: {
+      getState: () => syncState,
+      init: (cbs) => {
+        cloudCallbacks = cbs;
+        return true;
+      },
+      signInWithGoogle: () => {
+        signInCalls += 1;
+      },
+      signOut: () => {
+        signOutCalls += 1;
+      },
+      manualPush: () => manualPushHandler(),
+      manualPull: () => manualPullHandler(),
+    },
+  });
+
+  let renderCalls = 0;
+  const toasts = [];
+  ui.init({
+    onRenderLevelCard: () => {
+      renderCalls += 1;
+    },
+    onShowToast: (msg) => {
+      toasts.push(msg);
+    },
+  });
+
+  // Google ログインボタン（未ログイン時のみ signInWithGoogle）
+  el('cloud-auth-btn').dispatchEvent('click');
+  assert.equal(signInCalls, 0, 'ログイン中は signInWithGoogle を呼ばない');
+  syncState = { status: 'signed_out', signedIn: false };
+  el('cloud-auth-btn').dispatchEvent('click');
+  assert.equal(signInCalls, 1, '未ログイン時は signInWithGoogle を呼ぶ');
+  syncState = { status: 'synced', signedIn: true };
+
+  // --- 1. 競合解決モーダル ---
+  const conflictLog = [];
+  cloudCallbacks.onConflict({
+    cloudSummary: { playerName: 'CloudA', level: 5, exp: 300, historyCount: 20, hasAutosave: true },
+    localSummary: { playerName: 'LocalB', level: 2, exp: 50, historyCount: 5, hasAutosave: false },
+    useCloud: () => conflictLog.push('useCloud'),
+    useLocal: () => conflictLog.push('useLocal'),
+    cancel: () => conflictLog.push('cancel'),
+  });
+  assert.equal(el('cloud-conflict-modal').hidden, false);
+  assert.match(el('cloud-conflict-cloud-detail').textContent, /主人公：CloudA/);
+  assert.match(el('cloud-conflict-local-detail').textContent, /中断データ：なし/);
+  // バックドロップクリックでは閉じない
+  el('cloud-conflict-modal').dispatchEvent({ type: 'click', target: el('cloud-conflict-modal') });
+  assert.equal(el('cloud-conflict-modal').hidden, false);
+  // useCloud 実行・再クリックしても二重発火しない
+  el('cloud-use-cloud-btn').dispatchEvent('click');
+  el('cloud-use-cloud-btn').dispatchEvent('click');
+  assert.equal(el('cloud-conflict-modal').hidden, true);
+  assert.deepEqual(conflictLog, ['useCloud']);
+
+  // useLocal & cancel
+  ui.openCloudConflictModal({ useLocal: () => conflictLog.push('useLocal') });
+  el('cloud-use-local-btn').dispatchEvent('click');
+  assert.deepEqual(conflictLog, ['useCloud', 'useLocal']);
+  ui.openCloudConflictModal({ cancel: () => conflictLog.push('cancel') });
+  el('cloud-conflict-cancel-btn').dispatchEvent('click');
+  assert.deepEqual(conflictLog, ['useCloud', 'useLocal', 'cancel']);
+
+  // --- 2. 同期設定モーダル ---
+  el('cloud-sync-settings-btn').dispatchEvent('click');
+  assert.equal(el('cloud-sync-settings-modal').hidden, false);
+  assert.equal(el('cloud-sync-settings-feedback').hidden, true);
+
+  // manualPush: 成功 / offline / 失敗 / reject
+  manualPushHandler = async () => ({ ok: true });
+  el('cloud-sync-manual-push-btn').dispatchEvent('click');
+  assert.equal(el('cloud-sync-manual-push-btn').disabled, true);
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-manual-push-btn').disabled, false);
+  assert.equal(el('cloud-sync-settings-feedback').textContent, '✅ クラウドへ最新データを保存しました。');
+  assert.equal(el('cloud-sync-settings-feedback').classList.contains('is-error'), false);
+
+  manualPushHandler = async () => ({ ok: false, reason: 'offline' });
+  el('cloud-sync-manual-push-btn').dispatchEvent('click');
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-settings-feedback').classList.contains('is-error'), true);
+  assert.match(el('cloud-sync-settings-feedback').textContent, /オフラインのため保存できません/);
+
+  manualPushHandler = async () => ({ ok: false, reason: 'error' });
+  el('cloud-sync-manual-push-btn').dispatchEvent('click');
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-settings-feedback').textContent, '⚠️ クラウドへの保存に失敗しました。');
+
+  manualPushHandler = () => Promise.reject(new Error('push rejected'));
+  el('cloud-sync-manual-push-btn').dispatchEvent('click');
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-manual-push-btn').disabled, false);
+  assert.equal(el('cloud-sync-settings-feedback').classList.contains('is-error'), true);
+  assert.equal(el('cloud-sync-settings-feedback').textContent, '⚠️ クラウドへの保存に失敗しました。');
+
+  // manualPull: 成功 / no_cloud_data / offline / 失敗 / reject
+  manualPullHandler = async () => ({ ok: true });
+  el('cloud-sync-manual-pull-btn').dispatchEvent('click');
+  assert.equal(el('cloud-sync-manual-pull-btn').disabled, true);
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-manual-pull-btn').disabled, false);
+  assert.equal(el('cloud-sync-settings-feedback').textContent, '✅ クラウドから最新データを読み込みました。');
+  assert.equal(el('cloud-sync-settings-feedback').classList.contains('is-error'), false);
+
+  manualPullHandler = async () => ({ ok: false, reason: 'no_cloud_data' });
+  el('cloud-sync-manual-pull-btn').dispatchEvent('click');
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-settings-feedback').textContent, 'クラウドにまだ保存データがありません。');
+  assert.equal(el('cloud-sync-settings-feedback').classList.contains('is-error'), false);
+
+  manualPullHandler = async () => ({ ok: false, reason: 'offline' });
+  el('cloud-sync-manual-pull-btn').dispatchEvent('click');
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-settings-feedback').classList.contains('is-error'), true);
+  assert.match(el('cloud-sync-settings-feedback').textContent, /オフラインのため読み込めません/);
+
+  manualPullHandler = () => Promise.reject(new Error('pull rejected'));
+  el('cloud-sync-manual-pull-btn').dispatchEvent('click');
+  await flushMicrotasks();
+  assert.equal(el('cloud-sync-manual-pull-btn').disabled, false);
+  assert.equal(el('cloud-sync-settings-feedback').textContent, '⚠️ クラウドからの読み込みを完了できませんでした。');
+
+  // ログアウト confirm キャンセル / 承認
+  pushConfirm(false);
+  el('cloud-sync-logout-btn').dispatchEvent('click');
+  assert.equal(el('cloud-sync-settings-modal').hidden, false);
+  assert.equal(signOutCalls, 0);
+
+  pushConfirm(true);
+  el('cloud-sync-logout-btn').dispatchEvent('click');
+  assert.equal(el('cloud-sync-settings-modal').hidden, true);
+  assert.equal(signOutCalls, 1);
+
+  // バックドロップクリックで閉じる（子要素クリックでは閉じない）
+  ui.openCloudSyncSettingsModal();
+  el('cloud-sync-settings-modal').dispatchEvent({ type: 'click', target: el('cloud-sync-settings-state') });
+  assert.equal(el('cloud-sync-settings-modal').hidden, false);
+  el('cloud-sync-settings-modal').dispatchEvent({ type: 'click', target: el('cloud-sync-settings-modal') });
+  assert.equal(el('cloud-sync-settings-modal').hidden, true);
+
+  // --- 3. 重複リネームモーダル ---
+  ui.openCloudSyncSettingsModal();
+  let renameHandler = async () => ({ ok: true, name: 'RenamedHero' });
+  let dupCancelCalls = 0;
+  cloudCallbacks.onNameDuplicate({
+    currentName: 'DupHero',
+    rename: (name) => renameHandler(name),
+    cancel: () => {
+      dupCancelCalls += 1;
+    },
+  });
+  assert.equal(el('cloud-sync-settings-modal').hidden, true, '重複モーダル表示前に同期設定モーダルを閉じる');
+  assert.equal(el('player-name-rename-modal').hidden, false);
+  assert.equal(el('player-name-rename-current').textContent, 'DupHero');
+  assert.equal(el('player-name-rename-input').value, '');
+  assert.ok(el('player-name-rename-input').focusCount >= 1);
+
+  // バックドロップクリックでは閉じない
+  el('player-name-rename-modal').dispatchEvent({ type: 'click', target: el('player-name-rename-modal') });
+  assert.equal(el('player-name-rename-modal').hidden, false);
+
+  // バリデーション失敗
+  el('player-name-rename-input').value = '   ';
+  el('player-name-rename-form').dispatchEvent('submit');
+  assert.equal(el('player-name-rename-error').hidden, false);
+
+  // taken 失敗 → ボタン復帰＆エラー
+  renameHandler = async () => ({ ok: false, status: 'taken' });
+  el('player-name-rename-input').value = 'TakenAgain';
+  el('player-name-rename-form').dispatchEvent('submit');
+  assert.equal(el('player-name-rename-submit-btn').disabled, true);
+  await flushMicrotasks();
+  assert.equal(el('player-name-rename-submit-btn').disabled, false);
+  assert.match(el('player-name-rename-error').textContent, /すでに他の冒険者が使用/);
+
+  // reject → ボタン復帰＆エラー
+  renameHandler = () => Promise.reject(new Error('rename failed'));
+  el('player-name-rename-input').value = 'RejectHero';
+  el('player-name-rename-form').dispatchEvent('submit');
+  await flushMicrotasks();
+  assert.equal(el('player-name-rename-submit-btn').disabled, false);
+  assert.equal(el('player-name-rename-error').textContent, '名前の変更に失敗しました。');
+
+  // 成功 → 閉鎖・フォーム更新・onRenderLevelCard・onShowToast
+  renameHandler = async (name) => {
+    storage.renamePlayerNameForDuplicate(name);
+    return { ok: true, name };
+  };
+  el('player-name-rename-input').value = 'FreshHero';
+  el('player-name-rename-form').dispatchEvent('submit');
+  await flushMicrotasks();
+  assert.equal(el('player-name-rename-modal').hidden, true);
+  assert.equal(el('player-name-setup-form').hidden, true);
+  assert.equal(renderCalls, 1);
+  assert.deepEqual(toasts, ['🧙 主人公名を「FreshHero」に変更して同期しました！']);
+
+  // キャンセルボタン
+  cloudCallbacks.onNameDuplicate({
+    currentName: 'DupHero2',
+    rename: async () => ({ ok: true }),
+    cancel: () => {
+      dupCancelCalls += 1;
+    },
+  });
+  el('player-name-rename-cancel-btn').dispatchEvent('click');
+  el('player-name-rename-cancel-btn').dispatchEvent('click');
+  assert.equal(el('player-name-rename-modal').hidden, true);
+  assert.equal(dupCancelCalls, 1);
+});
+
+await asyncTest('EigoCloudSyncUI: 二重 init() ガード・onDataApplied 後同期・キーボード連携・ランキング安全呼出・XSS textContent 徹底', async () => {
+  let cloudCallbacks = null;
+  const appliedLog = [];
+  const { sb, ui, el, storage, htmlSinkCalls } = loadCloudSyncUISandbox({
+    cloudSync: {
+      getState: () => ({ status: 'synced', signedIn: true }),
+      init: (cbs) => {
+        cloudCallbacks = cbs;
+        return true;
+      },
+      signOut: () => {},
+    },
+  });
+
+  // 1. init() を 2 回呼んでもリスナーが重複登録されず、hooks は最新へ更新される
+  ui.init({ onDataApplied: () => appliedLog.push('old') });
+  ui.init({ onDataApplied: (src) => appliedLog.push(`new:${src}`) });
+  assert.equal(sb.windowListenerCount('online'), 1, 'online リスナーは 1 回のみ');
+  assert.equal(sb.windowListenerCount('offline'), 1, 'offline リスナーは 1 回のみ');
+  assert.equal(el('player-name-setup-form').listenerCount('submit'), 1);
+  assert.equal(el('cloud-sync-manual-push-btn').listenerCount('click'), 1);
+
+  // 2. onDataApplied で hooks 実行後にフォーム＆開いている同期設定モーダルが最新 Storage 状態へ更新
+  ui.openCloudSyncSettingsModal();
+  assert.equal(el('cloud-sync-settings-ranking-status').textContent, '主人公名を設定すると自動参加');
+  storage.setPlayerName('AppliedHero');
+  cloudCallbacks.onDataApplied('manual_pull');
+  assert.deepEqual(appliedLog, ['new:manual_pull']);
+  assert.equal(el('player-name-setup-form').hidden, true);
+  assert.equal(el('cloud-sync-settings-ranking-status').textContent, '参加中（強制）');
+
+  // 3. hasOpenModal()（3モーダル単体それぞれで true）と handleEscapeKey()
+  ui.closeCloudSyncSettingsModal();
+  assert.equal(ui.hasOpenModal(), false);
+  assert.equal(ui.handleEscapeKey(), false);
+
+  ui.openCloudSyncSettingsModal();
+  assert.equal(ui.hasOpenModal(), true, '同期設定モーダル単体で true');
+  assert.equal(ui.handleEscapeKey(), true);
+  assert.equal(ui.hasOpenModal(), false);
+  assert.equal(ui.handleEscapeKey(), false);
+
+  ui.openCloudConflictModal({});
+  assert.equal(ui.hasOpenModal(), true, '競合モーダル単体で true');
+  ui.closeCloudConflictModal();
+  assert.equal(ui.hasOpenModal(), false);
+
+  ui.openPlayerNameRenameModal({ currentName: 'Solo' });
+  assert.equal(ui.hasOpenModal(), true, '重複リネームモーダル単体で true');
+  ui.closePlayerNameRenameModal();
+  assert.equal(ui.hasOpenModal(), false);
+
+  let escConflictCancels = 0;
+  let escDupCancels = 0;
+  ui.openCloudConflictModal({
+    cancel: () => {
+      escConflictCancels += 1;
+    },
+  });
+  ui.openPlayerNameRenameModal({
+    currentName: 'X',
+    cancel: () => {
+      escDupCancels += 1;
+    },
+  });
+  ui.openCloudSyncSettingsModal();
+  assert.equal(ui.handleEscapeKey(), true);
+  assert.equal(ui.hasOpenModal(), false);
+  assert.equal(escConflictCancels, 1);
+  assert.equal(escDupCancels, 1);
+  assert.equal(ui.handleEscapeKey(), false, '再呼出で二重 cancel しない');
+  assert.equal(escConflictCancels, 1);
+  assert.equal(escDupCancels, 1);
+
+  // 4. publishOwnRanking / deleteOwnRanking: 未ロード・成功・同期例外・reject すべて無害化
+  sb.EigoRanking = undefined;
+  await ui.publishOwnRanking();
+  await ui.deleteOwnRanking();
+
+  let pubOk = 0;
+  let delOk = 0;
+  sb.EigoRanking = {
+    publishOwnRanking: async () => {
+      pubOk += 1;
+    },
+    deleteOwnRanking: async () => {
+      delOk += 1;
+    },
+  };
+  await ui.publishOwnRanking();
+  await ui.deleteOwnRanking();
+  assert.equal(pubOk, 1);
+  assert.equal(delOk, 1);
+
+  sb.EigoRanking = {
+    publishOwnRanking: () => {
+      throw new Error('sync throw');
+    },
+    deleteOwnRanking: () => Promise.reject(new Error('async reject')),
+  };
+  await ui.publishOwnRanking();
+  await ui.deleteOwnRanking();
+
+  // 5. XSS ペイロードを各描画へ渡しても textContent のみ使用され innerHTML 等は一切呼ばれない
+  const xss = '<img src=x onerror=alert(1)>';
+  ui.renderCloudSyncUI({ status: 'error', signedIn: true, message: xss });
+  assert.equal(el('cloud-sync-status').textContent, `⚠️ ${xss}`);
+  ui.openCloudConflictModal({
+    cloudSummary: { playerName: xss, level: 1, exp: 0, historyCount: 0, hasAutosave: false },
+    localSummary: { playerName: xss, level: 2, exp: 10, historyCount: 1, hasAutosave: true },
+  });
+  assert.ok(el('cloud-conflict-cloud-detail').textContent.includes(xss));
+  ui.openPlayerNameRenameModal({ currentName: xss });
+  assert.equal(el('player-name-rename-current').textContent, xss);
+  assert.equal(
+    ui.getNameReserveErrorMessage({ status: 'invalid', message: xss }),
+    xss
+  );
+  assert.deepEqual(htmlSinkCalls, [], 'innerHTML / outerHTML / insertAdjacentHTML は一度も呼ばれない');
+});
+
+await asyncTest('EigoCloudSyncUI 回帰: rename 非同期レース遮断・reservePlayerName 二重送信防止・null モーダル Escape 閉鎖', async () => {
+  // 1. handlePlayerNameRenameSubmit: dup1 pending 中に dup2 切替/キャンセル後、dup1 の遅延失敗/reject/成功が一切干渉しない
+  {
+    const { ui, el } = loadCloudSyncUISandbox({
+      cloudSync: {
+        getState: () => ({ status: 'synced', signedIn: true }),
+        init: () => true,
+      },
+    });
+    let renderCalls = 0;
+    const toasts = [];
+    ui.init({
+      onRenderLevelCard: () => {
+        renderCalls += 1;
+      },
+      onShowToast: (msg) => {
+        toasts.push(msg);
+      },
+    });
+
+    // ケース A: dup1 遅延失敗が送信中 dup2 のボタン disabled とエラー表示へ干渉しない
+    let resolveDup1Fail;
+    let resolveDup2A;
+    ui.openPlayerNameRenameModal({
+      currentName: 'Dup1A',
+      rename: () => new Promise((r) => { resolveDup1Fail = r; }),
+    });
+    el('player-name-rename-input').value = 'NewName1A';
+    el('player-name-rename-form').dispatchEvent('submit');
+    assert.equal(el('player-name-rename-submit-btn').disabled, true);
+
+    ui.openPlayerNameRenameModal({
+      currentName: 'Dup2A',
+      rename: () => new Promise((r) => { resolveDup2A = r; }),
+    });
+    el('player-name-rename-input').value = 'NewName2A';
+    el('player-name-rename-form').dispatchEvent('submit');
+    assert.equal(el('player-name-rename-submit-btn').disabled, true);
+
+    resolveDup1Fail({ ok: false, status: 'taken' });
+    await flushMicrotasks();
+    assert.equal(el('player-name-rename-submit-btn').disabled, true, '古い dup1 失敗で dup2 のボタンが誤解除されない');
+    assert.equal(el('player-name-rename-error').hidden, true, '古い dup1 のエラーが表示されない');
+    assert.equal(el('player-name-rename-modal').hidden, false);
+
+    // ケース B: dup1 遅延 reject が送信中 dup2 のボタン disabled へ干渉しない
+    let rejectDup1;
+    let resolveDup2B;
+    ui.openPlayerNameRenameModal({
+      currentName: 'Dup1B',
+      rename: () => new Promise((_r, rej) => { rejectDup1 = rej; }),
+    });
+    el('player-name-rename-input').value = 'NewName1B';
+    el('player-name-rename-form').dispatchEvent('submit');
+
+    ui.openPlayerNameRenameModal({
+      currentName: 'Dup2B',
+      rename: () => new Promise((r) => { resolveDup2B = r; }),
+    });
+    el('player-name-rename-input').value = 'NewName2B';
+    el('player-name-rename-form').dispatchEvent('submit');
+    assert.equal(el('player-name-rename-submit-btn').disabled, true);
+
+    rejectDup1(new Error('stale reject'));
+    await flushMicrotasks();
+    assert.equal(el('player-name-rename-submit-btn').disabled, true, '古い dup1 reject で dup2 のボタンが誤解除されない');
+    assert.equal(el('player-name-rename-error').hidden, true);
+    assert.equal(el('player-name-rename-modal').hidden, false);
+
+    // ケース C: dup1 遅延成功が dup2 モーダルを誤閉鎖・トースト誤発火しない（dup2 自身のみ反映）
+    let resolveDup1Success;
+    let resolveDup2C;
+    ui.openPlayerNameRenameModal({
+      currentName: 'Dup1C',
+      rename: () => new Promise((r) => { resolveDup1Success = r; }),
+    });
+    el('player-name-rename-input').value = 'StaleSuccess';
+    el('player-name-rename-form').dispatchEvent('submit');
+
+    ui.openPlayerNameRenameModal({
+      currentName: 'Dup2C',
+      rename: () => new Promise((r) => { resolveDup2C = r; }),
+    });
+    el('player-name-rename-input').value = 'ActiveHero';
+    el('player-name-rename-form').dispatchEvent('submit');
+
+    resolveDup1Success({ ok: true, name: 'StaleSuccess' });
+    await flushMicrotasks();
+    assert.equal(el('player-name-rename-modal').hidden, false, '古い dup1 成功で dup2 モーダルが誤閉鎖されない');
+    assert.equal(el('player-name-rename-submit-btn').disabled, true);
+    assert.equal(renderCalls, 0);
+    assert.deepEqual(toasts, []);
+
+    resolveDup2C({ ok: true, name: 'ActiveHero' });
+    await flushMicrotasks();
+    assert.equal(el('player-name-rename-modal').hidden, true, '現在の dup2 成功で正常に閉鎖');
+    assert.equal(renderCalls, 1);
+    assert.deepEqual(toasts, ['🧙 主人公名を「ActiveHero」に変更して同期しました！']);
+
+    // ケース D: キャンセル後に dup1 が遅延成功してもトースト・コールバック非発火
+    let resolveCanceledDup;
+    ui.openPlayerNameRenameModal({
+      currentName: 'DupCancel',
+      rename: () => new Promise((r) => { resolveCanceledDup = r; }),
+      cancel: () => {},
+    });
+    el('player-name-rename-input').value = 'AfterCancel';
+    el('player-name-rename-form').dispatchEvent('submit');
+    el('player-name-rename-cancel-btn').dispatchEvent('click');
+    resolveCanceledDup({ ok: true, name: 'AfterCancel' });
+    await flushMicrotasks();
+    assert.equal(renderCalls, 1);
+    assert.deepEqual(toasts, ['🧙 主人公名を「ActiveHero」に変更して同期しました！']);
+
+    // 未決 Promise を安全にクリーンアップ
+    resolveDup2A({ ok: false, status: 'taken' });
+    resolveDup2B({ ok: false, status: 'taken' });
+    await flushMicrotasks();
+  }
+
+  // 2. reservePlayerName() 実行中に updatePlayerNameFormState() / online 発火でもボタン無効維持＆二重送信防止
+  {
+    let reserveCalls = 0;
+    let resolveReserve;
+    const { sb, ui, el, confirmMessages } = loadCloudSyncUISandbox({
+      onLine: true,
+      cloudSync: {
+        getState: () => ({ status: 'synced', signedIn: true }),
+        init: () => true,
+        reservePlayerName: () => {
+          reserveCalls += 1;
+          return new Promise((r) => {
+            resolveReserve = r;
+          });
+        },
+        pushNow: async () => true,
+      },
+    });
+    ui.init();
+
+    el('player-name-input').value = 'NoDouble';
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(reserveCalls, 1);
+    assert.equal(confirmMessages.length, 1);
+    assert.equal(el('player-name-save-btn').disabled, true);
+
+    // 実行中に updatePlayerNameFormState() や online イベントが来ても無効維持
+    ui.updatePlayerNameFormState();
+    sb.dispatchWindowEvent('online');
+    assert.equal(el('player-name-save-btn').disabled, true, '予約実行中は online/状態更新でもボタン無効を維持');
+
+    // 実行中の再 submit はブロック（confirm も reservePlayerName も再実行されない）
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(confirmMessages.length, 1, '予約実行中は二重 confirm しない');
+    assert.equal(reserveCalls, 1, '予約実行中は二重 reservePlayerName しない');
+
+    // 失敗で終了後は .finally でフラグ解除されボタン復帰し、再送信可能
+    resolveReserve({ ok: false, status: 'taken' });
+    await flushMicrotasks();
+    assert.equal(el('player-name-save-btn').disabled, false, '予約完了後にボタン復帰');
+
+    el('player-name-input').value = 'RetryHero';
+    el('player-name-setup-form').dispatchEvent('submit');
+    assert.equal(reserveCalls, 2, '復帰後は再送信可能');
+    resolveReserve({ ok: true });
+    await flushMicrotasks();
+    assert.equal(el('player-name-setup-form').hidden, true);
+  }
+
+  // 3. activeCloudConflict / activeNameDuplicate が null でも可視モーダルを Escape で確実に閉じる
+  {
+    const { ui, el } = loadCloudSyncUISandbox();
+    ui.openCloudConflictModal(null);
+    ui.openPlayerNameRenameModal(null);
+    assert.equal(el('cloud-conflict-modal').hidden, false);
+    assert.equal(el('player-name-rename-modal').hidden, false);
+    assert.equal(ui.hasOpenModal(), true);
+    assert.equal(ui.handleEscapeKey(), true);
+    assert.equal(el('cloud-conflict-modal').hidden, true);
+    assert.equal(el('player-name-rename-modal').hidden, true);
+    assert.equal(ui.hasOpenModal(), false);
+    assert.equal(ui.handleEscapeKey(), false);
+  }
+});
+
+// ---------------------------------------------------------------------------
 // サマリー
 // ---------------------------------------------------------------------------
 console.log(`\n結果: ${passCount} PASS / ${failCount} FAIL`);

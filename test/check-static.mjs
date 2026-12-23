@@ -319,6 +319,23 @@ if (audioScriptIdx !== -1 && appScriptIdx !== -1 && audioScriptIdx < appScriptId
   fail('index.html 読み込み順 NG: ./js/audio.js が ./js/app.js より前になっていません');
 }
 
+const cloudSyncScriptIdx = scriptSrcs.indexOf('./js/cloud-sync.js');
+const rankingScriptIdx = scriptSrcs.indexOf('./js/ranking.js');
+const cloudSyncUiScriptIdx = scriptSrcs.indexOf('./js/cloud-sync-ui.js');
+if (
+  cloudSyncScriptIdx !== -1 &&
+  rankingScriptIdx !== -1 &&
+  cloudSyncUiScriptIdx !== -1 &&
+  appScriptIdx !== -1 &&
+  cloudSyncScriptIdx < cloudSyncUiScriptIdx &&
+  rankingScriptIdx < cloudSyncUiScriptIdx &&
+  cloudSyncUiScriptIdx < appScriptIdx
+) {
+  pass('index.html 読み込み順 OK: ./js/cloud-sync.js / ./js/ranking.js -> ./js/cloud-sync-ui.js -> ./js/app.js');
+} else {
+  fail('index.html 読み込み順 NG: ./js/cloud-sync-ui.js の読み込み順が不正です');
+}
+
 const linkHrefs = [...htmlContent.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
 const badLinks = [];
 const warnLinks = [];
@@ -377,6 +394,19 @@ if (forbiddenHits.length === 0) {
   pass('全 JS ファイルに禁止パターン（eval / new Function / 文字列タイマー / console.log）なし');
 } else {
   fail('禁止パターンを検出', forbiddenHits.join(', '));
+}
+
+const cloudSyncUiPath = path.join(ROOT, 'js/cloud-sync-ui.js');
+if (!fs.existsSync(cloudSyncUiPath)) {
+  fail('js/cloud-sync-ui.js が見つかりません');
+} else {
+  const cloudSyncUiCode = stripJsComments(fs.readFileSync(cloudSyncUiPath, 'utf8'));
+  const htmlSinkMatches = cloudSyncUiCode.match(/\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/g);
+  if (!htmlSinkMatches) {
+    pass('js/cloud-sync-ui.js に innerHTML / outerHTML / insertAdjacentHTML の使用なし（textContent 徹底）');
+  } else {
+    fail('js/cloud-sync-ui.js に HTML 直接挿入を検出', htmlSinkMatches.join(', '));
+  }
 }
 
 const htmlWithoutComments = htmlContent.replace(/<!--[\s\S]*?-->/g, '');
@@ -477,6 +507,11 @@ if (!precacheMatch) {
     pass('sw.js の PRECACHE_ASSETS に ./js/audio.js が登録済み');
   } else {
     fail('sw.js の PRECACHE_ASSETS に ./js/audio.js が未登録');
+  }
+  if (assets.includes('./js/cloud-sync-ui.js')) {
+    pass('sw.js の PRECACHE_ASSETS に ./js/cloud-sync-ui.js が登録済み');
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に ./js/cloud-sync-ui.js が未登録');
   }
 }
 
