@@ -1,6 +1,6 @@
 # Task #43: リファクタリング：`js/app.js` のタイマー・オートセーブ・演出／画面描画の整理分割
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -386,6 +386,6 @@
 - **変更ファイル**：
   - 新設：`js/quiz-session.js`（753 行、最大関数 69 行、`innerHTML` 0 件）、`js/effects-ui.js`（908 行、最大関数 57 行）、`js/screens-ui.js`（999 行、最大関数 77 行）、`js/quiz-ui.js`（1,211 行、最大関数 73 行）、`docs/tasks/43-refactor-app-modules.md`
   - 更新：`js/app.js`（3,288 行 → **576 行、-2,712 行、最大関数 56 行**）、`index.html`（4 スクリプト追加）、`sw.js`（`eigo-quest-v32 → eigo-quest-v33`・`PRECACHE_ASSETS` 4 件追加）、`test/check-static.mjs`、`test/test-unit.mjs`、`.agent/rules/eigo-quest-spec.md`、`TaskList.md`
-- **PR URL**: （PR 作成直後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/46
 - **備考**: 完全な振る舞い不変・後方互換 100%・全 5 ファイル 80 行超関数ゼロ・153 DOM 要素完全排他所有・ファイル削除 0 件。
 
