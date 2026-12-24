@@ -336,6 +336,52 @@ if (
   fail('index.html 読み込み順 NG: ./js/cloud-sync-ui.js の読み込み順が不正です');
 }
 
+const storageScriptIdx = scriptSrcs.indexOf('./js/storage.js');
+const gradingScriptIdx = scriptSrcs.indexOf('./js/grading.js');
+const dungeonsScriptIdx = scriptSrcs.indexOf('./data/dungeons.js');
+const monstersScriptIdx = scriptSrcs.indexOf('./data/monsters.js');
+const quizSessionScriptIdx = scriptSrcs.indexOf('./js/quiz-session.js');
+const effectsUiScriptIdx = scriptSrcs.indexOf('./js/effects-ui.js');
+const screensUiScriptIdx = scriptSrcs.indexOf('./js/screens-ui.js');
+const quizUiScriptIdx = scriptSrcs.indexOf('./js/quiz-ui.js');
+
+if (
+  cloudSyncUiScriptIdx !== -1 &&
+  quizSessionScriptIdx !== -1 &&
+  effectsUiScriptIdx !== -1 &&
+  screensUiScriptIdx !== -1 &&
+  quizUiScriptIdx !== -1 &&
+  appScriptIdx !== -1 &&
+  cloudSyncUiScriptIdx < quizSessionScriptIdx &&
+  quizSessionScriptIdx < effectsUiScriptIdx &&
+  effectsUiScriptIdx < screensUiScriptIdx &&
+  screensUiScriptIdx < quizUiScriptIdx &&
+  quizUiScriptIdx < appScriptIdx
+) {
+  pass(
+    'index.html 読み込み順 OK: ./js/cloud-sync-ui.js -> ./js/quiz-session.js -> ./js/effects-ui.js -> ./js/screens-ui.js -> ./js/quiz-ui.js -> ./js/app.js'
+  );
+} else {
+  fail('index.html 読み込み順 NG: Task #43 分割 4 モジュールの読み込み順が不正です');
+}
+
+if (
+  storageScriptIdx !== -1 &&
+  gradingScriptIdx !== -1 &&
+  dungeonsScriptIdx !== -1 &&
+  monstersScriptIdx !== -1 &&
+  quizSessionScriptIdx !== -1 &&
+  effectsUiScriptIdx !== -1 &&
+  storageScriptIdx < quizSessionScriptIdx &&
+  gradingScriptIdx < quizSessionScriptIdx &&
+  dungeonsScriptIdx < quizSessionScriptIdx &&
+  monstersScriptIdx < effectsUiScriptIdx
+) {
+  pass('index.html 読み込み順 OK: storage/grading/dungeons -> quiz-session.js, monsters -> effects-ui.js');
+} else {
+  fail('index.html 読み込み順 NG: 依存元データ／コアJSの読み込み順が不正です');
+}
+
 const linkHrefs = [...htmlContent.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
 const badLinks = [];
 const warnLinks = [];
@@ -406,6 +452,19 @@ if (!fs.existsSync(cloudSyncUiPath)) {
     pass('js/cloud-sync-ui.js に innerHTML / outerHTML / insertAdjacentHTML の使用なし（textContent 徹底）');
   } else {
     fail('js/cloud-sync-ui.js に HTML 直接挿入を検出', htmlSinkMatches.join(', '));
+  }
+}
+
+const quizSessionPath = path.join(ROOT, 'js/quiz-session.js');
+if (!fs.existsSync(quizSessionPath)) {
+  fail('js/quiz-session.js が見つかりません');
+} else {
+  const quizSessionCode = stripJsComments(fs.readFileSync(quizSessionPath, 'utf8'));
+  const htmlSinkMatches = quizSessionCode.match(/\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/g);
+  if (!htmlSinkMatches) {
+    pass('js/quiz-session.js に innerHTML / outerHTML / insertAdjacentHTML の使用なし（textContent 徹底）');
+  } else {
+    fail('js/quiz-session.js に HTML 直接挿入を検出', htmlSinkMatches.join(', '));
   }
 }
 
@@ -512,6 +571,18 @@ if (!precacheMatch) {
     pass('sw.js の PRECACHE_ASSETS に ./js/cloud-sync-ui.js が登録済み');
   } else {
     fail('sw.js の PRECACHE_ASSETS に ./js/cloud-sync-ui.js が未登録');
+  }
+  const requiredSplitModules = [
+    './js/quiz-session.js',
+    './js/effects-ui.js',
+    './js/screens-ui.js',
+    './js/quiz-ui.js',
+  ];
+  const missingSplitModules = requiredSplitModules.filter((a) => !assets.includes(a));
+  if (missingSplitModules.length === 0) {
+    pass('sw.js の PRECACHE_ASSETS に Task #43 分割 4 モジュールがすべて登録済み');
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に分割モジュールが未登録', missingSplitModules.join(', '));
   }
 }
 

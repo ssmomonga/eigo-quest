@@ -4481,6 +4481,1497 @@ await asyncTest('EigoCloudSyncUI 回帰: rename 非同期レース遮断・reser
   }
 });
 
+// ===========================================================================
+// Task #43 分割 4 モジュール用 共通モック DOM・仮想タイマー ヘルパー
+// ===========================================================================
+
+function createFakeTimers() {
+  let now = 100000;
+  let nextId = 1;
+  const tasks = new Map();
+
+  function setTimeoutFn(fn, delay = 0) {
+    const id = nextId++;
+    tasks.set(id, { id, fn, at: now + Math.max(0, Number(delay) || 0), interval: null });
+    return id;
+  }
+  function clearTimeoutFn(id) {
+    tasks.delete(id);
+  }
+  function setIntervalFn(fn, interval = 0) {
+    const ms = Math.max(1, Number(interval) || 1);
+    const id = nextId++;
+    tasks.set(id, { id, fn, at: now + ms, interval: ms });
+    return id;
+  }
+  function clearIntervalFn(id) {
+    tasks.delete(id);
+  }
+  function advance(ms) {
+    const target = now + Math.max(0, Number(ms) || 0);
+    while (true) {
+      let nextTask = null;
+      for (const t of tasks.values()) {
+        if (t.at <= target && (!nextTask || t.at < nextTask.at || (t.at === nextTask.at && t.id < nextTask.id))) {
+          nextTask = t;
+        }
+      }
+      if (!nextTask) break;
+      now = nextTask.at;
+      if (nextTask.interval !== null) {
+        nextTask.at = now + nextTask.interval;
+      } else {
+        tasks.delete(nextTask.id);
+      }
+      nextTask.fn();
+    }
+    now = target;
+  }
+  return {
+    now: () => now,
+    setTimeout: setTimeoutFn,
+    clearTimeout: clearTimeoutFn,
+    setInterval: setIntervalFn,
+    clearInterval: clearIntervalFn,
+    advance,
+    pendingCount: () => tasks.size,
+  };
+}
+
+function createRichMockElement(id, opts = {}) {
+  const classes = new Set(opts.classes || []);
+  const attrs = new Map();
+  const listeners = new Map();
+  const styleProps = new Map();
+  let innerHtmlVal = '';
+  const el = {
+    id,
+    tagName: (opts.tagName || 'DIV').toUpperCase(),
+    hidden: Boolean(opts.hidden),
+    disabled: Boolean(opts.disabled),
+    value: opts.value || '',
+    title: '',
+    textContent: '',
+    placeholder: '',
+    dataset: { ...(opts.dataset || {}) },
+    children: [],
+    offsetWidth: 0,
+    focusCount: 0,
+    _queryResults: new Map(),
+    style: {
+      width: '',
+      setProperty(k, v) {
+        styleProps.set(k, String(v));
+      },
+      getPropertyValue(k) {
+        return styleProps.get(k) || '';
+      },
+    },
+    classList: {
+      add(...cls) {
+        cls.forEach((c) => {
+          if (c) classes.add(c);
+        });
+      },
+      remove(...cls) {
+        cls.forEach((c) => classes.delete(c));
+      },
+      toggle(c, force) {
+        if (force === undefined) {
+          if (classes.has(c)) {
+            classes.delete(c);
+            return false;
+          }
+          classes.add(c);
+          return true;
+        }
+        if (force) classes.add(c);
+        else classes.delete(c);
+        return Boolean(force);
+      },
+      contains(c) {
+        return classes.has(c);
+      },
+      values() {
+        return [...classes];
+      },
+    },
+    focus() {
+      el.focusCount += 1;
+    },
+    setAttribute(name, val) {
+      attrs.set(String(name), String(val));
+    },
+    getAttribute(name) {
+      return attrs.has(String(name)) ? attrs.get(String(name)) : null;
+    },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push(fn);
+    },
+    dispatchEvent(event) {
+      const ev = typeof event === 'string' ? { type: event } : { ...event };
+      if (!('target' in ev)) ev.target = el;
+      ev.defaultPrevented = false;
+      ev.preventDefault = () => {
+        ev.defaultPrevented = true;
+      };
+      ev.stopPropagation = () => {};
+      for (const fn of [...(listeners.get(ev.type) || [])]) {
+        fn(ev);
+      }
+      return ev;
+    },
+    listenerCount(type) {
+      return (listeners.get(type) || []).length;
+    },
+    appendChild(child) {
+      el.children.push(child);
+      return child;
+    },
+    querySelectorAll(sel) {
+      if (el._queryResults.has(sel)) return el._queryResults.get(sel);
+      return [];
+    },
+    setQueryResult(sel, list) {
+      el._queryResults.set(sel, list);
+    },
+    closest(sel) {
+      if (opts.closestMap && sel in opts.closestMap) return opts.closestMap[sel];
+      if (sel.startsWith('.') && classes.has(sel.slice(1))) return el;
+      if (sel.includes('[data-')) return el;
+      return null;
+    },
+    insertAdjacentHTML() {
+      if (opts.htmlSpy) opts.htmlSpy.push(`${id}.insertAdjacentHTML`);
+      if (opts.forbidHtmlSink) throw new Error(`insertAdjacentHTML forbidden on ${id}`);
+    },
+  };
+  Object.defineProperty(el, 'innerHTML', {
+    get() {
+      return innerHtmlVal;
+    },
+    set(val) {
+      if (opts.htmlSpy) opts.htmlSpy.push(`${id}.innerHTML`);
+      if (opts.forbidHtmlSink) throw new Error(`innerHTML forbidden on ${id}`);
+      innerHtmlVal = String(val === null || val === undefined ? '' : val);
+      el.children = [];
+    },
+    enumerable: true,
+    configurable: true,
+  });
+  Object.defineProperty(el, 'outerHTML', {
+    get() {
+      return '';
+    },
+    set() {
+      if (opts.htmlSpy) opts.htmlSpy.push(`${id}.outerHTML`);
+      if (opts.forbidHtmlSink) throw new Error(`outerHTML forbidden on ${id}`);
+    },
+    enumerable: true,
+    configurable: true,
+  });
+  return el;
+}
+
+function loadAppModulesSandbox(moduleFiles, options = {}) {
+  const sb = createSandbox(options.initialStorage || {});
+  const timers = createFakeTimers();
+  sb.setTimeout = timers.setTimeout;
+  sb.clearTimeout = timers.clearTimeout;
+  sb.setInterval = timers.setInterval;
+  sb.clearInterval = timers.clearInterval;
+  sb.Promise = Promise;
+
+  const domMap = new Map();
+  const docListeners = new Map();
+  const htmlSpy = [];
+  const hiddenIds = new Set(options.hiddenIds || []);
+  const forbidHtmlIds = new Set(options.forbidHtmlIds || []);
+
+  function getOrCreateEl(id) {
+    if (!domMap.has(id)) {
+      domMap.set(
+        id,
+        createRichMockElement(id, {
+          hidden: hiddenIds.has(id),
+          forbidHtmlSink: Boolean(options.forbidAllHtml) || forbidHtmlIds.has(id),
+          htmlSpy,
+        })
+      );
+    }
+    return domMap.get(id);
+  }
+
+  for (const id of options.elementIds || []) {
+    getOrCreateEl(id);
+  }
+
+  sb.document = {
+    activeElement: null,
+    getElementById(id) {
+      return domMap.get(id) || null;
+    },
+    createElement(tag) {
+      return createRichMockElement(`created:${tag}`, { tagName: tag });
+    },
+    addEventListener(type, fn) {
+      if (!docListeners.has(type)) docListeners.set(type, []);
+      docListeners.get(type).push(fn);
+    },
+    dispatchEvent(event) {
+      const ev = typeof event === 'string' ? { type: event } : { ...event };
+      ev.defaultPrevented = false;
+      ev.preventDefault = () => {
+        ev.defaultPrevented = true;
+      };
+      for (const fn of [...(docListeners.get(ev.type) || [])]) {
+        fn(ev);
+      }
+      return ev;
+    },
+    listenerCount(type) {
+      return (docListeners.get(type) || []).length;
+    },
+  };
+
+  const confirmQueue = [];
+  const confirmMessages = [];
+  sb.confirm = (msg) => {
+    confirmMessages.push(String(msg));
+    return confirmQueue.length > 0 ? confirmQueue.shift() : true;
+  };
+  sb.scrollTo = () => {};
+
+  if (options.audio) sb.EigoAudio = options.audio;
+  if (options.theme) sb.EigoTheme = options.theme;
+  if (options.battleRecordUI) sb.EigoBattleRecordUI = options.battleRecordUI;
+
+  for (const rel of moduleFiles) {
+    const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    vm.runInContext(code, sb, { filename: rel });
+  }
+
+  return {
+    sb,
+    timers,
+    el: (id) => domMap.get(id),
+    htmlSpy,
+    confirmMessages,
+    pushConfirm: (...vals) => confirmQueue.push(...vals),
+  };
+}
+
+function createDefaultAppState(sb) {
+  return {
+    view: 'setup',
+    selectedChapterIds: new Set(sb.EIGO_QUEST_CHAPTERS.map((c) => c.id)),
+    selectedPatternIds: new Set(sb.EigoGrading.PATTERN_ORDER),
+    studyMode: 'normal',
+    selectedInputModes: new Set(['choice', 'typing']),
+    includedFlagLevels: new Set(sb.EigoStorage.FLAG_LEVELS),
+    soundEnabled: true,
+    theme: 'system',
+    buffs: {
+      overdrive: { active: false, guaranteedLeft: 0 },
+      darkAegis: { active: false, guaranteedLeft: 0 },
+    },
+    dungeonState: null,
+    dungeonStreak: 1,
+    pendingTownReturn: false,
+    pendingReviveInfo: null,
+    recordsReturnView: 'setup',
+    session: null,
+    recordsFilter: { chapterId: 'all', patternId: 'all', flag: 'all', status: 'all' },
+  };
+}
+
+function damageToHp(storage, targetHp) {
+  while (storage.getHp() > targetHp) {
+    const diff = storage.getHp() - targetHp;
+    storage.applyDamage(Math.min(3, diff));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 13. EigoQuizSession 単体・回帰テスト（Task #43）
+// ---------------------------------------------------------------------------
+console.log('\n[13] EigoQuizSession（セッション・タイマー・オートセーブ／Task #43）');
+
+test('EigoQuizSession: 純粋ユーティリティ・3段階フラグ絞り込み＆苦手ソート・createSession / appendNextBossQuestion', () => {
+  const { sb } = loadAppModulesSandbox(['js/quiz-session.js'], { forbidAllHtml: true });
+  const qs = sb.EigoQuizSession;
+  const st = createDefaultAppState(sb);
+  qs.init({ getState: () => st });
+
+  assert.equal(qs.QUESTIONS_PER_SET, 10);
+  assert.equal(qs.BOSS_MAX_HP, 3);
+  assert.equal(qs.normalizeDungeonStreak(0), 1);
+  assert.equal(qs.normalizeDungeonStreak(-3), 1);
+  assert.equal(qs.normalizeDungeonStreak(NaN), 1);
+  assert.equal(qs.normalizeDungeonStreak(1500), 999);
+  assert.equal(qs.normalizeDungeonStreak(4.9), 4);
+
+  assert.equal(qs.sanitizeNonNegativeInt(true), 0);
+  assert.equal(qs.sanitizeNonNegativeInt(false), 0);
+  assert.equal(qs.sanitizeNonNegativeInt(-5), 0);
+  assert.equal(qs.sanitizeNonNegativeInt('abc'), 0);
+  assert.equal(qs.sanitizeNonNegativeInt(12.8), 12);
+
+  // 3段階フラグ絞り込み
+  const all = qs.getAllQuestions();
+  assert.ok(all.length >= 20);
+  sb.EigoStorage.setFlagLevel(all[0].key, 1);
+  sb.EigoStorage.setFlagLevel(all[1].key, 2);
+  sb.EigoStorage.setFlagLevel(all[2].key, 0);
+  st.includedFlagLevels = new Set([1]);
+  const onlyLv1 = qs.getSelectedPool(st);
+  assert.equal(onlyLv1.length, 1);
+  assert.equal(onlyLv1[0].key, all[0].key);
+  st.includedFlagLevels = new Set(sb.EigoStorage.FLAG_LEVELS);
+
+  // 和訳のみ × typing のみは候補 0 件
+  const jaOnlyState = {
+    ...st,
+    selectedPatternIds: new Set(['en_to_ja_sentence', 'en_to_ja_word']),
+    selectedInputModes: new Set(['typing']),
+  };
+  assert.equal(qs.getRawSelectedPool(jaOnlyState).length, 0);
+  assert.equal(qs.createSession(null, null, { state: jaOnlyState }), null);
+
+  // 苦手ソート（正答率昇順→直近不正解優先）
+  const qA = all[0];
+  const qB = all[1];
+  const qC = all[2];
+  sb.EigoStorage.recordResult(qA.key, true);
+  sb.EigoStorage.recordResult(qA.key, false); // 50%, last=false
+  sb.EigoStorage.recordResult(qB.key, false);
+  sb.EigoStorage.recordResult(qB.key, true); // 50%, last=true
+  sb.EigoStorage.recordResult(qC.key, false); // 0%, last=false
+  const weakSorted = qs.getWeakQuestionsFromPool([qB, qA, qC]);
+  assert.deepEqual(
+    weakSorted.map((q) => q.key),
+    [qC.key, qA.key, qB.key],
+    '正答率昇順→同率は直近不正解優先'
+  );
+
+  // createSession（通常 10問・ボスあり / advanceDungeon / retry 記録なし）
+  const created = qs.createSession();
+  assert.ok(created && created.session);
+  assert.equal(created.session.questions.length, 10);
+  assert.equal(created.session.bossHp, 3);
+  assert.equal(created.session.bossMaxHp, 3);
+  assert.equal(created.shouldStartNewRun, true);
+  assert.equal(qs.isBossQuestion(created.session), false);
+  created.session.currentIndex = 9;
+  assert.equal(qs.isBossQuestion(created.session), true);
+
+  st.dungeonState = created.dungeonState;
+  st.dungeonStreak = 2;
+  const adv = qs.createSession(null, null, { advanceDungeon: true });
+  assert.equal(adv.dungeonStreak, 3);
+  assert.equal(adv.shouldStartNewRun, false);
+
+  const retry = qs.createSession([qA, qB], 'retry', { recordHistory: false });
+  assert.equal(retry.session.bossHp, 0);
+  assert.equal(retry.shouldStartNewRun, false);
+  assert.equal(qs.isBossQuestion(retry.session), false);
+
+  // appendNextBossQuestion（直近5問重複回避＋固定モード維持）
+  const fixedChoiceState = { ...st, selectedInputModes: new Set(['choice']) };
+  const bossRes = qs.createSession(null, null, { state: fixedChoiceState });
+  bossRes.session.currentIndex = 9;
+  assert.equal(qs.appendNextBossQuestion(bossRes.session), true);
+  assert.equal(bossRes.session.questions.length, 11);
+  assert.equal(bossRes.session.questionInputModes[10], 'choice');
+  bossRes.session.bossHp = 0;
+  bossRes.session.currentIndex = 10;
+  assert.equal(qs.appendNextBossQuestion(bossRes.session), false, 'ボスHP 0では追加しない');
+});
+
+test('EigoQuizSession: タイマー（一時停止・!paused連打保護・クランプ・世代キャンセル・3-2-1警告＆時間切れ）', () => {
+  const { sb, timers, el } = loadAppModulesSandbox(['js/quiz-session.js'], {
+    elementIds: ['quiz-timer-wrap', 'quiz-timer-text', 'quiz-timer-fill'],
+    hiddenIds: ['quiz-timer-wrap'],
+    forbidAllHtml: true,
+  });
+  const qs = sb.EigoQuizSession;
+  const st = createDefaultAppState(sb);
+  st.view = 'quiz';
+  st.session = { answered: false };
+
+  const warnings = [];
+  let timeouts = 0;
+  qs.init({
+    getState: () => st,
+    now: timers.now,
+    onTimerTickWarning: (s) => warnings.push(s),
+    onTimerTimeout: () => {
+      timeouts += 1;
+    },
+  });
+
+  // 制限時間とフォーマット
+  assert.equal(qs.getTimeLimitSeconds({ patternId: 'en_to_ja_word' }, 'choice'), 30);
+  assert.equal(qs.getTimeLimitSeconds({ patternId: 'en_to_ja_sentence' }, 'choice'), 60);
+  assert.equal(qs.getTimeLimitSeconds({ patternId: 'ja_to_en_word' }, 'typing'), 60);
+  assert.equal(qs.getTimeLimitSeconds({ patternId: 'ja_to_en_sentence' }, 'typing'), 180);
+  assert.equal(qs.formatTimerSeconds(60), '⏱ 1:00');
+  assert.equal(qs.formatTimerSeconds(59), '⏱ 59秒');
+  assert.equal(qs.formatTimerSeconds(125), '⏱ 2:05');
+
+  // 15秒開始 → 5秒経過で is-warning、連打 resumeTimer() でも停滞しない
+  qs.startTimer(15);
+  assert.equal(el('quiz-timer-wrap').hidden, false);
+  timers.advance(2500);
+  qs.resumeTimer(); // !paused なので lastTickAt を上書きしない
+  timers.advance(2500);
+  assert.equal(qs.getTimerState().remainingMs, 10000);
+  assert.equal(el('quiz-timer-wrap').classList.contains('is-warning'), true);
+  assert.equal(el('quiz-timer-wrap').classList.contains('is-danger'), false);
+
+  // 一時停止中は時間経過しても減らない
+  qs.pauseTimer();
+  timers.advance(5000);
+  assert.equal(qs.getTimerState().remainingMs, 10000);
+
+  // KO 解説中（pendingTownReturn）は再開しない
+  st.pendingTownReturn = true;
+  qs.resumeTimer();
+  assert.equal(qs.getTimerState().paused, true);
+  st.pendingTownReturn = false;
+
+  // 再開 → クランプテスト（超過時のみ短縮）
+  qs.resumeTimer();
+  assert.equal(qs.clampTimerLimit(30), false, '残り10秒に30秒クランプは据え置き');
+  assert.equal(qs.clampTimerLimit(4), true, '残り10秒に4秒クランプは短縮');
+  assert.equal(qs.getTimerState().remainingMs, 4000);
+
+  // 4秒経過で 3,2,1 警告＋タイムアウト 1回
+  timers.advance(4100);
+  assert.deepEqual(warnings, [3, 2, 1]);
+  assert.equal(timeouts, 1);
+  assert.equal(el('quiz-timer-wrap').classList.contains('is-danger'), true);
+
+  // 世代キャンセル: stopTimer() 後に時間経過しても進まない
+  qs.startTimer(5);
+  timers.advance(1000);
+  qs.stopTimer();
+  timers.advance(10000);
+  assert.equal(timeouts, 1, 'stopTimer 後はタイムアウトしない');
+});
+
+test('EigoQuizSession: オートセーブ復元・異常値サニタイズ・不整合/完了済み掃除・破棄・二重init・XSS textContent徹底', () => {
+  const { sb, el, htmlSpy } = loadAppModulesSandbox(['js/quiz-session.js'], {
+    elementIds: [
+      'quiz-timer-wrap',
+      'quiz-timer-text',
+      'quiz-timer-fill',
+      'autosave-banner',
+      'autosave-banner-detail',
+      'autosave-resume-btn',
+      'autosave-discard-btn',
+    ],
+    hiddenIds: ['autosave-banner'],
+    forbidAllHtml: true,
+  });
+  const qs = sb.EigoQuizSession;
+  const storage = sb.EigoStorage;
+  const st = createDefaultAppState(sb);
+
+  let resumeCalls = 0;
+  let discardCalls = 0;
+  let publishCalls = 0;
+  qs.init({ getState: () => st, onResumeSession: () => (resumeCalls += 100) });
+  qs.init({
+    getState: () => st,
+    onResumeSession: () => (resumeCalls += 1),
+    onDiscardAutosave: () => (discardCalls += 1),
+    onPublishRanking: () => (publishCalls += 1),
+  });
+  assert.equal(el('autosave-resume-btn').listenerCount('click'), 1, '二重 init でもリスナーは 1 回');
+  assert.equal(el('autosave-discard-btn').listenerCount('click'), 1);
+
+  // 異常値含むオートセーブのサニタイズ復元＋XSS ダンジョン名の textContent 描画
+  const created = qs.createSession();
+  const xssDungeon = { dungeon: { id: 'd001', name: '<img src=x onerror=alert(1)>', type: 'cave' }, floorLabel: 'B1F' };
+  created.session.dungeonState = xssDungeon;
+  created.session.dungeonStreak = 3;
+  created.session.currentIndex = 1;
+  created.session.bossHp = 2;
+  created.session.bossAccumulatedExp = 40;
+  st.session = created.session;
+  st.dungeonState = xssDungeon;
+  st.dungeonStreak = 3;
+
+  const payload = qs.buildAutosavePayload(created.session, st);
+  assert.equal(payload.v, 1);
+  assert.equal(payload.questionKeys.length, 10);
+  qs.saveAutosave(created.session);
+
+  qs.renderAutosaveBanner();
+  assert.equal(el('autosave-banner').hidden, false);
+  assert.ok(el('autosave-banner-detail').textContent.includes('<img src=x onerror=alert(1)>'));
+  assert.ok(el('autosave-banner-detail').textContent.includes('🔥 3連戦目'));
+  assert.ok(el('autosave-banner-detail').textContent.includes('2 / 10問目'));
+
+  // 異常値改ざんデータでも安全復元
+  const tampered = qs.restoreAutosaveSession({
+    ...payload,
+    dungeonStreak: -99,
+    totalGainedExp: true,
+    bossHp: 999,
+    bossAccumulatedExp: -50,
+    questionInputModes: ['typing', 'evil', 'choice'],
+  });
+  assert.equal(tampered.ok, true);
+  assert.equal(tampered.dungeonStreak, 1);
+  assert.equal(tampered.session.totalGainedExp, 0);
+  assert.equal(tampered.session.bossHp, 3);
+  assert.equal(tampered.session.bossAccumulatedExp, 0);
+  assert.equal(tampered.session.questionInputModes.length, 10);
+
+  // 再開ボタンクリックで onResumeSession が 1 回発火
+  el('autosave-resume-btn').dispatchEvent('click');
+  assert.equal(resumeCalls, 1);
+
+  // 完了済みオートセーブは renderAutosaveBanner で自動掃除＆公開ランキング通知
+  sb.EigoBattleStats.startNewRun(xssDungeon);
+  storage.saveAutosave({ ...payload, currentIndex: 9, answered: true });
+  qs.renderAutosaveBanner();
+  assert.equal(el('autosave-banner').hidden, true);
+  assert.equal(storage.loadAutosave(), null);
+  assert.ok(publishCalls >= 1);
+
+  // 不整合キーのオートセーブは resumeFromAutosave で掃除
+  const pubBeforeMismatch = publishCalls;
+  sb.EigoBattleStats.startNewRun(xssDungeon);
+  storage.saveAutosave({ ...payload, questionKeys: ['non_existent_key_xyz'] });
+  assert.equal(qs.resumeFromAutosave(), null);
+  assert.equal(storage.loadAutosave(), null);
+  assert.equal(publishCalls, pubBeforeMismatch + 1);
+
+  // 破棄ボタンで掃除＆連戦リセット＆onDiscardAutosave
+  storage.saveAutosave(payload);
+  st.dungeonStreak = 5;
+  el('autosave-discard-btn').dispatchEvent('click');
+  assert.equal(storage.loadAutosave(), null);
+  assert.equal(st.dungeonStreak, 1);
+  assert.equal(discardCalls, 1);
+
+  assert.deepEqual(htmlSpy, [], 'EigoQuizSession は innerHTML/outerHTML/insertAdjacentHTML を一切呼ばない');
+});
+
+// ---------------------------------------------------------------------------
+// 14. EigoEffectsUI 単体・回帰テスト（Task #43）
+// ---------------------------------------------------------------------------
+console.log('\n[14] EigoEffectsUI（共通部品・敵ステージ・演出・ピンチ・モーダル／Task #43）');
+
+test('EigoEffectsUI: 共通描画部品（escapeHtml / renderHpInto hp===1限定 / renderFlagGroupHtml XSS防御）', () => {
+  const { sb } = loadAppModulesSandbox(['js/effects-ui.js']);
+  const fx = sb.EigoEffectsUI;
+  const storage = sb.EigoStorage;
+
+  assert.equal(fx.escapeHtml('<a href="x">&\'</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;');
+  assert.equal(fx.getStatusLabel('weak'), '苦手');
+  assert.equal(fx.getStatusLabel('mastered'), 'マスター');
+  assert.equal(fx.getStatusLabel('learning'), '学習中');
+  assert.equal(fx.getStatusLabel('unknown'), '未挑戦');
+
+  // renderHpInto: .is-low は hp === 1 のみ（#40 統一）、overrideHp: 0 は全空・.is-low なし（#38）
+  const heartsEl = createRichMockElement('h');
+  const textEl = createRichMockElement('t');
+  damageToHp(storage, 3);
+  fx.renderHpInto(heartsEl, textEl);
+  assert.equal(textEl.textContent, '3 / 10');
+  assert.equal(heartsEl.classList.contains('is-low'), false, 'HP 3 では .is-low なし');
+  damageToHp(storage, 1);
+  fx.renderHpInto(heartsEl, textEl);
+  assert.equal(textEl.textContent, '1 / 10');
+  assert.equal(heartsEl.classList.contains('is-low'), true, 'HP 1 のみ .is-low あり');
+  fx.renderHpInto(heartsEl, textEl, { overrideHp: 0 });
+  assert.equal(textEl.textContent, '0 / 10');
+  assert.equal(heartsEl.classList.contains('is-low'), false, 'overrideHp: 0 では .is-low なし');
+  assert.equal((heartsEl.innerHTML.match(/is-empty/g) || []).length, 10);
+
+  // renderFlagGroupHtml XSS 防御
+  const xssKey = 'k" onclick="alert(1)';
+  const flagHtml = fx.renderFlagGroupHtml(xssKey);
+  assert.ok(!flagHtml.includes('onclick="alert(1)"'), '属性インジェクションがエスケープされる');
+  assert.ok(flagHtml.includes('&quot;'));
+  assert.ok(fx.renderHistoryStripHtml([true, false]).includes('is-ok'));
+});
+
+test('EigoEffectsUI: 敵・ボスステージ（雑魚/ボス/retry非表示/遅延img.onerror世代遮断/演出・ピンチ4段階・KO Escape保護・二重init）', () => {
+  const elementIds = [
+    'quiz-enemy-stage',
+    'quiz-enemy-badge',
+    'quiz-enemy-name',
+    'quiz-boss-hp-wrap',
+    'quiz-boss-hp-bars',
+    'quiz-boss-hp-text',
+    'quiz-enemy-art',
+    'quiz-card',
+    'judge-overlay',
+    'judge-mark',
+    'judge-exp-badge',
+    'rare-flash-overlay',
+    'low-hp-vignette',
+    'quiz-low-hp-badge',
+    'hint-flash-popup',
+    'hint-flash-sec',
+    'hint-flash-body',
+    'hint-flash-bar-fill',
+    'drop-toast',
+    'drop-toast-kicker',
+    'drop-toast-icon',
+    'drop-toast-name',
+    'drop-toast-sub',
+    'effect-toast',
+    'levelup-toast',
+    'levelup-toast-text',
+    'levelup-toast-title',
+    'boss-appear-overlay',
+    'boss-appear-name',
+    'revive-overlay',
+    'revive-penalty-text',
+    'revive-continue-btn',
+    'help-open-btn',
+    'help-modal',
+    'help-close-btn',
+  ];
+  const hiddenIds = [
+    'quiz-enemy-stage',
+    'quiz-enemy-badge',
+    'quiz-boss-hp-wrap',
+    'low-hp-vignette',
+    'quiz-low-hp-badge',
+    'hint-flash-popup',
+    'drop-toast',
+    'effect-toast',
+    'levelup-toast',
+    'boss-appear-overlay',
+    'revive-overlay',
+    'help-modal',
+  ];
+  const audioLog = [];
+  const { sb, timers, el } = loadAppModulesSandbox(['js/quiz-session.js', 'js/effects-ui.js'], {
+    elementIds,
+    hiddenIds,
+  });
+  const fx = sb.EigoEffectsUI;
+  const storage = sb.EigoStorage;
+  const st = createDefaultAppState(sb);
+
+  // ボス HP セグメント 3 本をセット
+  const hpSegs = [createRichMockElement('s0'), createRichMockElement('s1'), createRichMockElement('s2')];
+  el('quiz-boss-hp-bars').setQueryResult('.quiz-boss-hp-seg', hpSegs);
+
+  let cancelSpeechCalls = 0;
+  let reviveClosedCalls = 0;
+  const hooksOpt = {
+    getState: () => st,
+    onCancelAutoSpeech: () => (cancelSpeechCalls += 1),
+    onCallAudio: (name, ...args) => audioLog.push([name, ...args]),
+    onReviveClosed: () => {
+      reviveClosedCalls += 1;
+      st.pendingTownReturn = false;
+      st.session = null;
+    },
+  };
+  fx.init(hooksOpt);
+  fx.init(hooksOpt);
+  assert.equal(el('help-open-btn').listenerCount('click'), 1, '二重 init でリスナー重複なし');
+  assert.equal(el('revive-continue-btn').listenerCount('click'), 1);
+
+  // 1. ボス描画 → 遅延 img.onerror 世代遮断検証
+  const dungeon = sb.EIGO_QUEST_DUNGEONS.DUNGEONS[0];
+  const sess = {
+    studyMode: 'normal',
+    recordHistory: true,
+    currentIndex: 9,
+    bossHp: 2,
+    bossMaxHp: 3,
+    dungeonState: { dungeon, floorLabel: 'B1F' },
+    dungeonStreak: 1,
+    questionMonsters: {},
+  };
+  const bossMonster = fx.renderEnemyStage(sess, true);
+  assert.ok(bossMonster && bossMonster.isBoss);
+  assert.equal(el('quiz-card').classList.contains('is-boss-battle'), true);
+  assert.equal(el('quiz-boss-hp-text').textContent, 'BOSS HP 2/3');
+  assert.equal(hpSegs[2].classList.contains('is-lost'), true);
+  const bossImg = el('quiz-enemy-art').children[0];
+  assert.ok(bossImg && typeof bossImg.onerror === 'function');
+
+  // 現在世代の img.onerror は固有 SVG へフォールバック
+  bossImg.onerror();
+  assert.ok(el('quiz-enemy-art').innerHTML.includes('<svg'), '現在世代の img.onerror で SVG フォールバック');
+
+  // 改めてボス描画 → 雑魚へ切り替え後、古いボス img.onerror が発火しても上書きされない
+  fx.renderEnemyStage(sess, true);
+  const staleBossImg = el('quiz-enemy-art').children[0];
+  sess.currentIndex = 0;
+  const mobMonster = fx.renderEnemyStage(sess, false);
+  assert.equal(mobMonster.isBoss, false);
+  assert.equal(el('quiz-card').classList.contains('is-boss-battle'), false);
+  const mobHtmlBefore = el('quiz-enemy-art').innerHTML;
+  staleBossImg.onerror();
+  assert.equal(el('quiz-enemy-art').innerHTML, mobHtmlBefore, '古い世代の img.onerror は上書きしない');
+
+  // retry / recordHistory === false は敵ステージ非表示（#31）
+  fx.renderEnemyStage({ ...sess, studyMode: 'retry', recordHistory: false }, false);
+  assert.equal(el('quiz-enemy-stage').hidden, true);
+  assert.equal(el('quiz-card').classList.contains('is-boss-battle'), false);
+
+  // playEnemyReaction
+  fx.renderEnemyStage(sess, false);
+  fx.playEnemyReaction(true, true);
+  assert.equal(el('quiz-enemy-stage').classList.contains('is-hit'), true);
+  fx.playEnemyReaction(true, false);
+  assert.equal(el('quiz-enemy-stage').classList.contains('is-defeated'), true);
+  fx.playEnemyReaction(false, false);
+  assert.equal(el('quiz-enemy-stage').classList.contains('is-attacking'), true);
+
+  // 2. 判定・ドロップ・レアフラッシュ・レベルアップ・ヒント・デリートハーフ・clearTransientQuizEffects
+  fx.triggerJudgeEffect(true, { isBossHit: true, bossHp: 2, bossMaxHp: 3 });
+  assert.match(el('judge-exp-badge').textContent, /BOSSにダメージ/);
+  assert.equal(el('judge-overlay').classList.contains('is-visible'), true);
+  fx.showEffectToast('継続トースト');
+  fx.showDropToast({
+    dropped: true,
+    item: { rarity: 'rare', icon: '🌀', fullName: 'ダーク・ワープ', shortDesc: '回避' },
+    count: 1,
+    maxStock: 3,
+  });
+  assert.equal(el('rare-flash-overlay').classList.contains('is-flashing'), true);
+  fx.showLevelUpToast(1, 2, '見習い', false);
+  assert.match(el('levelup-toast-title').textContent, /現在の称号/);
+  fx.showLevelUpToast(4, 5, '初級冒険者', true);
+  assert.match(el('levelup-toast-title').textContent, /新称号/);
+  fx.showBossAppearOverlay('テストボス');
+  fx.showGrimoireFlashPopup('ヒント文');
+  const fakeBtn = createRichMockElement('choice-1', { classes: ['is-flash-eliminated'] });
+  fx.scheduleDeleteHalfReset([fakeBtn], 1000);
+
+  // clearTransientQuizEffects はボス出現・判定・ヒントのみ消し、トーストは維持
+  fx.clearTransientQuizEffects();
+  assert.equal(el('boss-appear-overlay').hidden, true);
+  assert.equal(el('judge-overlay').classList.contains('is-visible'), false);
+  assert.equal(el('hint-flash-popup').hidden, true);
+  assert.equal(el('effect-toast').hidden, false, 'effectToast は画面遷移後も維持');
+  assert.equal(el('drop-toast').hidden, false, 'dropToast は画面遷移後も維持');
+  assert.equal(el('levelup-toast').hidden, false, 'levelupToast は画面遷移後も維持');
+  timers.advance(3500);
+  assert.equal(el('rare-flash-overlay').classList.contains('is-flashing'), false);
+  assert.equal(el('drop-toast').hidden, true);
+  assert.equal(el('levelup-toast').hidden, true);
+  assert.equal(el('effect-toast').hidden, true);
+
+  // 3. ピンチ演出 4 段階（#40）
+  st.view = 'setup';
+  st.session = sess;
+  damageToHp(storage, 1);
+  fx.syncLowHpEffect();
+  assert.equal(el('low-hp-vignette').hidden, true, '街画面では非表示');
+
+  st.view = 'quiz';
+  fx.syncLowHpEffect();
+  assert.equal(el('low-hp-vignette').hidden, false);
+  assert.equal(el('low-hp-vignette').classList.contains('is-critical'), true);
+  assert.equal(el('quiz-low-hp-badge').textContent, '⚠️ ピンチ！');
+
+  storage.healHp(2); // HP 3
+  fx.syncLowHpEffect();
+  assert.equal(el('low-hp-vignette').classList.contains('is-warn'), true);
+  assert.equal(el('low-hp-vignette').classList.contains('is-critical'), false);
+
+  storage.healHp(1); // HP 4
+  fx.syncLowHpEffect();
+  assert.equal(el('low-hp-vignette').hidden, true);
+
+  st.pendingTownReturn = true;
+  fx.syncLowHpEffect();
+  assert.equal(el('low-hp-vignette').hidden, false);
+  assert.equal(el('low-hp-vignette').classList.contains('is-ko'), true);
+  assert.equal(el('quiz-low-hp-badge').textContent, '⚠️ 力尽き…');
+
+  // 4. KO 解説閲覧中（reviveOverlay hidden）は Escape で誤発火しない（#38）
+  assert.equal(fx.hasOpenOverlay(), false);
+  assert.equal(fx.handleEscapeKey(), false);
+  assert.equal(reviveClosedCalls, 0, 'KO解説中の Escape で closeReviveOverlay されない');
+
+  // showReviveOverlay 後にのみ Escape で閉じる
+  fx.showReviveOverlay({ lost: 300, leveledDown: false }, 2, { focusContinue: true });
+  assert.equal(cancelSpeechCalls, 1);
+  assert.equal(el('revive-continue-btn').focusCount, 1);
+  assert.equal(fx.hasOpenOverlay(), true);
+  assert.equal(fx.handleEscapeKey(), true);
+  assert.equal(el('revive-overlay').hidden, true);
+  assert.equal(reviveClosedCalls, 1);
+  assert.equal(el('effect-toast').hidden, false);
+
+  // ヘルプモーダル開閉
+  el('help-open-btn').dispatchEvent('click');
+  assert.equal(fx.hasOpenOverlay(), true);
+  assert.equal(fx.handleEscapeKey(), true);
+  assert.equal(fx.hasOpenOverlay(), false);
+});
+
+// ---------------------------------------------------------------------------
+// 15. EigoScreensUI 単体・回帰テスト（Task #43）
+// ---------------------------------------------------------------------------
+console.log('\n[15] EigoScreensUI（街画面・結果画面・戦績タブ④／Task #43）');
+
+test('EigoScreensUI: 街画面フラグ4カード・テーマ切替・結果画面BGM/clearRecorded二重防止・街帰還HP回復・戦績フィルタ6択・攻略中防御・リセット分離・二重init', () => {
+  const elementIds = [
+    'nav-weak-badge',
+    'theme-toggle-btn',
+    'records-open-btn',
+    'sample-data-notice',
+    'mode-normal-btn',
+    'mode-weak-btn',
+    'setup-weak-count',
+    'input-choice-btn',
+    'input-typing-btn',
+    'chapter-list',
+    'chapters-select-all',
+    'chapters-clear-all',
+    'pattern-list',
+    'patterns-select-all',
+    'flag-filter-list',
+    'flag-filter-select-all',
+    'setup-flag-level-0-btn',
+    'setup-flag-level-1-btn',
+    'setup-flag-level-2-btn',
+    'setup-flag-level-3-btn',
+    'setup-flag-level-0-count',
+    'setup-flag-level-1-count',
+    'setup-flag-level-2-count',
+    'setup-flag-level-3-count',
+    'setup-match-summary',
+    'setup-match-hint',
+    'start-quiz-btn',
+    'setup-player-name',
+    'setup-level-badge',
+    'setup-level-title',
+    'setup-total-exp',
+    'setup-level-next',
+    'setup-exp-fill',
+    'setup-hp-hearts',
+    'setup-hp-text',
+    'setup-item-strip',
+    'result-ring',
+    'result-percent',
+    'result-heading',
+    'result-subtitle',
+    'result-exp-summary',
+    'result-streak-preview',
+    'result-retry-wrong-btn',
+    'result-retry-same-btn',
+    'result-back-setup-btn',
+    'result-item-list',
+    'records-reset-level-btn',
+    'records-reset-btn',
+    'stat-attempted',
+    'stat-accuracy',
+    'stat-weak',
+    'stat-mastered',
+    'filter-chapter',
+    'filter-pattern',
+    'filter-flag',
+    'filter-status-group',
+    'records-practice-weak-btn',
+    'records-list',
+    'effect-toast',
+    'autosave-banner',
+  ];
+  const { sb, el, confirmMessages, pushConfirm } = loadAppModulesSandbox(
+    ['js/quiz-session.js', 'js/effects-ui.js', 'js/screens-ui.js'],
+    { elementIds, hiddenIds: ['effect-toast', 'autosave-banner'] }
+  );
+  const screens = sb.EigoScreensUI;
+  const qs = sb.EigoQuizSession;
+  const storage = sb.EigoStorage;
+  const st = createDefaultAppState(sb);
+
+  const audioLog = [];
+  const viewLog = [];
+  const startQuizCalls = [];
+  let persistCalls = 0;
+  let publishCalls = 0;
+  let deleteRankingCalls = 0;
+  let resetCleanupCalls = 0;
+
+  qs.init({ getState: () => st });
+  sb.EigoEffectsUI.init({ getState: () => st });
+  const screenHooks = {
+    getState: () => st,
+    onPersistSettings: () => (persistCalls += 1),
+    onSwitchView: (v) => {
+      st.view = v;
+      viewLog.push(v);
+    },
+    onStartQuiz: (...args) => startQuizCalls.push(args),
+    onOpenRecordsFromSetup: () => viewLog.push('openRecords'),
+    onUpdatePlayerNameForm: () => {},
+    onPublishRanking: () => (publishCalls += 1),
+    onDeleteRanking: () => (deleteRankingCalls += 1),
+    onAfterBattleRecordReset: () => (resetCleanupCalls += 1),
+    onCallAudio: (name, ...args) => audioLog.push([name, ...args]),
+  };
+  screens.init(screenHooks);
+  screens.init(screenHooks);
+  assert.equal(el('theme-toggle-btn').listenerCount('click'), 1, '二重 init でリスナー重複なし');
+  assert.equal(el('result-back-setup-btn').listenerCount('click'), 1);
+
+  // 1. 街画面: フラグ 4 カード件数 & 全 OFF で出発無効化 & すべて ON 復帰
+  screens.renderSetupView();
+  assert.equal(el('start-quiz-btn').disabled, false);
+  assert.match(el('setup-flag-level-3-count').textContent, /該当：\d+問/);
+  st.includedFlagLevels.clear();
+  screens.renderSetupView();
+  assert.equal(el('start-quiz-btn').disabled, true, 'フラグ全OFFで出発無効');
+  assert.match(el('setup-match-hint').textContent, /フラグなし/);
+  el('flag-filter-select-all').dispatchEvent('click');
+  assert.equal(el('start-quiz-btn').disabled, false);
+  assert.ok(persistCalls >= 1);
+
+  // テーマ 3 択トグル循環
+  el('theme-toggle-btn').dispatchEvent('click');
+  assert.equal(st.theme, 'dark');
+  el('theme-toggle-btn').dispatchEvent('click');
+  assert.equal(st.theme, 'light');
+  el('theme-toggle-btn').dispatchEvent('click');
+  assert.equal(st.theme, 'system');
+
+  // 2. 結果画面: playBgm: true → BGM/recordFloorClear 1回、引数なし再描画 → 二重再生＆二重計上なし
+  const all = qs.getAllQuestions();
+  const sess = {
+    questions: [all[0], all[1]],
+    results: [
+      { question: all[0], isCorrect: true, userAnswer: all[0].answer, gainedExp: 10, damageTaken: 0 },
+      { question: all[1], isCorrect: true, userAnswer: all[1].answer, gainedExp: 10, damageTaken: 0 },
+    ],
+    recordHistory: true,
+    totalGainedExp: 20,
+    dungeonState: { dungeon: sb.EIGO_QUEST_DUNGEONS.DUNGEONS[0], floorLabel: 'B1F' },
+    dungeonStreak: 2,
+    clearRecorded: false,
+  };
+  st.session = sess;
+  st.dungeonStreak = 2;
+  sb.EigoBattleStats.startNewRun(sess.dungeonState);
+  screens.renderResultView({ playBgm: true });
+  assert.equal(sess.clearRecorded, true);
+  assert.equal(sb.EigoBattleStats.getState().totals.clearedFloors, 1);
+  assert.deepEqual(
+    audioLog.filter((a) => a[0] === 'scheduleClearBgm'),
+    [['scheduleClearBgm', true]]
+  );
+  // フラグ切替再描画相当（引数なし）
+  screens.renderResultView();
+  assert.equal(sb.EigoBattleStats.getState().totals.clearedFloors, 1, 'clearRecorded で二重計上しない');
+  assert.equal(
+    audioLog.filter((a) => a[0] === 'scheduleClearBgm').length,
+    1,
+    '引数なし再描画で BGM 二重再生しない'
+  );
+
+  // XSS 防御: 悪意ある主人公名でも結果画面 HTML でエスケープされる
+  storage.setPlayerName('<img onerror=1>');
+  screens.renderResultView();
+  assert.ok(!el('result-exp-summary').innerHTML.includes('<img onerror=1>'), '結果画面の主人公名はエスケープ');
+
+  // 街帰還 HP 回復分岐（HP 未満時のみ回復＋SE＋トースト）
+  damageToHp(storage, 6);
+  el('result-back-setup-btn').dispatchEvent('click');
+  assert.equal(storage.getHp(), storage.MAX_HP);
+  assert.equal(st.dungeonStreak, 1);
+  assert.ok(audioLog.some((a) => a[0] === 'playHealSound'));
+  assert.ok(publishCalls >= 1);
+  assert.equal(el('effect-toast').hidden, false);
+
+  const healCountBefore = audioLog.filter((a) => a[0] === 'playHealSound').length;
+  el('result-back-setup-btn').dispatchEvent('click');
+  assert.equal(
+    audioLog.filter((a) => a[0] === 'playHealSound').length,
+    healCountBefore,
+    'HP 満タン時は回復 SE を鳴らさない'
+  );
+
+  // 3. 戦績タブ④: matchesRecordsFilter 6 択統一 ＆ 攻略中ロック ＆ リセット分離
+  storage.setFlagLevel(all[0].key, 0);
+  storage.setFlagLevel(all[1].key, 1);
+  storage.setFlagLevel(all[2].key, 3);
+  storage.recordResult(all[1].key, false); // weak
+  const s1 = storage.getStats(all[1].key);
+  for (const [flagVal, lv, expected] of [
+    ['all', 0, true],
+    ['0', 0, true],
+    ['0', 1, false],
+    ['1', 1, true],
+    ['1', 2, false],
+    ['2', 2, true],
+    ['3', 3, true],
+    ['any', 0, false],
+    ['any', 3, true],
+  ]) {
+    st.recordsFilter = { chapterId: 'all', patternId: 'all', flag: flagVal, status: 'all' };
+    assert.equal(screens.matchesRecordsFilter(all[1], s1, lv), expected, `flag=${flagVal} lv=${lv}`);
+  }
+  st.recordsFilter = { chapterId: 'all', patternId: 'all', flag: 'all', status: 'all' };
+
+  // 攻略中は苦手復習ボタン非表示＆リセットブロック
+  st.recordsReturnView = 'quiz';
+  screens.renderRecordsView();
+  assert.equal(el('records-practice-weak-btn').hidden, true);
+  el('records-practice-weak-btn').dispatchEvent('click');
+  el('records-reset-level-btn').dispatchEvent('click');
+  el('records-reset-btn').dispatchEvent('click');
+  assert.equal(startQuizCalls.length, 0);
+  assert.equal(confirmMessages.length, 0, '攻略中は確認ダイアログすら出さない');
+
+  // 通常時: 成績リセット（ランキング削除なし） vs 戦績リセット（onDeleteRanking 呼出）
+  st.recordsReturnView = 'setup';
+  storage.addExp(50);
+  pushConfirm(true);
+  el('records-reset-btn').dispatchEvent('click');
+  assert.equal(deleteRankingCalls, 0, '成績リセットではランキング削除しない');
+  assert.equal(storage.getTotalExp(), 50, '成績リセットでは EXP 保持');
+
+  pushConfirm(true);
+  el('records-reset-level-btn').dispatchEvent('click');
+  assert.equal(deleteRankingCalls, 1, '戦績リセットでは onDeleteRanking 呼出');
+  assert.equal(resetCleanupCalls, 1);
+  assert.equal(storage.getTotalExp(), 0);
+});
+
+// ---------------------------------------------------------------------------
+// 16. EigoQuizUI 単体・回帰テスト（Task #43）
+// ---------------------------------------------------------------------------
+console.log('\n[16] EigoQuizUI（文章差分下線・8種アイテム・ボスHP3・KO保護・キーボード／Task #43）');
+
+function createQuizUiSandbox() {
+  const elementIds = [
+    'quiz-timer-wrap',
+    'quiz-timer-text',
+    'quiz-timer-fill',
+    'quiz-enemy-stage',
+    'quiz-enemy-badge',
+    'quiz-enemy-name',
+    'quiz-boss-hp-wrap',
+    'quiz-boss-hp-bars',
+    'quiz-boss-hp-text',
+    'quiz-enemy-art',
+    'quiz-card',
+    'judge-overlay',
+    'judge-mark',
+    'judge-exp-badge',
+    'rare-flash-overlay',
+    'low-hp-vignette',
+    'quiz-low-hp-badge',
+    'hint-flash-popup',
+    'hint-flash-sec',
+    'hint-flash-body',
+    'hint-flash-bar-fill',
+    'drop-toast',
+    'drop-toast-kicker',
+    'drop-toast-icon',
+    'drop-toast-name',
+    'drop-toast-sub',
+    'effect-toast',
+    'levelup-toast',
+    'levelup-toast-text',
+    'levelup-toast-title',
+    'boss-appear-overlay',
+    'boss-appear-name',
+    'revive-overlay',
+    'revive-penalty-text',
+    'revive-continue-btn',
+    'help-open-btn',
+    'help-modal',
+    'help-close-btn',
+    'quiz-quit-btn',
+    'quiz-dungeon-pill',
+    'quiz-records-btn',
+    'quiz-counter',
+    'quiz-mode-pill',
+    'quiz-progress-fill',
+    'quiz-level-badge',
+    'quiz-player-name',
+    'quiz-level-title',
+    'quiz-active-buffs',
+    'quiz-hp-hearts',
+    'quiz-hp-text',
+    'quiz-item-toggle-btn',
+    'quiz-item-total-badge',
+    'quiz-item-dropdown',
+    'quiz-item-groups',
+    'quiz-chapter-tag',
+    'quiz-pattern-tag',
+    'quiz-pos-tag',
+    'quiz-flag-group',
+    'quiz-flag-btn-1',
+    'quiz-flag-btn-2',
+    'quiz-flag-btn-3',
+    'quiz-history-strip',
+    'quiz-instruction',
+    'quiz-prompt',
+    'quiz-speak-prompt-btn',
+    'quiz-choices-area',
+    'quiz-typing-form',
+    'quiz-typing-input',
+    'quiz-typing-submit',
+    'quiz-skip-btn',
+    'quiz-feedback-panel',
+    'feedback-badge',
+    'feedback-speak-btn',
+    'feedback-your-answer-row',
+    'feedback-your-answer',
+    'feedback-correct-answer',
+    'feedback-alt-row',
+    'feedback-alt-answers',
+    'feedback-note',
+    'feedback-override-btn',
+    'quiz-next-btn',
+  ];
+  const hiddenIds = [
+    'quiz-item-dropdown',
+    'quiz-feedback-panel',
+    'boss-appear-overlay',
+    'revive-overlay',
+    'help-modal',
+    'hint-flash-popup',
+    'drop-toast',
+    'effect-toast',
+    'levelup-toast',
+    'low-hp-vignette',
+    'quiz-low-hp-badge',
+  ];
+  const env = loadAppModulesSandbox(['js/quiz-session.js', 'js/effects-ui.js', 'js/quiz-ui.js'], {
+    elementIds,
+    hiddenIds,
+  });
+  const st = createDefaultAppState(env.sb);
+  const logs = { audio: [], result: [], speech: [], publish: 0, blockingModal: false };
+
+  env.sb.EigoQuizSession.init({ getState: () => st, now: env.timers.now });
+  env.sb.EigoEffectsUI.init({
+    getState: () => st,
+    onCallAudio: (m, ...a) => logs.audio.push([m, ...a]),
+  });
+  env.sb.EigoQuizUI.init({
+    getState: () => st,
+    onSwitchView: (v) => {
+      st.view = v;
+    },
+    onShowResult: (o) => logs.result.push(o),
+    onOpenRecordsFromQuiz: () => {},
+    onCancelAutoSpeech: () => {},
+    onScheduleAutoSpeech: (txt) => logs.speech.push(txt),
+    onCallAudio: (m, ...a) => logs.audio.push([m, ...a]),
+    onPublishRanking: () => {
+      logs.publish += 1;
+    },
+    hasBlockingModal: () => logs.blockingModal,
+  });
+
+  return { ...env, st, logs, qui: env.sb.EigoQuizUI, qs: env.sb.EigoQuizSession, fx: env.sb.EigoEffectsUI };
+}
+
+test('EigoQuizUI: 文章4択差分下線（#36）・全8種アイテム使用可否＆効果・バフ進行', () => {
+  const { sb, timers, el, st, qui, qs } = createQuizUiSandbox();
+  const storage = sb.EigoStorage;
+
+  // renderChoiceLabelHtml XSS エスケープ＋差分 span
+  const html = qui.renderChoiceLabelHtml('a < b', [
+    { text: 'a ', isDiff: false },
+    { text: '<script>', isDiff: true },
+  ]);
+  assert.equal(html, 'a <span class="choice-diff">&lt;script&gt;</span>');
+
+  // 文章問題 vs 単語問題の差分下線＆sess.currentChoices プレーン文字列維持
+  const all = qs.getAllQuestions();
+  const sentQ = all.find((q) => q.kind === 'sentence' && q.patternId === 'ja_to_en_sentence');
+  const wordQ = all.find((q) => q.kind === 'word' && q.patternId === 'ja_to_en_word');
+  const sess = {
+    questions: [sentQ, wordQ],
+    currentIndex: 0,
+    answered: false,
+    rewriteUsed: false,
+    currentChoices: [],
+    results: [],
+    questionInputModes: ['typing', 'choice'],
+    isMixedInputMode: false,
+    inputMode: 'typing',
+    studyMode: 'normal',
+    recordHistory: true,
+    totalGainedExp: 0,
+    dungeonState: { dungeon: sb.EIGO_QUEST_DUNGEONS.DUNGEONS[0], floorLabel: 'B1F' },
+    dungeonStreak: 1,
+    bossHp: 0,
+    bossMaxHp: 0,
+    bossAccumulatedExp: 0,
+    bossIntroShown: false,
+    bossEngaged: false,
+    clearRecorded: false,
+    questionMonsters: {},
+  };
+  st.view = 'quiz';
+  st.session = sess;
+
+  // 単語問題で choice 描画 → choice-diff なし
+  qui.renderChoiceButtons(wordQ, sess);
+  assert.ok(sess.currentChoices.every((c) => typeof c === 'string' && !c.includes('<span')));
+  assert.ok(!el('quiz-choices-area').innerHTML.includes('choice-diff'), '単語問題は下線なし');
+
+  // 全 8 種アイテム所持をセット
+  for (const def of storage.ITEM_DEFS) {
+    storage.addItem(def.id, 2);
+  }
+  sess.inputMode = 'typing';
+  qui.renderCurrentQuestion();
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.delete_half, sess), false, 'typing中はdelete_half不可');
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.spell_rewrite, sess), true);
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.heal_drop, sess), false, 'HP満タン時は回復不可');
+
+  // spell_rewrite: typing(180s) → choice(60s) へクランプ＆rewriteUsed=true
+  assert.equal(qs.getTimerState().totalSec, 180);
+  qui.useBattleItem('spell_rewrite');
+  assert.equal(sess.inputMode, 'choice');
+  assert.equal(sess.rewriteUsed, true);
+  assert.equal(qs.getTimerState().totalSec, 60, 'spell_rewrite で選択式上限へクランプ');
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.delete_half, sess), false, '1問1回書き換え制限');
+
+  // grimoire_flash（書き換え系のため rewriteUsed=true 中は不可→解除後発動）/ heal_drop / genesis_elixir / overdrive / dark_aegis
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.grimoire_flash, sess), false, 'rewriteUsed中はgrimoire_flash不可');
+  damageToHp(storage, 5);
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.heal_drop, sess), true);
+  qui.useBattleItem('heal_drop');
+  assert.equal(storage.getHp(), 8);
+  qui.useBattleItem('genesis_elixir');
+  assert.equal(storage.getHp(), 10);
+  sess.rewriteUsed = false;
+  qui.useBattleItem('grimoire_flash');
+  assert.equal(el('hint-flash-popup').hidden, false);
+  qui.useBattleItem('overdrive');
+  qui.useBattleItem('dark_aegis');
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.overdrive, sess), false, '発動中は重複使用不可');
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.dark_aegis, sess), false);
+
+  // バフ最低2問継続 → 3問目以降 70% 抽選
+  const origRandom = sb.Math.random;
+  try {
+    sb.Math.random = () => 0.99; // 抽選なら失効する値
+    qui.advanceBuffsAfterQuestion(); // guaranteedLeft 2 → 1（必ず維持）
+    assert.equal(st.buffs.overdrive.active, true);
+    assert.equal(st.buffs.overdrive.guaranteedLeft, 1);
+    qui.advanceBuffsAfterQuestion(); // guaranteedLeft 1 → 0 & 0.99 >= 0.7 で失効
+    assert.equal(st.buffs.overdrive.active, false);
+    assert.equal(st.buffs.darkAegis.active, false);
+  } finally {
+    sb.Math.random = origRandom;
+  }
+
+  // delete_half（1000ms で is-flash-eliminated 解除）
+  sess.rewriteUsed = false;
+  const mockBtns = sess.currentChoices.map((_, i) => createRichMockElement(`c-${i}`));
+  el('quiz-choices-area').setQueryResult('.choice-btn', mockBtns);
+  qui.useBattleItem('delete_half');
+  assert.equal(mockBtns.filter((b) => b.classList.contains('is-flash-eliminated')).length, 2);
+  timers.advance(1050);
+  assert.equal(mockBtns.filter((b) => b.classList.contains('is-flash-eliminated')).length, 0);
+
+  // dark_warp: ノーダメージ・学習記録なし・ボス戦時は次問継続
+  const bossCreated = qs.createSession();
+  const bossSess = bossCreated.session;
+  bossSess.currentIndex = 9;
+  st.session = bossSess;
+  const bossQ = bossSess.questions[9];
+  const histBefore = storage.getHistory(bossQ.key).length;
+  qui.useBattleItem('dark_warp');
+  assert.equal(bossSess.answered, true);
+  assert.equal(storage.getHistory(bossQ.key).length, histBefore, 'dark_warp は学習記録に残さない');
+  assert.equal(bossSess.bossHp, 3, 'dark_warp でボス体力は減らない');
+  assert.equal(bossSess.questions.length, 11, 'dark_warp でもボス戦継続のため次問追加');
+});
+
+test('EigoQuizUI: ボスHP3報酬保留＆撃破×2一括加算・遅延ドロップタイマー世代遮断・KO解説保護・自己採点・Enter抑止・二重init', () => {
+  const { sb, timers, el, st, logs, qui, qs, fx } = createQuizUiSandbox();
+  const storage = sb.EigoStorage;
+
+  // 二重 init ガード
+  qui.init({ getState: () => st });
+  assert.equal(sb.document.listenerCount('keydown'), 1, '二重 init でも document keydown は 1 回');
+  assert.equal(el('quiz-next-btn').listenerCount('click'), 1);
+
+  // 1. ボス HP 3 報酬保留 → 3 撃目撃破×2 一括加算 ＆ 遅延ドロップタイマーのセッション一致ガード
+  const created = qs.createSession();
+  const bossSess = created.session;
+  bossSess.currentIndex = 9;
+  st.view = 'quiz';
+  st.session = bossSess;
+  st.dungeonState = bossSess.dungeonState;
+  sb.EigoBattleStats.startNewRun(bossSess.dungeonState);
+
+  let dropRollCalls = 0;
+  const origRoll = storage.rollItemDrop;
+  storage.rollItemDrop = () => {
+    dropRollCalls += 1;
+    return {
+      dropped: true,
+      item: storage.ITEM_MAP.heal_drop,
+      count: 1,
+      maxStock: 3,
+    };
+  };
+
+  try {
+    // 1撃目・2撃目: EXP 未加算・ドロップ未抽選・bossAccumulatedExp 保留
+    const expStart = storage.getTotalExp();
+    qui.renderCurrentQuestion();
+    qui.submitAnswer(true, bossSess.questions[9].answer, 0);
+    assert.equal(bossSess.bossHp, 2);
+    assert.equal(storage.getTotalExp(), expStart, '1撃目は EXP 保留');
+    assert.equal(dropRollCalls, 0, '1撃目はドロップ未抽選');
+    assert.ok(bossSess.bossAccumulatedExp > 0);
+    assert.equal(bossSess.questions.length, 11);
+
+    qui.advanceQuiz();
+    qui.submitAnswer(true, bossSess.questions[10].answer, 0);
+    assert.equal(bossSess.bossHp, 1);
+    assert.equal(storage.getTotalExp(), expStart, '2撃目も EXP 保留');
+    assert.equal(dropRollCalls, 0, '2撃目もドロップ未抽選');
+    assert.equal(bossSess.questions.length, 12);
+
+    // 3撃目（トドメ）: 保留合計×2 一括加算＆ドロップ 1 回予約
+    qui.advanceQuiz();
+    qui.submitAnswer(true, bossSess.questions[11].answer, 0);
+    assert.equal(bossSess.bossHp, 0);
+    assert.equal(storage.getTotalExp(), expStart + bossSess.bossAccumulatedExp * 2, '撃破時に合計×2一括加算');
+    assert.equal(dropRollCalls, 1, '撃破時のみドロップ抽選 1 回');
+    assert.equal(sb.EigoBattleStats.getState().totals.bossDefeats, 1);
+
+    // 320ms 前に別セッションへ差し替え → 古いドロップ演出が遮断される
+    const dropSoundsBefore = logs.audio.filter((a) => a[0] === 'playDropSound').length;
+    st.session = { ...bossSess, questions: bossSess.questions.slice() };
+    timers.advance(500);
+    assert.equal(
+      logs.audio.filter((a) => a[0] === 'playDropSound').length,
+      dropSoundsBefore,
+      '別セッションへ切替後は古い遅延ドロップが発火しない'
+    );
+
+    // 同一セッションのまま 320ms 経過するとドロップ演出が正常発火
+    const mobSess = qs.createSession().session;
+    st.session = mobSess;
+    qui.renderCurrentQuestion();
+    qui.submitAnswer(true, mobSess.questions[0].answer, 0);
+    timers.advance(350);
+    assert.equal(
+      logs.audio.filter((a) => a[0] === 'playDropSound').length,
+      dropSoundsBefore + 1,
+      '同一セッションなら 320ms 後に遅延ドロップ演出が発火'
+    );
+
+    // clearPendingDropTimers() で予約中ドロップがキャンセルされる
+    mobSess.currentIndex = 1;
+    qui.renderCurrentQuestion();
+    qui.submitAnswer(true, mobSess.questions[1].answer, 0);
+    qui.clearPendingDropTimers();
+    timers.advance(500);
+    assert.equal(
+      logs.audio.filter((a) => a[0] === 'playDropSound').length,
+      dropSoundsBefore + 1,
+      'clearPendingDropTimers 後は遅延ドロップ演出が発火しない'
+    );
+  } finally {
+    storage.rollItemDrop = origRoll;
+  }
+
+  // 2. KO 解説保護（#38）・自己採点・Enter モーダル／フォーカス抑止
+  const all = qs.getAllQuestions();
+  const jaTypingQ = all.find((q) => q.patternId === 'en_to_ja_sentence') || all[0];
+  const koSess = {
+    questions: [jaTypingQ],
+    currentIndex: 0,
+    answered: false,
+    rewriteUsed: false,
+    currentChoices: [],
+    results: [],
+    questionInputModes: ['typing'],
+    isMixedInputMode: false,
+    inputMode: 'typing',
+    studyMode: 'normal',
+    recordHistory: true,
+    totalGainedExp: 0,
+    dungeonState: { dungeon: sb.EIGO_QUEST_DUNGEONS.DUNGEONS[0], floorLabel: 'B1F' },
+    dungeonStreak: 3,
+    bossHp: 0,
+    bossMaxHp: 0,
+    bossAccumulatedExp: 0,
+    bossIntroShown: false,
+    bossEngaged: false,
+    clearRecorded: false,
+    questionMonsters: {},
+  };
+  st.session = koSess;
+  st.dungeonStreak = 3;
+  storage.addItem('heal_drop', 1);
+  // まず通常不正解で自己採点（handleOverrideCorrect）が通ることを確認
+  storage.healHp(10);
+  qui.renderCurrentQuestion();
+  qui.submitAnswer(false, 'テスト回答', -1);
+  assert.equal(el('feedback-override-btn').hidden, false);
+  qui.handleOverrideCorrect();
+  assert.equal(koSess.results[0].isCorrect, true);
+  assert.equal(el('feedback-override-btn').hidden, true);
+
+  // 次に HP 1 で不正解 → KO 解説保護状態へ
+  koSess.answered = false;
+  koSess.results = [];
+  damageToHp(storage, 1);
+  const expBeforeKo = storage.getTotalExp();
+  qui.submitAnswer(false, 'まちがい', -1);
+  assert.equal(st.pendingTownReturn, true);
+  assert.equal(st.dungeonStreak, 1);
+  assert.equal(storage.getTotalExp(), Math.max(0, expBeforeKo - 300));
+  assert.equal(storage.loadAutosave(), null, 'KO 時はオートセーブ再保存しない');
+  assert.equal(el('quiz-hp-text').textContent, '0 / 10', '解説中は視覚 HP 0/10');
+  assert.equal(el('quiz-records-btn').disabled, true, 'KO 解説中は戦績ボタン無効');
+  assert.equal(el('quiz-item-toggle-btn').disabled, true, 'KO 解説中はアイテムボタン無効');
+  assert.equal(qui.canUseItemNow(storage.ITEM_MAP.heal_drop, koSess), false);
+  assert.equal(el('feedback-override-btn').hidden, true, 'KO 解説中は自己採点非表示');
+  assert.equal(el('quiz-next-btn').textContent, '復活して街へ戻る →');
+  assert.equal(el('revive-overlay').hidden, true, '自動では復活オーバーレイを出さない');
+
+  // KO 解説中も 3 段階フラグ操作は有効
+  el('quiz-flag-group').dispatchEvent({
+    type: 'click',
+    target: createRichMockElement('f1', { dataset: { quizFlagLevel: '2' } }),
+  });
+  assert.equal(storage.getFlagLevel(jaTypingQ.key), 2, 'KO 解説中もフラグ操作可能');
+
+  // Enter 抑止: ブロッキングモーダル中／ボタンフォーカス中は advanceQuiz されない
+  logs.blockingModal = true;
+  sb.document.dispatchEvent({ type: 'keydown', key: 'Enter' });
+  assert.equal(el('revive-overlay').hidden, true, 'モーダル表示中は Enter 抑止');
+  logs.blockingModal = false;
+
+  sb.document.activeElement = createRichMockElement('btn', {
+    closestMap: { 'button, a, input, select, textarea': {} },
+  });
+  sb.document.dispatchEvent({ type: 'keydown', key: 'Enter' });
+  assert.equal(el('revive-overlay').hidden, true, 'インタラクティブ要素フォーカス中は Enter 抑止');
+
+  // フォーカス解除後の Enter で初めて復活オーバーレイ表示
+  sb.document.activeElement = null;
+  sb.document.dispatchEvent({ type: 'keydown', key: 'Enter' });
+  assert.equal(el('revive-overlay').hidden, false, 'Enter で復活オーバーレイ表示');
+  assert.equal(fx.isReviveOverlayOpen(), true);
+});
+
 // ---------------------------------------------------------------------------
 // サマリー
 // ---------------------------------------------------------------------------
