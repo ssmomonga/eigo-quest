@@ -19,6 +19,7 @@ const DATA_AND_CORE_FILES = [
   'data/chapters.js',
   'data/dungeons.js',
   'data/monsters.js',
+  'js/storage-schema.js',
   'js/storage.js',
   'js/battle-stats.js',
   'js/grading.js',
@@ -5970,6 +5971,501 @@ test('EigoQuizUI: ボスHP3報酬保留＆撃破×2一括加算・遅延ドロ�
   sb.document.dispatchEvent({ type: 'keydown', key: 'Enter' });
   assert.equal(el('revive-overlay').hidden, false, 'Enter で復活オーバーレイ表示');
   assert.equal(fx.isReviveOverlayOpen(), true);
+});
+
+// ---------------------------------------------------------------------------
+// 17. Task #45: js/storage-schema.js / js/storage.js 責務分離・69 API 契約・異常データ回帰テスト
+// ---------------------------------------------------------------------------
+console.log('\n[17] Task #45: EigoStorageSchema 純粋層 ＆ EigoStorage 69 API 契約・異常データ回帰テスト');
+
+test('Task #45: EigoStorage 全 69 プロパティ契約・freeze 契約・EigoStorageSchema 未ロード Fail Fast', () => {
+  const sb = createSandbox();
+  const st = sb.EigoStorage;
+  const schema = sb.EigoStorageSchema;
+
+  const EXPECTED_CONSTANTS = [
+    'MAX_HISTORY_LENGTH',
+    'WEAK_ACCURACY_THRESHOLD',
+    'LEVEL_THRESHOLDS',
+    'LEVEL_TITLES',
+    'MAX_HP',
+    'MAX_ITEM_STOCK',
+    'ITEM_DEFS',
+    'ITEM_MAP',
+    'DEFAULT_PLAYER_NAME',
+    'PLAYER_NAME_MAX_LENGTH',
+    'FLAG_LEVELS',
+    'DEFAULT_FLAG_LEVEL',
+    'FLAG_LABELS',
+  ];
+  const EXPECTED_FUNCTIONS = [
+    'makeQuestionKey',
+    'getHistory',
+    'recordResult',
+    'overrideLastResult',
+    'getStats',
+    'clearAllHistory',
+    'normalizeFlagLevel',
+    'sanitizeFlagsMap',
+    'getFlagLevel',
+    'setFlagLevel',
+    'toggleFlagLevel',
+    'normalizeIncludedFlagLevels',
+    'matchesFlagFilter',
+    'isFlagged',
+    'setFlag',
+    'toggleFlag',
+    'getTotalExp',
+    'getLevelInfo',
+    'addExp',
+    'deductExp',
+    'resetExp',
+    'resetBattleRecord',
+    'getHp',
+    'healHp',
+    'applyDamage',
+    'resetHp',
+    'getItems',
+    'getItemCount',
+    'addItem',
+    'consumeItem',
+    'resetItems',
+    'rollItemDrop',
+    'loadSettings',
+    'saveSettings',
+    'saveAutosave',
+    'loadAutosave',
+    'clearAutosave',
+    'sanitizePlayerName',
+    'validatePlayerName',
+    'getPlayerName',
+    'hasPlayerName',
+    'getDisplayPlayerName',
+    'setPlayerName',
+    'renamePlayerNameForDuplicate',
+    'isValidRankingKey',
+    'generateRankingKey',
+    'getRankingKey',
+    'setRankingKey',
+    'ensureRankingKey',
+    'clearRankingKey',
+    'onChange',
+    'notifyExternalChange',
+    'exportCloudSnapshot',
+    'importCloudSnapshot',
+    'hasLocalProgress',
+    'summarizeSnapshot',
+  ];
+
+  const expectedAll = [...EXPECTED_CONSTANTS, ...EXPECTED_FUNCTIONS].sort();
+  const actualAll = Object.keys(st).sort();
+  assert.equal(actualAll.length, 69, 'EigoStorage は全 69 プロパティを公開すること');
+  assert.deepEqual(actualAll, expectedAll, 'EigoStorage の公開キー一覧が完全一致すること');
+
+  for (const key of EXPECTED_CONSTANTS) {
+    assert.notEqual(typeof st[key], 'function', `定数 ${key} は関数でないこと`);
+    assert.notEqual(st[key], undefined, `定数 ${key} が定義されていること`);
+  }
+  for (const key of EXPECTED_FUNCTIONS) {
+    assert.equal(typeof st[key], 'function', `関数 ${key} が function であること`);
+  }
+
+  // freeze 契約：FLAG_LEVELS / FLAG_LABELS / STORAGE_KEYS のみ freeze、本体は非 freeze（スパイ差し替え互換）
+  assert.equal(Object.isFrozen(st.FLAG_LEVELS), true);
+  assert.equal(Object.isFrozen(st.FLAG_LABELS), true);
+  assert.equal(Object.isFrozen(schema.STORAGE_KEYS), true);
+  assert.equal(Object.isFrozen(st), false, 'EigoStorage 本体は非 freeze（テスト差し替え互換）');
+  assert.equal(Object.isFrozen(schema), false, 'EigoStorageSchema 本体は非 freeze');
+
+  // storage-schema.js 未ロード時は js/storage.js が Fail Fast で明示エラーを送出
+  const brokenSandbox = {
+    console,
+    Math,
+    Date,
+    JSON,
+    Number,
+    String,
+    Boolean,
+    Array,
+    Object,
+    Set,
+    Map,
+    RegExp,
+    Error,
+    localStorage: createMockLocalStorage(),
+  };
+  brokenSandbox.window = brokenSandbox;
+  vm.createContext(brokenSandbox);
+  const storageCode = fs.readFileSync(path.join(ROOT, 'js/storage.js'), 'utf8');
+  assert.throws(
+    () => vm.runInContext(storageCode, brokenSandbox, { filename: 'js/storage.js' }),
+    /EigoStorageSchema/,
+    'EigoStorageSchema 未ロード時は明示エラーを送出すること'
+  );
+});
+
+test('Task #45: EigoStorageSchema 完全純粋サンドボックス単体検証（localStorage / document 不在）', () => {
+  const pureSandbox = {
+    Math,
+    Date,
+    JSON,
+    Number,
+    String,
+    Boolean,
+    Array,
+    Object,
+    Set,
+    Map,
+    RegExp,
+    Error,
+    localStorage: undefined,
+    document: undefined,
+  };
+  pureSandbox.window = pureSandbox;
+  vm.createContext(pureSandbox);
+  const schemaCode = fs.readFileSync(path.join(ROOT, 'js/storage-schema.js'), 'utf8');
+  vm.runInContext(schemaCode, pureSandbox, { filename: 'js/storage-schema.js' });
+  const S = pureSandbox.EigoStorageSchema;
+  assert.ok(S, 'localStorage / document 不在でもロードできること');
+
+  // 基本判定
+  assert.equal(S.isPlainObject({ a: 1 }), true);
+  assert.equal(S.isPlainObject([]), false);
+  assert.equal(S.isPlainObject(null), false);
+  assert.equal(S.isSafeStorageKey('u1_s1::en_to_ja_sentence'), true);
+  assert.equal(S.isSafeStorageKey(''), false);
+  assert.equal(S.isSafeStorageKey('__proto__'), false);
+  assert.equal(S.isSafeStorageKey('constructor'), false);
+  assert.equal(S.isSafeStorageKey('prototype'), false);
+
+  // sanitizeAutosave：配列拒否・危険キー再帰除去・循環参照でもスタックオーバーフローしない
+  assert.equal(S.sanitizeAutosave([1, 2, 3]), null);
+  assert.equal(S.sanitizeAutosave('str'), null);
+  const pollutedAuto = JSON.parse(
+    '{"dungeonId":"d001","__proto__":{"p":1},"nested":{"constructor":{"x":2},"ok":true}}'
+  );
+  const cleanAuto = S.sanitizeAutosave(pollutedAuto);
+  assert.equal(cleanAuto.dungeonId, 'd001');
+  assert.equal(cleanAuto.nested.ok, true);
+  assert.equal(Object.prototype.hasOwnProperty.call(cleanAuto, '__proto__'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(cleanAuto.nested, 'constructor'), false);
+  const cyclic = { name: 'loop' };
+  cyclic.self = cyclic;
+  assert.doesNotThrow(() => S.sanitizeAutosave(cyclic), '循環オブジェクトでも安全に終了すること');
+
+  // 履歴・統計
+  assert.equal(S.makeQuestionKey('u1_s1', 'word'), 'u1_s1::word');
+  const histMap = S.sanitizeHistoryMap(
+    JSON.parse('{"__proto__":[true],"":[true],"k1":[1,0,true],"k2":"bad"}')
+  );
+  assert.deepEqual(Object.keys(histMap), ['k1']);
+  assert.deepEqual(Array.from(histMap.k1), [true, false, true]);
+  assert.deepEqual(S.sanitizeHistoryMap([true]), {});
+  assert.equal(S.computeQuestionStats([]).status, 'unattempted');
+  assert.equal(S.computeQuestionStats([true, true, true]).status, 'mastered');
+  assert.equal(S.computeQuestionStats([true, true, false]).status, 'weak');
+
+  // RPG 数値境界（boolean / '' / NaN / Infinity / 負数）
+  assert.equal(S.sanitizeExp(null), 0);
+  assert.equal(S.sanitizeExp(''), 0);
+  assert.equal(S.sanitizeExp(true), 0);
+  assert.equal(S.sanitizeExp(-50), 0);
+  assert.equal(S.sanitizeExp(NaN), 0);
+  assert.equal(S.sanitizeExp(Infinity), 0);
+  assert.equal(S.sanitizeExp('120.9'), 120);
+  assert.equal(S.getLevelInfo(Infinity).level, 1);
+  assert.equal(S.getLevelInfo(42000).isMax, true);
+
+  assert.equal(S.sanitizeHp(null, 10), 10);
+  assert.equal(S.sanitizeHp('', 10), 10);
+  assert.equal(S.sanitizeHp(true, 10), 10);
+  assert.equal(S.sanitizeHp(Infinity, 10), 10);
+  assert.equal(S.sanitizeHp(0, 10), 0);
+  assert.equal(S.sanitizeHp(99, 10), 10);
+  assert.equal(S.sanitizeHp(-5, 10), 0);
+  assert.equal(S.sanitizeHp(Infinity, 0), 0);
+
+  assert.equal(S.clampDamage(0), 1);
+  assert.equal(S.clampDamage(-4), 1);
+  assert.equal(S.clampDamage(NaN), 1);
+  assert.equal(S.clampDamage(Infinity), 1);
+  assert.equal(S.clampDamage(2), 2);
+  assert.equal(S.clampDamage(9), 3);
+
+  assert.equal(S.sanitizeItemDelta(2), 2);
+  assert.equal(S.sanitizeItemDelta(-1), -1);
+  assert.equal(S.sanitizeItemDelta(Infinity), 0);
+  assert.equal(S.sanitizeItemDelta(NaN), 0);
+  assert.equal(S.sanitizeItemDelta(true), 0);
+  assert.equal(S.sanitizeItemDelta(''), 0);
+
+  const items = S.sanitizeItemsMap({
+    delete_half: 9,
+    heal_drop: -2,
+    overdrive: true,
+    dark_warp: Infinity,
+    unknown: 3,
+  });
+  assert.equal(items.delete_half, 3);
+  assert.equal(items.heal_drop, 0);
+  assert.equal(items.overdrive, 0);
+  assert.equal(items.dark_warp, 0);
+  assert.equal(Object.prototype.hasOwnProperty.call(items, 'unknown'), false);
+
+  assert.equal(S.pickItemDropDef(0.001).id, 'delete_half');
+  assert.equal(S.pickItemDropDef(0.2), null);
+  assert.equal(S.pickItemDropDef(-0.1), null);
+  assert.equal(S.pickItemDropDef(NaN), null);
+  assert.equal(S.pickItemDropDef(Infinity), null);
+
+  // 主人公名・ランキングキー（crypto 非対応フォールバック＆crypto 対応経路）
+  assert.equal(S.normalizeStoredPlayerName('  123456789012345  '), '123456789012');
+  assert.equal(S.normalizeStoredPlayerName(12345), '');
+  assert.equal(S.validatePlayerName('1234567890123').reason, 'too_long');
+  assert.equal(S.validatePlayerName('名もなき見習い').reason, 'reserved');
+  const fallbackKey = S.generateRankingKey();
+  assert.equal(S.isValidRankingKey(fallbackKey), true);
+  assert.equal(fallbackKey.length, 32);
+
+  pureSandbox.crypto = {
+    getRandomValues(arr) {
+      for (let i = 0; i < arr.length; i += 1) arr[i] = (i * 17) & 0xff;
+      return arr;
+    },
+  };
+  const cryptoKey = S.generateRankingKey();
+  assert.equal(S.isValidRankingKey(cryptoKey), true);
+  assert.equal(cryptoKey.length, 32);
+
+  // summarizeSnapshot：updatedAt: null を 0 にせず null、配列 autosave は false、危険キー除外
+  const summary = S.summarizeSnapshot({
+    playerName: '  ゆうしゃ1234567890  ',
+    exp: '500',
+    history: JSON.parse('{"__proto__":[true],"k1":[true],"k2":[]}'),
+    autosave: [1, 2],
+    updatedAt: null,
+  });
+  assert.equal(summary.playerName, 'ゆうしゃ12345678');
+  assert.equal(summary.exp, 500);
+  assert.equal(summary.level, 9);
+  assert.equal(summary.historyCount, 1);
+  assert.equal(summary.hasAutosave, false);
+  assert.equal(summary.updatedAt, null);
+  assert.equal(S.summarizeSnapshot({ autosave: { dungeonId: 'd001' }, updatedAt: 1700000000000 }).hasAutosave, true);
+  assert.equal(S.summarizeSnapshot({ updatedAt: 1700000000000 }).updatedAt, 1700000000000);
+});
+
+test('Task #45: プロトタイプ汚染全域防御・getItemCount("toString")・localStorage 全例外環境耐性', () => {
+  const pollutedStorage = {
+    eigo_quest_history_v1: '{"__proto__":[true],"constructor":[true],"prototype":[true],"ok":[1,0]}',
+    eigo_quest_flags_v1: '{"__proto__":0,"constructor":1,"prototype":2,"ok":1}',
+    eigo_quest_settings_v1: '{"__proto__":{"p":1},"constructor":{"c":1},"prototype":{"pr":1},"studyMode":"normal"}',
+    eigo_quest_autosave_v1: '{"__proto__":{"p":1},"constructor":{"c":1},"dungeonId":"d001"}',
+  };
+  const { EigoStorage: st } = createSandbox(pollutedStorage);
+  const events = [];
+  st.onChange((r) => events.push(r));
+
+  // history / flags / settings / autosave すべて危険キーを排除
+  assert.deepEqual(Array.from(st.getHistory('__proto__')), []);
+  assert.deepEqual(Array.from(st.getHistory('constructor')), []);
+  assert.deepEqual(Array.from(st.getHistory('toString')), []);
+  assert.deepEqual(Array.from(st.getHistory('ok')), [true, false]);
+  assert.deepEqual(Array.from(st.recordResult('__proto__', true)), []);
+  assert.deepEqual(Array.from(st.overrideLastResult('constructor', true)), []);
+  assert.equal(events.length, 0, '危険キーへの履歴書込では onChange 発火しない');
+
+  assert.equal(st.getFlagLevel('__proto__'), 3);
+  assert.equal(st.getFlagLevel('ok'), 1);
+
+  const loadedSettings = st.loadSettings();
+  assert.equal(loadedSettings.studyMode, 'normal');
+  assert.equal(Object.prototype.hasOwnProperty.call(loadedSettings, '__proto__'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(loadedSettings, 'constructor'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(loadedSettings, 'prototype'), false);
+
+  const loadedAutosave = st.loadAutosave();
+  assert.equal(loadedAutosave.dungeonId, 'd001');
+  assert.equal(Object.prototype.hasOwnProperty.call(loadedAutosave, '__proto__'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(loadedAutosave, 'constructor'), false);
+
+  // 配列 JSON の settings / autosave / history は安全にフォールバック
+  const sbArr = createSandbox({
+    eigo_quest_history_v1: '[true, false]',
+    eigo_quest_settings_v1: '["bad"]',
+    eigo_quest_autosave_v1: '[1, 2, 3]',
+  });
+  assert.deepEqual(Array.from(sbArr.EigoStorage.getHistory('0')), []);
+  assert.equal(sbArr.EigoStorage.loadSettings(), null);
+  assert.equal(sbArr.EigoStorage.loadAutosave(), null);
+
+  // getItemCount / addItem / consumeItem の prototype プロパティ防御
+  assert.equal(st.getItemCount('toString'), 0);
+  assert.equal(st.getItemCount('__proto__'), 0);
+  assert.equal(st.getItemCount('constructor'), 0);
+  assert.equal(st.addItem('toString', 1), 0);
+  assert.equal(st.addItem('constructor', 1), 0);
+  assert.equal(st.consumeItem('toString'), false);
+  assert.equal(st.addItem('delete_half', Infinity), 0, 'Infinity デルタで上限ジャンプしない');
+  assert.equal(({}).p, undefined);
+
+  // localStorage 全メソッド例外環境でも全 API が例外を投げず動作継続
+  const throwingStorage = {
+    getItem() {
+      throw new Error('SecurityError');
+    },
+    setItem() {
+      throw new Error('QuotaExceededError');
+    },
+    removeItem() {
+      throw new Error('SecurityError');
+    },
+  };
+  const sbErr = {
+    console,
+    Math,
+    Date,
+    JSON,
+    Number,
+    String,
+    Boolean,
+    Array,
+    Object,
+    Set,
+    Map,
+    RegExp,
+    Error,
+    localStorage: throwingStorage,
+  };
+  sbErr.window = sbErr;
+  sbErr.self = sbErr;
+  sbErr.globalThis = sbErr;
+  vm.createContext(sbErr);
+  for (const rel of DATA_AND_CORE_FILES) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), sbErr, { filename: rel });
+  }
+  const errSt = sbErr.EigoStorage;
+  assert.equal(errSt.getTotalExp(), 0);
+  assert.equal(errSt.addExp(50).after.totalExp, 50);
+  assert.equal(errSt.getLevelInfo().totalExp, 50);
+  assert.equal(errSt.getHp(), 10);
+  assert.equal(errSt.applyDamage(2).after, 8);
+  assert.equal(errSt.addItem('heal_drop', 2), 2);
+  assert.equal(errSt.setFlagLevel('q1', 2), 2);
+  assert.deepEqual(Array.from(errSt.recordResult('q1', true)), [true]);
+  assert.equal(errSt.setPlayerName('テスト勇者').ok, true);
+  assert.equal(errSt.isValidRankingKey(errSt.ensureRankingKey()), true);
+  assert.doesNotThrow(() => errSt.saveSettings({ studyMode: 'normal', theme: 'dark' }));
+  assert.doesNotThrow(() => errSt.saveAutosave({ dungeonId: 'd001' }));
+  assert.equal(errSt.importCloudSnapshot({ exp: 100, hp: 9, items: {}, history: {} }), true);
+  assert.equal(errSt.resetBattleRecord().totalExp, 0);
+});
+
+test('Task #45: 通知抑止・resetBattleRecord 1回通知・rankingKey 維持・主人公名仕様差・getLevelInfo ラッパー', () => {
+  const existingKey = 'abcdef1234567890abcdef1234567890';
+  const { EigoStorage: st } = createSandbox({
+    eigo_quest_settings_v1: JSON.stringify({
+      studyMode: 'normal',
+      soundEnabled: false,
+      theme: 'dark',
+    }),
+  });
+
+  const reasons = [];
+  st.onChange((reason) => reasons.push(reason));
+
+  // setRankingKey / clearRankingKey は onChange 非発火
+  assert.equal(st.setRankingKey(existingKey), existingKey);
+  st.clearRankingKey();
+  assert.equal(st.getRankingKey(), '');
+  assert.equal(st.setRankingKey(existingKey), existingKey);
+  assert.equal(reasons.length, 0, 'rankingKey 操作で onChange 発火しない');
+
+  // getLevelInfo() 引数省略時は現在の EXP を参照
+  st.addExp(500);
+  assert.equal(st.getLevelInfo().level, 9);
+  assert.equal(st.getLevelInfo(0).level, 1);
+  reasons.length = 0;
+
+  // importCloudSnapshot: 配列拒否・完全無通知・既存有効 rankingKey 維持・ローカル設定隔離
+  assert.equal(st.importCloudSnapshot([1, 2, 3]), false, '配列スナップショットは false で拒否');
+  assert.equal(
+    st.importCloudSnapshot({
+      playerName: 'クラウド勇者',
+      rankingKey: 'invalid-short',
+      exp: 650,
+      hp: 7,
+      items: { heal_drop: 2 },
+      history: { 'q1::word': [true, true] },
+      flags: { 'q1::word': 0, oldTrue: true, oldFalse: false },
+      settings: { studyMode: 'weak', soundEnabled: true, theme: 'light' },
+      autosave: { dungeonId: 'd001', currentIndex: 2 },
+    }),
+    true
+  );
+  assert.equal(reasons.length, 0, 'importCloudSnapshot は一切 onChange を発火しない');
+  assert.equal(st.getRankingKey(), existingKey, '不正/欠損クラウド rankingKey 時はローカル有効値を維持');
+  assert.equal(st.getFlagLevel('q1::word'), 0);
+  assert.equal(st.getFlagLevel('oldTrue'), 3);
+  assert.equal(st.getFlagLevel('oldFalse'), 3);
+  assert.equal(st.loadSettings().soundEnabled, false);
+  assert.equal(st.loadSettings().theme, 'dark');
+  assert.equal(st.loadSettings().studyMode, 'weak');
+
+  // resetBattleRecord / resetExp は 1 回だけ 'resetBattleRecord' 通知（フラグ・主人公名・設定・rankingKey 保持）
+  const lvAfterReset = st.resetBattleRecord();
+  assert.equal(lvAfterReset.level, 1);
+  assert.deepEqual(reasons, ['resetBattleRecord'], 'resetBattleRecord は 1 回だけ通知');
+  assert.equal(st.getPlayerName(), 'クラウド勇者');
+  assert.equal(st.getRankingKey(), existingKey);
+  assert.equal(st.getFlagLevel('q1::word'), 0);
+  assert.equal(st.loadSettings().theme, 'dark');
+
+  reasons.length = 0;
+  st.resetExp();
+  assert.deepEqual(reasons, ['resetBattleRecord'], 'resetExp も 1 回だけ通知');
+
+  // ネスト抑止安全性（suppressChangeDepth）：importCloudSnapshot 内で再度 importCloudSnapshot＋外部更新が走っても外側の抑止が解除されない
+  const sbNest = createSandbox();
+  const nestReasons = [];
+  sbNest.EigoStorage.onChange((r) => nestReasons.push(r));
+  const origImport = sbNest.EigoBattleStats.importSnapshot;
+  let innerRan = false;
+  sbNest.EigoBattleStats.importSnapshot = () => {
+    if (!innerRan) {
+      innerRan = true;
+      sbNest.EigoStorage.importCloudSnapshot({ exp: 20, hp: 10, items: {}, history: {} });
+      sbNest.EigoStorage.notifyExternalChange('nested_after_inner_import');
+    }
+  };
+  try {
+    sbNest.EigoStorage.importCloudSnapshot({ exp: 50, hp: 10, items: {}, history: {} });
+  } finally {
+    sbNest.EigoBattleStats.importSnapshot = origImport;
+  }
+  assert.equal(innerRan, true);
+  assert.equal(nestReasons.length, 0, 'ネスト内側終了後も外側抑止中は onChange 非発火');
+  sbNest.EigoStorage.notifyExternalChange('after_outer_import');
+  assert.deepEqual(nestReasons, ['after_outer_import'], '外側終了後は通常通り onChange 復帰');
+
+  // 主人公名の仕様差：setPlayerName は 12 文字切り詰め、renamePlayerNameForDuplicate は too_long 拒否＋suppressNotify 維持
+  const { EigoStorage: stName } = createSandbox();
+  const nameReasons = [];
+  stName.onChange((r) => nameReasons.push(r));
+  const setRes = stName.setPlayerName('あいうえおかきくけこさしすせそ');
+  assert.equal(setRes.ok, true);
+  assert.equal(setRes.name, 'あいうえおかきくけこさし');
+  assert.deepEqual(nameReasons, ['playerName']);
+
+  const tooLongRename = stName.renamePlayerNameForDuplicate('あいうえおかきくけこさしす');
+  assert.equal(tooLongRename.ok, false);
+  assert.equal(tooLongRename.reason, 'too_long');
+
+  nameReasons.length = 0;
+  const suppressedRename = stName.renamePlayerNameForDuplicate('新しい勇者', { suppressNotify: true });
+  assert.equal(suppressedRename.ok, true);
+  assert.equal(stName.getPlayerName(), '新しい勇者');
+  assert.equal(nameReasons.length, 0, 'suppressNotify: true で onChange 非発火');
 });
 
 // ---------------------------------------------------------------------------
