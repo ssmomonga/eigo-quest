@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Eigo Quest — Modals (Help, Cloud Conflict, Cloud Settings & Name Rename)
+   ========================================================================== */
+
+/* Help Modal (Task #3) */
+.help-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 145;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.help-modal-panel {
+  width: min(620px, 100%);
+  max-height: min(86dvh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.help-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.help-modal-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.help-modal-body {
+  padding: 14px 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.help-section {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  padding: 10px 14px;
+}
+
+.help-section summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.help-section ul {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.help-note {
+  margin: 8px 0 4px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Cloud Conflict Resolution Modal (Task #28)
+   ========================================================================== */
+
+.cloud-conflict-card {
+  max-width: 520px;
+}
+
+.cloud-conflict-desc {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.cloud-conflict-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cloud-conflict-box {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.cloud-conflict-box.is-cloud {
+  border-color: hsla(217, 78%, 48%, 0.45);
+  background: var(--primary-soft);
+}
+
+.cloud-conflict-box-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--ink-primary);
+}
+
+.cloud-conflict-detail {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.cloud-conflict-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cloud-conflict-actions .btn {
+  width: 100%;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* ==========================================================================
+   Cloud Sync Settings & Duplicate Name Rename Modals (Task #34)
+   ========================================================================== */
+
+.cloud-settings-card,
+.cloud-rename-card {
+  max-width: 480px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cloud-settings-body,
+.cloud-rename-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cloud-settings-status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cloud-settings-status-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.cloud-settings-status-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.cloud-settings-status-value {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.cloud-settings-status-value.is-on {
+  color: var(--success-ink);
+}
+
+.cloud-settings-status-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.cloud-settings-desc,
+.cloud-rename-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.cloud-settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cloud-settings-actions .btn,
+.cloud-rename-form .btn {
+  min-height: 44px;
+  width: 100%;
+  touch-action: manipulation;
+}
+
+.cloud-settings-feedback {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.cloud-settings-feedback.is-error {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.cloud-rename-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .cloud-conflict-grid {
+    grid-template-columns: 1fr;
+  }
+}

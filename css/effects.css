@@ -1,0 +1,705 @@
+/* ==========================================================================
+   Eigo Quest — Battle Effects, Toasts, Overlays & Low HP Pinch Vignette
+   ========================================================================== */
+
+/* Judge Overlay & Card Animations */
+.judge-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.judge-overlay.is-visible {
+  animation: judgeOverlayAnim 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.judge-mark {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsla(0, 0%, 100%, 0.92);
+  box-shadow: 0 18px 46px rgba(24, 34, 52, 0.18);
+}
+
+.judge-mark svg {
+  width: 112px;
+  height: 112px;
+  display: block;
+}
+
+.judge-overlay.is-correct .judge-mark {
+  color: var(--success);
+  border: 5px solid hsla(156, 62%, 36%, 0.25);
+}
+
+.judge-overlay.is-wrong .judge-mark {
+  color: var(--danger);
+  border: 5px solid hsla(4, 74%, 53%, 0.25);
+}
+
+@keyframes judgeOverlayAnim {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+.quiz-card.is-shaking {
+  animation: quizShake 440ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes quizShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-11px);
+  }
+  30% {
+    transform: translateX(10px);
+  }
+  45% {
+    transform: translateX(-8px);
+  }
+  60% {
+    transform: translateX(7px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  90% {
+    transform: translateX(3px);
+  }
+}
+
+.quiz-card.is-correct-pop {
+  animation: quizCorrectPop 320ms ease-out both;
+}
+
+@keyframes quizCorrectPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.judge-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.judge-exp-badge {
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(24, 34, 52, 0.24);
+  font-variant-numeric: tabular-nums;
+}
+
+.judge-exp-badge.has-bonus {
+  background: hsl(26, 88%, 37%);
+  color: #fff;
+}
+
+.judge-exp-badge.is-damage {
+  background: var(--danger);
+  color: #fff;
+}
+
+.judge-exp-badge.is-blocked {
+  background: hsl(262, 68%, 50%);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Level-Up, Grimoire Hint, Item Drop, Rare Flash & Effect Toasts
+   ========================================================================== */
+
+.levelup-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 32px);
+  padding: 13px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, hsl(36, 94%, 50%), hsl(24, 92%, 48%));
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(217, 119, 6, 0.38);
+  pointer-events: none;
+  animation: levelUpToastAnim 3400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.levelup-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.levelup-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: hsla(0, 0%, 100%, 0.22);
+}
+
+.levelup-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.levelup-new-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@keyframes levelUpToastAnim {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.04);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -12px) scale(0.96);
+  }
+}
+
+/* 5-second Grimoire Flash Hint Popup */
+.hint-flash-popup {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 118;
+  width: min(480px, calc(100vw - 28px));
+  background: linear-gradient(135deg, hsl(244, 52%, 18%), hsl(266, 56%, 24%));
+  color: #fff;
+  border: 2px solid hsla(268, 92%, 76%, 0.75);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px 12px;
+  box-shadow: 0 18px 44px rgba(24, 16, 62, 0.45);
+  pointer-events: none;
+  animation: hintPopupIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hintPopupIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.hint-flash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hint-flash-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: hsl(274, 96%, 84%);
+  letter-spacing: 0.02em;
+}
+
+.hint-flash-sec {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: hsla(0, 0%, 100%, 0.16);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint-flash-body {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.hint-flash-bar-track {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: hsla(0, 0%, 100%, 0.18);
+  overflow: hidden;
+}
+
+.hint-flash-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, hsl(278, 96%, 76%), hsl(194, 96%, 72%));
+  transform-origin: left center;
+}
+
+.hint-flash-bar-fill.is-draining {
+  animation: hintDrain 5000ms linear forwards;
+}
+
+@keyframes hintDrain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Item Drop Banner Toast (Common / Uncommon / Rare) */
+.drop-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  width: min(440px, calc(100vw - 28px));
+  border-radius: var(--radius-lg);
+  padding: 12px 18px;
+  color: #fff;
+  pointer-events: none;
+  animation: dropToastAnim 3100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.drop-toast.is-common {
+  background: linear-gradient(135deg, hsl(214, 68%, 42%), hsl(204, 72%, 34%));
+  border: 2px solid hsla(202, 92%, 78%, 0.65);
+  box-shadow: 0 12px 32px rgba(20, 62, 118, 0.35);
+}
+
+.drop-toast.is-uncommon {
+  background: linear-gradient(135deg, hsl(268, 66%, 44%), hsl(292, 62%, 38%));
+  border: 2px solid hsla(278, 96%, 80%, 0.8);
+  box-shadow: 0 14px 38px rgba(109, 40, 217, 0.45);
+}
+
+.drop-toast.is-rare {
+  background: linear-gradient(135deg, hsl(42, 96%, 48%), hsl(28, 94%, 44%), hsl(48, 96%, 52%));
+  border: 2px solid hsl(52, 100%, 84%);
+  box-shadow: 0 16px 46px rgba(217, 119, 6, 0.55);
+}
+
+.drop-toast-kicker {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  opacity: 0.92;
+  margin-bottom: 4px;
+}
+
+.drop-toast-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drop-toast-icon {
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+
+.drop-toast-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.drop-toast-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+@keyframes dropToastAnim {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.03);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.96);
+  }
+}
+
+.rare-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, hsla(48, 100%, 72%, 0.52), hsla(40, 100%, 50%, 0.12) 60%, transparent 100%);
+}
+
+.rare-flash-overlay.is-flashing {
+  animation: rareFlashAnim 750ms ease-out forwards;
+}
+
+@keyframes rareFlashAnim {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.effect-toast {
+  position: fixed;
+  top: 138px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 116;
+  max-width: calc(100vw - 32px);
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: hsla(222, 42%, 14%, 0.94);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+  pointer-events: none;
+  animation: effectToastAnim 2600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes effectToastAnim {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.94);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.96);
+  }
+}
+
+/* ==========================================================================
+   Boss Appear & HP 0 Revive Overlays
+   ========================================================================== */
+
+/* Boss Appear Overlay */
+.boss-appear-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 6, 28, 0.76);
+  pointer-events: none;
+  animation: bossAppearFade 1900ms ease forwards;
+}
+
+.boss-appear-card {
+  width: min(440px, 100%);
+  text-align: center;
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, hsl(274, 58%, 18%), hsl(344, 68%, 24%));
+  border: 2px solid hsl(42, 98%, 62%);
+  color: #fff;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  animation: bossAppearPop 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.boss-appear-kicker {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: hsl(46, 100%, 66%);
+  margin-bottom: 6px;
+}
+
+.boss-appear-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.boss-appear-sub {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: hsl(330, 96%, 84%);
+}
+
+@keyframes bossAppearPop {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bossAppearFade {
+  0%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* HP 0 Revive Overlay */
+.revive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 10, 18, 0.88);
+  animation: reviveBackdropIn 320ms ease forwards;
+}
+
+.revive-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, hsla(48, 100%, 76%, 0.92), hsla(42, 96%, 56%, 0.45) 45%, transparent 75%);
+  animation: reviveFlashAnim 1200ms ease-out forwards;
+}
+
+.revive-card {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  text-align: center;
+  padding: 28px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, hsl(224, 34%, 15%), hsl(244, 36%, 20%));
+  border: 2px solid hsl(45, 96%, 60%);
+  color: #fff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  animation: bossAppearPop 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.revive-icon {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.revive-title {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: hsl(48, 100%, 74%);
+}
+
+.revive-desc {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: hsla(0, 0%, 100%, 0.9);
+}
+
+.revive-penalty {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: hsla(4, 82%, 52%, 0.24);
+  border: 1px solid hsla(4, 90%, 66%, 0.6);
+  color: hsl(6, 100%, 82%);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+@keyframes reviveBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reviveFlashAnim {
+  0% { opacity: 0; }
+  22% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+/* ==========================================================================
+   Task #40: Low HP Danger Edge Vignette & Pinch Badge (Quiz View Only)
+   ========================================================================== */
+
+.low-hp-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.low-hp-vignette[hidden] {
+  display: none;
+}
+
+.low-hp-vignette.is-warn {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 58%,
+    rgba(220, 38, 38, 0.14) 84%,
+    rgba(185, 28, 28, 0.24) 100%
+  );
+  box-shadow: inset 0 0 42px rgba(220, 38, 38, 0.18);
+  opacity: 1;
+}
+
+.low-hp-vignette.is-critical {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 48%,
+    rgba(220, 38, 38, 0.24) 78%,
+    rgba(153, 27, 27, 0.4) 100%
+  );
+  box-shadow: inset 0 0 64px rgba(185, 28, 28, 0.32);
+  animation: lowHpVignettePulse 1800ms ease-in-out infinite;
+}
+
+.low-hp-vignette.is-ko {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes lowHpVignettePulse {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.low-hp-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.3;
+  background: #b91c1c;
+  color: #ffffff;
+  border: 1px solid #7f1d1d;
+}
+
+.low-hp-badge[hidden] {
+  display: none;
+}
+
+.low-hp-badge.is-critical {
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.32);
+}
+
+/* ==========================================================================
+   Responsive, Motion Preferences & Print
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  /* Toasts & overlays */
+  .drop-toast {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 14px;
+  }
+
+  .hint-flash-popup {
+    top: 68px;
+    padding: 12px 14px 10px;
+  }
+
+  .effect-toast {
+    top: 118px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .low-hp-vignette.is-critical {
+    animation: none;
+  }
+}
+
+@media print {
+  .low-hp-vignette,
+  .low-hp-badge {
+    display: none !important;
+  }
+}
