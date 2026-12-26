@@ -169,9 +169,10 @@
 - [x] **43. リファクタリング：`js/app.js` のタイマー・オートセーブ・演出／画面描画の整理分割** `【リリース済み】` — [詳細・Plan](./docs/tasks/43-refactor-app-modules.md)
   - `js/app.js`（3,288 行）を単方向依存（循環依存ゼロ）の **4 新設モジュール＋司令塔 `js/app.js`**（全ファイル 500〜1,000 行以内・各関数 50〜80 行以内目安）へ整理分割する：① `js/quiz-session.js`（`EigoQuizSession`：出題プール抽出・セッション生成／ボス追問・制限時間タイマー・オートセーブ／中断バナー、約 580〜680 行）、② `js/effects-ui.js`（`EigoEffectsUI`：共通 UI 描画部品・敵／ボスステージ・トースト／判定／ピンチ演出・ボス出現／復活／ヘルプモーダル、約 700〜800 行）、③ `js/screens-ui.js`（`EigoScreensUI`：街画面・結果画面・戦績タブ④問題一覧の描画＆イベント、約 720〜820 行）、④ `js/quiz-ui.js`（`EigoQuizUI`：クイズ描画・8 種アイテム／バフ・解答判定／KO 解説保護・キーボード、約 750〜860 行）、⑤ `js/app.js`（司令塔：状態管理・画面遷移・攻略中戦績連携・音声／クラウド同期／PWA 統合・起動初期化、約 450〜560 行）
   - 完全な振る舞い不変・後方互換 100%（`localStorage` 全 11 キー・Cloud Firestore・`firestore.rules`・DOM ID・既存 `window.*` API 無変更）。`index.html` 読み込み順（依存先順）と `sw.js`（`PRECACHE_ASSETS` 4 件追加＋`CACHE_NAME` バンプ）をセット更新し、前後で `node test/check-all.mjs` 全件 PASS を確認する
-- [ ] **44. リファクタリング：`styles.css` の重複・未使用・末尾上書きルールの整理** `【仕様未検討】`
-  - 肥大化した `styles.css`（3,977 行）の重複セレクタ・未使用ルール・末尾に積み重なった上書きルールを整理・統合する（必要に応じて画面別 CSS 分割も検討）
-  - 見た目・振る舞い不変。ライト／ダーク両テーマ × 375px / 768px / 1280px でレイアウト崩れ・横スクロール・コントラスト退行がないことを Playwright（`node test/check-all.mjs`）で確認する
+- [x] **44. リファクタリング：`styles.css` の重複・未使用・末尾上書きルールの整理** `【リリース済み】` — [詳細・Plan](./docs/tasks/44-refactor-styles-css.md)
+  - 肥大化した `styles.css`（3,977 行）を実コード精査し、① 末尾上書き・重複・シャドーイング（`.main-content`, `.typing-input`, `.player-name-form`, `.player-name-input`［L3328 死コード除去］, `.quiz-timer-wrap`）および無効プロパティ（`divide-y`）の統合除去、② 全ファイル参照ゼロ確定の旧仕様未使用ルール 21 ブロック（約 336 行）のみの安全な削除（動的生成・他 CSS・テスト参照のあるものは保守的維持）、③ 散在 12 `@media` の降順再編を実施する
+  - 既存ファイル削除なし・`css/battle-record.css` と `css/theme-dark.css` は無変更のまま、**`styles.css`（基底・共有 ~520〜620 行）＋新設 4 CSS（`css/screens.css` ~900〜1,000 行 / `css/quiz.css` ~950〜1,050 行 / `css/effects.css` ~500〜580 行 / `css/modals.css` ~240〜300 行）** へ分割（`index.html` の `./` 相対パス順を `theme-init.js` 後・`battle-record.css`／`theme-dark.css` 前へ配置、`sw.js` `PRECACHE_ASSETS` 4 件追加＋`CACHE_NAME` `v33 → v34`）
+  - 完全な見た目・振る舞い不変。ライト／ダーク両テーマ × `375px` / `768px` / `1280px` × `@media print` × `prefers-reduced-motion` × WCAG AA 4.5:1 以上 × タップ領域 44px（アイテム 54px）以上・タスク別上書き（#27/#35/#36/#37/#38/#39/#40）の退行ゼロを `node test/check-all.mjs` で確認する
 - [ ] **45. リファクタリング：`js/storage.js` の内部整理・責務見直し** `【仕様未検討】`
   - 1,000 行を超過している `js/storage.js`（1,260 行）について、公開 `window.EigoStorage` API と `localStorage` / Cloud Firestore 保存構造の互換性を 100% 維持したまま内部整理・重複削減を行う
   - 振る舞い不変・前後で `node test/check-all.mjs` 全件 PASS を確認する

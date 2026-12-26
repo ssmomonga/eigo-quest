@@ -86,17 +86,25 @@ function stripJsComments(source) {
   return out;
 }
 
-function stripCssCommentsAndStrings(source) {
-  let out = '';
+function scanCss(source) {
+  let cleaned = '';
+  let hasUnclosedComment = false;
   let i = 0;
   const len = source.length;
   while (i < len) {
     const ch = source[i];
-    const next = source[i + 1];
-    if (ch === '/' && next === '*') {
+    if (ch === '/' && source[i + 1] === '*') {
       i += 2;
-      while (i < len && !(source[i] === '*' && source[i + 1] === '/')) i += 1;
-      i += 2;
+      let closed = false;
+      while (i < len) {
+        if (source[i] === '*' && source[i + 1] === '/') {
+          i += 2;
+          closed = true;
+          break;
+        }
+        i += 1;
+      }
+      if (!closed) hasUnclosedComment = true;
       continue;
     }
     if (ch === '"' || ch === "'") {
@@ -115,10 +123,10 @@ function stripCssCommentsAndStrings(source) {
       }
       continue;
     }
-    out += ch;
+    cleaned += ch;
     i += 1;
   }
-  return out;
+  return { cleaned, hasUnclosedComment };
 }
 
 console.log('=== Eigo Quest 静的チェック ===');
@@ -156,11 +164,49 @@ function listCssFiles(dirRel) {
     .map((f) => path.join(dirRel, f));
 }
 
+const REQUIRED_CSS_FILES = [
+  'styles.css',
+  'css/screens.css',
+  'css/quiz.css',
+  'css/effects.css',
+  'css/modals.css',
+  'css/battle-record.css',
+  'css/theme-dark.css',
+];
+const REQUIRED_CSS_REL_PATHS = REQUIRED_CSS_FILES.map((rel) => `./${rel}`);
+const REFACTORED_CSS_FILES = [
+  'styles.css',
+  'css/screens.css',
+  'css/quiz.css',
+  'css/effects.css',
+  'css/modals.css',
+];
+
+const missingCssFiles = REQUIRED_CSS_FILES.filter((rel) => !fs.existsSync(path.join(ROOT, rel)));
+if (missingCssFiles.length === 0) {
+  pass('必須 7 CSS ファイルがすべて実在', `${REQUIRED_CSS_FILES.length} 件`);
+} else {
+  fail('必須 CSS ファイルが不足', missingCssFiles.join(', '));
+}
+
 const cssFiles = ['styles.css', ...listCssFiles('css')];
+const cssSyntaxIssues = [];
+const mediaOrderIssues = [];
+
 for (const rel of cssFiles) {
   const cssPath = path.join(ROOT, rel);
+  if (!fs.existsSync(cssPath)) {
+    fail(`CSS ファイルが存在しません: ${rel}`);
+    continue;
+  }
   const cssContent = fs.readFileSync(cssPath, 'utf8');
-  const cleanedCss = stripCssCommentsAndStrings(cssContent);
+  const { cleaned: cleanedCss, hasUnclosedComment } = scanCss(cssContent);
+  if (hasUnclosedComment) {
+    cssSyntaxIssues.push(`${rel}: 未閉鎖コメント /* を検出`);
+  }
+  if (/\bdivide-y\s*:/i.test(cleanedCss)) {
+    cssSyntaxIssues.push(`${rel}: 無効プロパティ divide-y: を検出`);
+  }
   let openBraces = 0;
   let closeBraces = 0;
   let balance = 0;
@@ -183,6 +229,30 @@ for (const rel of cssFiles) {
       `open=${openBraces}, close=${closeBraces}, minBalance=${minBalance}`
     );
   }
+
+  if (REFACTORED_CSS_FILES.includes(rel)) {
+    const widths = [...cleanedCss.matchAll(/@media\s*\(\s*max-width\s*:\s*(\d+(?:\.\d+)?)px\s*\)/gi)].map((m) =>
+      Number(m[1])
+    );
+    for (let idx = 1; idx < widths.length; idx += 1) {
+      if (widths[idx] >= widths[idx - 1]) {
+        mediaOrderIssues.push(`${rel}: [${widths.join(', ')}]`);
+        break;
+      }
+    }
+  }
+}
+
+if (cssSyntaxIssues.length === 0) {
+  pass('全 CSS に未閉鎖コメントおよび無効プロパティ divide-y: なし', `${cssFiles.length} 件`);
+} else {
+  fail('CSS 基本構文チェック NG', cssSyntaxIssues.join(' / '));
+}
+
+if (mediaOrderIssues.length === 0) {
+  pass('整理対象 5 CSS の @media (max-width) が重複なし・厳密降順', `${REFACTORED_CSS_FILES.length} 件`);
+} else {
+  fail('整理対象 5 CSS の @media (max-width) 順序・重複 NG', mediaOrderIssues.join(' / '));
 }
 
 // ---------------------------------------------------------------------------
@@ -512,6 +582,44 @@ if (!headMatch) {
   } else {
     fail('<head> 読み込み順 NG: theme-dark.css が battle-record.css の後になっていません');
   }
+
+  // Task #44: <head> 内のローカル stylesheet ./ 統一 ＆ 全 7 CSS 読み込み順（theme-dark.css 最後尾）
+  const localHeadStylesheets = [...headHtml.matchAll(/<link\b([^>]*)>/gi)]
+    .filter((m) => /\brel\s*=\s*["']stylesheet["']/i.test(m[1]))
+    .map((m) => {
+      const hrefMatch = m[1].match(/\bhref\s*=\s*["']([^"']+)["']/i);
+      return hrefMatch ? hrefMatch[1] : null;
+    })
+    .filter((href) => href && !/^https?:\/\//i.test(href) && !href.startsWith('//'));
+
+  const nonDotSlashStylesheets = localHeadStylesheets.filter((h) => !h.startsWith('./'));
+  if (localHeadStylesheets.length > 0 && nonDotSlashStylesheets.length === 0) {
+    pass('<head> のローカル stylesheet がすべて ./ 相対パス統一', `${localHeadStylesheets.length} 件`);
+  } else {
+    fail(
+      '<head> のローカル stylesheet に ./ 始まりでない参照あり',
+      nonDotSlashStylesheets.join(', ') || 'stylesheet なし'
+    );
+  }
+
+  const cssIndices = REQUIRED_CSS_REL_PATHS.map((href) => localHeadStylesheets.indexOf(href));
+  const isStrictOrder =
+    cssIndices.every((idx) => idx !== -1) &&
+    cssIndices.every((idx, i) => i === 0 || idx > cssIndices[i - 1]);
+  const isDarkCssLast =
+    localHeadStylesheets.length > 0 &&
+    localHeadStylesheets[localHeadStylesheets.length - 1] === './css/theme-dark.css';
+  const firstCssPosInHead = headHtml.search(/<link\b[^>]*\bhref\s*=\s*["']\.\/styles\.css["']/i);
+  if (themeInitIdx !== -1 && firstCssPosInHead > themeInitIdx && isStrictOrder && isDarkCssLast) {
+    pass(
+      '<head> 読み込み順 OK: theme-init.js -> 全 7 CSS（styles -> screens -> quiz -> effects -> modals -> battle-record -> theme-dark 最後尾）'
+    );
+  } else {
+    fail(
+      '<head> 全 7 CSS 読み込み順 NG',
+      `検出順: [${localHeadStylesheets.join(', ')}]`
+    );
+  }
 }
 
 const setupStartIdx = htmlWithoutComments.indexOf('id="view-setup"');
@@ -583,6 +691,26 @@ if (!precacheMatch) {
     pass('sw.js の PRECACHE_ASSETS に Task #43 分割 4 モジュールがすべて登録済み');
   } else {
     fail('sw.js の PRECACHE_ASSETS に分割モジュールが未登録', missingSplitModules.join(', '));
+  }
+  const missingCssPrecache = REQUIRED_CSS_REL_PATHS.filter((a) => !assets.includes(a));
+  if (missingCssPrecache.length === 0) {
+    pass(
+      'sw.js の PRECACHE_ASSETS に全 7 CSS（新設 4 CSS 含む）がすべて登録済み',
+      `${REQUIRED_CSS_REL_PATHS.length} 件`
+    );
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に CSS が未登録', missingCssPrecache.join(', '));
+  }
+  const seenAssets = new Set();
+  const duplicateAssets = [];
+  for (const asset of assets) {
+    if (seenAssets.has(asset)) duplicateAssets.push(asset);
+    else seenAssets.add(asset);
+  }
+  if (duplicateAssets.length === 0) {
+    pass('sw.js の PRECACHE_ASSETS に重複エントリなし', `${assets.length} 件`);
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に重複エントリあり', duplicateAssets.join(', '));
   }
 }
 
