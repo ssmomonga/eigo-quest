@@ -406,7 +406,17 @@ if (
   fail('index.html 読み込み順 NG: ./js/cloud-sync-ui.js の読み込み順が不正です');
 }
 
+const storageSchemaScriptIdx = scriptSrcs.indexOf('./js/storage-schema.js');
 const storageScriptIdx = scriptSrcs.indexOf('./js/storage.js');
+if (
+  storageSchemaScriptIdx !== -1 &&
+  storageScriptIdx !== -1 &&
+  storageSchemaScriptIdx < storageScriptIdx
+) {
+  pass('index.html 読み込み順 OK: ./js/storage-schema.js -> ./js/storage.js');
+} else {
+  fail('index.html 読み込み順 NG: ./js/storage-schema.js が ./js/storage.js より前になっていません');
+}
 const gradingScriptIdx = scriptSrcs.indexOf('./js/grading.js');
 const dungeonsScriptIdx = scriptSrcs.indexOf('./data/dungeons.js');
 const monstersScriptIdx = scriptSrcs.indexOf('./data/monsters.js');
@@ -535,6 +545,23 @@ if (!fs.existsSync(quizSessionPath)) {
     pass('js/quiz-session.js に innerHTML / outerHTML / insertAdjacentHTML の使用なし（textContent 徹底）');
   } else {
     fail('js/quiz-session.js に HTML 直接挿入を検出', htmlSinkMatches.join(', '));
+  }
+}
+
+const storageSchemaPath = path.join(ROOT, 'js/storage-schema.js');
+if (!fs.existsSync(storageSchemaPath)) {
+  fail('js/storage-schema.js が見つかりません');
+} else {
+  const storageSchemaCode = stripJsComments(fs.readFileSync(storageSchemaPath, 'utf8'));
+  const impureMatches = storageSchemaCode.match(
+    /\b(?:localStorage|document|innerHTML|outerHTML|insertAdjacentHTML|EigoStorage)\b/g
+  );
+  if (!impureMatches) {
+    pass(
+      'js/storage-schema.js は純粋層（localStorage / document / HTML シンク / EigoStorage 非参照）'
+    );
+  } else {
+    fail('js/storage-schema.js に純粋層違反の参照を検出', [...new Set(impureMatches)].join(', '));
   }
 }
 
@@ -691,6 +718,11 @@ if (!precacheMatch) {
     pass('sw.js の PRECACHE_ASSETS に Task #43 分割 4 モジュールがすべて登録済み');
   } else {
     fail('sw.js の PRECACHE_ASSETS に分割モジュールが未登録', missingSplitModules.join(', '));
+  }
+  if (assets.includes('./js/storage-schema.js')) {
+    pass('sw.js の PRECACHE_ASSETS に ./js/storage-schema.js が登録済み');
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に ./js/storage-schema.js が未登録');
   }
   const missingCssPrecache = REQUIRED_CSS_REL_PATHS.filter((a) => !assets.includes(a));
   if (missingCssPrecache.length === 0) {
