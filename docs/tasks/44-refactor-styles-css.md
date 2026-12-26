@@ -1,6 +1,6 @@
 # Task #44: リファクタリング：`styles.css` の重複・未使用・末尾上書きルールの整理
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -342,6 +342,6 @@
   - 新設：`css/screens.css`（1,076 行）、`css/quiz.css`（979 行）、`css/effects.css`（705 行）、`css/modals.css`（256 行）、`docs/tasks/44-refactor-styles-css.md`
   - 更新：`styles.css`（3,977 行 → **612 行、-84.6%**／5 CSS 合計 3,628 行で 349 行純減）、`index.html`（7 CSS `./` 統一・依存順読み込み）、`sw.js`（`eigo-quest-v33 → eigo-quest-v34`・`PRECACHE_ASSETS` 4 件追加・計 32 件）、`test/check-static.mjs`（CSS 構文・順序・プリキャッシュ検証追加）、`.agent/rules/eigo-quest-spec.md`、`TaskList.md`
   - 無変更：`css/battle-record.css`、`css/theme-dark.css`、全 `js/*.js`
-- **PR URL**: （PR 作成直後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/47
 - **備考**: 完全な見た目・振る舞い不変（Before/After `getComputedStyle` 差分 0 件）・ファイル削除 0 件。
 
