@@ -1,6 +1,6 @@
 # Task #45: リファクタリング：`js/storage.js` の内部整理・責務見直し
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -344,6 +344,6 @@
   - 新設：`js/storage-schema.js`（658 行、最大関数 39 行、`window.EigoStorageSchema`、完全純粋・ステートレス層）、`docs/tasks/45-refactor-storage-module.md`
   - 更新：`js/storage.js`（1,260 行 → **740 行、-41.3%、最大関数 29 行**、`window.EigoStorage` 全 69 プロパティ完全公開）、`index.html`（`./js/storage-schema.js` 1 行追加）、`sw.js`（`eigo-quest-v34 → eigo-quest-v35`・`PRECACHE_ASSETS` 追加・計 33 件）、`test/check-static.mjs`、`test/test-unit.mjs`、`.agent/rules/eigo-quest-spec.md`、`TaskList.md`
   - 無変更：呼び出し元 11 JS・`js/theme-init.js`・全 CSS・`firestore.rules`・`test/test-e2e.py`
-- **PR URL**: （PR 作成直後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/48
 - **備考**: 完全な振る舞い不変・公開 69 API / `localStorage` 全 11 キー / Cloud Firestore スナップショット後方互換 100% 維持・ファイル削除 0 件。
 
