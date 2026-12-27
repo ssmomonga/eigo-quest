@@ -5,7 +5,7 @@ description: Eigo Quest の常時読み込み用ハブ（絶対安全ルール�
 
 # Eigo Quest — ルール全体マップ（常時ロード用ハブ）
 
-本ファイルは **唯一 `trigger: always_on` で常時読み込まれるハブ** です。詳細ルール（1〜5）は `trigger: manual` となっており、各エージェントは **自分の担当に必要なルールファイルだけ** を読み込んで実行します。
+本ファイルは **唯一 `trigger: always_on` で常時読み込まれるハブ** です。詳細ルール（1〜6）は `trigger: manual` となっており、各エージェントは **自分の担当に必要なルールファイルだけ** を読み込んで実行します。
 
 ## 1. 絶対安全ルール（全エージェント常時厳守）
 1. **プロジェクト外への変更禁止**：本リポジトリ外のファイルは変更しない。
@@ -24,6 +24,7 @@ description: Eigo Quest の常時読み込み用ハブ（絶対安全ルール�
 | 3 | [data-and-security-rules.md](./data-and-security-rules.md)（`manual`） | **何を守るか**（データ・安全） | プライバシー・Firebase制限・IPA 1.1〜1.11・XSS/入力検証/SW・データ互換・著作権 |
 | 4 | [development-workflow.md](./development-workflow.md)（`manual`） | **どう進めるか**（プロセス） | Step 1〜6・承認ゲート・5体エージェント運用・`/tasklist-auto`・`/swarm` |
 | 5 | [testing-rules.md](./testing-rules.md)（`manual`） | **どう確かめるか**（品質保証） | **コードレビュー（5観点）**＋静的/単体/ブラウザ/セキュリティ試験・PDCA |
+| 6 | [question-authoring-rules.md](./question-authoring-rules.md)（`manual`） | **問題をどう作るか**（データ規約） | 問題JSON構成・ID体系・9種パターン・選択肢品質・元画像安全運用・検証 |
 
 ## 3. エージェント編成（進行役＋5体）と必読ルール
 1タスク＝1チャットを基本とし、手動で 1 Step ずつ実行する場合も **進行役（親）が `.agent/agents/<name>.md` を読み込んで各 Step の専用エージェントへ委譲** し、コンテキストを分離する（通常は `define_subagent` / `invoke_subagent`、ユーザーが `/swarm` を明示したときのみ swarm を使用。AI から勝手に swarm を起動しない）。

@@ -1,0 +1,2166 @@
+[
+  {
+    "id": "j1-P10-01-001",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "were",
+    "answer": "（〜）でした（areの過去形）",
+    "choices": [
+      "（〜）でした（areの過去形）",
+      "（〜）です（areの現在形）",
+      "（〜）になります",
+      "（〜）を持っていました"
+    ],
+    "alts": [],
+    "note": "are の過去形。主語が you / we / they や複数のときに使います。"
+  },
+  {
+    "id": "j1-P10-02-001",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "（〜）でした（areの過去形）",
+    "answer": "were",
+    "choices": [
+      "were",
+      "are",
+      "was",
+      "where"
+    ],
+    "alts": [],
+    "note": "are の過去形。主語が you / we / they や複数のときに使います。"
+  },
+  {
+    "id": "j1-P10-03-001",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "（〜）でした（areの過去形）",
+    "answer": "were",
+    "choices": [],
+    "alts": [],
+    "note": "are の過去形。主語が you / we / they や複数のときに使います。"
+  },
+  {
+    "id": "j1-P10-01-002",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "wasn't",
+    "answer": "（〜）ではありませんでした（was not）",
+    "choices": [
+      "（〜）ではありませんでした（was not）",
+      "（〜）ではありません（isn't）",
+      "（〜）しませんでした（didn't）",
+      "（〜）できませんでした（couldn't）"
+    ],
+    "alts": [],
+    "note": "was not の短縮形。主語が I / he / she / it や単数のときの過去否定文で使います。"
+  },
+  {
+    "id": "j1-P10-02-002",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "（〜）ではありませんでした（was not）",
+    "answer": "wasn't",
+    "choices": [
+      "wasn't",
+      "weren't",
+      "isn't",
+      "didn't"
+    ],
+    "alts": [
+      "was not"
+    ],
+    "note": "was not の短縮形。主語が I / he / she / it や単数のときの過去否定文で使います。"
+  },
+  {
+    "id": "j1-P10-03-002",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "（〜）ではありませんでした（was not）",
+    "answer": "wasn't",
+    "choices": [],
+    "alts": [
+      "was not"
+    ],
+    "note": "was not の短縮形。主語が I / he / she / it や単数のときの過去否定文で使います。"
+  },
+  {
+    "id": "j1-P10-01-003",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "weren't",
+    "answer": "（〜）ではありませんでした（were not）",
+    "choices": [
+      "（〜）ではありませんでした（were not）",
+      "（〜）ではありません（aren't）",
+      "（〜）でした（were）",
+      "（〜）しませんでした（didn't）"
+    ],
+    "alts": [],
+    "note": "were not の短縮形。主語が you / we / they や複数のときの過去否定文で使います。"
+  },
+  {
+    "id": "j1-P10-02-003",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "（〜）ではありませんでした（were not）",
+    "answer": "weren't",
+    "choices": [
+      "weren't",
+      "wasn't",
+      "aren't",
+      "don't"
+    ],
+    "alts": [
+      "were not"
+    ],
+    "note": "were not の短縮形。主語が you / we / they や複数のときの過去否定文で使います。"
+  },
+  {
+    "id": "j1-P10-03-003",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "（〜）ではありませんでした（were not）",
+    "answer": "weren't",
+    "choices": [],
+    "alts": [
+      "were not"
+    ],
+    "note": "were not の短縮形。主語が you / we / they や複数のときの過去否定文で使います。"
+  },
+  {
+    "id": "j1-P10-01-004",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "story",
+    "answer": "物語",
+    "choices": [
+      "物語",
+      "歴史",
+      "勉強",
+      "店"
+    ],
+    "alts": [],
+    "note": "名詞「物語、話」。複数形は stories。"
+  },
+  {
+    "id": "j1-P10-02-004",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "物語",
+    "answer": "story",
+    "choices": [
+      "story",
+      "study",
+      "store",
+      "sorry"
+    ],
+    "alts": [],
+    "note": "名詞「物語、話」。複数形は stories。"
+  },
+  {
+    "id": "j1-P10-03-004",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "物語",
+    "answer": "story",
+    "choices": [],
+    "alts": [],
+    "note": "名詞「物語、話」。複数形は stories。"
+  },
+  {
+    "id": "j1-P10-01-005",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "young",
+    "answer": "若い",
+    "choices": [
+      "若い",
+      "年老いた",
+      "強い",
+      "小さい"
+    ],
+    "alts": [],
+    "note": "形容詞「若い、幼い」。反対語は old。"
+  },
+  {
+    "id": "j1-P10-02-005",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "若い",
+    "answer": "young",
+    "choices": [
+      "young",
+      "old",
+      "strong",
+      "long"
+    ],
+    "alts": [],
+    "note": "形容詞「若い、幼い」。反対語は old。"
+  },
+  {
+    "id": "j1-P10-03-005",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "若い",
+    "answer": "young",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞「若い、幼い」。反対語は old。"
+  },
+  {
+    "id": "j1-P10-01-006",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "freezing",
+    "answer": "凍りつくほど寒い",
+    "choices": [
+      "凍りつくほど寒い",
+      "とても暑い",
+      "蒸し暑い",
+      "少し涼しい"
+    ],
+    "alts": [],
+    "note": "cold よりもさらに強く「凍えそうなほど寒い」を表す形容詞です。"
+  },
+  {
+    "id": "j1-P10-02-006",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "凍りつくほど寒い",
+    "answer": "freezing",
+    "choices": [
+      "freezing",
+      "warm",
+      "sunny",
+      "rainy"
+    ],
+    "alts": [],
+    "note": "cold よりもさらに強く「凍えそうなほど寒い」を表す形容詞です。"
+  },
+  {
+    "id": "j1-P10-03-006",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "凍りつくほど寒い",
+    "answer": "freezing",
+    "choices": [],
+    "alts": [],
+    "note": "cold よりもさらに強く「凍えそうなほど寒い」を表す形容詞です。"
+  },
+  {
+    "id": "j1-P10-01-007",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "bedroom",
+    "answer": "寝室",
+    "choices": [
+      "寝室",
+      "台所",
+      "浴室",
+      "居間"
+    ],
+    "alts": [],
+    "note": "bed（ベッド）＋ room（部屋）で「寝室」。"
+  },
+  {
+    "id": "j1-P10-02-007",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "寝室",
+    "answer": "bedroom",
+    "choices": [
+      "bedroom",
+      "kitchen",
+      "bathroom",
+      "living room"
+    ],
+    "alts": [],
+    "note": "bed（ベッド）＋ room（部屋）で「寝室」。"
+  },
+  {
+    "id": "j1-P10-03-007",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "寝室",
+    "answer": "bedroom",
+    "choices": [],
+    "alts": [],
+    "note": "bed（ベッド）＋ room（部屋）で「寝室」。"
+  },
+  {
+    "id": "j1-P10-01-008",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "follow",
+    "answer": "〜について行く",
+    "choices": [
+      "〜について行く",
+      "〜を見つける",
+      "〜を忘れる",
+      "〜を助ける"
+    ],
+    "alts": [
+      "〜のあとにつく",
+      "ついて行く"
+    ],
+    "note": "動詞「〜について行く、〜のあとにつく」。過去形は followed。"
+  },
+  {
+    "id": "j1-P10-02-008",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "〜について行く",
+    "answer": "follow",
+    "choices": [
+      "follow",
+      "find",
+      "forget",
+      "finish"
+    ],
+    "alts": [],
+    "note": "動詞「〜について行く、〜のあとにつく」。過去形は followed。"
+  },
+  {
+    "id": "j1-P10-03-008",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "〜について行く",
+    "answer": "follow",
+    "choices": [],
+    "alts": [],
+    "note": "動詞「〜について行く、〜のあとにつく」。過去形は followed。"
+  },
+  {
+    "id": "j1-P10-01-009",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "broke",
+    "answer": "壊れた（breakの過去形）",
+    "choices": [
+      "壊れた（breakの過去形）",
+      "買った（buyの過去形）",
+      "持ってきた（bringの過去形）",
+      "焼いた（bakeの過去形）"
+    ],
+    "alts": [],
+    "note": "不規則動詞 break（壊れる・壊す）の過去形です。"
+  },
+  {
+    "id": "j1-P10-02-009",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "壊れた（breakの過去形）",
+    "answer": "broke",
+    "choices": [
+      "broke",
+      "break",
+      "bought",
+      "brought"
+    ],
+    "alts": [],
+    "note": "不規則動詞 break（壊れる・壊す）の過去形です。"
+  },
+  {
+    "id": "j1-P10-03-009",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "壊れた（breakの過去形）",
+    "answer": "broke",
+    "choices": [],
+    "alts": [],
+    "note": "不規則動詞 break（壊れる・壊す）の過去形です。"
+  },
+  {
+    "id": "j1-P10-01-010",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "terrible",
+    "answer": "ひどい、恐ろしい",
+    "choices": [
+      "ひどい、恐ろしい",
+      "すばらしい",
+      "やさしい",
+      "面白い"
+    ],
+    "alts": [
+      "ひどい",
+      "恐ろしい"
+    ],
+    "note": "形容詞「ひどい、ものすごい、恐ろしい」。"
+  },
+  {
+    "id": "j1-P10-02-010",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "ひどい、恐ろしい",
+    "answer": "terrible",
+    "choices": [
+      "terrible",
+      "awesome",
+      "friendly",
+      "funny"
+    ],
+    "alts": [],
+    "note": "形容詞「ひどい、ものすごい、恐ろしい」。"
+  },
+  {
+    "id": "j1-P10-03-010",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "ひどい、恐ろしい",
+    "answer": "terrible",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞「ひどい、ものすごい、恐ろしい」。"
+  },
+  {
+    "id": "j1-P10-01-011",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "sound",
+    "answer": "音",
+    "choices": [
+      "音",
+      "声",
+      "歌",
+      "言葉"
+    ],
+    "alts": [],
+    "note": "名詞「音」。動詞では「〜のように聞こえる」という意味もあります。"
+  },
+  {
+    "id": "j1-P10-02-011",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "音",
+    "answer": "sound",
+    "choices": [
+      "sound",
+      "voice",
+      "song",
+      "word"
+    ],
+    "alts": [],
+    "note": "名詞「音」。動詞では「〜のように聞こえる」という意味もあります。"
+  },
+  {
+    "id": "j1-P10-03-011",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "音",
+    "answer": "sound",
+    "choices": [],
+    "alts": [],
+    "note": "名詞「音」。動詞では「〜のように聞こえる」という意味もあります。"
+  },
+  {
+    "id": "j1-P10-01-012",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "enough",
+    "answer": "十分に",
+    "choices": [
+      "十分に",
+      "あまりに",
+      "すでに",
+      "すぐに"
+    ],
+    "alts": [],
+    "note": "strong enough（十分に丈夫な）のように、形容詞のうしろに置きます。"
+  },
+  {
+    "id": "j1-P10-02-012",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "十分に",
+    "answer": "enough",
+    "choices": [
+      "enough",
+      "early",
+      "empty",
+      "easy"
+    ],
+    "alts": [],
+    "note": "strong enough（十分に丈夫な）のように、形容詞のうしろに置きます。"
+  },
+  {
+    "id": "j1-P10-03-012",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "十分に",
+    "answer": "enough",
+    "choices": [],
+    "alts": [],
+    "note": "strong enough（十分に丈夫な）のように、形容詞のうしろに置きます。"
+  },
+  {
+    "id": "j1-P10-01-013",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "bad",
+    "answer": "悪い",
+    "choices": [
+      "悪い",
+      "良い",
+      "大きい",
+      "悲しい"
+    ],
+    "alts": [],
+    "note": "形容詞「悪い、よくない」。反対語は good。"
+  },
+  {
+    "id": "j1-P10-02-013",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "悪い",
+    "answer": "bad",
+    "choices": [
+      "bad",
+      "good",
+      "big",
+      "sad"
+    ],
+    "alts": [],
+    "note": "形容詞「悪い、よくない」。反対語は good。"
+  },
+  {
+    "id": "j1-P10-03-013",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "悪い",
+    "answer": "bad",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞「悪い、よくない」。反対語は good。"
+  },
+  {
+    "id": "j1-P10-01-014",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "sleigh",
+    "answer": "そり",
+    "choices": [
+      "そり",
+      "スキー",
+      "自転車",
+      "船"
+    ],
+    "alts": [],
+    "note": "雪の上をすべる「そり」。gh は発音しません。"
+  },
+  {
+    "id": "j1-P10-02-014",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "そり",
+    "answer": "sleigh",
+    "choices": [
+      "sleigh",
+      "ski",
+      "bike",
+      "ship"
+    ],
+    "alts": [],
+    "note": "雪の上をすべる「そり」。gh は発音しません。"
+  },
+  {
+    "id": "j1-P10-03-014",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "そり",
+    "answer": "sleigh",
+    "choices": [],
+    "alts": [],
+    "note": "雪の上をすべる「そり」。gh は発音しません。"
+  },
+  {
+    "id": "j1-P10-01-015",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "hill",
+    "answer": "丘",
+    "choices": [
+      "丘",
+      "川",
+      "海",
+      "森"
+    ],
+    "alts": [],
+    "note": "mountain（山）よりもなだらかで低い「丘」。"
+  },
+  {
+    "id": "j1-P10-02-015",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "丘",
+    "answer": "hill",
+    "choices": [
+      "hill",
+      "river",
+      "sea",
+      "forest"
+    ],
+    "alts": [],
+    "note": "mountain（山）よりもなだらかで低い「丘」。"
+  },
+  {
+    "id": "j1-P10-03-015",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "丘",
+    "answer": "hill",
+    "choices": [],
+    "alts": [],
+    "note": "mountain（山）よりもなだらかで低い「丘」。"
+  },
+  {
+    "id": "j1-P10-01-016",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "hold",
+    "answer": "つかむ、持つ",
+    "choices": [
+      "つかむ、持つ",
+      "押す",
+      "投げる",
+      "置く"
+    ],
+    "alts": [
+      "つかむ",
+      "持つ"
+    ],
+    "note": "動詞「つかむ、握る、保つ」。過去形は held。"
+  },
+  {
+    "id": "j1-P10-02-016",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "つかむ、持つ",
+    "answer": "hold",
+    "choices": [
+      "hold",
+      "push",
+      "throw",
+      "put"
+    ],
+    "alts": [],
+    "note": "動詞「つかむ、握る、保つ」。過去形は held。"
+  },
+  {
+    "id": "j1-P10-03-016",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "つかむ、持つ",
+    "answer": "hold",
+    "choices": [],
+    "alts": [],
+    "note": "動詞「つかむ、握る、保つ」。過去形は held。"
+  },
+  {
+    "id": "j1-P10-01-017",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "slope",
+    "answer": "斜面、坂",
+    "choices": [
+      "斜面、坂",
+      "橋",
+      "道",
+      "広場"
+    ],
+    "alts": [
+      "斜面",
+      "坂"
+    ],
+    "note": "名詞「斜面、スロープ、坂」。"
+  },
+  {
+    "id": "j1-P10-02-017",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "斜面、坂",
+    "answer": "slope",
+    "choices": [
+      "slope",
+      "bridge",
+      "road",
+      "park"
+    ],
+    "alts": [],
+    "note": "名詞「斜面、スロープ、坂」。"
+  },
+  {
+    "id": "j1-P10-03-017",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "斜面、坂",
+    "answer": "slope",
+    "choices": [],
+    "alts": [],
+    "note": "名詞「斜面、スロープ、坂」。"
+  },
+  {
+    "id": "j1-P10-01-018",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "increase",
+    "answer": "増す、上がる",
+    "choices": [
+      "増す、上がる",
+      "止まる",
+      "落ちる",
+      "変わる"
+    ],
+    "alts": [
+      "増える",
+      "増す",
+      "上がる"
+    ],
+    "note": "increase speed で「スピードが上がる（増す）」。過去形は increased。"
+  },
+  {
+    "id": "j1-P10-02-018",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "増す、上がる",
+    "answer": "increase",
+    "choices": [
+      "increase",
+      "stop",
+      "fall",
+      "change"
+    ],
+    "alts": [],
+    "note": "increase speed で「スピードが上がる（増す）」。過去形は increased。"
+  },
+  {
+    "id": "j1-P10-03-018",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "増す、上がる",
+    "answer": "increase",
+    "choices": [],
+    "alts": [],
+    "note": "increase speed で「スピードが上がる（増す）」。過去形は increased。"
+  },
+  {
+    "id": "j1-P10-01-019",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "speed",
+    "answer": "速さ、スピード",
+    "choices": [
+      "速さ、スピード",
+      "高さ",
+      "重さ",
+      "長さ"
+    ],
+    "alts": [
+      "速さ",
+      "スピード",
+      "速度"
+    ],
+    "note": "名詞「速さ、速度」。"
+  },
+  {
+    "id": "j1-P10-02-019",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "速さ、スピード",
+    "answer": "speed",
+    "choices": [
+      "speed",
+      "height",
+      "weight",
+      "length"
+    ],
+    "alts": [],
+    "note": "名詞「速さ、速度」。"
+  },
+  {
+    "id": "j1-P10-03-019",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "速さ、スピード",
+    "answer": "speed",
+    "choices": [],
+    "alts": [],
+    "note": "名詞「速さ、速度」。"
+  },
+  {
+    "id": "j1-P10-01-020",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "end",
+    "answer": "終わり、端",
+    "choices": [
+      "終わり、端",
+      "始まり",
+      "真ん中",
+      "角"
+    ],
+    "alts": [
+      "終わり",
+      "端"
+    ],
+    "note": "名詞「終わり、最後、端」。反対語は start / beginning。"
+  },
+  {
+    "id": "j1-P10-02-020",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "終わり、端",
+    "answer": "end",
+    "choices": [
+      "end",
+      "start",
+      "middle",
+      "corner"
+    ],
+    "alts": [],
+    "note": "名詞「終わり、最後、端」。反対語は start / beginning。"
+  },
+  {
+    "id": "j1-P10-03-020",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "終わり、端",
+    "answer": "end",
+    "choices": [],
+    "alts": [],
+    "note": "名詞「終わり、最後、端」。反対語は start / beginning。"
+  },
+  {
+    "id": "j1-P10-01-021",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "pull",
+    "answer": "引く、引っ張る",
+    "choices": [
+      "引く、引っ張る",
+      "押す",
+      "持ち上げる",
+      "落とす"
+    ],
+    "alts": [
+      "引く",
+      "引っ張る"
+    ],
+    "note": "動詞「引く、引っ張る」。反対語は push（押す）。"
+  },
+  {
+    "id": "j1-P10-02-021",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "引く、引っ張る",
+    "answer": "pull",
+    "choices": [
+      "pull",
+      "push",
+      "lift",
+      "drop"
+    ],
+    "alts": [],
+    "note": "動詞「引く、引っ張る」。反対語は push（押す）。"
+  },
+  {
+    "id": "j1-P10-03-021",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "引く、引っ張る",
+    "answer": "pull",
+    "choices": [],
+    "alts": [],
+    "note": "動詞「引く、引っ張る」。反対語は push（押す）。"
+  },
+  {
+    "id": "j1-P10-01-022",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "finally",
+    "answer": "ついに、ようやく",
+    "choices": [
+      "ついに、ようやく",
+      "突然",
+      "ときどき",
+      "いつも"
+    ],
+    "alts": [
+      "ついに",
+      "ようやく",
+      "とうとう"
+    ],
+    "note": "長い時間や努力のあとに「ついに、ようやく」を表す副詞です。"
+  },
+  {
+    "id": "j1-P10-02-022",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "ついに、ようやく",
+    "answer": "finally",
+    "choices": [
+      "finally",
+      "suddenly",
+      "sometimes",
+      "always"
+    ],
+    "alts": [],
+    "note": "長い時間や努力のあとに「ついに、ようやく」を表す副詞です。"
+  },
+  {
+    "id": "j1-P10-03-022",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "ついに、ようやく",
+    "answer": "finally",
+    "choices": [],
+    "alts": [],
+    "note": "長い時間や努力のあとに「ついに、ようやく」を表す副詞です。"
+  },
+  {
+    "id": "j1-P10-01-023",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "reach",
+    "answer": "〜に着く、到着する",
+    "choices": [
+      "〜に着く、到着する",
+      "〜を出発する",
+      "〜を訪れる",
+      "〜に残る"
+    ],
+    "alts": [
+      "〜に着く",
+      "到着する"
+    ],
+    "note": "後ろに to や at をつけずに、直接場所を続けて使います。"
+  },
+  {
+    "id": "j1-P10-02-023",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "〜に着く、到着する",
+    "answer": "reach",
+    "choices": [
+      "reach",
+      "leave",
+      "visit",
+      "stay"
+    ],
+    "alts": [],
+    "note": "後ろに to や at をつけずに、直接場所を続けて使います。"
+  },
+  {
+    "id": "j1-P10-03-023",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "〜に着く、到着する",
+    "answer": "reach",
+    "choices": [],
+    "alts": [],
+    "note": "後ろに to や at をつけずに、直接場所を続けて使います。"
+  },
+  {
+    "id": "j1-P10-01-024",
+    "unit": "P10",
+    "type": "word_en_to_ja_choice",
+    "question": "warm",
+    "answer": "暖かい、温める",
+    "choices": [
+      "暖かい、温める",
+      "寒い",
+      "涼しい",
+      "暑い"
+    ],
+    "alts": [
+      "暖かい",
+      "温める"
+    ],
+    "note": "形容詞では「暖かい」、動詞では「温める」という意味になります。"
+  },
+  {
+    "id": "j1-P10-02-024",
+    "unit": "P10",
+    "type": "word_ja_to_en_choice",
+    "question": "暖かい、温める",
+    "answer": "warm",
+    "choices": [
+      "warm",
+      "cold",
+      "cool",
+      "hot"
+    ],
+    "alts": [],
+    "note": "形容詞では「暖かい」、動詞では「温める」という意味になります。"
+  },
+  {
+    "id": "j1-P10-03-024",
+    "unit": "P10",
+    "type": "word_ja_to_en_input",
+    "question": "暖かい、温める",
+    "answer": "warm",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞では「暖かい」、動詞では「温める」という意味になります。"
+  },
+  {
+    "id": "j1-P10-07-001",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "What's the matter?",
+    "answer": "どうしたの？",
+    "choices": [
+      "どうしたの？",
+      "何時ですか？",
+      "どこにいるの？",
+      "お元気ですか？"
+    ],
+    "alts": [
+      "どうしたのですか？",
+      "どうかしたの？"
+    ],
+    "note": "困っていたり元気がない相手を気づかうときの決まり文句です。"
+  },
+  {
+    "id": "j1-P10-08-001",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "どうしたの？",
+    "answer": "What's the matter?",
+    "choices": [
+      "What's the matter?",
+      "What time is it?",
+      "Where are you?",
+      "How are you?"
+    ],
+    "alts": [
+      "What is the matter?"
+    ],
+    "note": "困っていたり元気がない相手を気づかうときの決まり文句です。"
+  },
+  {
+    "id": "j1-P10-09-001",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "どうしたの？",
+    "answer": "What's the matter?",
+    "choices": [],
+    "alts": [
+      "What is the matter?"
+    ],
+    "note": "困っていたり元気がない相手を気づかうときの決まり文句です。"
+  },
+  {
+    "id": "j1-P10-07-002",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "at home",
+    "answer": "家に",
+    "choices": [
+      "家に",
+      "学校に",
+      "公園に",
+      "外に"
+    ],
+    "alts": [
+      "家で",
+      "在宅して"
+    ],
+    "note": "「家に、家で」。home の前には通常 a や the をつけません。"
+  },
+  {
+    "id": "j1-P10-08-002",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "家に",
+    "answer": "at home",
+    "choices": [
+      "at home",
+      "at school",
+      "in the park",
+      "outside"
+    ],
+    "alts": [],
+    "note": "「家に、家で」。home の前には通常 a や the をつけません。"
+  },
+  {
+    "id": "j1-P10-09-002",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "家に",
+    "answer": "at home",
+    "choices": [],
+    "alts": [],
+    "note": "「家に、家で」。home の前には通常 a や the をつけません。"
+  },
+  {
+    "id": "j1-P10-07-003",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "come into ~",
+    "answer": "〜の中に入る",
+    "choices": [
+      "〜の中に入る",
+      "〜から外に出る",
+      "〜に近づく",
+      "〜のそばを通る"
+    ],
+    "alts": [
+      "〜に入る"
+    ],
+    "note": "過去形は came into ~。本文では came into her house と使われています。"
+  },
+  {
+    "id": "j1-P10-08-003",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜の中に入る",
+    "answer": "come into ~",
+    "choices": [
+      "come into ~",
+      "go out of ~",
+      "come near ~",
+      "go past ~"
+    ],
+    "alts": [],
+    "note": "過去形は came into ~。本文では came into her house と使われています。"
+  },
+  {
+    "id": "j1-P10-09-003",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜の中に入る",
+    "answer": "come into ~",
+    "choices": [],
+    "alts": [],
+    "note": "過去形は came into ~。本文では came into her house と使われています。"
+  },
+  {
+    "id": "j1-P10-07-004",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "cut ~ off",
+    "answer": "〜を切り落とす",
+    "choices": [
+      "〜を切り落とす",
+      "〜を拾い上げる",
+      "〜を片付ける",
+      "〜を並べる"
+    ],
+    "alts": [
+      "〜を切り離す"
+    ],
+    "note": "off には「離れる、取れる」という意味があります。"
+  },
+  {
+    "id": "j1-P10-08-004",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜を切り落とす",
+    "answer": "cut ~ off",
+    "choices": [
+      "cut ~ off",
+      "pick ~ up",
+      "clean ~ up",
+      "line ~ up"
+    ],
+    "alts": [],
+    "note": "off には「離れる、取れる」という意味があります。"
+  },
+  {
+    "id": "j1-P10-09-004",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜を切り落とす",
+    "answer": "cut ~ off",
+    "choices": [],
+    "alts": [],
+    "note": "off には「離れる、取れる」という意味があります。"
+  },
+  {
+    "id": "j1-P10-07-005",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "get on ~",
+    "answer": "〜に乗る",
+    "choices": [
+      "〜に乗る",
+      "〜から降りる",
+      "〜を待つ",
+      "〜を見る"
+    ],
+    "alts": [],
+    "note": "そり・バス・電車などの乗り物に「乗る」。過去形は got on ~。"
+  },
+  {
+    "id": "j1-P10-08-005",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜に乗る",
+    "answer": "get on ~",
+    "choices": [
+      "get on ~",
+      "get off ~",
+      "wait for ~",
+      "look at ~"
+    ],
+    "alts": [],
+    "note": "そり・バス・電車などの乗り物に「乗る」。過去形は got on ~。"
+  },
+  {
+    "id": "j1-P10-09-005",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜に乗る",
+    "answer": "get on ~",
+    "choices": [],
+    "alts": [],
+    "note": "そり・バス・電車などの乗り物に「乗る」。過去形は got on ~。"
+  },
+  {
+    "id": "j1-P10-07-006",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "hold on to ~",
+    "answer": "〜にしっかりつかまる",
+    "choices": [
+      "〜にしっかりつかまる",
+      "〜を手放す",
+      "〜に寄りかかる",
+      "〜を指さす"
+    ],
+    "alts": [
+      "〜につかまる"
+    ],
+    "note": "落ちないように「〜にしっかりつかまる」という熟語です。"
+  },
+  {
+    "id": "j1-P10-08-006",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜にしっかりつかまる",
+    "answer": "hold on to ~",
+    "choices": [
+      "hold on to ~",
+      "let go of ~",
+      "lean on ~",
+      "point at ~"
+    ],
+    "alts": [],
+    "note": "落ちないように「〜にしっかりつかまる」という熟語です。"
+  },
+  {
+    "id": "j1-P10-09-006",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜にしっかりつかまる",
+    "answer": "hold on to ~",
+    "choices": [],
+    "alts": [],
+    "note": "落ちないように「〜にしっかりつかまる」という熟語です。"
+  },
+  {
+    "id": "j1-P10-07-007",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "go down ~",
+    "answer": "〜を下る、降りる",
+    "choices": [
+      "〜を下る、降りる",
+      "〜を上る",
+      "〜を回る",
+      "〜を渡る"
+    ],
+    "alts": [
+      "〜を下る",
+      "〜を降りる"
+    ],
+    "note": "坂や丘を「下る」。過去形は went down ~。"
+  },
+  {
+    "id": "j1-P10-08-007",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜を下る、降りる",
+    "answer": "go down ~",
+    "choices": [
+      "go down ~",
+      "go up ~",
+      "go around ~",
+      "go across ~"
+    ],
+    "alts": [],
+    "note": "坂や丘を「下る」。過去形は went down ~。"
+  },
+  {
+    "id": "j1-P10-09-007",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜を下る、降りる",
+    "answer": "go down ~",
+    "choices": [],
+    "alts": [],
+    "note": "坂や丘を「下る」。過去形は went down ~。"
+  },
+  {
+    "id": "j1-P10-07-008",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "go back",
+    "answer": "戻る",
+    "choices": [
+      "戻る",
+      "出発する",
+      "進む",
+      "立ち止まる"
+    ],
+    "alts": [
+      "帰る",
+      "もどる"
+    ],
+    "note": "もとの場所へ「戻る、帰る」。過去形は went back。"
+  },
+  {
+    "id": "j1-P10-08-008",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "戻る",
+    "answer": "go back",
+    "choices": [
+      "go back",
+      "go out",
+      "go on",
+      "stop"
+    ],
+    "alts": [],
+    "note": "もとの場所へ「戻る、帰る」。過去形は went back。"
+  },
+  {
+    "id": "j1-P10-09-008",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "戻る",
+    "answer": "go back",
+    "choices": [],
+    "alts": [],
+    "note": "もとの場所へ「戻る、帰る」。過去形は went back。"
+  },
+  {
+    "id": "j1-P10-07-009",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "surf the internet",
+    "answer": "ネットサーフィンをする",
+    "choices": [
+      "ネットサーフィンをする",
+      "教科書を読む",
+      "動画を見る",
+      "手紙を書く"
+    ],
+    "alts": [
+      "インターネットをする"
+    ],
+    "note": "インターネットでいろいろなサイトを見てまわることです。"
+  },
+  {
+    "id": "j1-P10-08-009",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "ネットサーフィンをする",
+    "answer": "surf the internet",
+    "choices": [
+      "surf the internet",
+      "read a textbook",
+      "watch videos",
+      "write a letter"
+    ],
+    "alts": [],
+    "note": "インターネットでいろいろなサイトを見てまわることです。"
+  },
+  {
+    "id": "j1-P10-09-009",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "ネットサーフィンをする",
+    "answer": "surf the internet",
+    "choices": [],
+    "alts": [],
+    "note": "インターネットでいろいろなサイトを見てまわることです。"
+  },
+  {
+    "id": "j1-P10-07-010",
+    "unit": "P10",
+    "type": "idiom_en_to_ja_choice",
+    "question": "at that time",
+    "answer": "そのとき",
+    "choices": [
+      "そのとき",
+      "今",
+      "毎日",
+      "去年"
+    ],
+    "alts": [
+      "当時"
+    ],
+    "note": "過去進行形（〜していた）とよくいっしょに使われる表現です。"
+  },
+  {
+    "id": "j1-P10-08-010",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_choice",
+    "question": "そのとき",
+    "answer": "at that time",
+    "choices": [
+      "at that time",
+      "now",
+      "every day",
+      "last year"
+    ],
+    "alts": [],
+    "note": "過去進行形（〜していた）とよくいっしょに使われる表現です。"
+  },
+  {
+    "id": "j1-P10-09-010",
+    "unit": "P10",
+    "type": "idiom_ja_to_en_input",
+    "question": "そのとき",
+    "answer": "at that time",
+    "choices": [],
+    "alts": [],
+    "note": "過去進行形（〜していた）とよくいっしょに使われる表現です。"
+  },
+  {
+    "id": "j1-P10-04-001",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I was a student thirty years ago.",
+    "answer": "私は30年前は学生でした。",
+    "choices": [
+      "私は30年前は学生でした。",
+      "私は30年前は先生でした。",
+      "私は今、学生です。",
+      "私は3年前は学生でした。"
+    ],
+    "alts": [],
+    "note": "am の過去形は was。「30年前」は thirty years ago。"
+  },
+  {
+    "id": "j1-P10-05-001",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は30年前は学生でした。",
+    "answer": "I was a student thirty years ago.",
+    "choices": [
+      "I was a student thirty years ago.",
+      "I am a student thirty years ago.",
+      "I was a teacher thirty years ago.",
+      "I were a student thirty years ago."
+    ],
+    "alts": [],
+    "note": "am の過去形は was。「30年前」は thirty years ago。"
+  },
+  {
+    "id": "j1-P10-06-001",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は30年前は学生でした。",
+    "answer": "I was a student thirty years ago.",
+    "choices": [],
+    "alts": [],
+    "note": "am の過去形は was。「30年前」は thirty years ago。"
+  },
+  {
+    "id": "j1-P10-04-002",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "How was your day?",
+    "answer": "今日はどんな一日でしたか。",
+    "choices": [
+      "今日はどんな一日でしたか。",
+      "今日は何曜日ですか。",
+      "明日はどんな天気ですか。",
+      "昨日はどこにいましたか。"
+    ],
+    "alts": [],
+    "note": "相手の一日がどうだったか、過去形でたずねる決まり文句です。"
+  },
+  {
+    "id": "j1-P10-05-002",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "今日はどんな一日でしたか。",
+    "answer": "How was your day?",
+    "choices": [
+      "How was your day?",
+      "How is your day?",
+      "What was your day?",
+      "Where were you today?"
+    ],
+    "alts": [],
+    "note": "相手の一日がどうだったか、過去形でたずねる決まり文句です。"
+  },
+  {
+    "id": "j1-P10-06-002",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "今日はどんな一日でしたか。",
+    "answer": "How was your day?",
+    "choices": [],
+    "alts": [],
+    "note": "相手の一日がどうだったか、過去形でたずねる決まり文句です。"
+  },
+  {
+    "id": "j1-P10-04-003",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Were you busy?",
+    "answer": "忙しかったですか。",
+    "choices": [
+      "忙しかったですか。",
+      "今、忙しいですか。",
+      "眠かったですか。",
+      "元気でしたか。"
+    ],
+    "alts": [],
+    "note": "be動詞の過去形の疑問文は Were を主語 you の前に置きます。"
+  },
+  {
+    "id": "j1-P10-05-003",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "忙しかったですか。",
+    "answer": "Were you busy?",
+    "choices": [
+      "Were you busy?",
+      "Was you busy?",
+      "Are you busy?",
+      "Did you busy?"
+    ],
+    "alts": [],
+    "note": "be動詞の過去形の疑問文は Were を主語 you の前に置きます。"
+  },
+  {
+    "id": "j1-P10-06-003",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "忙しかったですか。",
+    "answer": "Were you busy?",
+    "choices": [],
+    "alts": [],
+    "note": "be動詞の過去形の疑問文は Were を主語 you の前に置きます。"
+  },
+  {
+    "id": "j1-P10-04-004",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "No, I wasn't so busy today.",
+    "answer": "いいえ、今日はそれほど忙しくありませんでした。",
+    "choices": [
+      "いいえ、今日はそれほど忙しくありませんでした。",
+      "はい、今日はとても忙しかったです。",
+      "いいえ、昨日はそれほど忙しくありませんでした。",
+      "いいえ、今日はあまり眠くありませんでした。"
+    ],
+    "alts": [],
+    "note": "not so ~ で「それほど〜ではない」。wasn't は was not の短縮形。"
+  },
+  {
+    "id": "j1-P10-05-004",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いいえ、今日はそれほど忙しくありませんでした。",
+    "answer": "No, I wasn't so busy today.",
+    "choices": [
+      "No, I wasn't so busy today.",
+      "No, I weren't so busy today.",
+      "No, I am not so busy today.",
+      "No, I didn't so busy today."
+    ],
+    "alts": [
+      "No, I was not so busy today."
+    ],
+    "note": "not so ~ で「それほど〜ではない」。wasn't は was not の短縮形。"
+  },
+  {
+    "id": "j1-P10-06-004",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "いいえ、今日はそれほど忙しくありませんでした。",
+    "answer": "No, I wasn't so busy today.",
+    "choices": [],
+    "alts": [
+      "No, I was not so busy today."
+    ],
+    "note": "not so ~ で「それほど〜ではない」。wasn't は was not の短縮形。"
+  },
+  {
+    "id": "j1-P10-04-005",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What were you doing?",
+    "answer": "何をしていたのですか。",
+    "choices": [
+      "何をしていたのですか。",
+      "今、何をしていますか。",
+      "どこへ行ったのですか。",
+      "何をしましたか。"
+    ],
+    "alts": [],
+    "note": "過去進行形の疑問文。「〜していましたか」は were/was + 主語 + -ing。"
+  },
+  {
+    "id": "j1-P10-05-005",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "何をしていたのですか。",
+    "answer": "What were you doing?",
+    "choices": [
+      "What were you doing?",
+      "What are you doing?",
+      "What was you doing?",
+      "What did you do?"
+    ],
+    "alts": [],
+    "note": "過去進行形の疑問文。「〜していましたか」は were/was + 主語 + -ing。"
+  },
+  {
+    "id": "j1-P10-06-005",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "何をしていたのですか。",
+    "answer": "What were you doing?",
+    "choices": [],
+    "alts": [],
+    "note": "過去進行形の疑問文。「〜していましたか」は were/was + 主語 + -ing。"
+  },
+  {
+    "id": "j1-P10-04-006",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I was reading this book.",
+    "answer": "私はこの本を読んでいました。",
+    "choices": [
+      "私はこの本を読んでいました。",
+      "私はこの本を読んでいます。",
+      "私はその本を買いました。",
+      "私はこの本を書いていました。"
+    ],
+    "alts": [
+      "この本を読んでいました。"
+    ],
+    "note": "過去進行形（was + 動詞の-ing形）で「読んでいました」を表します。"
+  },
+  {
+    "id": "j1-P10-05-006",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はこの本を読んでいました。",
+    "answer": "I was reading this book.",
+    "choices": [
+      "I was reading this book.",
+      "I am reading this book.",
+      "I were reading this book.",
+      "I was read this book."
+    ],
+    "alts": [],
+    "note": "過去進行形（was + 動詞の-ing形）で「読んでいました」を表します。"
+  },
+  {
+    "id": "j1-P10-06-006",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はこの本を読んでいました。",
+    "answer": "I was reading this book.",
+    "choices": [],
+    "alts": [],
+    "note": "過去進行形（was + 動詞の-ing形）で「読んでいました」を表します。"
+  },
+  {
+    "id": "j1-P10-04-007",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "It was a snowy winter day.",
+    "answer": "雪の降る冬の日でした。",
+    "choices": [
+      "雪の降る冬の日でした。",
+      "雨の降る夏の日でした。",
+      "晴れた暖かい日でした。",
+      "風の強い秋の日でした。"
+    ],
+    "alts": [],
+    "note": "天気や季節を過去形で述べるときは It was ~ を使います。"
+  },
+  {
+    "id": "j1-P10-05-007",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "雪の降る冬の日でした。",
+    "answer": "It was a snowy winter day.",
+    "choices": [
+      "It was a snowy winter day.",
+      "It is a snowy winter day.",
+      "It was a sunny summer day.",
+      "It were a snowy winter day."
+    ],
+    "alts": [],
+    "note": "天気や季節を過去形で述べるときは It was ~ を使います。"
+  },
+  {
+    "id": "j1-P10-06-007",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "雪の降る冬の日でした。",
+    "answer": "It was a snowy winter day.",
+    "choices": [],
+    "alts": [],
+    "note": "天気や季節を過去形で述べるときは It was ~ を使います。"
+  },
+  {
+    "id": "j1-P10-04-008",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "All her friends were outside.",
+    "answer": "彼女の友だちはみんな外にいました。",
+    "choices": [
+      "彼女の友だちはみんな外にいました。",
+      "彼女の友だちはみんな家にいました。",
+      "彼女の家族はみんな外にいました。",
+      "彼の友だちはみんな公園にいました。"
+    ],
+    "alts": [],
+    "note": "主語が All her friends と複数なので、were を使います。"
+  },
+  {
+    "id": "j1-P10-05-008",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女の友だちはみんな外にいました。",
+    "answer": "All her friends were outside.",
+    "choices": [
+      "All her friends were outside.",
+      "All her friends was outside.",
+      "All her friends are outside.",
+      "All her friends were inside."
+    ],
+    "alts": [],
+    "note": "主語が All her friends と複数なので、were を使います。"
+  },
+  {
+    "id": "j1-P10-06-008",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女の友だちはみんな外にいました。",
+    "answer": "All her friends were outside.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が All her friends と複数なので、were を使います。"
+  },
+  {
+    "id": "j1-P10-04-009",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "All the animals followed her and jumped together.",
+    "answer": "動物たちはみんな彼女のあとについていき、いっしょに跳びました。",
+    "choices": [
+      "動物たちはみんな彼女のあとについていき、いっしょに跳びました。",
+      "動物たちはみんな彼女の家に残り、いっしょに寝ました。",
+      "動物たちはみんなそりに乗り、いっしょに歌いました。",
+      "動物たちはみんな外へ出て、いっしょに走りました。"
+    ],
+    "alts": [],
+    "note": "followed と jumped はどちらも規則動詞の過去形（-ed）。"
+  },
+  {
+    "id": "j1-P10-05-009",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "動物たちはみんな彼女のあとについていき、いっしょに跳びました。",
+    "answer": "All the animals followed her and jumped together.",
+    "choices": [
+      "All the animals followed her and jumped together.",
+      "All the animals follow her and jump together.",
+      "All the animals followed her and slept together.",
+      "All the animals pulled her and jumped together."
+    ],
+    "alts": [],
+    "note": "followed と jumped はどちらも規則動詞の過去形（-ed）。"
+  },
+  {
+    "id": "j1-P10-06-009",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "動物たちはみんな彼女のあとについていき、いっしょに跳びました。",
+    "answer": "All the animals followed her and jumped together.",
+    "choices": [],
+    "alts": [],
+    "note": "followed と jumped はどちらも規則動詞の過去形（-ed）。"
+  },
+  {
+    "id": "j1-P10-04-010",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "It wasn't strong enough.",
+    "answer": "それは十分に丈夫ではありませんでした。",
+    "choices": [
+      "それは十分に丈夫ではありませんでした。",
+      "それはとても大きかったです。",
+      "それは十分に温かくありませんでした。",
+      "それは今は丈夫です。"
+    ],
+    "alts": [],
+    "note": "strong enough（十分に丈夫な）の語順に注意しましょう。"
+  },
+  {
+    "id": "j1-P10-05-010",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "それは十分に丈夫ではありませんでした。",
+    "answer": "It wasn't strong enough.",
+    "choices": [
+      "It wasn't strong enough.",
+      "It weren't strong enough.",
+      "It isn't strong enough.",
+      "It wasn't enough strong."
+    ],
+    "alts": [
+      "It was not strong enough."
+    ],
+    "note": "strong enough（十分に丈夫な）の語順に注意しましょう。"
+  },
+  {
+    "id": "j1-P10-06-010",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "それは十分に丈夫ではありませんでした。",
+    "answer": "It wasn't strong enough.",
+    "choices": [],
+    "alts": [
+      "It was not strong enough."
+    ],
+    "note": "strong enough（十分に丈夫な）の語順に注意しましょう。"
+  },
+  {
+    "id": "j1-P10-04-011",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Was our idea bad?",
+    "answer": "私たちのアイデアは悪かったでしょうか。",
+    "choices": [
+      "私たちのアイデアは悪かったでしょうか。",
+      "私たちのアイデアはよかったでしょうか。",
+      "あなたのアイデアは悪かったですか。",
+      "私たちの計画は終わりましたか。"
+    ],
+    "alts": [],
+    "note": "主語 our idea は単数なので、疑問文の先頭は Was です。"
+  },
+  {
+    "id": "j1-P10-05-011",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私たちのアイデアは悪かったでしょうか。",
+    "answer": "Was our idea bad?",
+    "choices": [
+      "Was our idea bad?",
+      "Were our idea bad?",
+      "Is our idea bad?",
+      "Was our idea good?"
+    ],
+    "alts": [],
+    "note": "主語 our idea は単数なので、疑問文の先頭は Was です。"
+  },
+  {
+    "id": "j1-P10-06-011",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "私たちのアイデアは悪かったでしょうか。",
+    "answer": "Was our idea bad?",
+    "choices": [],
+    "alts": [],
+    "note": "主語 our idea は単数なので、疑問文の先頭は Was です。"
+  },
+  {
+    "id": "j1-P10-04-012",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Everyone got on the sleigh.",
+    "answer": "みんなそりに乗りました。",
+    "choices": [
+      "みんなそりに乗りました。",
+      "みんなそりから降りました。",
+      "みんなそりを引っ張りました。",
+      "みんなそりを作りました。"
+    ],
+    "alts": [],
+    "note": "got on ~ は get on ~（〜に乗る）の過去形です。"
+  },
+  {
+    "id": "j1-P10-05-012",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "みんなそりに乗りました。",
+    "answer": "Everyone got on the sleigh.",
+    "choices": [
+      "Everyone got on the sleigh.",
+      "Everyone gets on the sleigh.",
+      "Everyone got off the sleigh.",
+      "Everyone pulled the sleigh."
+    ],
+    "alts": [],
+    "note": "got on ~ は get on ~（〜に乗る）の過去形です。"
+  },
+  {
+    "id": "j1-P10-06-012",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "みんなそりに乗りました。",
+    "answer": "Everyone got on the sleigh.",
+    "choices": [],
+    "alts": [],
+    "note": "got on ~ は get on ~（〜に乗る）の過去形です。"
+  },
+  {
+    "id": "j1-P10-04-013",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "That was fun.",
+    "answer": "それは楽しかったです。",
+    "choices": [
+      "それは楽しかったです。",
+      "それは大変でした。",
+      "これは楽しいです。",
+      "それは悲しかったです。"
+    ],
+    "alts": [],
+    "note": "楽しかった出来事を振り返るときによく使う表現です。"
+  },
+  {
+    "id": "j1-P10-05-013",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "それは楽しかったです。",
+    "answer": "That was fun.",
+    "choices": [
+      "That was fun.",
+      "That is fun.",
+      "That were fun.",
+      "That was bad."
+    ],
+    "alts": [],
+    "note": "楽しかった出来事を振り返るときによく使う表現です。"
+  },
+  {
+    "id": "j1-P10-06-013",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "それは楽しかったです。",
+    "answer": "That was fun.",
+    "choices": [],
+    "alts": [],
+    "note": "楽しかった出来事を振り返るときによく使う表現です。"
+  },
+  {
+    "id": "j1-P10-04-014",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Finally they reached Grandma Baba's house.",
+    "answer": "ついに彼らはばばばあちゃんの家に着きました。",
+    "choices": [
+      "ついに彼らはばばばあちゃんの家に着きました。",
+      "ついに彼らはばばばあちゃんの家を出ました。",
+      "すぐに彼らは丘の下に着きました。",
+      "ついに彼らはそりを直しました。"
+    ],
+    "alts": [],
+    "note": "reach は「〜に着く」。後ろに to を入れないのがポイントです。"
+  },
+  {
+    "id": "j1-P10-05-014",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ついに彼らはばばばあちゃんの家に着きました。",
+    "answer": "Finally they reached Grandma Baba's house.",
+    "choices": [
+      "Finally they reached Grandma Baba's house.",
+      "Finally they reach Grandma Baba's house.",
+      "Finally they left Grandma Baba's house.",
+      "Suddenly they reached Grandma Baba's house."
+    ],
+    "alts": [],
+    "note": "reach は「〜に着く」。後ろに to を入れないのがポイントです。"
+  },
+  {
+    "id": "j1-P10-06-014",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "ついに彼らはばばばあちゃんの家に着きました。",
+    "answer": "Finally they reached Grandma Baba's house.",
+    "choices": [],
+    "alts": [],
+    "note": "reach は「〜に着く」。後ろに to を入れないのがポイントです。"
+  },
+  {
+    "id": "j1-P10-04-015",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Grandma Baba was sleeping in her closet on the warm and fluffy quilts.",
+    "answer": "ばばばあちゃんは押し入れの中で、暖かくてふわふわの掛け布団の上で眠っていました。",
+    "choices": [
+      "ばばばあちゃんは押し入れの中で、暖かくてふわふわの掛け布団の上で眠っていました。",
+      "ばばばあちゃんは寝室で、新しいベッドの上で眠っていました。",
+      "ばばばあちゃんは居間で、暖かいイスの上で本を読んでいました。",
+      "ばばばあちゃんは外で、雪の上で休んでいました。"
+    ],
+    "alts": [],
+    "note": "was sleeping は過去進行形。closet（押し入れ）、fluffy（ふわふわの）、quilt（掛け布団）。"
+  },
+  {
+    "id": "j1-P10-05-015",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ばばばあちゃんは押し入れの中で、暖かくてふわふわの掛け布団の上で眠っていました。",
+    "answer": "Grandma Baba was sleeping in her closet on the warm and fluffy quilts.",
+    "choices": [
+      "Grandma Baba was sleeping in her closet on the warm and fluffy quilts.",
+      "Grandma Baba is sleeping in her closet on the warm and fluffy quilts.",
+      "Grandma Baba were sleeping in her closet on the warm and fluffy quilts.",
+      "Grandma Baba slept in her bedroom on the warm and fluffy quilts."
+    ],
+    "alts": [],
+    "note": "was sleeping は過去進行形。closet（押し入れ）、fluffy（ふわふわの）、quilt（掛け布団）。"
+  },
+  {
+    "id": "j1-P10-06-015",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "ばばばあちゃんは押し入れの中で、暖かくてふわふわの掛け布団の上で眠っていました。",
+    "answer": "Grandma Baba was sleeping in her closet on the warm and fluffy quilts.",
+    "choices": [],
+    "alts": [],
+    "note": "was sleeping は過去進行形。closet（押し入れ）、fluffy（ふわふわの）、quilt（掛け布団）。"
+  },
+  {
+    "id": "j1-P10-04-016",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I was watching TV at eight last night.",
+    "answer": "私は昨日の夜8時にテレビを見ていました。",
+    "choices": [
+      "私は昨日の夜8時にテレビを見ていました。",
+      "私は今、テレビを見ています。",
+      "私は昨日の夜9時に本を読んでいました。",
+      "私は昨日の朝8時にテレビを見ていました。"
+    ],
+    "alts": [],
+    "note": "「昨日の夜8時に」のような過去のある時点の動作は過去進行形で表します。"
+  },
+  {
+    "id": "j1-P10-05-016",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は昨日の夜8時にテレビを見ていました。",
+    "answer": "I was watching TV at eight last night.",
+    "choices": [
+      "I was watching TV at eight last night.",
+      "I am watching TV at eight last night.",
+      "I were watching TV at eight last night.",
+      "I watched TV at eight every night."
+    ],
+    "alts": [],
+    "note": "「昨日の夜8時に」のような過去のある時点の動作は過去進行形で表します。"
+  },
+  {
+    "id": "j1-P10-06-016",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は昨日の夜8時にテレビを見ていました。",
+    "answer": "I was watching TV at eight last night.",
+    "choices": [],
+    "alts": [],
+    "note": "「昨日の夜8時に」のような過去のある時点の動作は過去進行形で表します。"
+  },
+  {
+    "id": "j1-P10-04-017",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "They were not studying at that time.",
+    "answer": "彼らはそのとき勉強していませんでした。",
+    "choices": [
+      "彼らはそのとき勉強していませんでした。",
+      "彼らはそのとき勉強していました。",
+      "彼らは今、勉強していません。",
+      "彼らはそのとき寝ていませんでした。"
+    ],
+    "alts": [],
+    "note": "過去進行形の否定文は be動詞のうしろに not を置きます（were not = weren't）。"
+  },
+  {
+    "id": "j1-P10-05-017",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼らはそのとき勉強していませんでした。",
+    "answer": "They were not studying at that time.",
+    "choices": [
+      "They were not studying at that time.",
+      "They was not studying at that time.",
+      "They are not studying at that time.",
+      "They were studying at that time."
+    ],
+    "alts": [
+      "They weren't studying at that time."
+    ],
+    "note": "過去進行形の否定文は be動詞のうしろに not を置きます（were not = weren't）。"
+  },
+  {
+    "id": "j1-P10-06-017",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼らはそのとき勉強していませんでした。",
+    "answer": "They were not studying at that time.",
+    "choices": [],
+    "alts": [
+      "They weren't studying at that time."
+    ],
+    "note": "過去進行形の否定文は be動詞のうしろに not を置きます（were not = weren't）。"
+  },
+  {
+    "id": "j1-P10-04-018",
+    "unit": "P10",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Was he playing soccer then?",
+    "answer": "彼はそのときサッカーをしていましたか。",
+    "choices": [
+      "彼はそのときサッカーをしていましたか。",
+      "彼は今、サッカーをしていますか。",
+      "彼はそのとき野球をしていましたか。",
+      "彼らは昨日サッカーをしていましたか。"
+    ],
+    "alts": [],
+    "note": "主語が he なので Was で始めます。答えは Yes, he was. / No, he wasn't."
+  },
+  {
+    "id": "j1-P10-05-018",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はそのときサッカーをしていましたか。",
+    "answer": "Was he playing soccer then?",
+    "choices": [
+      "Was he playing soccer then?",
+      "Were he playing soccer then?",
+      "Is he playing soccer then?",
+      "Did he play soccer then?"
+    ],
+    "alts": [],
+    "note": "主語が he なので Was で始めます。答えは Yes, he was. / No, he wasn't."
+  },
+  {
+    "id": "j1-P10-06-018",
+    "unit": "P10",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はそのときサッカーをしていましたか。",
+    "answer": "Was he playing soccer then?",
+    "choices": [],
+    "alts": [],
+    "note": "主語が he なので Was で始めます。答えは Yes, he was. / No, he wasn't."
+  }
+]

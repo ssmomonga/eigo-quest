@@ -1,0 +1,2259 @@
+[
+  {
+    "id": "j1-P03-01-001",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "can't",
+    "answer": "〜できない",
+    "choices": [
+      "〜できない",
+      "〜できる",
+      "〜しない",
+      "〜ではない"
+    ],
+    "alts": [
+      "できない",
+      "することができない"
+    ],
+    "note": "cannot の短縮形です。"
+  },
+  {
+    "id": "j1-P03-02-001",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "〜できない",
+    "answer": "can't",
+    "choices": [
+      "can't",
+      "can",
+      "don't",
+      "aren't"
+    ],
+    "alts": [
+      "cannot"
+    ],
+    "note": "cannot の短縮形です。"
+  },
+  {
+    "id": "j1-P03-03-001",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "〜できない",
+    "answer": "can't",
+    "choices": [],
+    "alts": [
+      "cannot"
+    ],
+    "note": "cannot の短縮形です。"
+  },
+  {
+    "id": "j1-P03-01-002",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "then",
+    "answer": "それなら・そのとき",
+    "choices": [
+      "それなら・そのとき",
+      "しかし",
+      "または",
+      "いっしょに"
+    ],
+    "alts": [
+      "それなら",
+      "では",
+      "そのとき"
+    ],
+    "note": "会話で「それなら」と話を続けるときにも使います。"
+  },
+  {
+    "id": "j1-P03-02-002",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "それなら・そのとき",
+    "answer": "then",
+    "choices": [
+      "then",
+      "but",
+      "or",
+      "together"
+    ],
+    "alts": [],
+    "note": "会話で「それなら」と話を続けるときにも使います。"
+  },
+  {
+    "id": "j1-P03-03-002",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "それなら・そのとき",
+    "answer": "then",
+    "choices": [],
+    "alts": [],
+    "note": "会話で「それなら」と話を続けるときにも使います。"
+  },
+  {
+    "id": "j1-P03-01-003",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "know",
+    "answer": "知っている",
+    "choices": [
+      "知っている",
+      "見つける",
+      "選ぶ",
+      "運ぶ"
+    ],
+    "alts": [
+      "しっている",
+      "わかる"
+    ],
+    "note": "最初の k は発音しません（ノウ）。"
+  },
+  {
+    "id": "j1-P03-02-003",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "知っている",
+    "answer": "know",
+    "choices": [
+      "know",
+      "find",
+      "choose",
+      "carry"
+    ],
+    "alts": [],
+    "note": "最初の k は発音しません（ノウ）。"
+  },
+  {
+    "id": "j1-P03-03-003",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "知っている",
+    "answer": "know",
+    "choices": [],
+    "alts": [],
+    "note": "最初の k は発音しません（ノウ）。"
+  },
+  {
+    "id": "j1-P03-01-004",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "ski",
+    "answer": "スキーをする",
+    "choices": [
+      "スキーをする",
+      "泳ぐ",
+      "踊る",
+      "登る"
+    ],
+    "alts": [
+      "スキー"
+    ],
+    "note": "I can ski. で「スキーができます」です。"
+  },
+  {
+    "id": "j1-P03-02-004",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "スキーをする",
+    "answer": "ski",
+    "choices": [
+      "ski",
+      "swim",
+      "dance",
+      "climb"
+    ],
+    "alts": [],
+    "note": "I can ski. で「スキーができます」です。"
+  },
+  {
+    "id": "j1-P03-03-004",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "スキーをする",
+    "answer": "ski",
+    "choices": [],
+    "alts": [],
+    "note": "I can ski. で「スキーができます」です。"
+  },
+  {
+    "id": "j1-P03-01-005",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "uncle",
+    "answer": "おじ",
+    "choices": [
+      "おじ",
+      "おば",
+      "いとこ",
+      "兄・弟"
+    ],
+    "alts": [
+      "おじさん",
+      "叔父",
+      "伯父"
+    ],
+    "note": "父または母の兄弟のことです。"
+  },
+  {
+    "id": "j1-P03-02-005",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "おじ",
+    "answer": "uncle",
+    "choices": [
+      "uncle",
+      "aunt",
+      "cousin",
+      "brother"
+    ],
+    "alts": [],
+    "note": "父または母の兄弟のことです。"
+  },
+  {
+    "id": "j1-P03-03-005",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "おじ",
+    "answer": "uncle",
+    "choices": [],
+    "alts": [],
+    "note": "父または母の兄弟のことです。"
+  },
+  {
+    "id": "j1-P03-01-006",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "aunt",
+    "answer": "おば",
+    "choices": [
+      "おば",
+      "おじ",
+      "いとこ",
+      "祖母"
+    ],
+    "alts": [
+      "おばさん",
+      "叔母",
+      "伯母"
+    ],
+    "note": "父または母の姉妹のことです。"
+  },
+  {
+    "id": "j1-P03-02-006",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "おば",
+    "answer": "aunt",
+    "choices": [
+      "aunt",
+      "uncle",
+      "cousin",
+      "grandmother"
+    ],
+    "alts": [],
+    "note": "父または母の姉妹のことです。"
+  },
+  {
+    "id": "j1-P03-03-006",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "おば",
+    "answer": "aunt",
+    "choices": [],
+    "alts": [],
+    "note": "父または母の姉妹のことです。"
+  },
+  {
+    "id": "j1-P03-01-007",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "cousin",
+    "answer": "いとこ",
+    "choices": [
+      "いとこ",
+      "おじ",
+      "おば",
+      "友だち"
+    ],
+    "alts": [
+      "従兄弟",
+      "従姉妹"
+    ],
+    "note": "男女どちらのいとこにも cousin を使います。"
+  },
+  {
+    "id": "j1-P03-02-007",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "いとこ",
+    "answer": "cousin",
+    "choices": [
+      "cousin",
+      "uncle",
+      "aunt",
+      "friend"
+    ],
+    "alts": [],
+    "note": "男女どちらのいとこにも cousin を使います。"
+  },
+  {
+    "id": "j1-P03-03-007",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "いとこ",
+    "answer": "cousin",
+    "choices": [],
+    "alts": [],
+    "note": "男女どちらのいとこにも cousin を使います。"
+  },
+  {
+    "id": "j1-P03-01-008",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "French",
+    "answer": "フランス語・フランスの",
+    "choices": [
+      "フランス語・フランスの",
+      "中国語",
+      "英語",
+      "日本語"
+    ],
+    "alts": [
+      "フランス語",
+      "フランスの"
+    ],
+    "note": "言語名の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-P03-02-008",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "フランス語・フランスの",
+    "answer": "French",
+    "choices": [
+      "French",
+      "Chinese",
+      "English",
+      "Japanese"
+    ],
+    "alts": [],
+    "note": "言語名の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-P03-03-008",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "フランス語・フランスの",
+    "answer": "French",
+    "choices": [],
+    "alts": [],
+    "note": "言語名の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-P03-01-009",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "magic",
+    "answer": "手品・魔法",
+    "choices": [
+      "手品・魔法",
+      "歌",
+      "ショー",
+      "才能"
+    ],
+    "alts": [
+      "手品",
+      "魔法",
+      "マジック"
+    ],
+    "note": "magic tricks で「手品」という意味です。"
+  },
+  {
+    "id": "j1-P03-02-009",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "手品・魔法",
+    "answer": "magic",
+    "choices": [
+      "magic",
+      "song",
+      "show",
+      "talent"
+    ],
+    "alts": [],
+    "note": "magic tricks で「手品」という意味です。"
+  },
+  {
+    "id": "j1-P03-03-009",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "手品・魔法",
+    "answer": "magic",
+    "choices": [],
+    "alts": [],
+    "note": "magic tricks で「手品」という意味です。"
+  },
+  {
+    "id": "j1-P03-01-010",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "talent",
+    "answer": "才能・特技",
+    "choices": [
+      "才能・特技",
+      "問題",
+      "幸運",
+      "休憩"
+    ],
+    "alts": [
+      "才能",
+      "特技",
+      "タレント"
+    ],
+    "note": "talent show は「特技を発表するショー」です。"
+  },
+  {
+    "id": "j1-P03-02-010",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "才能・特技",
+    "answer": "talent",
+    "choices": [
+      "talent",
+      "problem",
+      "luck",
+      "break"
+    ],
+    "alts": [],
+    "note": "talent show は「特技を発表するショー」です。"
+  },
+  {
+    "id": "j1-P03-03-010",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "才能・特技",
+    "answer": "talent",
+    "choices": [],
+    "alts": [],
+    "note": "talent show は「特技を発表するショー」です。"
+  },
+  {
+    "id": "j1-P03-01-011",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "show",
+    "answer": "ショー・見せる",
+    "choices": [
+      "ショー・見せる",
+      "歌",
+      "映画",
+      "試合"
+    ],
+    "alts": [
+      "ショー",
+      "番組",
+      "見せる"
+    ],
+    "note": "talent show や TV show でよく使います。"
+  },
+  {
+    "id": "j1-P03-02-011",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "ショー・見せる",
+    "answer": "show",
+    "choices": [
+      "show",
+      "song",
+      "movie",
+      "game"
+    ],
+    "alts": [],
+    "note": "talent show や TV show でよく使います。"
+  },
+  {
+    "id": "j1-P03-03-011",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "ショー・見せる",
+    "answer": "show",
+    "choices": [],
+    "alts": [],
+    "note": "talent show や TV show でよく使います。"
+  },
+  {
+    "id": "j1-P03-01-012",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "perform",
+    "answer": "演じる・演奏する",
+    "choices": [
+      "演じる・演奏する",
+      "選ぶ",
+      "探す",
+      "助ける"
+    ],
+    "alts": [
+      "演じる",
+      "演奏する",
+      "パフォーマンスする"
+    ],
+    "note": "人前で歌や演奏などを披露することです。"
+  },
+  {
+    "id": "j1-P03-02-012",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "演じる・演奏する",
+    "answer": "perform",
+    "choices": [
+      "perform",
+      "choose",
+      "find",
+      "help"
+    ],
+    "alts": [],
+    "note": "人前で歌や演奏などを披露することです。"
+  },
+  {
+    "id": "j1-P03-03-012",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "演じる・演奏する",
+    "answer": "perform",
+    "choices": [],
+    "alts": [],
+    "note": "人前で歌や演奏などを披露することです。"
+  },
+  {
+    "id": "j1-P03-01-013",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "choose",
+    "answer": "選ぶ",
+    "choices": [
+      "選ぶ",
+      "知る",
+      "運ぶ",
+      "見つける"
+    ],
+    "alts": [
+      "えらぶ",
+      "選択する"
+    ],
+    "note": "Let's choose a song. で「曲を選びましょう」です。"
+  },
+  {
+    "id": "j1-P03-02-013",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "選ぶ",
+    "answer": "choose",
+    "choices": [
+      "choose",
+      "know",
+      "carry",
+      "find"
+    ],
+    "alts": [],
+    "note": "Let's choose a song. で「曲を選びましょう」です。"
+  },
+  {
+    "id": "j1-P03-03-013",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "選ぶ",
+    "answer": "choose",
+    "choices": [],
+    "alts": [],
+    "note": "Let's choose a song. で「曲を選びましょう」です。"
+  },
+  {
+    "id": "j1-P03-01-014",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "excited",
+    "answer": "わくわくした・興奮した",
+    "choices": [
+      "わくわくした・興奮した",
+      "静かな",
+      "重い",
+      "すてきな"
+    ],
+    "alts": [
+      "わくわくした",
+      "興奮した",
+      "楽しみな"
+    ],
+    "note": "I'm so excited! で「とてもわくわくしています」です。"
+  },
+  {
+    "id": "j1-P03-02-014",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "わくわくした・興奮した",
+    "answer": "excited",
+    "choices": [
+      "excited",
+      "quiet",
+      "heavy",
+      "wonderful"
+    ],
+    "alts": [],
+    "note": "I'm so excited! で「とてもわくわくしています」です。"
+  },
+  {
+    "id": "j1-P03-03-014",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "わくわくした・興奮した",
+    "answer": "excited",
+    "choices": [],
+    "alts": [],
+    "note": "I'm so excited! で「とてもわくわくしています」です。"
+  },
+  {
+    "id": "j1-P03-01-015",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "often",
+    "answer": "よく・しばしば",
+    "choices": [
+      "よく・しばしば",
+      "毎日",
+      "ちょうど",
+      "明日"
+    ],
+    "alts": [
+      "よく",
+      "しばしば"
+    ],
+    "note": "一般動詞の前に置いて頻度を表します。"
+  },
+  {
+    "id": "j1-P03-02-015",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "よく・しばしば",
+    "answer": "often",
+    "choices": [
+      "often",
+      "every day",
+      "just",
+      "tomorrow"
+    ],
+    "alts": [],
+    "note": "一般動詞の前に置いて頻度を表します。"
+  },
+  {
+    "id": "j1-P03-03-015",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "よく・しばしば",
+    "answer": "often",
+    "choices": [],
+    "alts": [],
+    "note": "一般動詞の前に置いて頻度を表します。"
+  },
+  {
+    "id": "j1-P03-01-016",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "internet",
+    "answer": "インターネット",
+    "choices": [
+      "インターネット",
+      "テレビ",
+      "コンピューター",
+      "コンサート"
+    ],
+    "alts": [
+      "ネット"
+    ],
+    "note": "on the internet で「インターネットで」です。"
+  },
+  {
+    "id": "j1-P03-02-016",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "インターネット",
+    "answer": "internet",
+    "choices": [
+      "internet",
+      "TV",
+      "computer",
+      "concert"
+    ],
+    "alts": [],
+    "note": "on the internet で「インターネットで」です。"
+  },
+  {
+    "id": "j1-P03-03-016",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "インターネット",
+    "answer": "internet",
+    "choices": [],
+    "alts": [],
+    "note": "on the internet で「インターネットで」です。"
+  },
+  {
+    "id": "j1-P03-01-017",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "our",
+    "answer": "私たちの",
+    "choices": [
+      "私たちの",
+      "彼らの",
+      "彼女の",
+      "あなたの"
+    ],
+    "alts": [
+      "わたしたちの",
+      "僕たちの"
+    ],
+    "note": "at our talent show で「私たちのタレントショーで」です。"
+  },
+  {
+    "id": "j1-P03-02-017",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "私たちの",
+    "answer": "our",
+    "choices": [
+      "our",
+      "their",
+      "her",
+      "your"
+    ],
+    "alts": [],
+    "note": "at our talent show で「私たちのタレントショーで」です。"
+  },
+  {
+    "id": "j1-P03-03-017",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "私たちの",
+    "answer": "our",
+    "choices": [],
+    "alts": [],
+    "note": "at our talent show で「私たちのタレントショーで」です。"
+  },
+  {
+    "id": "j1-P03-01-018",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "robot",
+    "answer": "ロボット",
+    "choices": [
+      "ロボット",
+      "木",
+      "鳥",
+      "かぎ"
+    ],
+    "alts": [
+      "ろぼっと"
+    ],
+    "note": "rescue robot は「救助ロボット」です。"
+  },
+  {
+    "id": "j1-P03-02-018",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "ロボット",
+    "answer": "robot",
+    "choices": [
+      "robot",
+      "tree",
+      "bird",
+      "key"
+    ],
+    "alts": [],
+    "note": "rescue robot は「救助ロボット」です。"
+  },
+  {
+    "id": "j1-P03-03-018",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "ロボット",
+    "answer": "robot",
+    "choices": [],
+    "alts": [],
+    "note": "rescue robot は「救助ロボット」です。"
+  },
+  {
+    "id": "j1-P03-01-019",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "rescue",
+    "answer": "救助・救出する",
+    "choices": [
+      "救助・救出する",
+      "演奏する",
+      "選ぶ",
+      "登る"
+    ],
+    "alts": [
+      "救助",
+      "助ける",
+      "レスキュー"
+    ],
+    "note": "人や動物を助けることです。"
+  },
+  {
+    "id": "j1-P03-02-019",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "救助・救出する",
+    "answer": "rescue",
+    "choices": [
+      "rescue",
+      "perform",
+      "choose",
+      "climb"
+    ],
+    "alts": [],
+    "note": "人や動物を助けることです。"
+  },
+  {
+    "id": "j1-P03-03-019",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "救助・救出する",
+    "answer": "rescue",
+    "choices": [],
+    "alts": [],
+    "note": "人や動物を助けることです。"
+  },
+  {
+    "id": "j1-P03-01-020",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "carry",
+    "answer": "運ぶ",
+    "choices": [
+      "運ぶ",
+      "見つける",
+      "登る",
+      "飛ぶ"
+    ],
+    "alts": [
+      "はこぶ",
+      "持つ"
+    ],
+    "note": "carry heavy things で「重いものを運ぶ」です。"
+  },
+  {
+    "id": "j1-P03-02-020",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "運ぶ",
+    "answer": "carry",
+    "choices": [
+      "carry",
+      "find",
+      "climb",
+      "fly"
+    ],
+    "alts": [],
+    "note": "carry heavy things で「重いものを運ぶ」です。"
+  },
+  {
+    "id": "j1-P03-03-020",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "運ぶ",
+    "answer": "carry",
+    "choices": [],
+    "alts": [],
+    "note": "carry heavy things で「重いものを運ぶ」です。"
+  },
+  {
+    "id": "j1-P03-01-021",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "heavy",
+    "answer": "重い",
+    "choices": [
+      "重い",
+      "速い",
+      "新しい",
+      "かわいい"
+    ],
+    "alts": [
+      "おもい"
+    ],
+    "note": "反対語は light（軽い）です。"
+  },
+  {
+    "id": "j1-P03-02-021",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "重い",
+    "answer": "heavy",
+    "choices": [
+      "heavy",
+      "fast",
+      "new",
+      "cute"
+    ],
+    "alts": [],
+    "note": "反対語は light（軽い）です。"
+  },
+  {
+    "id": "j1-P03-03-021",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "重い",
+    "answer": "heavy",
+    "choices": [],
+    "alts": [],
+    "note": "反対語は light（軽い）です。"
+  },
+  {
+    "id": "j1-P03-01-022",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "find",
+    "answer": "見つける",
+    "choices": [
+      "見つける",
+      "運ぶ",
+      "選ぶ",
+      "知る"
+    ],
+    "alts": [
+      "みつける",
+      "探す"
+    ],
+    "note": "find my key で「かぎを見つける」です。"
+  },
+  {
+    "id": "j1-P03-02-022",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "見つける",
+    "answer": "find",
+    "choices": [
+      "find",
+      "carry",
+      "choose",
+      "know"
+    ],
+    "alts": [],
+    "note": "find my key で「かぎを見つける」です。"
+  },
+  {
+    "id": "j1-P03-03-022",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "見つける",
+    "answer": "find",
+    "choices": [],
+    "alts": [],
+    "note": "find my key で「かぎを見つける」です。"
+  },
+  {
+    "id": "j1-P03-01-023",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "their",
+    "answer": "彼らの・それらの",
+    "choices": [
+      "彼らの・それらの",
+      "私たちの",
+      "彼女の",
+      "私の"
+    ],
+    "alts": [
+      "彼らの",
+      "彼女たちの",
+      "それらの"
+    ],
+    "note": "they（彼ら・それら）の所有格です。"
+  },
+  {
+    "id": "j1-P03-02-023",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "彼らの・それらの",
+    "answer": "their",
+    "choices": [
+      "their",
+      "our",
+      "her",
+      "my"
+    ],
+    "alts": [],
+    "note": "they（彼ら・それら）の所有格です。"
+  },
+  {
+    "id": "j1-P03-03-023",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "彼らの・それらの",
+    "answer": "their",
+    "choices": [],
+    "alts": [],
+    "note": "they（彼ら・それら）の所有格です。"
+  },
+  {
+    "id": "j1-P03-01-024",
+    "unit": "P03",
+    "type": "word_en_to_ja_choice",
+    "question": "concert",
+    "answer": "コンサート",
+    "choices": [
+      "コンサート",
+      "ショー",
+      "試合",
+      "祭り"
+    ],
+    "alts": [
+      "演奏会",
+      "ライブ"
+    ],
+    "note": "go to her concerts で「彼女のコンサートに行く」です。"
+  },
+  {
+    "id": "j1-P03-02-024",
+    "unit": "P03",
+    "type": "word_ja_to_en_choice",
+    "question": "コンサート",
+    "answer": "concert",
+    "choices": [
+      "concert",
+      "show",
+      "game",
+      "festival"
+    ],
+    "alts": [],
+    "note": "go to her concerts で「彼女のコンサートに行く」です。"
+  },
+  {
+    "id": "j1-P03-03-024",
+    "unit": "P03",
+    "type": "word_ja_to_en_input",
+    "question": "コンサート",
+    "answer": "concert",
+    "choices": [],
+    "alts": [],
+    "note": "go to her concerts で「彼女のコンサートに行く」です。"
+  },
+  {
+    "id": "j1-P03-07-001",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Good luck!",
+    "answer": "がんばって！・幸運を祈るよ！",
+    "choices": [
+      "がんばって！・幸運を祈るよ！",
+      "ごめんなさい。",
+      "大丈夫ですよ。",
+      "また明日。"
+    ],
+    "alts": [
+      "がんばって",
+      "幸運を祈ります",
+      "うまくいくといいね"
+    ],
+    "note": "これから本番にのぞむ相手を応援する表現です。"
+  },
+  {
+    "id": "j1-P03-08-001",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "がんばって！・幸運を祈るよ！",
+    "answer": "Good luck!",
+    "choices": [
+      "Good luck!",
+      "I'm sorry.",
+      "No problem.",
+      "See you tomorrow."
+    ],
+    "alts": [],
+    "note": "これから本番にのぞむ相手を応援する表現です。"
+  },
+  {
+    "id": "j1-P03-09-001",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "がんばって！・幸運を祈るよ！",
+    "answer": "Good luck!",
+    "choices": [],
+    "alts": [],
+    "note": "これから本番にのぞむ相手を応援する表現です。"
+  },
+  {
+    "id": "j1-P03-07-002",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "on the internet",
+    "answer": "インターネットで",
+    "choices": [
+      "インターネットで",
+      "テレビで",
+      "家で",
+      "音楽室で"
+    ],
+    "alts": [
+      "ネットで",
+      "インターネット上で"
+    ],
+    "note": "internet の前には on the をつけます。"
+  },
+  {
+    "id": "j1-P03-08-002",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "インターネットで",
+    "answer": "on the internet",
+    "choices": [
+      "on the internet",
+      "on TV",
+      "at home",
+      "in the music room"
+    ],
+    "alts": [],
+    "note": "internet の前には on the をつけます。"
+  },
+  {
+    "id": "j1-P03-09-002",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "インターネットで",
+    "answer": "on the internet",
+    "choices": [],
+    "alts": [],
+    "note": "internet の前には on the をつけます。"
+  },
+  {
+    "id": "j1-P03-07-003",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "on TV",
+    "answer": "テレビで",
+    "choices": [
+      "テレビで",
+      "インターネットで",
+      "学校で",
+      "放課後に"
+    ],
+    "alts": [
+      "テレビ上で",
+      "TVで"
+    ],
+    "note": "watch their games on TV で「テレビで試合を見る」です。"
+  },
+  {
+    "id": "j1-P03-08-003",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "テレビで",
+    "answer": "on TV",
+    "choices": [
+      "on TV",
+      "on the internet",
+      "at school",
+      "after school"
+    ],
+    "alts": [],
+    "note": "watch their games on TV で「テレビで試合を見る」です。"
+  },
+  {
+    "id": "j1-P03-09-003",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "テレビで",
+    "answer": "on TV",
+    "choices": [],
+    "alts": [],
+    "note": "watch their games on TV で「テレビで試合を見る」です。"
+  },
+  {
+    "id": "j1-P03-07-004",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "play the guitar",
+    "answer": "ギターを弾く",
+    "choices": [
+      "ギターを弾く",
+      "ピアノを弾く",
+      "野球をする",
+      "歌をうたう"
+    ],
+    "alts": [
+      "ギターをひく",
+      "ギターを演奏する"
+    ],
+    "note": "楽器の前には the をつけます。"
+  },
+  {
+    "id": "j1-P03-08-004",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "ギターを弾く",
+    "answer": "play the guitar",
+    "choices": [
+      "play the guitar",
+      "play the piano",
+      "play baseball",
+      "sing a song"
+    ],
+    "alts": [],
+    "note": "楽器の前には the をつけます。"
+  },
+  {
+    "id": "j1-P03-09-004",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "ギターを弾く",
+    "answer": "play the guitar",
+    "choices": [],
+    "alts": [],
+    "note": "楽器の前には the をつけます。"
+  },
+  {
+    "id": "j1-P03-07-005",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "do magic tricks",
+    "answer": "手品をする",
+    "choices": [
+      "手品をする",
+      "地図を読む",
+      "速く走る",
+      "木に登る"
+    ],
+    "alts": [
+      "マジックをする",
+      "手品を披露する"
+    ],
+    "note": "magic trick で「手品」です。"
+  },
+  {
+    "id": "j1-P03-08-005",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "手品をする",
+    "answer": "do magic tricks",
+    "choices": [
+      "do magic tricks",
+      "read a map",
+      "run fast",
+      "climb trees"
+    ],
+    "alts": [],
+    "note": "magic trick で「手品」です。"
+  },
+  {
+    "id": "j1-P03-09-005",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "手品をする",
+    "answer": "do magic tricks",
+    "choices": [],
+    "alts": [],
+    "note": "magic trick で「手品」です。"
+  },
+  {
+    "id": "j1-P03-07-006",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "speak French",
+    "answer": "フランス語を話す",
+    "choices": [
+      "フランス語を話す",
+      "中国語を話す",
+      "英語を話す",
+      "日本語を話す"
+    ],
+    "alts": [
+      "フランス語をしゃべる"
+    ],
+    "note": "言語を話すときは speak を使います。"
+  },
+  {
+    "id": "j1-P03-08-006",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "フランス語を話す",
+    "answer": "speak French",
+    "choices": [
+      "speak French",
+      "speak Chinese",
+      "speak English",
+      "speak Japanese"
+    ],
+    "alts": [],
+    "note": "言語を話すときは speak を使います。"
+  },
+  {
+    "id": "j1-P03-09-006",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "フランス語を話す",
+    "answer": "speak French",
+    "choices": [],
+    "alts": [],
+    "note": "言語を話すときは speak を使います。"
+  },
+  {
+    "id": "j1-P03-07-007",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "walk on water",
+    "answer": "水の上を歩く",
+    "choices": [
+      "水の上を歩く",
+      "空を飛ぶ",
+      "木に登る",
+      "重いものを運ぶ"
+    ],
+    "alts": [
+      "水上を歩く"
+    ],
+    "note": "接触の on を使って「水の上」を表します。"
+  },
+  {
+    "id": "j1-P03-08-007",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "水の上を歩く",
+    "answer": "walk on water",
+    "choices": [
+      "walk on water",
+      "fly in the sky",
+      "climb trees",
+      "carry heavy things"
+    ],
+    "alts": [],
+    "note": "接触の on を使って「水の上」を表します。"
+  },
+  {
+    "id": "j1-P03-09-007",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "水の上を歩く",
+    "answer": "walk on water",
+    "choices": [],
+    "alts": [],
+    "note": "接触の on を使って「水の上」を表します。"
+  },
+  {
+    "id": "j1-P03-07-008",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "fly in the sky",
+    "answer": "空を飛ぶ",
+    "choices": [
+      "空を飛ぶ",
+      "水の上を歩く",
+      "木に登る",
+      "速く走る"
+    ],
+    "alts": [
+      "そらをとぶ",
+      "空中を飛ぶ"
+    ],
+    "note": "「空で・空を」は in the sky と表現します。"
+  },
+  {
+    "id": "j1-P03-08-008",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "空を飛ぶ",
+    "answer": "fly in the sky",
+    "choices": [
+      "fly in the sky",
+      "walk on water",
+      "climb trees",
+      "run fast"
+    ],
+    "alts": [],
+    "note": "「空で・空を」は in the sky と表現します。"
+  },
+  {
+    "id": "j1-P03-09-008",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "空を飛ぶ",
+    "answer": "fly in the sky",
+    "choices": [],
+    "alts": [],
+    "note": "「空で・空を」は in the sky と表現します。"
+  },
+  {
+    "id": "j1-P03-07-009",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "climb trees",
+    "answer": "木に登る",
+    "choices": [
+      "木に登る",
+      "空を飛ぶ",
+      "水の上を歩く",
+      "部屋を掃除する"
+    ],
+    "alts": [
+      "木にのぼる",
+      "木登りをする"
+    ],
+    "note": "climb の最後の b は発音しません。"
+  },
+  {
+    "id": "j1-P03-08-009",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "木に登る",
+    "answer": "climb trees",
+    "choices": [
+      "climb trees",
+      "fly in the sky",
+      "walk on water",
+      "clean my room"
+    ],
+    "alts": [],
+    "note": "climb の最後の b は発音しません。"
+  },
+  {
+    "id": "j1-P03-09-009",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "木に登る",
+    "answer": "climb trees",
+    "choices": [],
+    "alts": [],
+    "note": "climb の最後の b は発音しません。"
+  },
+  {
+    "id": "j1-P03-07-010",
+    "unit": "P03",
+    "type": "idiom_en_to_ja_choice",
+    "question": "carry heavy things",
+    "answer": "重いものを運ぶ",
+    "choices": [
+      "重いものを運ぶ",
+      "かぎを見つける",
+      "夕食を作る",
+      "手品をする"
+    ],
+    "alts": [
+      "重い荷物を運ぶ",
+      "重い物を運ぶ"
+    ],
+    "note": "thing は「もの・こと」の意味です。"
+  },
+  {
+    "id": "j1-P03-08-010",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_choice",
+    "question": "重いものを運ぶ",
+    "answer": "carry heavy things",
+    "choices": [
+      "carry heavy things",
+      "find my key",
+      "cook dinner",
+      "do magic tricks"
+    ],
+    "alts": [],
+    "note": "thing は「もの・こと」の意味です。"
+  },
+  {
+    "id": "j1-P03-09-010",
+    "unit": "P03",
+    "type": "idiom_ja_to_en_input",
+    "question": "重いものを運ぶ",
+    "answer": "carry heavy things",
+    "choices": [],
+    "alts": [],
+    "note": "thing は「もの・こと」の意味です。"
+  },
+  {
+    "id": "j1-P03-04-001",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can make sushi.",
+    "answer": "私はすしを作ることができます。",
+    "choices": [
+      "私はすしを作ることができます。",
+      "私はすしを食べることができます。",
+      "私はすしが作れません。",
+      "私はすしが大好きです。"
+    ],
+    "alts": [
+      "すしを作ることができます。",
+      "私は寿司を作れます。"
+    ],
+    "note": "can＋動詞の原形で「〜できる」を表します。"
+  },
+  {
+    "id": "j1-P03-05-001",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はすしを作ることができます。",
+    "answer": "I can make sushi.",
+    "choices": [
+      "I can make sushi.",
+      "I can eat sushi.",
+      "I can't make sushi.",
+      "I love sushi."
+    ],
+    "alts": [],
+    "note": "can＋動詞の原形で「〜できる」を表します。"
+  },
+  {
+    "id": "j1-P03-06-001",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はすしを作ることができます。",
+    "answer": "I can make sushi.",
+    "choices": [],
+    "alts": [],
+    "note": "can＋動詞の原形で「〜できる」を表します。"
+  },
+  {
+    "id": "j1-P03-04-002",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can't eat fish.",
+    "answer": "私は魚を食べることができません。",
+    "choices": [
+      "私は魚を食べることができません。",
+      "私は魚を食べることができます。",
+      "私は魚が好きです。",
+      "私は魚を料理できます。"
+    ],
+    "alts": [
+      "魚を食べることができません。",
+      "私は魚を食べられません。"
+    ],
+    "note": "can't は cannot の短縮形です。"
+  },
+  {
+    "id": "j1-P03-05-002",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は魚を食べることができません。",
+    "answer": "I can't eat fish.",
+    "choices": [
+      "I can't eat fish.",
+      "I can eat fish.",
+      "I like fish.",
+      "I can cook fish."
+    ],
+    "alts": [
+      "I cannot eat fish."
+    ],
+    "note": "can't は cannot の短縮形です。"
+  },
+  {
+    "id": "j1-P03-06-002",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は魚を食べることができません。",
+    "answer": "I can't eat fish.",
+    "choices": [],
+    "alts": [
+      "I cannot eat fish."
+    ],
+    "note": "can't は cannot の短縮形です。"
+  },
+  {
+    "id": "j1-P03-04-003",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Can you cook Japanese food?",
+    "answer": "あなたは日本食を料理できますか。",
+    "choices": [
+      "あなたは日本食を料理できますか。",
+      "あなたは日本食が好きですか。",
+      "あなたは毎日料理しますか。",
+      "あなたは何を作れますか。"
+    ],
+    "alts": [
+      "日本食を料理できますか。",
+      "和食を作れますか。"
+    ],
+    "note": "can を主語の前に出すと疑問文になります。"
+  },
+  {
+    "id": "j1-P03-05-003",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは日本食を料理できますか。",
+    "answer": "Can you cook Japanese food?",
+    "choices": [
+      "Can you cook Japanese food?",
+      "Do you like Japanese food?",
+      "Do you cook every day?",
+      "What can you make?"
+    ],
+    "alts": [],
+    "note": "can を主語の前に出すと疑問文になります。"
+  },
+  {
+    "id": "j1-P03-06-003",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは日本食を料理できますか。",
+    "answer": "Can you cook Japanese food?",
+    "choices": [],
+    "alts": [],
+    "note": "can を主語の前に出すと疑問文になります。"
+  },
+  {
+    "id": "j1-P03-04-004",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Yes, I can.",
+    "answer": "はい、できます。",
+    "choices": [
+      "はい、できます。",
+      "いいえ、できません。",
+      "はい、します。",
+      "はい、そうです。"
+    ],
+    "alts": [
+      "はい、できます"
+    ],
+    "note": "Can you 〜? と聞かれたら can / can't で答えます。"
+  },
+  {
+    "id": "j1-P03-05-004",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "はい、できます。",
+    "answer": "Yes, I can.",
+    "choices": [
+      "Yes, I can.",
+      "No, I can't.",
+      "Yes, I do.",
+      "Yes, I am."
+    ],
+    "alts": [],
+    "note": "Can you 〜? と聞かれたら can / can't で答えます。"
+  },
+  {
+    "id": "j1-P03-06-004",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "はい、できます。",
+    "answer": "Yes, I can.",
+    "choices": [],
+    "alts": [],
+    "note": "Can you 〜? と聞かれたら can / can't で答えます。"
+  },
+  {
+    "id": "j1-P03-04-005",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What can you make?",
+    "answer": "あなたは何を作ることができますか。",
+    "choices": [
+      "あなたは何を作ることができますか。",
+      "あなたは何を食べたいですか。",
+      "あなたは何が好きですか。",
+      "あなたは料理ができますか。"
+    ],
+    "alts": [
+      "何を作ることができますか。",
+      "あなたは何を作れますか。"
+    ],
+    "note": "What の後ろに Can you 〜? の語順を続けます。"
+  },
+  {
+    "id": "j1-P03-05-005",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは何を作ることができますか。",
+    "answer": "What can you make?",
+    "choices": [
+      "What can you make?",
+      "What do you want to eat?",
+      "What do you like?",
+      "Can you cook?"
+    ],
+    "alts": [],
+    "note": "What の後ろに Can you 〜? の語順を続けます。"
+  },
+  {
+    "id": "j1-P03-06-005",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは何を作ることができますか。",
+    "answer": "What can you make?",
+    "choices": [],
+    "alts": [],
+    "note": "What の後ろに Can you 〜? の語順を続けます。"
+  },
+  {
+    "id": "j1-P03-04-006",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's have a talent show.",
+    "answer": "タレントショーを開きましょう。",
+    "choices": [
+      "タレントショーを開きましょう。",
+      "タレントショーを見ましょう。",
+      "コンサートに行きましょう。",
+      "いっしょに歌いましょう。"
+    ],
+    "alts": [
+      "タレントショーを開催しましょう。"
+    ],
+    "note": "have a 〜 show で「〜ショーを開く」という意味です。"
+  },
+  {
+    "id": "j1-P03-05-006",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "タレントショーを開きましょう。",
+    "answer": "Let's have a talent show.",
+    "choices": [
+      "Let's have a talent show.",
+      "Let's watch a talent show.",
+      "Let's go to a concert.",
+      "Let's sing together."
+    ],
+    "alts": [],
+    "note": "have a 〜 show で「〜ショーを開く」という意味です。"
+  },
+  {
+    "id": "j1-P03-06-006",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "タレントショーを開きましょう。",
+    "answer": "Let's have a talent show.",
+    "choices": [],
+    "alts": [],
+    "note": "have a 〜 show で「〜ショーを開く」という意味です。"
+  },
+  {
+    "id": "j1-P03-04-007",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can play the guitar.",
+    "answer": "私はギターを弾くことができます。",
+    "choices": [
+      "私はギターを弾くことができます。",
+      "私はギターを弾けません。",
+      "私はピアノを弾くことができます。",
+      "私はギターが好きです。"
+    ],
+    "alts": [
+      "私はギターを弾けます。",
+      "ギターが弾けます。"
+    ],
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+  },
+  {
+    "id": "j1-P03-05-007",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はギターを弾くことができます。",
+    "answer": "I can play the guitar.",
+    "choices": [
+      "I can play the guitar.",
+      "I can't play the guitar.",
+      "I can play the piano.",
+      "I like the guitar."
+    ],
+    "alts": [],
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+  },
+  {
+    "id": "j1-P03-06-007",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はギターを弾くことができます。",
+    "answer": "I can play the guitar.",
+    "choices": [],
+    "alts": [],
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+  },
+  {
+    "id": "j1-P03-04-008",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can't play the guitar.",
+    "answer": "私はギターを弾くことができません。",
+    "choices": [
+      "私はギターを弾くことができません。",
+      "私はギターを弾くことができます。",
+      "私はギターを弾きません。",
+      "あなたはギターを弾けますか。"
+    ],
+    "alts": [
+      "私はギターを弾けません。",
+      "ギターが弾けません。"
+    ],
+    "note": "can't は少し強くはっきり発音します。"
+  },
+  {
+    "id": "j1-P03-05-008",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はギターを弾くことができません。",
+    "answer": "I can't play the guitar.",
+    "choices": [
+      "I can't play the guitar.",
+      "I can play the guitar.",
+      "I don't play the guitar.",
+      "Can you play the guitar?"
+    ],
+    "alts": [
+      "I cannot play the guitar."
+    ],
+    "note": "can't は少し強くはっきり発音します。"
+  },
+  {
+    "id": "j1-P03-06-008",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はギターを弾くことができません。",
+    "answer": "I can't play the guitar.",
+    "choices": [],
+    "alts": [
+      "I cannot play the guitar."
+    ],
+    "note": "can't は少し強くはっきり発音します。"
+  },
+  {
+    "id": "j1-P03-04-009",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "But you can sing well.",
+    "answer": "でもあなたは上手に歌えますよ。",
+    "choices": [
+      "でもあなたは上手に歌えますよ。",
+      "でも私は上手に歌えます。",
+      "あなたは上手に踊れますか。",
+      "でもあなたは歌えません。"
+    ],
+    "alts": [
+      "でも、あなたは歌が上手です。",
+      "でもあなたはうまく歌うことができます。"
+    ],
+    "note": "well は「上手に」という意味の副詞です。"
+  },
+  {
+    "id": "j1-P03-05-009",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "でもあなたは上手に歌えますよ。",
+    "answer": "But you can sing well.",
+    "choices": [
+      "But you can sing well.",
+      "But I can sing well.",
+      "Can you dance well?",
+      "But you can't sing."
+    ],
+    "alts": [],
+    "note": "well は「上手に」という意味の副詞です。"
+  },
+  {
+    "id": "j1-P03-06-009",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "でもあなたは上手に歌えますよ。",
+    "answer": "But you can sing well.",
+    "choices": [],
+    "alts": [],
+    "note": "well は「上手に」という意味の副詞です。"
+  },
+  {
+    "id": "j1-P03-04-010",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's choose a song.",
+    "answer": "曲を選びましょう。",
+    "choices": [
+      "曲を選びましょう。",
+      "歌をうたいましょう。",
+      "音楽を聴きましょう。",
+      "ギターを弾きましょう。"
+    ],
+    "alts": [
+      "歌を選びましょう。",
+      "1曲選びましょう。"
+    ],
+    "note": "choose a song で「曲を選ぶ」です。"
+  },
+  {
+    "id": "j1-P03-05-010",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "曲を選びましょう。",
+    "answer": "Let's choose a song.",
+    "choices": [
+      "Let's choose a song.",
+      "Let's sing a song.",
+      "Let's listen to music.",
+      "Let's play the guitar."
+    ],
+    "alts": [],
+    "note": "choose a song で「曲を選ぶ」です。"
+  },
+  {
+    "id": "j1-P03-06-010",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "曲を選びましょう。",
+    "answer": "Let's choose a song.",
+    "choices": [],
+    "alts": [],
+    "note": "choose a song で「曲を選ぶ」です。"
+  },
+  {
+    "id": "j1-P03-04-011",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I often watch talent shows on the internet.",
+    "answer": "私はよくインターネットでタレントショーを見ます。",
+    "choices": [
+      "私はよくインターネットでタレントショーを見ます。",
+      "私はよくテレビでタレントショーを見ます。",
+      "私は毎日インターネットで映画を見ます。",
+      "私はときどきタレントショーに参加します。"
+    ],
+    "alts": [
+      "よくネットでタレントショーを見ます。"
+    ],
+    "note": "often は一般動詞の前に置きます。"
+  },
+  {
+    "id": "j1-P03-05-011",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はよくインターネットでタレントショーを見ます。",
+    "answer": "I often watch talent shows on the internet.",
+    "choices": [
+      "I often watch talent shows on the internet.",
+      "I often watch talent shows on TV.",
+      "I watch movies on the internet every day.",
+      "I sometimes join talent shows."
+    ],
+    "alts": [],
+    "note": "often は一般動詞の前に置きます。"
+  },
+  {
+    "id": "j1-P03-06-011",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はよくインターネットでタレントショーを見ます。",
+    "answer": "I often watch talent shows on the internet.",
+    "choices": [],
+    "alts": [],
+    "note": "often は一般動詞の前に置きます。"
+  },
+  {
+    "id": "j1-P03-04-012",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Can you dance?",
+    "answer": "あなたは踊ることができますか。",
+    "choices": [
+      "あなたは踊ることができますか。",
+      "あなたは踊ることが好きですか。",
+      "あなたは毎日踊りますか。",
+      "あなたは歌うことができますか。"
+    ],
+    "alts": [
+      "踊れますか。",
+      "ダンスができますか。"
+    ],
+    "note": "Yes, I can. / No, I can't. で答えます。"
+  },
+  {
+    "id": "j1-P03-05-012",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは踊ることができますか。",
+    "answer": "Can you dance?",
+    "choices": [
+      "Can you dance?",
+      "Do you like dancing?",
+      "Do you dance every day?",
+      "Can you sing?"
+    ],
+    "alts": [],
+    "note": "Yes, I can. / No, I can't. で答えます。"
+  },
+  {
+    "id": "j1-P03-06-012",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは踊ることができますか。",
+    "answer": "Can you dance?",
+    "choices": [],
+    "alts": [],
+    "note": "Yes, I can. / No, I can't. で答えます。"
+  },
+  {
+    "id": "j1-P03-04-013",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's dance at our talent show.",
+    "answer": "私たちのタレントショーで踊りましょう。",
+    "choices": [
+      "私たちのタレントショーで踊りましょう。",
+      "私たちのタレントショーで歌いましょう。",
+      "あなたの学校で踊りましょう。",
+      "私たちのクラスで練習しましょう。"
+    ],
+    "alts": [
+      "私たちのタレントショーでダンスしましょう。"
+    ],
+    "note": "行事などの場所は at を使って表します。"
+  },
+  {
+    "id": "j1-P03-05-013",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私たちのタレントショーで踊りましょう。",
+    "answer": "Let's dance at our talent show.",
+    "choices": [
+      "Let's dance at our talent show.",
+      "Let's sing at our talent show.",
+      "Let's dance at your school.",
+      "Let's practice in our class."
+    ],
+    "alts": [],
+    "note": "行事などの場所は at を使って表します。"
+  },
+  {
+    "id": "j1-P03-06-013",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私たちのタレントショーで踊りましょう。",
+    "answer": "Let's dance at our talent show.",
+    "choices": [],
+    "alts": [],
+    "note": "行事などの場所は at を使って表します。"
+  },
+  {
+    "id": "j1-P03-04-014",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Saizo can walk on water.",
+    "answer": "サイゾウは水の上を歩くことができます。",
+    "choices": [
+      "サイゾウは水の上を歩くことができます。",
+      "サイゾウは空を飛ぶことができます。",
+      "サイゾウは木に登ることができます。",
+      "サイゾウは水の上を歩けません。"
+    ],
+    "alts": [
+      "サイゾウは水上を歩けます。",
+      "サイゾウは水の上を歩けます。"
+    ],
+    "note": "can は主語が I/you 以外でも形は変わりません。"
+  },
+  {
+    "id": "j1-P03-05-014",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "サイゾウは水の上を歩くことができます。",
+    "answer": "Saizo can walk on water.",
+    "choices": [
+      "Saizo can walk on water.",
+      "Saizo can fly in the sky.",
+      "Saizo can climb trees.",
+      "Saizo can't walk on water."
+    ],
+    "alts": [],
+    "note": "can は主語が I/you 以外でも形は変わりません。"
+  },
+  {
+    "id": "j1-P03-06-014",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "サイゾウは水の上を歩くことができます。",
+    "answer": "Saizo can walk on water.",
+    "choices": [],
+    "alts": [],
+    "note": "can は主語が I/you 以外でも形は変わりません。"
+  },
+  {
+    "id": "j1-P03-04-015",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Saizo can climb trees.",
+    "answer": "サイゾウは木に登ることができます。",
+    "choices": [
+      "サイゾウは木に登ることができます。",
+      "サイゾウは人を助けることができます。",
+      "サイゾウは水の上を歩くことができます。",
+      "サイゾウは木に登れません。"
+    ],
+    "alts": [
+      "サイゾウは木に登れます。",
+      "サイゾウは木登りができます。"
+    ],
+    "note": "一般的な木について言うので複数形 trees を使います。"
+  },
+  {
+    "id": "j1-P03-05-015",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "サイゾウは木に登ることができます。",
+    "answer": "Saizo can climb trees.",
+    "choices": [
+      "Saizo can climb trees.",
+      "Saizo can help people.",
+      "Saizo can walk on water.",
+      "Saizo can't climb trees."
+    ],
+    "alts": [],
+    "note": "一般的な木について言うので複数形 trees を使います。"
+  },
+  {
+    "id": "j1-P03-06-015",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "サイゾウは木に登ることができます。",
+    "answer": "Saizo can climb trees.",
+    "choices": [],
+    "alts": [],
+    "note": "一般的な木について言うので複数形 trees を使います。"
+  },
+  {
+    "id": "j1-P03-04-016",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can't speak French.",
+    "answer": "私はフランス語を話すことができません。",
+    "choices": [
+      "私はフランス語を話すことができません。",
+      "私はフランス語を話すことができます。",
+      "私は中国語を話すことができません。",
+      "私はフランス語を話しません。"
+    ],
+    "alts": [
+      "私はフランス語を話せません。",
+      "フランス語は話せません。"
+    ],
+    "note": "言語名は必ず大文字で始めます。"
+  },
+  {
+    "id": "j1-P03-05-016",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はフランス語を話すことができません。",
+    "answer": "I can't speak French.",
+    "choices": [
+      "I can't speak French.",
+      "I can speak French.",
+      "I can't speak Chinese.",
+      "I don't speak French."
+    ],
+    "alts": [
+      "I cannot speak French."
+    ],
+    "note": "言語名は必ず大文字で始めます。"
+  },
+  {
+    "id": "j1-P03-06-016",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はフランス語を話すことができません。",
+    "answer": "I can't speak French.",
+    "choices": [],
+    "alts": [
+      "I cannot speak French."
+    ],
+    "note": "言語名は必ず大文字で始めます。"
+  },
+  {
+    "id": "j1-P03-04-017",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "They are cute dogs.",
+    "answer": "それらはかわいい犬です。",
+    "choices": [
+      "それらはかわいい犬です。",
+      "それらは大きい犬です。",
+      "私は犬が好きです。",
+      "彼女はかわいい犬を飼っています。"
+    ],
+    "alts": [
+      "彼らはかわいい犬です。",
+      "その子たちはかわいい犬です。"
+    ],
+    "note": "they は複数の人やものを指すときに使います。"
+  },
+  {
+    "id": "j1-P03-05-017",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "それらはかわいい犬です。",
+    "answer": "They are cute dogs.",
+    "choices": [
+      "They are cute dogs.",
+      "They are big dogs.",
+      "I like dogs.",
+      "She has a cute dog."
+    ],
+    "alts": [
+      "They're cute dogs."
+    ],
+    "note": "they は複数の人やものを指すときに使います。"
+  },
+  {
+    "id": "j1-P03-06-017",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "それらはかわいい犬です。",
+    "answer": "They are cute dogs.",
+    "choices": [],
+    "alts": [
+      "They're cute dogs."
+    ],
+    "note": "they は複数の人やものを指すときに使います。"
+  },
+  {
+    "id": "j1-P03-04-018",
+    "unit": "P03",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I go to her concerts with my father.",
+    "answer": "私は父といっしょに彼女のコンサートに行きます。",
+    "choices": [
+      "私は父といっしょに彼女のコンサートに行きます。",
+      "私は母といっしょに彼女のコンサートに行きます。",
+      "私は父といっしょに彼女の試合に行きます。",
+      "私は一人で彼女のコンサートに行きます。"
+    ],
+    "alts": [
+      "父と彼女のコンサートに行きます。",
+      "私はお父さんと彼女のコンサートに行きます。"
+    ],
+    "note": "with my father で「父といっしょに」です。"
+  },
+  {
+    "id": "j1-P03-05-018",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は父といっしょに彼女のコンサートに行きます。",
+    "answer": "I go to her concerts with my father.",
+    "choices": [
+      "I go to her concerts with my father.",
+      "I go to her concerts with my mother.",
+      "I go to her games with my father.",
+      "I go to her concerts alone."
+    ],
+    "alts": [],
+    "note": "with my father で「父といっしょに」です。"
+  },
+  {
+    "id": "j1-P03-06-018",
+    "unit": "P03",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は父といっしょに彼女のコンサートに行きます。",
+    "answer": "I go to her concerts with my father.",
+    "choices": [],
+    "alts": [],
+    "note": "with my father で「父といっしょに」です。"
+  }
+]

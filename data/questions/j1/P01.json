@@ -1,0 +1,2305 @@
+[
+  {
+    "id": "j1-P01-01-001",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "shy",
+    "answer": "はずかしがり屋の",
+    "choices": [
+      "はずかしがり屋の",
+      "元気な",
+      "やさしい",
+      "静かな"
+    ],
+    "alts": [
+      "内気な",
+      "シャイな"
+    ],
+    "note": "性格を表す形容詞です。"
+  },
+  {
+    "id": "j1-P01-02-001",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "はずかしがり屋の",
+    "answer": "shy",
+    "choices": [
+      "shy",
+      "active",
+      "kind",
+      "quiet"
+    ],
+    "alts": [],
+    "note": "性格を表す形容詞です。"
+  },
+  {
+    "id": "j1-P01-03-001",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "はずかしがり屋の",
+    "answer": "shy",
+    "choices": [],
+    "alts": [],
+    "note": "性格を表す形容詞です。"
+  },
+  {
+    "id": "j1-P01-01-002",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "pardon",
+    "answer": "（もう一度）おっしゃってください",
+    "choices": [
+      "（もう一度）おっしゃってください",
+      "こんにちは",
+      "さようなら",
+      "ありがとう"
+    ],
+    "alts": [
+      "すみません",
+      "もう一度言ってください"
+    ],
+    "note": "Pardon me? の形でよく使います。"
+  },
+  {
+    "id": "j1-P01-02-002",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "（もう一度）おっしゃってください",
+    "answer": "pardon",
+    "choices": [
+      "pardon",
+      "hello",
+      "goodbye",
+      "thanks"
+    ],
+    "alts": [],
+    "note": "Pardon me? の形でよく使います。"
+  },
+  {
+    "id": "j1-P01-03-002",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "（もう一度）おっしゃってください",
+    "answer": "pardon",
+    "choices": [],
+    "alts": [],
+    "note": "Pardon me? の形でよく使います。"
+  },
+  {
+    "id": "j1-P01-01-003",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "city",
+    "answer": "市・都市",
+    "choices": [
+      "市・都市",
+      "国",
+      "クラス",
+      "学校"
+    ],
+    "alts": [
+      "市",
+      "都市",
+      "街"
+    ],
+    "note": "from this city で「この市の出身」です。"
+  },
+  {
+    "id": "j1-P01-02-003",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "市・都市",
+    "answer": "city",
+    "choices": [
+      "city",
+      "country",
+      "class",
+      "school"
+    ],
+    "alts": [],
+    "note": "from this city で「この市の出身」です。"
+  },
+  {
+    "id": "j1-P01-03-003",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "市・都市",
+    "answer": "city",
+    "choices": [],
+    "alts": [],
+    "note": "from this city で「この市の出身」です。"
+  },
+  {
+    "id": "j1-P01-01-004",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "just",
+    "answer": "ちょうど・まさに",
+    "choices": [
+      "ちょうど・まさに",
+      "とても",
+      "いつも",
+      "また"
+    ],
+    "alts": [
+      "ちょうど",
+      "まさに"
+    ],
+    "note": "just like me で「ちょうど私と同じ」です。"
+  },
+  {
+    "id": "j1-P01-02-004",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "ちょうど・まさに",
+    "answer": "just",
+    "choices": [
+      "just",
+      "very",
+      "always",
+      "again"
+    ],
+    "alts": [],
+    "note": "just like me で「ちょうど私と同じ」です。"
+  },
+  {
+    "id": "j1-P01-03-004",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "ちょうど・まさに",
+    "answer": "just",
+    "choices": [],
+    "alts": [],
+    "note": "just like me で「ちょうど私と同じ」です。"
+  },
+  {
+    "id": "j1-P01-01-005",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "problem",
+    "answer": "問題",
+    "choices": [
+      "問題",
+      "教科",
+      "名前",
+      "生徒"
+    ],
+    "alts": [
+      "もんだい",
+      "困りごと"
+    ],
+    "note": "No problem. は「大丈夫ですよ」の決まり文句です。"
+  },
+  {
+    "id": "j1-P01-02-005",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "問題",
+    "answer": "problem",
+    "choices": [
+      "problem",
+      "subject",
+      "name",
+      "student"
+    ],
+    "alts": [],
+    "note": "No problem. は「大丈夫ですよ」の決まり文句です。"
+  },
+  {
+    "id": "j1-P01-03-005",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "問題",
+    "answer": "problem",
+    "choices": [],
+    "alts": [],
+    "note": "No problem. は「大丈夫ですよ」の決まり文句です。"
+  },
+  {
+    "id": "j1-P01-01-006",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "quiet",
+    "answer": "静かな",
+    "choices": [
+      "静かな",
+      "おもしろい",
+      "元気な",
+      "勇敢な"
+    ],
+    "alts": [
+      "しずかな",
+      "おとなしい"
+    ],
+    "note": "q の後ろは必ず u が続きます。"
+  },
+  {
+    "id": "j1-P01-02-006",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "静かな",
+    "answer": "quiet",
+    "choices": [
+      "quiet",
+      "funny",
+      "active",
+      "brave"
+    ],
+    "alts": [],
+    "note": "q の後ろは必ず u が続きます。"
+  },
+  {
+    "id": "j1-P01-03-006",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "静かな",
+    "answer": "quiet",
+    "choices": [],
+    "alts": [],
+    "note": "q の後ろは必ず u が続きます。"
+  },
+  {
+    "id": "j1-P01-01-007",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "polite",
+    "answer": "礼儀正しい",
+    "choices": [
+      "礼儀正しい",
+      "陽気な",
+      "正直な",
+      "注意深い"
+    ],
+    "alts": [
+      "れいぎただしい",
+      "ていねいな"
+    ],
+    "note": "ていねいで行儀のよい様子を表します。"
+  },
+  {
+    "id": "j1-P01-02-007",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "礼儀正しい",
+    "answer": "polite",
+    "choices": [
+      "polite",
+      "cheerful",
+      "honest",
+      "careful"
+    ],
+    "alts": [],
+    "note": "ていねいで行儀のよい様子を表します。"
+  },
+  {
+    "id": "j1-P01-03-007",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "礼儀正しい",
+    "answer": "polite",
+    "choices": [],
+    "alts": [],
+    "note": "ていねいで行儀のよい様子を表します。"
+  },
+  {
+    "id": "j1-P01-01-008",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "cheerful",
+    "answer": "陽気な・明るい",
+    "choices": [
+      "陽気な・明るい",
+      "はずかしがり屋の",
+      "静かな",
+      "礼儀正しい"
+    ],
+    "alts": [
+      "明るい",
+      "陽気な",
+      "元気な"
+    ],
+    "note": "cheer（元気づける）＋ ful（〜に満ちた）です。"
+  },
+  {
+    "id": "j1-P01-02-008",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "陽気な・明るい",
+    "answer": "cheerful",
+    "choices": [
+      "cheerful",
+      "shy",
+      "quiet",
+      "polite"
+    ],
+    "alts": [],
+    "note": "cheer（元気づける）＋ ful（〜に満ちた）です。"
+  },
+  {
+    "id": "j1-P01-03-008",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "陽気な・明るい",
+    "answer": "cheerful",
+    "choices": [],
+    "alts": [],
+    "note": "cheer（元気づける）＋ ful（〜に満ちた）です。"
+  },
+  {
+    "id": "j1-P01-01-009",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "honest",
+    "answer": "正直な",
+    "choices": [
+      "正直な",
+      "勇敢な",
+      "注意深い",
+      "親切な"
+    ],
+    "alts": [
+      "しょうじきな"
+    ],
+    "note": "最初の h は発音しません（オネスト）。"
+  },
+  {
+    "id": "j1-P01-02-009",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "正直な",
+    "answer": "honest",
+    "choices": [
+      "honest",
+      "brave",
+      "careful",
+      "kind"
+    ],
+    "alts": [],
+    "note": "最初の h は発音しません（オネスト）。"
+  },
+  {
+    "id": "j1-P01-03-009",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "正直な",
+    "answer": "honest",
+    "choices": [],
+    "alts": [],
+    "note": "最初の h は発音しません（オネスト）。"
+  },
+  {
+    "id": "j1-P01-01-010",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "careful",
+    "answer": "注意深い",
+    "choices": [
+      "注意深い",
+      "正直な",
+      "陽気な",
+      "勇敢な"
+    ],
+    "alts": [
+      "ちゅういぶかい",
+      "気をつける"
+    ],
+    "note": "care（気をつける）＋ ful の形です。"
+  },
+  {
+    "id": "j1-P01-02-010",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "注意深い",
+    "answer": "careful",
+    "choices": [
+      "careful",
+      "honest",
+      "cheerful",
+      "brave"
+    ],
+    "alts": [],
+    "note": "care（気をつける）＋ ful の形です。"
+  },
+  {
+    "id": "j1-P01-03-010",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "注意深い",
+    "answer": "careful",
+    "choices": [],
+    "alts": [],
+    "note": "care（気をつける）＋ ful の形です。"
+  },
+  {
+    "id": "j1-P01-01-011",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "brave",
+    "answer": "勇敢な",
+    "choices": [
+      "勇敢な",
+      "恥ずかしがり屋の",
+      "静かな",
+      "おもしろい"
+    ],
+    "alts": [
+      "ゆうかんな",
+      "勇気のある"
+    ],
+    "note": "勇気があることを表す形容詞です。"
+  },
+  {
+    "id": "j1-P01-02-011",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "勇敢な",
+    "answer": "brave",
+    "choices": [
+      "brave",
+      "shy",
+      "quiet",
+      "funny"
+    ],
+    "alts": [],
+    "note": "勇気があることを表す形容詞です。"
+  },
+  {
+    "id": "j1-P01-03-011",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "勇敢な",
+    "answer": "brave",
+    "choices": [],
+    "alts": [],
+    "note": "勇気があることを表す形容詞です。"
+  },
+  {
+    "id": "j1-P01-01-012",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "active",
+    "answer": "活発な・活動的な",
+    "choices": [
+      "活発な・活動的な",
+      "静かな",
+      "注意深い",
+      "礼儀正しい"
+    ],
+    "alts": [
+      "活発な",
+      "活動的な",
+      "元気な"
+    ],
+    "note": "アクティブに動く様子を表します。"
+  },
+  {
+    "id": "j1-P01-02-012",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "活発な・活動的な",
+    "answer": "active",
+    "choices": [
+      "active",
+      "quiet",
+      "careful",
+      "polite"
+    ],
+    "alts": [],
+    "note": "アクティブに動く様子を表します。"
+  },
+  {
+    "id": "j1-P01-03-012",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "活発な・活動的な",
+    "answer": "active",
+    "choices": [],
+    "alts": [],
+    "note": "アクティブに動く様子を表します。"
+  },
+  {
+    "id": "j1-P01-01-013",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "funny",
+    "answer": "おもしろい・おかしい",
+    "choices": [
+      "おもしろい・おかしい",
+      "静かな",
+      "親切な",
+      "新しい"
+    ],
+    "alts": [
+      "おもしろい",
+      "おかしい"
+    ],
+    "note": "n が2つ重なります。"
+  },
+  {
+    "id": "j1-P01-02-013",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "おもしろい・おかしい",
+    "answer": "funny",
+    "choices": [
+      "funny",
+      "quiet",
+      "kind",
+      "new"
+    ],
+    "alts": [],
+    "note": "n が2つ重なります。"
+  },
+  {
+    "id": "j1-P01-03-013",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "おもしろい・おかしい",
+    "answer": "funny",
+    "choices": [],
+    "alts": [],
+    "note": "n が2つ重なります。"
+  },
+  {
+    "id": "j1-P01-01-014",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "kind",
+    "answer": "親切な・やさしい",
+    "choices": [
+      "親切な・やさしい",
+      "活発な",
+      "恥ずかしがり屋の",
+      "礼儀正しい"
+    ],
+    "alts": [
+      "親切な",
+      "やさしい"
+    ],
+    "note": "人への思いやりがある性格です。"
+  },
+  {
+    "id": "j1-P01-02-014",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "親切な・やさしい",
+    "answer": "kind",
+    "choices": [
+      "kind",
+      "active",
+      "shy",
+      "polite"
+    ],
+    "alts": [],
+    "note": "人への思いやりがある性格です。"
+  },
+  {
+    "id": "j1-P01-03-014",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "親切な・やさしい",
+    "answer": "kind",
+    "choices": [],
+    "alts": [],
+    "note": "人への思いやりがある性格です。"
+  },
+  {
+    "id": "j1-P01-01-015",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "friendly",
+    "answer": "親しみやすい",
+    "choices": [
+      "親しみやすい",
+      "はずかしがり屋の",
+      "静かな",
+      "正直な"
+    ],
+    "alts": [
+      "したしみやすい",
+      "フレンドリーな"
+    ],
+    "note": "friend（友だち）＋ ly で形容詞になります。"
+  },
+  {
+    "id": "j1-P01-02-015",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "親しみやすい",
+    "answer": "friendly",
+    "choices": [
+      "friendly",
+      "shy",
+      "quiet",
+      "honest"
+    ],
+    "alts": [],
+    "note": "friend（友だち）＋ ly で形容詞になります。"
+  },
+  {
+    "id": "j1-P01-03-015",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "親しみやすい",
+    "answer": "friendly",
+    "choices": [],
+    "alts": [],
+    "note": "friend（友だち）＋ ly で形容詞になります。"
+  },
+  {
+    "id": "j1-P01-01-016",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "student",
+    "answer": "生徒",
+    "choices": [
+      "生徒",
+      "先生",
+      "消防士",
+      "医者"
+    ],
+    "alts": [
+      "せいと",
+      "学生"
+    ],
+    "note": "a new student で「転校生／新入生」です。"
+  },
+  {
+    "id": "j1-P01-02-016",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "生徒",
+    "answer": "student",
+    "choices": [
+      "student",
+      "teacher",
+      "firefighter",
+      "doctor"
+    ],
+    "alts": [],
+    "note": "a new student で「転校生／新入生」です。"
+  },
+  {
+    "id": "j1-P01-03-016",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "生徒",
+    "answer": "student",
+    "choices": [],
+    "alts": [],
+    "note": "a new student で「転校生／新入生」です。"
+  },
+  {
+    "id": "j1-P01-01-017",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "teacher",
+    "answer": "先生",
+    "choices": [
+      "先生",
+      "生徒",
+      "看護師",
+      "選手"
+    ],
+    "alts": [
+      "せんせい",
+      "教師"
+    ],
+    "note": "teach（教える）＋ er（人）です。"
+  },
+  {
+    "id": "j1-P01-02-017",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "先生",
+    "answer": "teacher",
+    "choices": [
+      "teacher",
+      "student",
+      "nurse",
+      "player"
+    ],
+    "alts": [],
+    "note": "teach（教える）＋ er（人）です。"
+  },
+  {
+    "id": "j1-P01-03-017",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "先生",
+    "answer": "teacher",
+    "choices": [],
+    "alts": [],
+    "note": "teach（教える）＋ er（人）です。"
+  },
+  {
+    "id": "j1-P01-01-018",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "new",
+    "answer": "新しい",
+    "choices": [
+      "新しい",
+      "よい",
+      "同じ",
+      "大きい"
+    ],
+    "alts": [
+      "あたらしい"
+    ],
+    "note": "a new student で「新しい生徒」です。"
+  },
+  {
+    "id": "j1-P01-02-018",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "新しい",
+    "answer": "new",
+    "choices": [
+      "new",
+      "good",
+      "same",
+      "big"
+    ],
+    "alts": [],
+    "note": "a new student で「新しい生徒」です。"
+  },
+  {
+    "id": "j1-P01-03-018",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "新しい",
+    "answer": "new",
+    "choices": [],
+    "alts": [],
+    "note": "a new student で「新しい生徒」です。"
+  },
+  {
+    "id": "j1-P01-01-019",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "class",
+    "answer": "クラス・授業",
+    "choices": [
+      "クラス・授業",
+      "都市",
+      "国",
+      "部活"
+    ],
+    "alts": [
+      "クラス",
+      "学級",
+      "授業"
+    ],
+    "note": "in my class で「私のクラスに」です。"
+  },
+  {
+    "id": "j1-P01-02-019",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "クラス・授業",
+    "answer": "class",
+    "choices": [
+      "class",
+      "city",
+      "country",
+      "club"
+    ],
+    "alts": [],
+    "note": "in my class で「私のクラスに」です。"
+  },
+  {
+    "id": "j1-P01-03-019",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "クラス・授業",
+    "answer": "class",
+    "choices": [],
+    "alts": [],
+    "note": "in my class で「私のクラスに」です。"
+  },
+  {
+    "id": "j1-P01-01-020",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "sorry",
+    "answer": "ごめんなさい",
+    "choices": [
+      "ごめんなさい",
+      "ありがとう",
+      "さようなら",
+      "こんにちは"
+    ],
+    "alts": [
+      "すみません",
+      "申し訳ない"
+    ],
+    "note": "r が2つ重なります。"
+  },
+  {
+    "id": "j1-P01-02-020",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "ごめんなさい",
+    "answer": "sorry",
+    "choices": [
+      "sorry",
+      "thanks",
+      "goodbye",
+      "hello"
+    ],
+    "alts": [],
+    "note": "r が2つ重なります。"
+  },
+  {
+    "id": "j1-P01-03-020",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "ごめんなさい",
+    "answer": "sorry",
+    "choices": [],
+    "alts": [],
+    "note": "r が2つ重なります。"
+  },
+  {
+    "id": "j1-P01-01-021",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "goodbye",
+    "answer": "さようなら",
+    "choices": [
+      "さようなら",
+      "はじめまして",
+      "おはよう",
+      "ごめんなさい"
+    ],
+    "alts": [
+      "バイバイ",
+      "またね"
+    ],
+    "note": "別れるときのあいさつです。"
+  },
+  {
+    "id": "j1-P01-02-021",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "さようなら",
+    "answer": "goodbye",
+    "choices": [
+      "goodbye",
+      "hello",
+      "morning",
+      "sorry"
+    ],
+    "alts": [],
+    "note": "別れるときのあいさつです。"
+  },
+  {
+    "id": "j1-P01-03-021",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "さようなら",
+    "answer": "goodbye",
+    "choices": [],
+    "alts": [],
+    "note": "別れるときのあいさつです。"
+  },
+  {
+    "id": "j1-P01-01-022",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "together",
+    "answer": "いっしょに",
+    "choices": [
+      "いっしょに",
+      "ちょうど",
+      "毎日",
+      "ここで"
+    ],
+    "alts": [
+      "一緒に"
+    ],
+    "note": "Let's go together. で「いっしょに行きましょう」です。"
+  },
+  {
+    "id": "j1-P01-02-022",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "いっしょに",
+    "answer": "together",
+    "choices": [
+      "together",
+      "just",
+      "everyday",
+      "here"
+    ],
+    "alts": [],
+    "note": "Let's go together. で「いっしょに行きましょう」です。"
+  },
+  {
+    "id": "j1-P01-03-022",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "いっしょに",
+    "answer": "together",
+    "choices": [],
+    "alts": [],
+    "note": "Let's go together. で「いっしょに行きましょう」です。"
+  },
+  {
+    "id": "j1-P01-01-023",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "math",
+    "answer": "数学・算数",
+    "choices": [
+      "数学・算数",
+      "理科",
+      "社会",
+      "体育"
+    ],
+    "alts": [
+      "数学",
+      "算数",
+      "すうがく"
+    ],
+    "note": "mathematics の短い言い方です。"
+  },
+  {
+    "id": "j1-P01-02-023",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "数学・算数",
+    "answer": "math",
+    "choices": [
+      "math",
+      "science",
+      "social studies",
+      "P.E."
+    ],
+    "alts": [],
+    "note": "mathematics の短い言い方です。"
+  },
+  {
+    "id": "j1-P01-03-023",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "数学・算数",
+    "answer": "math",
+    "choices": [],
+    "alts": [],
+    "note": "mathematics の短い言い方です。"
+  },
+  {
+    "id": "j1-P01-01-024",
+    "unit": "P01",
+    "type": "word_en_to_ja_choice",
+    "question": "science",
+    "answer": "理科・科学",
+    "choices": [
+      "理科・科学",
+      "数学",
+      "音楽",
+      "国語"
+    ],
+    "alts": [
+      "理科",
+      "科学",
+      "りか"
+    ],
+    "note": "sc と c のつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-P01-02-024",
+    "unit": "P01",
+    "type": "word_ja_to_en_choice",
+    "question": "理科・科学",
+    "answer": "science",
+    "choices": [
+      "science",
+      "math",
+      "music",
+      "Japanese"
+    ],
+    "alts": [],
+    "note": "sc と c のつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-P01-03-024",
+    "unit": "P01",
+    "type": "word_ja_to_en_input",
+    "question": "理科・科学",
+    "answer": "science",
+    "choices": [],
+    "alts": [],
+    "note": "sc と c のつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-P01-07-001",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "I'm sorry.",
+    "answer": "ごめんなさい。",
+    "choices": [
+      "ごめんなさい。",
+      "大丈夫ですよ。",
+      "なるほど。",
+      "私もです。"
+    ],
+    "alts": [
+      "すみません。",
+      "ごめんね。"
+    ],
+    "note": "あやまるときの定番の表現です。"
+  },
+  {
+    "id": "j1-P01-08-001",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "ごめんなさい。",
+    "answer": "I'm sorry.",
+    "choices": [
+      "I'm sorry.",
+      "No problem.",
+      "I see.",
+      "Me too."
+    ],
+    "alts": [
+      "I am sorry."
+    ],
+    "note": "あやまるときの定番の表現です。"
+  },
+  {
+    "id": "j1-P01-09-001",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "ごめんなさい。",
+    "answer": "I'm sorry.",
+    "choices": [],
+    "alts": [
+      "I am sorry."
+    ],
+    "note": "あやまるときの定番の表現です。"
+  },
+  {
+    "id": "j1-P01-07-002",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Pardon me?",
+    "answer": "もう一度言ってください。",
+    "choices": [
+      "もう一度言ってください。",
+      "お元気ですか。",
+      "はじめまして。",
+      "問題ありません。"
+    ],
+    "alts": [
+      "すみません、聞き取れませんでした。",
+      "もう一回言ってください。"
+    ],
+    "note": "相手の話を聞き返したいときに使います。"
+  },
+  {
+    "id": "j1-P01-08-002",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "もう一度言ってください。",
+    "answer": "Pardon me?",
+    "choices": [
+      "Pardon me?",
+      "How are you?",
+      "Nice to meet you.",
+      "No problem."
+    ],
+    "alts": [],
+    "note": "相手の話を聞き返したいときに使います。"
+  },
+  {
+    "id": "j1-P01-09-002",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "もう一度言ってください。",
+    "answer": "Pardon me?",
+    "choices": [],
+    "alts": [],
+    "note": "相手の話を聞き返したいときに使います。"
+  },
+  {
+    "id": "j1-P01-07-003",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Nice to meet you.",
+    "answer": "はじめまして。",
+    "choices": [
+      "はじめまして。",
+      "さようなら。",
+      "ありがとう。",
+      "どういたしまして。"
+    ],
+    "alts": [
+      "お会いできてうれしいです。",
+      "よろしく。"
+    ],
+    "note": "初対面のあいさつです。返すときは最後に too をつけます。"
+  },
+  {
+    "id": "j1-P01-08-003",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "はじめまして。",
+    "answer": "Nice to meet you.",
+    "choices": [
+      "Nice to meet you.",
+      "Goodbye.",
+      "Thank you.",
+      "No problem."
+    ],
+    "alts": [],
+    "note": "初対面のあいさつです。返すときは最後に too をつけます。"
+  },
+  {
+    "id": "j1-P01-09-003",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "はじめまして。",
+    "answer": "Nice to meet you.",
+    "choices": [],
+    "alts": [],
+    "note": "初対面のあいさつです。返すときは最後に too をつけます。"
+  },
+  {
+    "id": "j1-P01-07-004",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "No problem.",
+    "answer": "問題ありません・大丈夫ですよ。",
+    "choices": [
+      "問題ありません・大丈夫ですよ。",
+      "ごめんなさい。",
+      "わかりません。",
+      "また会いましょう。"
+    ],
+    "alts": [
+      "大丈夫ですよ。",
+      "問題ないよ。",
+      "いいですよ。"
+    ],
+    "note": "お礼を言われたときの返しにもよく使います。"
+  },
+  {
+    "id": "j1-P01-08-004",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "問題ありません・大丈夫ですよ。",
+    "answer": "No problem.",
+    "choices": [
+      "No problem.",
+      "I'm sorry.",
+      "I don't know.",
+      "See you."
+    ],
+    "alts": [],
+    "note": "お礼を言われたときの返しにもよく使います。"
+  },
+  {
+    "id": "j1-P01-09-004",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "問題ありません・大丈夫ですよ。",
+    "answer": "No problem.",
+    "choices": [],
+    "alts": [],
+    "note": "お礼を言われたときの返しにもよく使います。"
+  },
+  {
+    "id": "j1-P01-07-005",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be good at",
+    "answer": "〜が得意である",
+    "choices": [
+      "〜が得意である",
+      "〜の出身である",
+      "〜のファンである",
+      "〜に行きたい"
+    ],
+    "alts": [
+      "〜が得意だ",
+      "〜が上手である"
+    ],
+    "note": "I'm good at P.E. で「私は体育が得意です」です。"
+  },
+  {
+    "id": "j1-P01-08-005",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜が得意である",
+    "answer": "be good at",
+    "choices": [
+      "be good at",
+      "be from",
+      "be a fan of",
+      "want to go to"
+    ],
+    "alts": [],
+    "note": "I'm good at P.E. で「私は体育が得意です」です。"
+  },
+  {
+    "id": "j1-P01-09-005",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜が得意である",
+    "answer": "be good at",
+    "choices": [],
+    "alts": [],
+    "note": "I'm good at P.E. で「私は体育が得意です」です。"
+  },
+  {
+    "id": "j1-P01-07-006",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "a fan of",
+    "answer": "〜のファン",
+    "choices": [
+      "〜のファン",
+      "〜の先生",
+      "〜の友だち",
+      "〜の出身"
+    ],
+    "alts": [
+      "〜が好き",
+      "〜のファンだ"
+    ],
+    "note": "I'm a fan of baseball. で「野球のファンです」です。"
+  },
+  {
+    "id": "j1-P01-08-006",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜のファン",
+    "answer": "a fan of",
+    "choices": [
+      "a fan of",
+      "a teacher of",
+      "a friend of",
+      "from"
+    ],
+    "alts": [],
+    "note": "I'm a fan of baseball. で「野球のファンです」です。"
+  },
+  {
+    "id": "j1-P01-09-006",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜のファン",
+    "answer": "a fan of",
+    "choices": [],
+    "alts": [],
+    "note": "I'm a fan of baseball. で「野球のファンです」です。"
+  },
+  {
+    "id": "j1-P01-07-007",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "social studies",
+    "answer": "社会（科）",
+    "choices": [
+      "社会（科）",
+      "理科",
+      "数学",
+      "体育"
+    ],
+    "alts": [
+      "社会",
+      "しゃかい"
+    ],
+    "note": "studies は複数形になる点に注意しましょう。"
+  },
+  {
+    "id": "j1-P01-08-007",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "社会（科）",
+    "answer": "social studies",
+    "choices": [
+      "social studies",
+      "science",
+      "math",
+      "P.E."
+    ],
+    "alts": [],
+    "note": "studies は複数形になる点に注意しましょう。"
+  },
+  {
+    "id": "j1-P01-09-007",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "社会（科）",
+    "answer": "social studies",
+    "choices": [],
+    "alts": [],
+    "note": "studies は複数形になる点に注意しましょう。"
+  },
+  {
+    "id": "j1-P01-07-008",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "the U.S.",
+    "answer": "アメリカ（合衆国）",
+    "choices": [
+      "アメリカ（合衆国）",
+      "イギリス",
+      "オーストラリア",
+      "カナダ"
+    ],
+    "alts": [
+      "アメリカ",
+      "アメリカ合衆国",
+      "米国"
+    ],
+    "note": "the U.S. には the をつけます。"
+  },
+  {
+    "id": "j1-P01-08-008",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "アメリカ（合衆国）",
+    "answer": "the U.S.",
+    "choices": [
+      "the U.S.",
+      "the U.K.",
+      "Australia",
+      "Canada"
+    ],
+    "alts": [
+      "the US"
+    ],
+    "note": "the U.S. には the をつけます。"
+  },
+  {
+    "id": "j1-P01-09-008",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "アメリカ（合衆国）",
+    "answer": "the U.S.",
+    "choices": [],
+    "alts": [
+      "the US"
+    ],
+    "note": "the U.S. には the をつけます。"
+  },
+  {
+    "id": "j1-P01-07-009",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "the U.K.",
+    "answer": "イギリス",
+    "choices": [
+      "イギリス",
+      "アメリカ",
+      "オーストラリア",
+      "ブラジル"
+    ],
+    "alts": [
+      "英国",
+      "連合王国"
+    ],
+    "note": "the U.K. も the をつけて表します。"
+  },
+  {
+    "id": "j1-P01-08-009",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "イギリス",
+    "answer": "the U.K.",
+    "choices": [
+      "the U.K.",
+      "the U.S.",
+      "Australia",
+      "Brazil"
+    ],
+    "alts": [
+      "the UK"
+    ],
+    "note": "the U.K. も the をつけて表します。"
+  },
+  {
+    "id": "j1-P01-09-009",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "イギリス",
+    "answer": "the U.K.",
+    "choices": [],
+    "alts": [
+      "the UK"
+    ],
+    "note": "the U.K. も the をつけて表します。"
+  },
+  {
+    "id": "j1-P01-07-010",
+    "unit": "P01",
+    "type": "idiom_en_to_ja_choice",
+    "question": "just like me",
+    "answer": "ちょうど私と同じ",
+    "choices": [
+      "ちょうど私と同じ",
+      "私のクラスにいる",
+      "私の出身地と同じ",
+      "いっしょに行く"
+    ],
+    "alts": [
+      "私と同じ",
+      "まるで私みたい"
+    ],
+    "note": "like は「〜のような／〜と同じ」の意味です。"
+  },
+  {
+    "id": "j1-P01-08-010",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_choice",
+    "question": "ちょうど私と同じ",
+    "answer": "just like me",
+    "choices": [
+      "just like me",
+      "in my class",
+      "from my city",
+      "go together"
+    ],
+    "alts": [],
+    "note": "like は「〜のような／〜と同じ」の意味です。"
+  },
+  {
+    "id": "j1-P01-09-010",
+    "unit": "P01",
+    "type": "idiom_ja_to_en_input",
+    "question": "ちょうど私と同じ",
+    "answer": "just like me",
+    "choices": [],
+    "alts": [],
+    "note": "like は「〜のような／〜と同じ」の意味です。"
+  },
+  {
+    "id": "j1-P01-04-001",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Hi, I'm Mao.",
+    "answer": "こんにちは、私は真央です。",
+    "choices": [
+      "こんにちは、私は真央です。",
+      "さようなら、私は真央です。",
+      "あなたは真央ですか。",
+      "私は真央ではありません。"
+    ],
+    "alts": [
+      "やあ、私は真央です。",
+      "こんにちは、真央です。"
+    ],
+    "note": "I'm は I am の短縮形です。"
+  },
+  {
+    "id": "j1-P01-05-001",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "こんにちは、私は真央です。",
+    "answer": "Hi, I'm Mao.",
+    "choices": [
+      "Hi, I'm Mao.",
+      "Goodbye, I'm Mao.",
+      "Are you Mao?",
+      "I'm not Mao."
+    ],
+    "alts": [
+      "Hi, I am Mao."
+    ],
+    "note": "I'm は I am の短縮形です。"
+  },
+  {
+    "id": "j1-P01-06-001",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "こんにちは、私は真央です。",
+    "answer": "Hi, I'm Mao.",
+    "choices": [],
+    "alts": [
+      "Hi, I am Mao."
+    ],
+    "note": "I'm は I am の短縮形です。"
+  },
+  {
+    "id": "j1-P01-04-002",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Sorry, I'm not Mao.",
+    "answer": "ごめんなさい、私は真央ではありません。",
+    "choices": [
+      "ごめんなさい、私は真央ではありません。",
+      "こんにちは、私は真央です。",
+      "あなたは真央ではありません。",
+      "ごめんなさい、私は健ではありません。"
+    ],
+    "alts": [
+      "すみません、私は真央ではありません。",
+      "ごめん、真央じゃないよ。"
+    ],
+    "note": "be動詞の否定文は be動詞の後ろに not を置きます。"
+  },
+  {
+    "id": "j1-P01-05-002",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ごめんなさい、私は真央ではありません。",
+    "answer": "Sorry, I'm not Mao.",
+    "choices": [
+      "Sorry, I'm not Mao.",
+      "Hi, I'm Mao.",
+      "You're not Mao.",
+      "Sorry, I'm not Ken."
+    ],
+    "alts": [
+      "Sorry, I am not Mao."
+    ],
+    "note": "be動詞の否定文は be動詞の後ろに not を置きます。"
+  },
+  {
+    "id": "j1-P01-06-002",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "ごめんなさい、私は真央ではありません。",
+    "answer": "Sorry, I'm not Mao.",
+    "choices": [],
+    "alts": [
+      "Sorry, I am not Mao."
+    ],
+    "note": "be動詞の否定文は be動詞の後ろに not を置きます。"
+  },
+  {
+    "id": "j1-P01-04-003",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Oh, you are Mao.",
+    "answer": "ああ、あなたが真央ですね。",
+    "choices": [
+      "ああ、あなたが真央ですね。",
+      "ああ、私は真央です。",
+      "あなたは真央ですか。",
+      "あなたは真央ではありません。"
+    ],
+    "alts": [
+      "ああ、あなたは真央ですね。",
+      "へえ、あなたが真央なんですね。"
+    ],
+    "note": "you are は「あなたは〜です」という意味です。"
+  },
+  {
+    "id": "j1-P01-05-003",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ああ、あなたが真央ですね。",
+    "answer": "Oh, you are Mao.",
+    "choices": [
+      "Oh, you are Mao.",
+      "Oh, I am Mao.",
+      "Are you Mao?",
+      "You are not Mao."
+    ],
+    "alts": [
+      "Oh, you're Mao."
+    ],
+    "note": "you are は「あなたは〜です」という意味です。"
+  },
+  {
+    "id": "j1-P01-06-003",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "ああ、あなたが真央ですね。",
+    "answer": "Oh, you are Mao.",
+    "choices": [],
+    "alts": [
+      "Oh, you're Mao."
+    ],
+    "note": "you are は「あなたは〜です」という意味です。"
+  },
+  {
+    "id": "j1-P01-04-004",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Are you from Australia?",
+    "answer": "あなたはオーストラリア出身ですか。",
+    "choices": [
+      "あなたはオーストラリア出身ですか。",
+      "あなたはブラジル出身ですか。",
+      "私はオーストラリア出身です。",
+      "あなたはオーストラリアに住んでいますか。"
+    ],
+    "alts": [
+      "オーストラリア出身ですか。",
+      "あなたはオーストラリアの出身ですか。"
+    ],
+    "note": "Are you 〜? の疑問文は語順をひっくり返します。"
+  },
+  {
+    "id": "j1-P01-05-004",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはオーストラリア出身ですか。",
+    "answer": "Are you from Australia?",
+    "choices": [
+      "Are you from Australia?",
+      "Are you from Brazil?",
+      "I'm from Australia.",
+      "Do you live in Australia?"
+    ],
+    "alts": [],
+    "note": "Are you 〜? の疑問文は語順をひっくり返します。"
+  },
+  {
+    "id": "j1-P01-06-004",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはオーストラリア出身ですか。",
+    "answer": "Are you from Australia?",
+    "choices": [],
+    "alts": [],
+    "note": "Are you 〜? の疑問文は語順をひっくり返します。"
+  },
+  {
+    "id": "j1-P01-04-005",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm from Brazil.",
+    "answer": "私はブラジル出身です。",
+    "choices": [
+      "私はブラジル出身です。",
+      "私は日本出身です。",
+      "あなたはブラジル出身です。",
+      "私はブラジル出身ではありません。"
+    ],
+    "alts": [
+      "わたしはブラジル出身です。",
+      "ブラジル出身です。"
+    ],
+    "note": "国名の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-P01-05-005",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はブラジル出身です。",
+    "answer": "I'm from Brazil.",
+    "choices": [
+      "I'm from Brazil.",
+      "I'm from Japan.",
+      "You're from Brazil.",
+      "I'm not from Brazil."
+    ],
+    "alts": [
+      "I am from Brazil."
+    ],
+    "note": "国名の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-P01-06-005",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はブラジル出身です。",
+    "answer": "I'm from Brazil.",
+    "choices": [],
+    "alts": [
+      "I am from Brazil."
+    ],
+    "note": "国名の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-P01-04-006",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm in 1-B.",
+    "answer": "私は1年B組です。",
+    "choices": [
+      "私は1年B組です。",
+      "あなたは1年B組です。",
+      "私は1年A組です。",
+      "私は1年B組ではありません。"
+    ],
+    "alts": [
+      "わたしは1年B組です。",
+      "1年B組です。"
+    ],
+    "note": "所属するクラスは in 〜 で表します。"
+  },
+  {
+    "id": "j1-P01-05-006",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は1年B組です。",
+    "answer": "I'm in 1-B.",
+    "choices": [
+      "I'm in 1-B.",
+      "You're in 1-B.",
+      "I'm in 1-A.",
+      "I'm not in 1-B."
+    ],
+    "alts": [
+      "I am in 1-B."
+    ],
+    "note": "所属するクラスは in 〜 で表します。"
+  },
+  {
+    "id": "j1-P01-06-006",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は1年B組です。",
+    "answer": "I'm in 1-B.",
+    "choices": [],
+    "alts": [
+      "I am in 1-B."
+    ],
+    "note": "所属するクラスは in 〜 で表します。"
+  },
+  {
+    "id": "j1-P01-04-007",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm from New York.",
+    "answer": "私はニューヨーク出身です。",
+    "choices": [
+      "私はニューヨーク出身です。",
+      "私はさいたま市出身です。",
+      "私はニューヨークに行きたいです。",
+      "あなたはニューヨーク出身ですか。"
+    ],
+    "alts": [
+      "わたしはニューヨーク出身です。"
+    ],
+    "note": "New York のように2語の都市名もそれぞれ大文字で始めます。"
+  },
+  {
+    "id": "j1-P01-05-007",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はニューヨーク出身です。",
+    "answer": "I'm from New York.",
+    "choices": [
+      "I'm from New York.",
+      "I'm from Saitama City.",
+      "I want to go to New York.",
+      "Are you from New York?"
+    ],
+    "alts": [
+      "I am from New York."
+    ],
+    "note": "New York のように2語の都市名もそれぞれ大文字で始めます。"
+  },
+  {
+    "id": "j1-P01-06-007",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はニューヨーク出身です。",
+    "answer": "I'm from New York.",
+    "choices": [],
+    "alts": [
+      "I am from New York."
+    ],
+    "note": "New York のように2語の都市名もそれぞれ大文字で始めます。"
+  },
+  {
+    "id": "j1-P01-04-008",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "You're not from this city.",
+    "answer": "あなたはこの市の出身ではないのですね。",
+    "choices": [
+      "あなたはこの市の出身ではないのですね。",
+      "あなたはこの市の出身です。",
+      "私はこの市の出身ではありません。",
+      "あなたはこの市の出身ですか。"
+    ],
+    "alts": [
+      "あなたはこの市の出身ではありません。",
+      "この市の出身ではないのですね。"
+    ],
+    "note": "You're not 〜 は You are not 〜 の短縮形です。"
+  },
+  {
+    "id": "j1-P01-05-008",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはこの市の出身ではないのですね。",
+    "answer": "You're not from this city.",
+    "choices": [
+      "You're not from this city.",
+      "You're from this city.",
+      "I'm not from this city.",
+      "Are you from this city?"
+    ],
+    "alts": [
+      "You are not from this city.",
+      "You aren't from this city."
+    ],
+    "note": "You're not 〜 は You are not 〜 の短縮形です。"
+  },
+  {
+    "id": "j1-P01-06-008",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはこの市の出身ではないのですね。",
+    "answer": "You're not from this city.",
+    "choices": [],
+    "alts": [
+      "You are not from this city.",
+      "You aren't from this city."
+    ],
+    "note": "You're not 〜 は You are not 〜 の短縮形です。"
+  },
+  {
+    "id": "j1-P01-04-009",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "You're just like me.",
+    "answer": "あなたはちょうど私と同じですね。",
+    "choices": [
+      "あなたはちょうど私と同じですね。",
+      "あなたは私のクラスメートですね。",
+      "私はあなたが好きです。",
+      "あなたは私と同じではありません。"
+    ],
+    "alts": [
+      "私と同じですね。",
+      "ちょうど私と同じですね。"
+    ],
+    "note": "be動詞＋just like me で「ちょうど私と同じ」を表します。"
+  },
+  {
+    "id": "j1-P01-05-009",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはちょうど私と同じですね。",
+    "answer": "You're just like me.",
+    "choices": [
+      "You're just like me.",
+      "You're my classmate.",
+      "I like you.",
+      "You're not like me."
+    ],
+    "alts": [
+      "You are just like me."
+    ],
+    "note": "be動詞＋just like me で「ちょうど私と同じ」を表します。"
+  },
+  {
+    "id": "j1-P01-06-009",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはちょうど私と同じですね。",
+    "answer": "You're just like me.",
+    "choices": [],
+    "alts": [
+      "You are just like me."
+    ],
+    "note": "be動詞＋just like me で「ちょうど私と同じ」を表します。"
+  },
+  {
+    "id": "j1-P01-04-010",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Are you a new student?",
+    "answer": "あなたは新しい生徒ですか。",
+    "choices": [
+      "あなたは新しい生徒ですか。",
+      "私は新しい生徒です。",
+      "あなたは先生ですか。",
+      "あなたは同じクラスですか。"
+    ],
+    "alts": [
+      "あなたは新入生ですか。",
+      "あなたは転校生ですか。"
+    ],
+    "note": "Yes/No で答えられる疑問文は、文末を上げて発音します。"
+  },
+  {
+    "id": "j1-P01-05-010",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは新しい生徒ですか。",
+    "answer": "Are you a new student?",
+    "choices": [
+      "Are you a new student?",
+      "I am a new student.",
+      "Are you a teacher?",
+      "Are you in my class?"
+    ],
+    "alts": [],
+    "note": "Yes/No で答えられる疑問文は、文末を上げて発音します。"
+  },
+  {
+    "id": "j1-P01-06-010",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは新しい生徒ですか。",
+    "answer": "Are you a new student?",
+    "choices": [],
+    "alts": [],
+    "note": "Yes/No で答えられる疑問文は、文末を上げて発音します。"
+  },
+  {
+    "id": "j1-P01-04-011",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Yes, I am.",
+    "answer": "はい、そうです。",
+    "choices": [
+      "はい、そうです。",
+      "いいえ、違います。",
+      "はい、私もです。",
+      "いいえ、できません。"
+    ],
+    "alts": [
+      "はい、そうです"
+    ],
+    "note": "Are you 〜? と聞かれたときの肯定の答え方です。"
+  },
+  {
+    "id": "j1-P01-05-011",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "はい、そうです。",
+    "answer": "Yes, I am.",
+    "choices": [
+      "Yes, I am.",
+      "No, I'm not.",
+      "Yes, me too.",
+      "No, I can't."
+    ],
+    "alts": [],
+    "note": "Are you 〜? と聞かれたときの肯定の答え方です。"
+  },
+  {
+    "id": "j1-P01-06-011",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "はい、そうです。",
+    "answer": "Yes, I am.",
+    "choices": [],
+    "alts": [],
+    "note": "Are you 〜? と聞かれたときの肯定の答え方です。"
+  },
+  {
+    "id": "j1-P01-04-012",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "You are in my class!",
+    "answer": "あなたは私のクラスですね。",
+    "choices": [
+      "あなたは私のクラスですね。",
+      "私はあなたのクラスですね。",
+      "あなたは私のクラスですか。",
+      "あなたは私のクラスではありません。"
+    ],
+    "alts": [
+      "同じクラスですね。",
+      "私のクラスにいるんですね。"
+    ],
+    "note": "in my class で「私のクラスに所属している」という意味です。"
+  },
+  {
+    "id": "j1-P01-05-012",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは私のクラスですね。",
+    "answer": "You are in my class!",
+    "choices": [
+      "You are in my class!",
+      "I am in your class!",
+      "Are you in my class?",
+      "You are not in my class."
+    ],
+    "alts": [
+      "You're in my class!",
+      "You are in my class."
+    ],
+    "note": "in my class で「私のクラスに所属している」という意味です。"
+  },
+  {
+    "id": "j1-P01-06-012",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは私のクラスですね。",
+    "answer": "You are in my class!",
+    "choices": [],
+    "alts": [
+      "You're in my class!",
+      "You are in my class."
+    ],
+    "note": "in my class で「私のクラスに所属している」という意味です。"
+  },
+  {
+    "id": "j1-P01-04-013",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I want to go to the gym.",
+    "answer": "私は体育館に行きたいです。",
+    "choices": [
+      "私は体育館に行きたいです。",
+      "私は音楽室に行きたいです。",
+      "私は体育館にいます。",
+      "体育館へ行きましょう。"
+    ],
+    "alts": [
+      "体育館に行きたいです。",
+      "わたしは体育館に行きたいです。"
+    ],
+    "note": "want to go to 〜 で「〜へ行きたい」を表します。"
+  },
+  {
+    "id": "j1-P01-05-013",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は体育館に行きたいです。",
+    "answer": "I want to go to the gym.",
+    "choices": [
+      "I want to go to the gym.",
+      "I want to go to the music room.",
+      "I am in the gym.",
+      "Let's go to the gym."
+    ],
+    "alts": [],
+    "note": "want to go to 〜 で「〜へ行きたい」を表します。"
+  },
+  {
+    "id": "j1-P01-06-013",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は体育館に行きたいです。",
+    "answer": "I want to go to the gym.",
+    "choices": [],
+    "alts": [],
+    "note": "want to go to 〜 で「〜へ行きたい」を表します。"
+  },
+  {
+    "id": "j1-P01-04-014",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's go together.",
+    "answer": "いっしょに行きましょう。",
+    "choices": [
+      "いっしょに行きましょう。",
+      "体育館で会いましょう。",
+      "いっしょに食べましょう。",
+      "いっしょに練習しましょう。"
+    ],
+    "alts": [
+      "一緒に行きましょう。",
+      "いっしょに行こう。"
+    ],
+    "note": "相手をさそうときの便利な表現です。"
+  },
+  {
+    "id": "j1-P01-05-014",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いっしょに行きましょう。",
+    "answer": "Let's go together.",
+    "choices": [
+      "Let's go together.",
+      "Let's meet in the gym.",
+      "Let's eat together.",
+      "Let's practice together."
+    ],
+    "alts": [],
+    "note": "相手をさそうときの便利な表現です。"
+  },
+  {
+    "id": "j1-P01-06-014",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "いっしょに行きましょう。",
+    "answer": "Let's go together.",
+    "choices": [],
+    "alts": [],
+    "note": "相手をさそうときの便利な表現です。"
+  },
+  {
+    "id": "j1-P01-04-015",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm good at P.E.",
+    "answer": "私は体育が得意です。",
+    "choices": [
+      "私は体育が得意です。",
+      "私は数学が得意です。",
+      "私は体育が好きです。",
+      "私は体育の先生です。"
+    ],
+    "alts": [
+      "わたしは体育が得意です。",
+      "体育が得意です。"
+    ],
+    "note": "P.E. は体育（Physical Education）の略です。"
+  },
+  {
+    "id": "j1-P01-05-015",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は体育が得意です。",
+    "answer": "I'm good at P.E.",
+    "choices": [
+      "I'm good at P.E.",
+      "I'm good at math.",
+      "I like P.E.",
+      "I'm a P.E. teacher."
+    ],
+    "alts": [
+      "I am good at P.E."
+    ],
+    "note": "P.E. は体育（Physical Education）の略です。"
+  },
+  {
+    "id": "j1-P01-06-015",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は体育が得意です。",
+    "answer": "I'm good at P.E.",
+    "choices": [],
+    "alts": [
+      "I am good at P.E."
+    ],
+    "note": "P.E. は体育（Physical Education）の略です。"
+  },
+  {
+    "id": "j1-P01-04-016",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm a fan of baseball.",
+    "answer": "私は野球のファンです。",
+    "choices": [
+      "私は野球のファンです。",
+      "私はサッカーのファンです。",
+      "私は野球が得意です。",
+      "私は野球部に入りたいです。"
+    ],
+    "alts": [
+      "私は野球ファンです。",
+      "わたしは野球のファンです。"
+    ],
+    "note": "a fan of 〜 で「〜のファン」を表します。"
+  },
+  {
+    "id": "j1-P01-05-016",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は野球のファンです。",
+    "answer": "I'm a fan of baseball.",
+    "choices": [
+      "I'm a fan of baseball.",
+      "I'm a fan of soccer.",
+      "I'm good at baseball.",
+      "I want to join the baseball team."
+    ],
+    "alts": [
+      "I am a fan of baseball."
+    ],
+    "note": "a fan of 〜 で「〜のファン」を表します。"
+  },
+  {
+    "id": "j1-P01-06-016",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は野球のファンです。",
+    "answer": "I'm a fan of baseball.",
+    "choices": [],
+    "alts": [
+      "I am a fan of baseball."
+    ],
+    "note": "a fan of 〜 で「〜のファン」を表します。"
+  },
+  {
+    "id": "j1-P01-04-017",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Are you Jun?",
+    "answer": "あなたはジュンですか。",
+    "choices": [
+      "あなたはジュンですか。",
+      "私はジュンです。",
+      "あなたはジュンではありません。",
+      "あなたはどこ出身ですか。"
+    ],
+    "alts": [
+      "ジュンですか。",
+      "君はジュンですか。"
+    ],
+    "note": "Are you 〜? の疑問文です。文末に ? をつけます。"
+  },
+  {
+    "id": "j1-P01-05-017",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはジュンですか。",
+    "answer": "Are you Jun?",
+    "choices": [
+      "Are you Jun?",
+      "I am Jun.",
+      "You are not Jun.",
+      "Where are you from?"
+    ],
+    "alts": [],
+    "note": "Are you 〜? の疑問文です。文末に ? をつけます。"
+  },
+  {
+    "id": "j1-P01-06-017",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはジュンですか。",
+    "answer": "Are you Jun?",
+    "choices": [],
+    "alts": [],
+    "note": "Are you 〜? の疑問文です。文末に ? をつけます。"
+  },
+  {
+    "id": "j1-P01-04-018",
+    "unit": "P01",
+    "type": "sentence_en_to_ja_choice",
+    "question": "No, I'm not.",
+    "answer": "いいえ、違います。",
+    "choices": [
+      "いいえ、違います。",
+      "はい、そうです。",
+      "なるほど。",
+      "大丈夫です。"
+    ],
+    "alts": [
+      "いいえ、ちがいます。",
+      "いいえ、そうではありません。"
+    ],
+    "note": "Are you 〜? に対する否定の答え方です。"
+  },
+  {
+    "id": "j1-P01-05-018",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いいえ、違います。",
+    "answer": "No, I'm not.",
+    "choices": [
+      "No, I'm not.",
+      "Yes, I am.",
+      "I see.",
+      "No problem."
+    ],
+    "alts": [
+      "No, I am not."
+    ],
+    "note": "Are you 〜? に対する否定の答え方です。"
+  },
+  {
+    "id": "j1-P01-06-018",
+    "unit": "P01",
+    "type": "sentence_ja_to_en_input",
+    "question": "いいえ、違います。",
+    "answer": "No, I'm not.",
+    "choices": [],
+    "alts": [
+      "No, I am not."
+    ],
+    "note": "Are you 〜? に対する否定の答え方です。"
+  }
+]

@@ -1,0 +1,2268 @@
+[
+  {
+    "id": "j1-P02-01-001",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "after",
+    "answer": "〜の後に",
+    "choices": [
+      "〜の後に",
+      "〜の前に",
+      "〜の間に",
+      "〜の家で"
+    ],
+    "alts": [
+      "〜のあとで",
+      "〜のあとに"
+    ],
+    "note": "after school で「放課後に」という意味です。"
+  },
+  {
+    "id": "j1-P02-02-001",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "〜の後に",
+    "answer": "after",
+    "choices": [
+      "after",
+      "before",
+      "during",
+      "at"
+    ],
+    "alts": [],
+    "note": "after school で「放課後に」という意味です。"
+  },
+  {
+    "id": "j1-P02-03-001",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "〜の後に",
+    "answer": "after",
+    "choices": [],
+    "alts": [],
+    "note": "after school で「放課後に」という意味です。"
+  },
+  {
+    "id": "j1-P02-01-002",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "before",
+    "answer": "〜の前に",
+    "choices": [
+      "〜の前に",
+      "〜の後に",
+      "〜の間に",
+      "〜のために"
+    ],
+    "alts": [
+      "〜のまえに"
+    ],
+    "note": "before dinner で「夕食前に」です。"
+  },
+  {
+    "id": "j1-P02-02-002",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "〜の前に",
+    "answer": "before",
+    "choices": [
+      "before",
+      "after",
+      "during",
+      "for"
+    ],
+    "alts": [],
+    "note": "before dinner で「夕食前に」です。"
+  },
+  {
+    "id": "j1-P02-03-002",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "〜の前に",
+    "answer": "before",
+    "choices": [],
+    "alts": [],
+    "note": "before dinner で「夕食前に」です。"
+  },
+  {
+    "id": "j1-P02-01-003",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "grow",
+    "answer": "育てる・成長する",
+    "choices": [
+      "育てる・成長する",
+      "使う",
+      "歩く",
+      "掃除する"
+    ],
+    "alts": [
+      "育てる",
+      "成長する",
+      "そだてる"
+    ],
+    "note": "grow flowers で「花を育てる」です。"
+  },
+  {
+    "id": "j1-P02-02-003",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "育てる・成長する",
+    "answer": "grow",
+    "choices": [
+      "grow",
+      "use",
+      "walk",
+      "clean"
+    ],
+    "alts": [],
+    "note": "grow flowers で「花を育てる」です。"
+  },
+  {
+    "id": "j1-P02-03-003",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "育てる・成長する",
+    "answer": "grow",
+    "choices": [],
+    "alts": [],
+    "note": "grow flowers で「花を育てる」です。"
+  },
+  {
+    "id": "j1-P02-01-004",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "use",
+    "answer": "使う",
+    "choices": [
+      "使う",
+      "描く",
+      "持つ",
+      "歩く"
+    ],
+    "alts": [
+      "つかう",
+      "使用する"
+    ],
+    "note": "use a computer で「コンピューターを使う」です。"
+  },
+  {
+    "id": "j1-P02-02-004",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "使う",
+    "answer": "use",
+    "choices": [
+      "use",
+      "draw",
+      "have",
+      "walk"
+    ],
+    "alts": [],
+    "note": "use a computer で「コンピューターを使う」です。"
+  },
+  {
+    "id": "j1-P02-03-004",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "使う",
+    "answer": "use",
+    "choices": [],
+    "alts": [],
+    "note": "use a computer で「コンピューターを使う」です。"
+  },
+  {
+    "id": "j1-P02-01-005",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "weekend",
+    "answer": "週末",
+    "choices": [
+      "週末",
+      "明日",
+      "昼休み",
+      "夕食"
+    ],
+    "alts": [
+      "しゅうまつ",
+      "土日"
+    ],
+    "note": "on weekends で「週末に」という意味になります。"
+  },
+  {
+    "id": "j1-P02-02-005",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "週末",
+    "answer": "weekend",
+    "choices": [
+      "weekend",
+      "tomorrow",
+      "lunch break",
+      "dinner"
+    ],
+    "alts": [],
+    "note": "on weekends で「週末に」という意味になります。"
+  },
+  {
+    "id": "j1-P02-03-005",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "週末",
+    "answer": "weekend",
+    "choices": [],
+    "alts": [],
+    "note": "on weekends で「週末に」という意味になります。"
+  },
+  {
+    "id": "j1-P02-01-006",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "but",
+    "answer": "しかし・でも",
+    "choices": [
+      "しかし・でも",
+      "そして",
+      "または",
+      "いっしょに"
+    ],
+    "alts": [
+      "しかし",
+      "でも",
+      "けれども"
+    ],
+    "note": "反対の内容をつなぐときに使います。"
+  },
+  {
+    "id": "j1-P02-02-006",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "しかし・でも",
+    "answer": "but",
+    "choices": [
+      "but",
+      "and",
+      "or",
+      "together"
+    ],
+    "alts": [],
+    "note": "反対の内容をつなぐときに使います。"
+  },
+  {
+    "id": "j1-P02-03-006",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "しかし・でも",
+    "answer": "but",
+    "choices": [],
+    "alts": [],
+    "note": "反対の内容をつなぐときに使います。"
+  },
+  {
+    "id": "j1-P02-01-007",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "question",
+    "answer": "質問",
+    "choices": [
+      "質問",
+      "休憩",
+      "絵",
+      "ノート"
+    ],
+    "alts": [
+      "しつもん",
+      "問い"
+    ],
+    "note": "I have a question for you. で「あなたに質問があります」です。"
+  },
+  {
+    "id": "j1-P02-02-007",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "質問",
+    "answer": "question",
+    "choices": [
+      "question",
+      "break",
+      "picture",
+      "notebook"
+    ],
+    "alts": [],
+    "note": "I have a question for you. で「あなたに質問があります」です。"
+  },
+  {
+    "id": "j1-P02-03-007",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "質問",
+    "answer": "question",
+    "choices": [],
+    "alts": [],
+    "note": "I have a question for you. で「あなたに質問があります」です。"
+  },
+  {
+    "id": "j1-P02-01-008",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "sure",
+    "answer": "もちろんです・いいですよ",
+    "choices": [
+      "もちろんです・いいですよ",
+      "ごめんなさい",
+      "ほんとうに",
+      "さようなら"
+    ],
+    "alts": [
+      "もちろん",
+      "いいですよ",
+      "たしかに"
+    ],
+    "note": "相手にたずねられて快く引き受けるときに使います。"
+  },
+  {
+    "id": "j1-P02-02-008",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "もちろんです・いいですよ",
+    "answer": "sure",
+    "choices": [
+      "sure",
+      "sorry",
+      "really",
+      "goodbye"
+    ],
+    "alts": [],
+    "note": "相手にたずねられて快く引き受けるときに使います。"
+  },
+  {
+    "id": "j1-P02-03-008",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "もちろんです・いいですよ",
+    "answer": "sure",
+    "choices": [],
+    "alts": [],
+    "note": "相手にたずねられて快く引き受けるときに使います。"
+  },
+  {
+    "id": "j1-P02-01-009",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "during",
+    "answer": "〜の間に",
+    "choices": [
+      "〜の間に",
+      "〜の前に",
+      "〜の後に",
+      "〜から"
+    ],
+    "alts": [
+      "〜のあいだに",
+      "〜の間"
+    ],
+    "note": "during lunch break で「昼休みの間に」です。"
+  },
+  {
+    "id": "j1-P02-02-009",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "〜の間に",
+    "answer": "during",
+    "choices": [
+      "during",
+      "before",
+      "after",
+      "from"
+    ],
+    "alts": [],
+    "note": "during lunch break で「昼休みの間に」です。"
+  },
+  {
+    "id": "j1-P02-03-009",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "〜の間に",
+    "answer": "during",
+    "choices": [],
+    "alts": [],
+    "note": "during lunch break で「昼休みの間に」です。"
+  },
+  {
+    "id": "j1-P02-01-010",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "break",
+    "answer": "休憩・休み",
+    "choices": [
+      "休憩・休み",
+      "質問",
+      "週末",
+      "夕食"
+    ],
+    "alts": [
+      "休憩",
+      "休み",
+      "きゅうけい"
+    ],
+    "note": "lunch break で「昼休み」です。"
+  },
+  {
+    "id": "j1-P02-02-010",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "休憩・休み",
+    "answer": "break",
+    "choices": [
+      "break",
+      "question",
+      "weekend",
+      "dinner"
+    ],
+    "alts": [],
+    "note": "lunch break で「昼休み」です。"
+  },
+  {
+    "id": "j1-P02-03-010",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "休憩・休み",
+    "answer": "break",
+    "choices": [],
+    "alts": [],
+    "note": "lunch break で「昼休み」です。"
+  },
+  {
+    "id": "j1-P02-01-011",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "tomorrow",
+    "answer": "明日",
+    "choices": [
+      "明日",
+      "今日",
+      "昨日",
+      "週末"
+    ],
+    "alts": [
+      "あした",
+      "あす"
+    ],
+    "note": "m が1つ、r が2つなのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-P02-02-011",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "明日",
+    "answer": "tomorrow",
+    "choices": [
+      "tomorrow",
+      "today",
+      "yesterday",
+      "weekend"
+    ],
+    "alts": [],
+    "note": "m が1つ、r が2つなのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-P02-03-011",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "明日",
+    "answer": "tomorrow",
+    "choices": [],
+    "alts": [],
+    "note": "m が1つ、r が2つなのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-P02-01-012",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "any",
+    "answer": "いくつか・少しでも",
+    "choices": [
+      "いくつか・少しでも",
+      "多くの",
+      "すべての",
+      "毎日"
+    ],
+    "alts": [
+      "いくつか",
+      "何か",
+      "どんな"
+    ],
+    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。"
+  },
+  {
+    "id": "j1-P02-02-012",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "いくつか・少しでも",
+    "answer": "any",
+    "choices": [
+      "any",
+      "many",
+      "every",
+      "some"
+    ],
+    "alts": [],
+    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。"
+  },
+  {
+    "id": "j1-P02-03-012",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "いくつか・少しでも",
+    "answer": "any",
+    "choices": [],
+    "alts": [],
+    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。"
+  },
+  {
+    "id": "j1-P02-01-013",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "some",
+    "answer": "いくつかの・少しの",
+    "choices": [
+      "いくつかの・少しの",
+      "毎日",
+      "いつ",
+      "どこ"
+    ],
+    "alts": [
+      "いくつかの",
+      "少しの"
+    ],
+    "note": "drink some tea で「お茶を少し飲む」です。"
+  },
+  {
+    "id": "j1-P02-02-013",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "いくつかの・少しの",
+    "answer": "some",
+    "choices": [
+      "some",
+      "every",
+      "when",
+      "where"
+    ],
+    "alts": [],
+    "note": "drink some tea で「お茶を少し飲む」です。"
+  },
+  {
+    "id": "j1-P02-03-013",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "いくつかの・少しの",
+    "answer": "some",
+    "choices": [],
+    "alts": [],
+    "note": "drink some tea で「お茶を少し飲む」です。"
+  },
+  {
+    "id": "j1-P02-01-014",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "close",
+    "answer": "閉じる・閉める",
+    "choices": [
+      "閉じる・閉める",
+      "開ける",
+      "さわる",
+      "洗う"
+    ],
+    "alts": [
+      "閉じる",
+      "閉める",
+      "しめる"
+    ],
+    "note": "close your book で「本を閉じなさい」です。"
+  },
+  {
+    "id": "j1-P02-02-014",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "閉じる・閉める",
+    "answer": "close",
+    "choices": [
+      "close",
+      "open",
+      "touch",
+      "wash"
+    ],
+    "alts": [],
+    "note": "close your book で「本を閉じなさい」です。"
+  },
+  {
+    "id": "j1-P02-03-014",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "閉じる・閉める",
+    "answer": "close",
+    "choices": [],
+    "alts": [],
+    "note": "close your book で「本を閉じなさい」です。"
+  },
+  {
+    "id": "j1-P02-01-015",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "song",
+    "answer": "歌",
+    "choices": [
+      "歌",
+      "絵",
+      "本",
+      "花"
+    ],
+    "alts": [
+      "うた"
+    ],
+    "note": "sing a song で「歌をうたう」です。"
+  },
+  {
+    "id": "j1-P02-02-015",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "歌",
+    "answer": "song",
+    "choices": [
+      "song",
+      "picture",
+      "book",
+      "flower"
+    ],
+    "alts": [],
+    "note": "sing a song で「歌をうたう」です。"
+  },
+  {
+    "id": "j1-P02-03-015",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "歌",
+    "answer": "song",
+    "choices": [],
+    "alts": [],
+    "note": "sing a song で「歌をうたう」です。"
+  },
+  {
+    "id": "j1-P02-01-016",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "draw",
+    "answer": "（絵を）描く",
+    "choices": [
+      "（絵を）描く",
+      "書く",
+      "読む",
+      "見る"
+    ],
+    "alts": [
+      "描く",
+      "かく",
+      "絵を描く"
+    ],
+    "note": "draw pictures で「絵を描く」です。文字は write を使います。"
+  },
+  {
+    "id": "j1-P02-02-016",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "（絵を）描く",
+    "answer": "draw",
+    "choices": [
+      "draw",
+      "write",
+      "read",
+      "watch"
+    ],
+    "alts": [],
+    "note": "draw pictures で「絵を描く」です。文字は write を使います。"
+  },
+  {
+    "id": "j1-P02-03-016",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "（絵を）描く",
+    "answer": "draw",
+    "choices": [],
+    "alts": [],
+    "note": "draw pictures で「絵を描く」です。文字は write を使います。"
+  },
+  {
+    "id": "j1-P02-01-017",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "picture",
+    "answer": "絵・写真",
+    "choices": [
+      "絵・写真",
+      "ノート",
+      "本",
+      "歌"
+    ],
+    "alts": [
+      "絵",
+      "写真",
+      "え"
+    ],
+    "note": "複数形は pictures です。"
+  },
+  {
+    "id": "j1-P02-02-017",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "絵・写真",
+    "answer": "picture",
+    "choices": [
+      "picture",
+      "notebook",
+      "book",
+      "song"
+    ],
+    "alts": [],
+    "note": "複数形は pictures です。"
+  },
+  {
+    "id": "j1-P02-03-017",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "絵・写真",
+    "answer": "picture",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は pictures です。"
+  },
+  {
+    "id": "j1-P02-01-018",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "walk",
+    "answer": "歩く・（犬を）散歩させる",
+    "choices": [
+      "歩く・（犬を）散歩させる",
+      "走る",
+      "乗る",
+      "掃除する"
+    ],
+    "alts": [
+      "歩く",
+      "散歩させる",
+      "あるく"
+    ],
+    "note": "walk your dog で「犬の散歩をする」です。"
+  },
+  {
+    "id": "j1-P02-02-018",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "歩く・（犬を）散歩させる",
+    "answer": "walk",
+    "choices": [
+      "walk",
+      "run",
+      "ride",
+      "clean"
+    ],
+    "alts": [],
+    "note": "walk your dog で「犬の散歩をする」です。"
+  },
+  {
+    "id": "j1-P02-03-018",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "歩く・（犬を）散歩させる",
+    "answer": "walk",
+    "choices": [],
+    "alts": [],
+    "note": "walk your dog で「犬の散歩をする」です。"
+  },
+  {
+    "id": "j1-P02-01-019",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "watch",
+    "answer": "（動いているものを）見る",
+    "choices": [
+      "（動いているものを）見る",
+      "読む",
+      "聴く",
+      "作る"
+    ],
+    "alts": [
+      "見る",
+      "観る",
+      "みる"
+    ],
+    "note": "watch TV / watch movies のように使います。"
+  },
+  {
+    "id": "j1-P02-02-019",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "（動いているものを）見る",
+    "answer": "watch",
+    "choices": [
+      "watch",
+      "read",
+      "listen",
+      "make"
+    ],
+    "alts": [],
+    "note": "watch TV / watch movies のように使います。"
+  },
+  {
+    "id": "j1-P02-03-019",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "（動いているものを）見る",
+    "answer": "watch",
+    "choices": [],
+    "alts": [],
+    "note": "watch TV / watch movies のように使います。"
+  },
+  {
+    "id": "j1-P02-01-020",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "clean",
+    "answer": "掃除する・きれいにする",
+    "choices": [
+      "掃除する・きれいにする",
+      "洗う",
+      "開ける",
+      "閉じる"
+    ],
+    "alts": [
+      "掃除する",
+      "きれいにする"
+    ],
+    "note": "clean your room で「部屋を掃除する」です。"
+  },
+  {
+    "id": "j1-P02-02-020",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "掃除する・きれいにする",
+    "answer": "clean",
+    "choices": [
+      "clean",
+      "wash",
+      "open",
+      "close"
+    ],
+    "alts": [],
+    "note": "clean your room で「部屋を掃除する」です。"
+  },
+  {
+    "id": "j1-P02-03-020",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "掃除する・きれいにする",
+    "answer": "clean",
+    "choices": [],
+    "alts": [],
+    "note": "clean your room で「部屋を掃除する」です。"
+  },
+  {
+    "id": "j1-P02-01-021",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "girl",
+    "answer": "女の子・少女",
+    "choices": [
+      "女の子・少女",
+      "男の子",
+      "芸術家",
+      "生徒"
+    ],
+    "alts": [
+      "女の子",
+      "少女",
+      "おんなのこ"
+    ],
+    "note": "複数形は s をつけて girls です。"
+  },
+  {
+    "id": "j1-P02-02-021",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "女の子・少女",
+    "answer": "girl",
+    "choices": [
+      "girl",
+      "boy",
+      "artist",
+      "student"
+    ],
+    "alts": [],
+    "note": "複数形は s をつけて girls です。"
+  },
+  {
+    "id": "j1-P02-03-021",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "女の子・少女",
+    "answer": "girl",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は s をつけて girls です。"
+  },
+  {
+    "id": "j1-P02-01-022",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "artist",
+    "answer": "芸術家・画家",
+    "choices": [
+      "芸術家・画家",
+      "選手",
+      "教師",
+      "医者"
+    ],
+    "alts": [
+      "芸術家",
+      "画家",
+      "アーティスト"
+    ],
+    "note": "art（美術・芸術）＋ ist（人）です。"
+  },
+  {
+    "id": "j1-P02-02-022",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "芸術家・画家",
+    "answer": "artist",
+    "choices": [
+      "artist",
+      "player",
+      "teacher",
+      "doctor"
+    ],
+    "alts": [],
+    "note": "art（美術・芸術）＋ ist（人）です。"
+  },
+  {
+    "id": "j1-P02-03-022",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "芸術家・画家",
+    "answer": "artist",
+    "choices": [],
+    "alts": [],
+    "note": "art（美術・芸術）＋ ist（人）です。"
+  },
+  {
+    "id": "j1-P02-01-023",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "frog",
+    "answer": "かえる",
+    "choices": [
+      "かえる",
+      "いぬ",
+      "ねこ",
+      "うさぎ"
+    ],
+    "alts": [
+      "カエル",
+      "蛙"
+    ],
+    "note": "複数形は frogs です。"
+  },
+  {
+    "id": "j1-P02-02-023",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "かえる",
+    "answer": "frog",
+    "choices": [
+      "frog",
+      "dog",
+      "cat",
+      "rabbit"
+    ],
+    "alts": [],
+    "note": "複数形は frogs です。"
+  },
+  {
+    "id": "j1-P02-03-023",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "かえる",
+    "answer": "frog",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は frogs です。"
+  },
+  {
+    "id": "j1-P02-01-024",
+    "unit": "P02",
+    "type": "word_en_to_ja_choice",
+    "question": "pencil",
+    "answer": "えんぴつ",
+    "choices": [
+      "えんぴつ",
+      "ノート",
+      "本",
+      "机"
+    ],
+    "alts": [
+      "鉛筆",
+      "ペンシル"
+    ],
+    "note": "複数形は pencils です。"
+  },
+  {
+    "id": "j1-P02-02-024",
+    "unit": "P02",
+    "type": "word_ja_to_en_choice",
+    "question": "えんぴつ",
+    "answer": "pencil",
+    "choices": [
+      "pencil",
+      "notebook",
+      "book",
+      "desk"
+    ],
+    "alts": [],
+    "note": "複数形は pencils です。"
+  },
+  {
+    "id": "j1-P02-03-024",
+    "unit": "P02",
+    "type": "word_ja_to_en_input",
+    "question": "えんぴつ",
+    "answer": "pencil",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は pencils です。"
+  },
+  {
+    "id": "j1-P02-07-001",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "at home",
+    "answer": "家で",
+    "choices": [
+      "家で",
+      "学校で",
+      "体育館で",
+      "音楽室で"
+    ],
+    "alts": [
+      "いえで",
+      "自宅で"
+    ],
+    "note": "I have a dog at home. で「家で犬を飼っています」です。"
+  },
+  {
+    "id": "j1-P02-08-001",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "家で",
+    "answer": "at home",
+    "choices": [
+      "at home",
+      "at school",
+      "in the gym",
+      "in the music room"
+    ],
+    "alts": [],
+    "note": "I have a dog at home. で「家で犬を飼っています」です。"
+  },
+  {
+    "id": "j1-P02-09-001",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "家で",
+    "answer": "at home",
+    "choices": [],
+    "alts": [],
+    "note": "I have a dog at home. で「家で犬を飼っています」です。"
+  },
+  {
+    "id": "j1-P02-07-002",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "very much",
+    "answer": "とても・たいへん",
+    "choices": [
+      "とても・たいへん",
+      "毎日",
+      "放課後に",
+      "ちょうど"
+    ],
+    "alts": [
+      "とても",
+      "すごく",
+      "たいへん"
+    ],
+    "note": "I like baseball very much. のように文の終わりに置きます。"
+  },
+  {
+    "id": "j1-P02-08-002",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "とても・たいへん",
+    "answer": "very much",
+    "choices": [
+      "very much",
+      "every day",
+      "after school",
+      "just now"
+    ],
+    "alts": [],
+    "note": "I like baseball very much. のように文の終わりに置きます。"
+  },
+  {
+    "id": "j1-P02-09-002",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "とても・たいへん",
+    "answer": "very much",
+    "choices": [],
+    "alts": [],
+    "note": "I like baseball very much. のように文の終わりに置きます。"
+  },
+  {
+    "id": "j1-P02-07-003",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "after school",
+    "answer": "放課後に",
+    "choices": [
+      "放課後に",
+      "昼休みに",
+      "週末に",
+      "夕食前に"
+    ],
+    "alts": [
+      "ほうかごに",
+      "放課後"
+    ],
+    "note": "after（〜の後）＋ school（学校）で「放課後」です。"
+  },
+  {
+    "id": "j1-P02-08-003",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "放課後に",
+    "answer": "after school",
+    "choices": [
+      "after school",
+      "during lunch break",
+      "on weekends",
+      "before dinner"
+    ],
+    "alts": [],
+    "note": "after（〜の後）＋ school（学校）で「放課後」です。"
+  },
+  {
+    "id": "j1-P02-09-003",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "放課後に",
+    "answer": "after school",
+    "choices": [],
+    "alts": [],
+    "note": "after（〜の後）＋ school（学校）で「放課後」です。"
+  },
+  {
+    "id": "j1-P02-07-004",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "on weekends",
+    "answer": "週末に",
+    "choices": [
+      "週末に",
+      "毎日",
+      "放課後に",
+      "日曜日に"
+    ],
+    "alts": [
+      "しゅうまつに",
+      "土日に"
+    ],
+    "note": "前置詞は on を使います。"
+  },
+  {
+    "id": "j1-P02-08-004",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "週末に",
+    "answer": "on weekends",
+    "choices": [
+      "on weekends",
+      "every day",
+      "after school",
+      "on Sundays"
+    ],
+    "alts": [],
+    "note": "前置詞は on を使います。"
+  },
+  {
+    "id": "j1-P02-09-004",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "週末に",
+    "answer": "on weekends",
+    "choices": [],
+    "alts": [],
+    "note": "前置詞は on を使います。"
+  },
+  {
+    "id": "j1-P02-07-005",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "look at",
+    "answer": "〜を見る",
+    "choices": [
+      "〜を見る",
+      "〜を読む",
+      "〜を歩く",
+      "〜を使う"
+    ],
+    "alts": [
+      "〜をみる",
+      "〜に目を向ける"
+    ],
+    "note": "Look at my notebooks! で「私のノートを見て！」です。"
+  },
+  {
+    "id": "j1-P02-08-005",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜を見る",
+    "answer": "look at",
+    "choices": [
+      "look at",
+      "read",
+      "walk",
+      "use"
+    ],
+    "alts": [],
+    "note": "Look at my notebooks! で「私のノートを見て！」です。"
+  },
+  {
+    "id": "j1-P02-09-005",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜を見る",
+    "answer": "look at",
+    "choices": [],
+    "alts": [],
+    "note": "Look at my notebooks! で「私のノートを見て！」です。"
+  },
+  {
+    "id": "j1-P02-07-006",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "lunch break",
+    "answer": "昼休み",
+    "choices": [
+      "昼休み",
+      "放課後",
+      "週末",
+      "朝食"
+    ],
+    "alts": [
+      "ひるやすみ",
+      "昼休憩"
+    ],
+    "note": "during lunch break で「昼休みの間に」です。"
+  },
+  {
+    "id": "j1-P02-08-006",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "昼休み",
+    "answer": "lunch break",
+    "choices": [
+      "lunch break",
+      "after school",
+      "weekend",
+      "breakfast"
+    ],
+    "alts": [],
+    "note": "during lunch break で「昼休みの間に」です。"
+  },
+  {
+    "id": "j1-P02-09-006",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "昼休み",
+    "answer": "lunch break",
+    "choices": [],
+    "alts": [],
+    "note": "during lunch break で「昼休みの間に」です。"
+  },
+  {
+    "id": "j1-P02-07-007",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "How many",
+    "answer": "いくつ・何人",
+    "choices": [
+      "いくつ・何人",
+      "何時",
+      "どこ",
+      "いつ"
+    ],
+    "alts": [
+      "いくつ",
+      "何個",
+      "何人"
+    ],
+    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。"
+  },
+  {
+    "id": "j1-P02-08-007",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "いくつ・何人",
+    "answer": "How many",
+    "choices": [
+      "How many",
+      "What time",
+      "Where",
+      "When"
+    ],
+    "alts": [],
+    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。"
+  },
+  {
+    "id": "j1-P02-09-007",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "いくつ・何人",
+    "answer": "How many",
+    "choices": [],
+    "alts": [],
+    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。"
+  },
+  {
+    "id": "j1-P02-07-008",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "take a bath",
+    "answer": "お風呂に入る",
+    "choices": [
+      "お風呂に入る",
+      "顔を洗う",
+      "朝食を食べる",
+      "部屋を掃除する"
+    ],
+    "alts": [
+      "おふろに入る",
+      "入浴する"
+    ],
+    "note": "bath はお風呂という意味です。"
+  },
+  {
+    "id": "j1-P02-08-008",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "お風呂に入る",
+    "answer": "take a bath",
+    "choices": [
+      "take a bath",
+      "wash your face",
+      "eat breakfast",
+      "clean your room"
+    ],
+    "alts": [],
+    "note": "bath はお風呂という意味です。"
+  },
+  {
+    "id": "j1-P02-09-008",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "お風呂に入る",
+    "answer": "take a bath",
+    "choices": [],
+    "alts": [],
+    "note": "bath はお風呂という意味です。"
+  },
+  {
+    "id": "j1-P02-07-009",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "wash your face",
+    "answer": "顔を洗う",
+    "choices": [
+      "顔を洗う",
+      "机にさわる",
+      "本を閉じる",
+      "名前を書く"
+    ],
+    "alts": [
+      "かおをあらう",
+      "洗顔する"
+    ],
+    "note": "命令文で「顔を洗いなさい」の意味にもなります。"
+  },
+  {
+    "id": "j1-P02-08-009",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "顔を洗う",
+    "answer": "wash your face",
+    "choices": [
+      "wash your face",
+      "touch your desk",
+      "close your book",
+      "write your name"
+    ],
+    "alts": [],
+    "note": "命令文で「顔を洗いなさい」の意味にもなります。"
+  },
+  {
+    "id": "j1-P02-09-009",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "顔を洗う",
+    "answer": "wash your face",
+    "choices": [],
+    "alts": [],
+    "note": "命令文で「顔を洗いなさい」の意味にもなります。"
+  },
+  {
+    "id": "j1-P02-07-010",
+    "unit": "P02",
+    "type": "idiom_en_to_ja_choice",
+    "question": "clean your room",
+    "answer": "部屋を掃除する",
+    "choices": [
+      "部屋を掃除する",
+      "テレビを見る",
+      "お茶を飲む",
+      "夕食を作る"
+    ],
+    "alts": [
+      "へやをそうじする",
+      "自分の部屋を掃除する"
+    ],
+    "note": "動作を表す動詞で始めると命令文になります。"
+  },
+  {
+    "id": "j1-P02-08-010",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_choice",
+    "question": "部屋を掃除する",
+    "answer": "clean your room",
+    "choices": [
+      "clean your room",
+      "watch TV",
+      "drink some tea",
+      "cook dinner"
+    ],
+    "alts": [],
+    "note": "動作を表す動詞で始めると命令文になります。"
+  },
+  {
+    "id": "j1-P02-09-010",
+    "unit": "P02",
+    "type": "idiom_ja_to_en_input",
+    "question": "部屋を掃除する",
+    "answer": "clean your room",
+    "choices": [],
+    "alts": [],
+    "note": "動作を表す動詞で始めると命令文になります。"
+  },
+  {
+    "id": "j1-P02-04-001",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I have a dog at home.",
+    "answer": "私は家で犬を飼っています。",
+    "choices": [
+      "私は家で犬を飼っています。",
+      "私は家で犬を散歩させます。",
+      "私は犬が大好きです。",
+      "私は家でかえるを飼っています。"
+    ],
+    "alts": [
+      "家で犬を飼っています。",
+      "わたしは家で犬を飼っています。"
+    ],
+    "note": "ペットを「飼っている」ときも have を使います。"
+  },
+  {
+    "id": "j1-P02-05-001",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は家で犬を飼っています。",
+    "answer": "I have a dog at home.",
+    "choices": [
+      "I have a dog at home.",
+      "I walk a dog at home.",
+      "I like dogs very much.",
+      "I have a frog at home."
+    ],
+    "alts": [],
+    "note": "ペットを「飼っている」ときも have を使います。"
+  },
+  {
+    "id": "j1-P02-06-001",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は家で犬を飼っています。",
+    "answer": "I have a dog at home.",
+    "choices": [],
+    "alts": [],
+    "note": "ペットを「飼っている」ときも have を使います。"
+  },
+  {
+    "id": "j1-P02-04-002",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I have five frogs.",
+    "answer": "私はかえるを5匹飼っています。",
+    "choices": [
+      "私はかえるを5匹飼っています。",
+      "私はかえるが好きではありません。",
+      "私はかえるを2匹見ます。",
+      "私は犬を5匹飼っています。"
+    ],
+    "alts": [
+      "かえるを5匹飼っています。",
+      "私は5匹のかえるを飼っています。"
+    ],
+    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。"
+  },
+  {
+    "id": "j1-P02-05-002",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はかえるを5匹飼っています。",
+    "answer": "I have five frogs.",
+    "choices": [
+      "I have five frogs.",
+      "I don't like frogs.",
+      "I see two frogs.",
+      "I have five dogs."
+    ],
+    "alts": [],
+    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。"
+  },
+  {
+    "id": "j1-P02-06-002",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はかえるを5匹飼っています。",
+    "answer": "I have five frogs.",
+    "choices": [],
+    "alts": [],
+    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。"
+  },
+  {
+    "id": "j1-P02-04-003",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I don't like frogs.",
+    "answer": "私はかえるが好きではありません。",
+    "choices": [
+      "私はかえるが好きではありません。",
+      "私はかえるが好きです。",
+      "私はかえるを飼っていません。",
+      "あなたはかえるが好きですか。"
+    ],
+    "alts": [
+      "わたしはかえるが好きではありません。",
+      "かえるは好きではありません。"
+    ],
+    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。"
+  },
+  {
+    "id": "j1-P02-05-003",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はかえるが好きではありません。",
+    "answer": "I don't like frogs.",
+    "choices": [
+      "I don't like frogs.",
+      "I like frogs.",
+      "I don't have frogs.",
+      "Do you like frogs?"
+    ],
+    "alts": [
+      "I do not like frogs."
+    ],
+    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。"
+  },
+  {
+    "id": "j1-P02-06-003",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はかえるが好きではありません。",
+    "answer": "I don't like frogs.",
+    "choices": [],
+    "alts": [
+      "I do not like frogs."
+    ],
+    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。"
+  },
+  {
+    "id": "j1-P02-04-004",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Do you walk your dog every day?",
+    "answer": "あなたは毎日犬の散歩をしますか。",
+    "choices": [
+      "あなたは毎日犬の散歩をしますか。",
+      "あなたはいつ犬の散歩をしますか。",
+      "あなたは毎日犬を洗いますか。",
+      "あなたは週末に犬の散歩をしますか。"
+    ],
+    "alts": [
+      "毎日犬の散歩をしますか。",
+      "あなたは毎日犬を散歩させますか。"
+    ],
+    "note": "一般動詞の疑問文は文の最初に Do を置きます。"
+  },
+  {
+    "id": "j1-P02-05-004",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは毎日犬の散歩をしますか。",
+    "answer": "Do you walk your dog every day?",
+    "choices": [
+      "Do you walk your dog every day?",
+      "When do you walk your dog?",
+      "Do you wash your dog every day?",
+      "Do you walk your dog on weekends?"
+    ],
+    "alts": [],
+    "note": "一般動詞の疑問文は文の最初に Do を置きます。"
+  },
+  {
+    "id": "j1-P02-06-004",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは毎日犬の散歩をしますか。",
+    "answer": "Do you walk your dog every day?",
+    "choices": [],
+    "alts": [],
+    "note": "一般動詞の疑問文は文の最初に Do を置きます。"
+  },
+  {
+    "id": "j1-P02-04-005",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "No, I don't.",
+    "answer": "いいえ、しません。",
+    "choices": [
+      "いいえ、しません。",
+      "はい、します。",
+      "いいえ、違います。",
+      "いいえ、できません。"
+    ],
+    "alts": [
+      "いいえ、ちがいます。",
+      "いいえ、しません"
+    ],
+    "note": "Do you 〜? の疑問文には do / don't を使って答えます。"
+  },
+  {
+    "id": "j1-P02-05-005",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いいえ、しません。",
+    "answer": "No, I don't.",
+    "choices": [
+      "No, I don't.",
+      "Yes, I do.",
+      "No, I'm not.",
+      "No, I can't."
+    ],
+    "alts": [
+      "No, I do not."
+    ],
+    "note": "Do you 〜? の疑問文には do / don't を使って答えます。"
+  },
+  {
+    "id": "j1-P02-06-005",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "いいえ、しません。",
+    "answer": "No, I don't.",
+    "choices": [],
+    "alts": [
+      "No, I do not."
+    ],
+    "note": "Do you 〜? の疑問文には do / don't を使って答えます。"
+  },
+  {
+    "id": "j1-P02-04-006",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "When do you walk your dog?",
+    "answer": "あなたはいつ犬の散歩をしますか。",
+    "choices": [
+      "あなたはいつ犬の散歩をしますか。",
+      "あなたはどこで犬の散歩をしますか。",
+      "あなたは毎日犬の散歩をしますか。",
+      "あなたはいつ野球をしますか。"
+    ],
+    "alts": [
+      "いつ犬の散歩をしますか。"
+    ],
+    "note": "When の後ろは Do you 〜? の疑問文の語順にします。"
+  },
+  {
+    "id": "j1-P02-05-006",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはいつ犬の散歩をしますか。",
+    "answer": "When do you walk your dog?",
+    "choices": [
+      "When do you walk your dog?",
+      "Where do you walk your dog?",
+      "Do you walk your dog every day?",
+      "When do you play baseball?"
+    ],
+    "alts": [],
+    "note": "When の後ろは Do you 〜? の疑問文の語順にします。"
+  },
+  {
+    "id": "j1-P02-06-006",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはいつ犬の散歩をしますか。",
+    "answer": "When do you walk your dog?",
+    "choices": [],
+    "alts": [],
+    "note": "When の後ろは Do you 〜? の疑問文の語順にします。"
+  },
+  {
+    "id": "j1-P02-04-007",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I play tennis every day.",
+    "answer": "私は毎日テニスをします。",
+    "choices": [
+      "私は毎日テニスをします。",
+      "私は毎日絵を描きます。",
+      "私はときどきピアノを弾きます。",
+      "私は毎日テニスをしません。"
+    ],
+    "alts": [
+      "毎日テニスをします。",
+      "わたしは毎日テニスをします。"
+    ],
+    "note": "スポーツのときは play の後ろに the はつけません。"
+  },
+  {
+    "id": "j1-P02-05-007",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は毎日テニスをします。",
+    "answer": "I play tennis every day.",
+    "choices": [
+      "I play tennis every day.",
+      "I draw pictures every day.",
+      "I sometimes play the piano.",
+      "I don't play tennis every day."
+    ],
+    "alts": [],
+    "note": "スポーツのときは play の後ろに the はつけません。"
+  },
+  {
+    "id": "j1-P02-06-007",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は毎日テニスをします。",
+    "answer": "I play tennis every day.",
+    "choices": [],
+    "alts": [],
+    "note": "スポーツのときは play の後ろに the はつけません。"
+  },
+  {
+    "id": "j1-P02-04-008",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I sometimes play the piano.",
+    "answer": "私はときどきピアノを弾きます。",
+    "choices": [
+      "私はときどきピアノを弾きます。",
+      "私は毎日ピアノを弾きます。",
+      "私はときどきギターを弾きます。",
+      "私はピアノが弾けません。"
+    ],
+    "alts": [
+      "ときどきピアノを弾きます。",
+      "私は時々ピアノをひきます。"
+    ],
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+  },
+  {
+    "id": "j1-P02-05-008",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はときどきピアノを弾きます。",
+    "answer": "I sometimes play the piano.",
+    "choices": [
+      "I sometimes play the piano.",
+      "I play the piano every day.",
+      "I sometimes play the guitar.",
+      "I can't play the piano."
+    ],
+    "alts": [],
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+  },
+  {
+    "id": "j1-P02-06-008",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はときどきピアノを弾きます。",
+    "answer": "I sometimes play the piano.",
+    "choices": [],
+    "alts": [],
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+  },
+  {
+    "id": "j1-P02-04-009",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I draw pictures every day.",
+    "answer": "私は毎日絵を描きます。",
+    "choices": [
+      "私は毎日絵を描きます。",
+      "私は毎日絵を見ます。",
+      "私は毎日絵を描きません。",
+      "私は毎日音楽を聴きます。"
+    ],
+    "alts": [
+      "毎日絵を描きます。",
+      "わたしは毎日絵を描きます。"
+    ],
+    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。"
+  },
+  {
+    "id": "j1-P02-05-009",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は毎日絵を描きます。",
+    "answer": "I draw pictures every day.",
+    "choices": [
+      "I draw pictures every day.",
+      "I see pictures every day.",
+      "I don't draw pictures every day.",
+      "I listen to music every day."
+    ],
+    "alts": [],
+    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。"
+  },
+  {
+    "id": "j1-P02-06-009",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は毎日絵を描きます。",
+    "answer": "I draw pictures every day.",
+    "choices": [],
+    "alts": [],
+    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。"
+  },
+  {
+    "id": "j1-P02-04-010",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I don't draw pictures.",
+    "answer": "私は絵を描きません。",
+    "choices": [
+      "私は絵を描きません。",
+      "私は絵を描きます。",
+      "私は本を読みません。",
+      "あなたは絵を描きますか。"
+    ],
+    "alts": [
+      "わたしは絵を描きません。",
+      "絵は描きません。"
+    ],
+    "note": "don't の後ろは動詞の原形を置きます。"
+  },
+  {
+    "id": "j1-P02-05-010",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は絵を描きません。",
+    "answer": "I don't draw pictures.",
+    "choices": [
+      "I don't draw pictures.",
+      "I draw pictures.",
+      "I don't read books.",
+      "Do you draw pictures?"
+    ],
+    "alts": [
+      "I do not draw pictures."
+    ],
+    "note": "don't の後ろは動詞の原形を置きます。"
+  },
+  {
+    "id": "j1-P02-06-010",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は絵を描きません。",
+    "answer": "I don't draw pictures.",
+    "choices": [],
+    "alts": [
+      "I do not draw pictures."
+    ],
+    "note": "don't の後ろは動詞の原形を置きます。"
+  },
+  {
+    "id": "j1-P02-04-011",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Look at my notebooks!",
+    "answer": "私のノートを見てください。",
+    "choices": [
+      "私のノートを見てください。",
+      "私のノートを読んでください。",
+      "私のノートを閉じてください。",
+      "私の絵を見てください。"
+    ],
+    "alts": [
+      "私のノートを見て！",
+      "ぼくのノートを見てください。"
+    ],
+    "note": "Look at 〜 で「〜を見る」の命令文になります。"
+  },
+  {
+    "id": "j1-P02-05-011",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私のノートを見てください。",
+    "answer": "Look at my notebooks!",
+    "choices": [
+      "Look at my notebooks!",
+      "Read my notebooks!",
+      "Close my notebooks!",
+      "Look at my pictures!"
+    ],
+    "alts": [
+      "Look at my notebooks."
+    ],
+    "note": "Look at 〜 で「〜を見る」の命令文になります。"
+  },
+  {
+    "id": "j1-P02-06-011",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私のノートを見てください。",
+    "answer": "Look at my notebooks!",
+    "choices": [],
+    "alts": [
+      "Look at my notebooks."
+    ],
+    "note": "Look at 〜 で「〜を見る」の命令文になります。"
+  },
+  {
+    "id": "j1-P02-04-012",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I have a question for you.",
+    "answer": "あなたに質問があります。",
+    "choices": [
+      "あなたに質問があります。",
+      "あなたに本があります。",
+      "私は質問に答えます。",
+      "あなたは何の質問がありますか。"
+    ],
+    "alts": [
+      "あなたに質問があるのですが。",
+      "君に質問があります。"
+    ],
+    "note": "相手に質問を切り出すときの定番フレーズです。"
+  },
+  {
+    "id": "j1-P02-05-012",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたに質問があります。",
+    "answer": "I have a question for you.",
+    "choices": [
+      "I have a question for you.",
+      "I have a book for you.",
+      "I answer the question.",
+      "What question do you have?"
+    ],
+    "alts": [],
+    "note": "相手に質問を切り出すときの定番フレーズです。"
+  },
+  {
+    "id": "j1-P02-06-012",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたに質問があります。",
+    "answer": "I have a question for you.",
+    "choices": [],
+    "alts": [],
+    "note": "相手に質問を切り出すときの定番フレーズです。"
+  },
+  {
+    "id": "j1-P02-04-013",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Do you like baseball?",
+    "answer": "あなたは野球が好きですか。",
+    "choices": [
+      "あなたは野球が好きですか。",
+      "あなたは野球をしますか。",
+      "あなたはバドミントンが好きですか。",
+      "私は野球が好きです。"
+    ],
+    "alts": [
+      "野球は好きですか。",
+      "君は野球が好きですか。"
+    ],
+    "note": "Yes, I do. / No, I don't. で答えます。"
+  },
+  {
+    "id": "j1-P02-05-013",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは野球が好きですか。",
+    "answer": "Do you like baseball?",
+    "choices": [
+      "Do you like baseball?",
+      "Do you play baseball?",
+      "Do you like badminton?",
+      "I like baseball."
+    ],
+    "alts": [],
+    "note": "Yes, I do. / No, I don't. で答えます。"
+  },
+  {
+    "id": "j1-P02-06-013",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは野球が好きですか。",
+    "answer": "Do you like baseball?",
+    "choices": [],
+    "alts": [],
+    "note": "Yes, I do. / No, I don't. で答えます。"
+  },
+  {
+    "id": "j1-P02-04-014",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "When do you play badminton?",
+    "answer": "あなたはいつバドミントンをしますか。",
+    "choices": [
+      "あなたはいつバドミントンをしますか。",
+      "あなたはいつ野球をしますか。",
+      "あなたはどこでバドミントンをしますか。",
+      "あなたはバドミントンをしますか。"
+    ],
+    "alts": [
+      "いつバドミントンをしますか。"
+    ],
+    "note": "During lunch break.（昼休み中です）のように答えます。"
+  },
+  {
+    "id": "j1-P02-05-014",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはいつバドミントンをしますか。",
+    "answer": "When do you play badminton?",
+    "choices": [
+      "When do you play badminton?",
+      "When do you play baseball?",
+      "Where do you play badminton?",
+      "Do you play badminton?"
+    ],
+    "alts": [],
+    "note": "During lunch break.（昼休み中です）のように答えます。"
+  },
+  {
+    "id": "j1-P02-06-014",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはいつバドミントンをしますか。",
+    "answer": "When do you play badminton?",
+    "choices": [],
+    "alts": [],
+    "note": "During lunch break.（昼休み中です）のように答えます。"
+  },
+  {
+    "id": "j1-P02-04-015",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's play together tomorrow.",
+    "answer": "明日いっしょに遊びましょう。",
+    "choices": [
+      "明日いっしょに遊びましょう。",
+      "今日いっしょに遊びましょう。",
+      "明日いっしょに行きましょう。",
+      "明日いっしょに勉強しましょう。"
+    ],
+    "alts": [
+      "あしたいっしょに遊びましょう。",
+      "明日一緒にしましょう。"
+    ],
+    "note": "Yes, let's.（はい、そうしましょう）で返事できます。"
+  },
+  {
+    "id": "j1-P02-05-015",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "明日いっしょに遊びましょう。",
+    "answer": "Let's play together tomorrow.",
+    "choices": [
+      "Let's play together tomorrow.",
+      "Let's play together today.",
+      "Let's go together tomorrow.",
+      "Let's study together tomorrow."
+    ],
+    "alts": [],
+    "note": "Yes, let's.（はい、そうしましょう）で返事できます。"
+  },
+  {
+    "id": "j1-P02-06-015",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "明日いっしょに遊びましょう。",
+    "answer": "Let's play together tomorrow.",
+    "choices": [],
+    "alts": [],
+    "note": "Yes, let's.（はい、そうしましょう）で返事できます。"
+  },
+  {
+    "id": "j1-P02-04-016",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "How many pencils do you see?",
+    "answer": "えんぴつが何本見えますか。",
+    "choices": [
+      "えんぴつが何本見えますか。",
+      "えんぴつが何本ありますか。",
+      "花は何本見えますか。",
+      "えんぴつは好きですか。"
+    ],
+    "alts": [
+      "何本のえんぴつが見えますか。",
+      "えんぴつがいくつ見えますか。"
+    ],
+    "note": "How many ＋複数名詞＋do you see? で数をたずねます。"
+  },
+  {
+    "id": "j1-P02-05-016",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "えんぴつが何本見えますか。",
+    "answer": "How many pencils do you see?",
+    "choices": [
+      "How many pencils do you see?",
+      "How many pencils do you have?",
+      "How many flowers do you see?",
+      "Do you like pencils?"
+    ],
+    "alts": [],
+    "note": "How many ＋複数名詞＋do you see? で数をたずねます。"
+  },
+  {
+    "id": "j1-P02-06-016",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "えんぴつが何本見えますか。",
+    "answer": "How many pencils do you see?",
+    "choices": [],
+    "alts": [],
+    "note": "How many ＋複数名詞＋do you see? で数をたずねます。"
+  },
+  {
+    "id": "j1-P02-04-017",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I see two pencils.",
+    "answer": "私はえんぴつが2本見えます。",
+    "choices": [
+      "私はえんぴつが2本見えます。",
+      "私はえんぴつが3本見えます。",
+      "私はえんぴつを2本持っています。",
+      "私は花が2本見えます。"
+    ],
+    "alts": [
+      "えんぴつが2本見えます。",
+      "2本のえんぴつが見えます。"
+    ],
+    "note": "2本以上なので pencil に s をつけて pencils にします。"
+  },
+  {
+    "id": "j1-P02-05-017",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はえんぴつが2本見えます。",
+    "answer": "I see two pencils.",
+    "choices": [
+      "I see two pencils.",
+      "I see three pencils.",
+      "I have two pencils.",
+      "I see two flowers."
+    ],
+    "alts": [],
+    "note": "2本以上なので pencil に s をつけて pencils にします。"
+  },
+  {
+    "id": "j1-P02-06-017",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はえんぴつが2本見えます。",
+    "answer": "I see two pencils.",
+    "choices": [],
+    "alts": [],
+    "note": "2本以上なので pencil に s をつけて pencils にします。"
+  },
+  {
+    "id": "j1-P02-04-018",
+    "unit": "P02",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Don't play baseball.",
+    "answer": "野球をしてはいけません。",
+    "choices": [
+      "野球をしてはいけません。",
+      "野球をしなさい。",
+      "野球をしましょう。",
+      "私は野球をしません。"
+    ],
+    "alts": [
+      "野球をするな。",
+      "野球をしないでください。"
+    ],
+    "note": "動詞の前に Don't を置くと禁止の命令文になります。"
+  },
+  {
+    "id": "j1-P02-05-018",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_choice",
+    "question": "野球をしてはいけません。",
+    "answer": "Don't play baseball.",
+    "choices": [
+      "Don't play baseball.",
+      "Play baseball.",
+      "Let's play baseball.",
+      "I don't play baseball."
+    ],
+    "alts": [
+      "Do not play baseball."
+    ],
+    "note": "動詞の前に Don't を置くと禁止の命令文になります。"
+  },
+  {
+    "id": "j1-P02-06-018",
+    "unit": "P02",
+    "type": "sentence_ja_to_en_input",
+    "question": "野球をしてはいけません。",
+    "answer": "Don't play baseball.",
+    "choices": [],
+    "alts": [
+      "Do not play baseball."
+    ],
+    "note": "動詞の前に Don't を置くと禁止の命令文になります。"
+  }
+]
