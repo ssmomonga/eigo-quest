@@ -1,0 +1,2258 @@
+[
+  {
+    "id": "j1-P08-01-001",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "need",
+    "answer": "〜を必要とする",
+    "choices": [
+      "〜を必要とする",
+      "〜を準備する",
+      "〜を楽しむ",
+      "〜を買う"
+    ],
+    "alts": [],
+    "note": "「〜が必要である」という意味の動詞。I need some help.（少し助けが必要です）。"
+  },
+  {
+    "id": "j1-P08-02-001",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "〜を必要とする",
+    "answer": "need",
+    "choices": [
+      "need",
+      "prepare",
+      "enjoy",
+      "buy"
+    ],
+    "alts": [],
+    "note": "「〜が必要である」という意味の動詞。I need some help.（少し助けが必要です）。"
+  },
+  {
+    "id": "j1-P08-03-001",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "〜を必要とする",
+    "answer": "need",
+    "choices": [],
+    "alts": [],
+    "note": "「〜が必要である」という意味の動詞。I need some help.（少し助けが必要です）。"
+  },
+  {
+    "id": "j1-P08-01-002",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "bathroom",
+    "answer": "浴室、トイレ",
+    "choices": [
+      "浴室、トイレ",
+      "台所",
+      "教室",
+      "居間"
+    ],
+    "alts": [
+      "お風呂場",
+      "洗面所",
+      "トイレ"
+    ],
+    "note": "家のお風呂場やトイレを指す名詞。in the bathroom（浴室／トイレに）。"
+  },
+  {
+    "id": "j1-P08-02-002",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "浴室、トイレ",
+    "answer": "bathroom",
+    "choices": [
+      "bathroom",
+      "kitchen",
+      "classroom",
+      "bedroom"
+    ],
+    "alts": [],
+    "note": "家のお風呂場やトイレを指す名詞。in the bathroom（浴室／トイレに）。"
+  },
+  {
+    "id": "j1-P08-03-002",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "浴室、トイレ",
+    "answer": "bathroom",
+    "choices": [],
+    "alts": [],
+    "note": "家のお風呂場やトイレを指す名詞。in the bathroom（浴室／トイレに）。"
+  },
+  {
+    "id": "j1-P08-01-003",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "shower",
+    "answer": "シャワー",
+    "choices": [
+      "シャワー",
+      "タオル",
+      "石けん",
+      "歯ブラシ"
+    ],
+    "alts": [],
+    "note": "名詞「シャワー」。take a shower で「シャワーを浴びる」。"
+  },
+  {
+    "id": "j1-P08-02-003",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "シャワー",
+    "answer": "shower",
+    "choices": [
+      "shower",
+      "towel",
+      "soap",
+      "mirror"
+    ],
+    "alts": [],
+    "note": "名詞「シャワー」。take a shower で「シャワーを浴びる」。"
+  },
+  {
+    "id": "j1-P08-03-003",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "シャワー",
+    "answer": "shower",
+    "choices": [],
+    "alts": [],
+    "note": "名詞「シャワー」。take a shower で「シャワーを浴びる」。"
+  },
+  {
+    "id": "j1-P08-01-004",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "persimmon",
+    "answer": "カキ（果物）",
+    "choices": [
+      "カキ（果物）",
+      "ブドウ",
+      "モモ",
+      "パイナップル"
+    ],
+    "alts": [
+      "柿",
+      "カキ"
+    ],
+    "note": "果物の「カキ」。貝のカキは oyster なので区別して覚えよう。"
+  },
+  {
+    "id": "j1-P08-02-004",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "カキ（果物）",
+    "answer": "persimmon",
+    "choices": [
+      "persimmon",
+      "grape",
+      "peach",
+      "pineapple"
+    ],
+    "alts": [],
+    "note": "果物の「カキ」。貝のカキは oyster なので区別して覚えよう。"
+  },
+  {
+    "id": "j1-P08-03-004",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "カキ（果物）",
+    "answer": "persimmon",
+    "choices": [],
+    "alts": [],
+    "note": "果物の「カキ」。貝のカキは oyster なので区別して覚えよう。"
+  },
+  {
+    "id": "j1-P08-01-005",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "grape",
+    "answer": "ブドウ",
+    "choices": [
+      "ブドウ",
+      "イチゴ",
+      "リンゴ",
+      "オレンジ"
+    ],
+    "alts": [
+      "ぶどう"
+    ],
+    "note": "果物の「ブドウ」。ふつう複数形の grapes で使うことが多い。"
+  },
+  {
+    "id": "j1-P08-02-005",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "ブドウ",
+    "answer": "grape",
+    "choices": [
+      "grape",
+      "strawberry",
+      "apple",
+      "orange"
+    ],
+    "alts": [
+      "grapes"
+    ],
+    "note": "果物の「ブドウ」。ふつう複数形の grapes で使うことが多い。"
+  },
+  {
+    "id": "j1-P08-03-005",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "ブドウ",
+    "answer": "grape",
+    "choices": [],
+    "alts": [
+      "grapes"
+    ],
+    "note": "果物の「ブドウ」。ふつう複数形の grapes で使うことが多い。"
+  },
+  {
+    "id": "j1-P08-01-006",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "still",
+    "answer": "まだ",
+    "choices": [
+      "まだ",
+      "もうすぐ",
+      "ちょうど",
+      "いつも"
+    ],
+    "alts": [],
+    "note": "「まだ（〜している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。"
+  },
+  {
+    "id": "j1-P08-02-006",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "まだ",
+    "answer": "still",
+    "choices": [
+      "still",
+      "almost",
+      "just",
+      "always"
+    ],
+    "alts": [],
+    "note": "「まだ（〜している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。"
+  },
+  {
+    "id": "j1-P08-03-006",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "まだ",
+    "answer": "still",
+    "choices": [],
+    "alts": [],
+    "note": "「まだ（〜している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。"
+  },
+  {
+    "id": "j1-P08-01-007",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "prepare",
+    "answer": "準備する",
+    "choices": [
+      "準備する",
+      "確認する",
+      "片づける",
+      "出発する"
+    ],
+    "alts": [
+      "用意する"
+    ],
+    "note": "現在分詞は e を取って preparing。prepare for ~ で「〜の準備をする」。"
+  },
+  {
+    "id": "j1-P08-02-007",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "準備する",
+    "answer": "prepare",
+    "choices": [
+      "prepare",
+      "check",
+      "clean",
+      "leave"
+    ],
+    "alts": [],
+    "note": "現在分詞は e を取って preparing。prepare for ~ で「〜の準備をする」。"
+  },
+  {
+    "id": "j1-P08-03-007",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "準備する",
+    "answer": "prepare",
+    "choices": [],
+    "alts": [],
+    "note": "現在分詞は e を取って preparing。prepare for ~ で「〜の準備をする」。"
+  },
+  {
+    "id": "j1-P08-01-008",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "countdown",
+    "answer": "カウントダウン",
+    "choices": [
+      "カウントダウン",
+      "ライブ配信",
+      "お祭り",
+      "大会"
+    ],
+    "alts": [],
+    "note": "数値を逆に数えること。the New Year countdown event（年越しカウントダウンイベント）。"
+  },
+  {
+    "id": "j1-P08-02-008",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "カウントダウン",
+    "answer": "countdown",
+    "choices": [
+      "countdown",
+      "streaming",
+      "festival",
+      "contest"
+    ],
+    "alts": [],
+    "note": "数値を逆に数えること。the New Year countdown event（年越しカウントダウンイベント）。"
+  },
+  {
+    "id": "j1-P08-03-008",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "カウントダウン",
+    "answer": "countdown",
+    "choices": [],
+    "alts": [],
+    "note": "数値を逆に数えること。the New Year countdown event（年越しカウントダウンイベント）。"
+  },
+  {
+    "id": "j1-P08-01-009",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "feel",
+    "answer": "感じる、〜の気分がする",
+    "choices": [
+      "感じる、〜の気分がする",
+      "見る",
+      "聞く",
+      "知る"
+    ],
+    "alts": [
+      "感じる",
+      "〜の気分がする"
+    ],
+    "note": "「感じる」という意味の動詞。-ing 形は feeling。"
+  },
+  {
+    "id": "j1-P08-02-009",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "感じる、〜の気分がする",
+    "answer": "feel",
+    "choices": [
+      "feel",
+      "look",
+      "listen",
+      "know"
+    ],
+    "alts": [],
+    "note": "「感じる」という意味の動詞。-ing 形は feeling。"
+  },
+  {
+    "id": "j1-P08-03-009",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "感じる、〜の気分がする",
+    "answer": "feel",
+    "choices": [],
+    "alts": [],
+    "note": "「感じる」という意味の動詞。-ing 形は feeling。"
+  },
+  {
+    "id": "j1-P08-01-010",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "front",
+    "answer": "前、正面",
+    "choices": [
+      "前、正面",
+      "後ろ",
+      "横",
+      "中"
+    ],
+    "alts": [
+      "前",
+      "正面"
+    ],
+    "note": "「前・正面」を表す名詞。in front of ~ で「〜の前に」。"
+  },
+  {
+    "id": "j1-P08-02-010",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "前、正面",
+    "answer": "front",
+    "choices": [
+      "front",
+      "back",
+      "side",
+      "inside"
+    ],
+    "alts": [],
+    "note": "「前・正面」を表す名詞。in front of ~ で「〜の前に」。"
+  },
+  {
+    "id": "j1-P08-03-010",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "前、正面",
+    "answer": "front",
+    "choices": [],
+    "alts": [],
+    "note": "「前・正面」を表す名詞。in front of ~ で「〜の前に」。"
+  },
+  {
+    "id": "j1-P08-01-011",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "almost",
+    "answer": "もうすぐ、ほとんど",
+    "choices": [
+      "もうすぐ、ほとんど",
+      "まだ",
+      "ゆっくり",
+      "とても"
+    ],
+    "alts": [
+      "もうすぐ",
+      "ほとんど"
+    ],
+    "note": "It's almost midnight.（もうすぐ真夜中です。）のように使う副詞。"
+  },
+  {
+    "id": "j1-P08-02-011",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "もうすぐ、ほとんど",
+    "answer": "almost",
+    "choices": [
+      "almost",
+      "still",
+      "slowly",
+      "very"
+    ],
+    "alts": [],
+    "note": "It's almost midnight.（もうすぐ真夜中です。）のように使う副詞。"
+  },
+  {
+    "id": "j1-P08-03-011",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "もうすぐ、ほとんど",
+    "answer": "almost",
+    "choices": [],
+    "alts": [],
+    "note": "It's almost midnight.（もうすぐ真夜中です。）のように使う副詞。"
+  },
+  {
+    "id": "j1-P08-01-012",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "midnight",
+    "answer": "真夜中、午前0時",
+    "choices": [
+      "真夜中、午前0時",
+      "正午、お昼",
+      "朝方",
+      "夕方"
+    ],
+    "alts": [
+      "真夜中",
+      "午前0時"
+    ],
+    "note": "夜の12時（午前0時）を表す名詞。"
+  },
+  {
+    "id": "j1-P08-02-012",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "真夜中、午前0時",
+    "answer": "midnight",
+    "choices": [
+      "midnight",
+      "noon",
+      "morning",
+      "evening"
+    ],
+    "alts": [],
+    "note": "夜の12時（午前0時）を表す名詞。"
+  },
+  {
+    "id": "j1-P08-03-012",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "真夜中、午前0時",
+    "answer": "midnight",
+    "choices": [],
+    "alts": [],
+    "note": "夜の12時（午前0時）を表す名詞。"
+  },
+  {
+    "id": "j1-P08-01-013",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "skillful",
+    "answer": "じょうずな、腕のよい",
+    "choices": [
+      "じょうずな、腕のよい",
+      "有名な",
+      "忙しい",
+      "高価な"
+    ],
+    "alts": [
+      "上手な",
+      "じょうずな",
+      "器用な",
+      "腕のよい"
+    ],
+    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）。"
+  },
+  {
+    "id": "j1-P08-02-013",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "じょうずな、腕のよい",
+    "answer": "skillful",
+    "choices": [
+      "skillful",
+      "famous",
+      "busy",
+      "expensive"
+    ],
+    "alts": [],
+    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）。"
+  },
+  {
+    "id": "j1-P08-03-013",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "じょうずな、腕のよい",
+    "answer": "skillful",
+    "choices": [],
+    "alts": [],
+    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）。"
+  },
+  {
+    "id": "j1-P08-01-014",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "tiny",
+    "answer": "とても小さい",
+    "choices": [
+      "とても小さい",
+      "とても大きい",
+      "とても長い",
+      "とても重い"
+    ],
+    "alts": [
+      "とても小さな",
+      "ちっちゃな"
+    ],
+    "note": "small よりもさらに「とても小さい」ことを表す形容詞。a tiny figure（とても小さな人形）。"
+  },
+  {
+    "id": "j1-P08-02-014",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "とても小さい",
+    "answer": "tiny",
+    "choices": [
+      "tiny",
+      "huge",
+      "long",
+      "heavy"
+    ],
+    "alts": [],
+    "note": "small よりもさらに「とても小さい」ことを表す形容詞。a tiny figure（とても小さな人形）。"
+  },
+  {
+    "id": "j1-P08-03-014",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "とても小さい",
+    "answer": "tiny",
+    "choices": [],
+    "alts": [],
+    "note": "small よりもさらに「とても小さい」ことを表す形容詞。a tiny figure（とても小さな人形）。"
+  },
+  {
+    "id": "j1-P08-01-015",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "figure",
+    "answer": "人形、フィギュア",
+    "choices": [
+      "人形、フィギュア",
+      "料理",
+      "写真",
+      "手紙"
+    ],
+    "alts": [
+      "人形",
+      "フィギュア",
+      "像"
+    ],
+    "note": "本文ではケーキの中に入れる「小さな人形（フェーヴ）」を指す名詞。"
+  },
+  {
+    "id": "j1-P08-02-015",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "人形、フィギュア",
+    "answer": "figure",
+    "choices": [
+      "figure",
+      "dish",
+      "photo",
+      "letter"
+    ],
+    "alts": [],
+    "note": "本文ではケーキの中に入れる「小さな人形（フェーヴ）」を指す名詞。"
+  },
+  {
+    "id": "j1-P08-03-015",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "人形、フィギュア",
+    "answer": "figure",
+    "choices": [],
+    "alts": [],
+    "note": "本文ではケーキの中に入れる「小さな人形（フェーヴ）」を指す名詞。"
+  },
+  {
+    "id": "j1-P08-01-016",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "important",
+    "answer": "大切な、重要な",
+    "choices": [
+      "大切な、重要な",
+      "じょうずな",
+      "楽しい",
+      "親切な"
+    ],
+    "alts": [
+      "大切な",
+      "重要な"
+    ],
+    "note": "強く発音するのは po の部分。be important for ~（〜にとって大切である）。"
+  },
+  {
+    "id": "j1-P08-02-016",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "大切な、重要な",
+    "answer": "important",
+    "choices": [
+      "important",
+      "skillful",
+      "fun",
+      "kind"
+    ],
+    "alts": [],
+    "note": "強く発音するのは po の部分。be important for ~（〜にとって大切である）。"
+  },
+  {
+    "id": "j1-P08-03-016",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "大切な、重要な",
+    "answer": "important",
+    "choices": [],
+    "alts": [],
+    "note": "強く発音するのは po の部分。be important for ~（〜にとって大切である）。"
+  },
+  {
+    "id": "j1-P08-01-017",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "expensive",
+    "answer": "値段が高い",
+    "choices": [
+      "値段が高い",
+      "値段が安い",
+      "新しい",
+      "有名な"
+    ],
+    "alts": [
+      "高価な",
+      "高い"
+    ],
+    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）。"
+  },
+  {
+    "id": "j1-P08-02-017",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "値段が高い",
+    "answer": "expensive",
+    "choices": [
+      "expensive",
+      "cheap",
+      "new",
+      "famous"
+    ],
+    "alts": [],
+    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）。"
+  },
+  {
+    "id": "j1-P08-03-017",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "値段が高い",
+    "answer": "expensive",
+    "choices": [],
+    "alts": [],
+    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）。"
+  },
+  {
+    "id": "j1-P08-01-018",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "oyster",
+    "answer": "カキ（貝）",
+    "choices": [
+      "カキ（貝）",
+      "タコ",
+      "マグロ",
+      "イカ"
+    ],
+    "alts": [
+      "牡蠣",
+      "カキ"
+    ],
+    "note": "貝の「カキ」。果物のカキは persimmon なのでスペルと意味をセットで覚えよう。"
+  },
+  {
+    "id": "j1-P08-02-018",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "カキ（貝）",
+    "answer": "oyster",
+    "choices": [
+      "oyster",
+      "octopus",
+      "tuna",
+      "squid"
+    ],
+    "alts": [],
+    "note": "貝の「カキ」。果物のカキは persimmon なのでスペルと意味をセットで覚えよう。"
+  },
+  {
+    "id": "j1-P08-03-018",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "カキ（貝）",
+    "answer": "oyster",
+    "choices": [],
+    "alts": [],
+    "note": "貝の「カキ」。果物のカキは persimmon なのでスペルと意味をセットで覚えよう。"
+  },
+  {
+    "id": "j1-P08-01-019",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "cut",
+    "answer": "切る",
+    "choices": [
+      "切る",
+      "焼く",
+      "洗う",
+      "混ぜる"
+    ],
+    "alts": [],
+    "note": "-ing 形は最後の t を重ねて cutting。"
+  },
+  {
+    "id": "j1-P08-02-019",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "切る",
+    "answer": "cut",
+    "choices": [
+      "cut",
+      "cook",
+      "wash",
+      "mix"
+    ],
+    "alts": [],
+    "note": "-ing 形は最後の t を重ねて cutting。"
+  },
+  {
+    "id": "j1-P08-03-019",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "切る",
+    "answer": "cut",
+    "choices": [],
+    "alts": [],
+    "note": "-ing 形は最後の t を重ねて cutting。"
+  },
+  {
+    "id": "j1-P08-01-020",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "tuna",
+    "answer": "マグロ",
+    "choices": [
+      "マグロ",
+      "サケ",
+      "タイ",
+      "タコ"
+    ],
+    "alts": [
+      "まぐろ",
+      "ツナ"
+    ],
+    "note": "魚の名前「マグロ」。a big tuna（大きなマグロ）。"
+  },
+  {
+    "id": "j1-P08-02-020",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "マグロ",
+    "answer": "tuna",
+    "choices": [
+      "tuna",
+      "salmon",
+      "crab",
+      "octopus"
+    ],
+    "alts": [],
+    "note": "魚の名前「マグロ」。a big tuna（大きなマグロ）。"
+  },
+  {
+    "id": "j1-P08-03-020",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "マグロ",
+    "answer": "tuna",
+    "choices": [],
+    "alts": [],
+    "note": "魚の名前「マグロ」。a big tuna（大きなマグロ）。"
+  },
+  {
+    "id": "j1-P08-01-021",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "market",
+    "answer": "市場",
+    "choices": [
+      "市場",
+      "空港",
+      "図書館",
+      "公園"
+    ],
+    "alts": [
+      "マーケット",
+      "いちば"
+    ],
+    "note": "食べ物などを売る「市場」。Mirai Fish Market（未来魚市場）。"
+  },
+  {
+    "id": "j1-P08-02-021",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "市場",
+    "answer": "market",
+    "choices": [
+      "market",
+      "airport",
+      "library",
+      "park"
+    ],
+    "alts": [],
+    "note": "食べ物などを売る「市場」。Mirai Fish Market（未来魚市場）。"
+  },
+  {
+    "id": "j1-P08-03-021",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "市場",
+    "answer": "market",
+    "choices": [],
+    "alts": [],
+    "note": "食べ物などを売る「市場」。Mirai Fish Market（未来魚市場）。"
+  },
+  {
+    "id": "j1-P08-01-022",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "T-shirt",
+    "answer": "Tシャツ",
+    "choices": [
+      "Tシャツ",
+      "セーター",
+      "ハンカチ",
+      "コート"
+    ],
+    "alts": [],
+    "note": "T の文字は大文字にし、ハイフン（-）をつけて書く。"
+  },
+  {
+    "id": "j1-P08-02-022",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "Tシャツ",
+    "answer": "T-shirt",
+    "choices": [
+      "T-shirt",
+      "sweater",
+      "handkerchief",
+      "coat"
+    ],
+    "alts": [
+      "t-shirt"
+    ],
+    "note": "T の文字は大文字にし、ハイフン（-）をつけて書く。"
+  },
+  {
+    "id": "j1-P08-03-022",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "Tシャツ",
+    "answer": "T-shirt",
+    "choices": [],
+    "alts": [
+      "t-shirt"
+    ],
+    "note": "T の文字は大文字にし、ハイフン（-）をつけて書く。"
+  },
+  {
+    "id": "j1-P08-01-023",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "clerk",
+    "answer": "店員",
+    "choices": [
+      "店員",
+      "パティシエ",
+      "客",
+      "記者"
+    ],
+    "alts": [],
+    "note": "お店で働く「店員」。Power-Up 4 のショッピングの会話に出てくる。"
+  },
+  {
+    "id": "j1-P08-02-023",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "店員",
+    "answer": "clerk",
+    "choices": [
+      "clerk",
+      "pastry chef",
+      "customer",
+      "reporter"
+    ],
+    "alts": [
+      "store clerk"
+    ],
+    "note": "お店で働く「店員」。Power-Up 4 のショッピングの会話に出てくる。"
+  },
+  {
+    "id": "j1-P08-03-023",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "店員",
+    "answer": "clerk",
+    "choices": [],
+    "alts": [
+      "store clerk"
+    ],
+    "note": "お店で働く「店員」。Power-Up 4 のショッピングの会話に出てくる。"
+  },
+  {
+    "id": "j1-P08-01-024",
+    "unit": "P08",
+    "type": "word_en_to_ja_choice",
+    "question": "handkerchief",
+    "answer": "ハンカチ",
+    "choices": [
+      "ハンカチ",
+      "Tシャツ",
+      "セーター",
+      "ぼうし"
+    ],
+    "alts": [],
+    "note": "d は発音しないので注意。hand + kerchief と区切ってスペルを覚えよう。"
+  },
+  {
+    "id": "j1-P08-02-024",
+    "unit": "P08",
+    "type": "word_ja_to_en_choice",
+    "question": "ハンカチ",
+    "answer": "handkerchief",
+    "choices": [
+      "handkerchief",
+      "T-shirt",
+      "sweater",
+      "cap"
+    ],
+    "alts": [],
+    "note": "d は発音しないので注意。hand + kerchief と区切ってスペルを覚えよう。"
+  },
+  {
+    "id": "j1-P08-03-024",
+    "unit": "P08",
+    "type": "word_ja_to_en_input",
+    "question": "ハンカチ",
+    "answer": "handkerchief",
+    "choices": [],
+    "alts": [],
+    "note": "d は発音しないので注意。hand + kerchief と区切ってスペルを覚えよう。"
+  },
+  {
+    "id": "j1-P08-07-001",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "in front of",
+    "answer": "〜の前に",
+    "choices": [
+      "〜の前に",
+      "〜の後ろに",
+      "〜の近くに",
+      "〜の中に"
+    ],
+    "alts": [],
+    "note": "場所を表す重要熟語。in front of the stand（屋台の前に）。"
+  },
+  {
+    "id": "j1-P08-08-001",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜の前に",
+    "answer": "in front of",
+    "choices": [
+      "in front of",
+      "behind",
+      "near",
+      "inside"
+    ],
+    "alts": [],
+    "note": "場所を表す重要熟語。in front of the stand（屋台の前に）。"
+  },
+  {
+    "id": "j1-P08-09-001",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜の前に",
+    "answer": "in front of",
+    "choices": [],
+    "alts": [],
+    "note": "場所を表す重要熟語。in front of the stand（屋台の前に）。"
+  },
+  {
+    "id": "j1-P08-07-002",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "listen to",
+    "answer": "〜を聞く",
+    "choices": [
+      "〜を聞く",
+      "〜を見る",
+      "〜を読む",
+      "〜を話す"
+    ],
+    "alts": [
+      "〜に耳を傾ける"
+    ],
+    "note": "音楽などを意識して聞くときは listen の後ろに to をつける。"
+  },
+  {
+    "id": "j1-P08-08-002",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜を聞く",
+    "answer": "listen to",
+    "choices": [
+      "listen to",
+      "look at",
+      "read",
+      "talk to"
+    ],
+    "alts": [],
+    "note": "音楽などを意識して聞くときは listen の後ろに to をつける。"
+  },
+  {
+    "id": "j1-P08-09-002",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜を聞く",
+    "answer": "listen to",
+    "choices": [],
+    "alts": [],
+    "note": "音楽などを意識して聞くときは listen の後ろに to をつける。"
+  },
+  {
+    "id": "j1-P08-07-003",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Why don't we ~?",
+    "answer": "〜しませんか。",
+    "choices": [
+      "〜しませんか。",
+      "〜していますか。",
+      "〜はできますか。",
+      "〜が好きですか。"
+    ],
+    "alts": [
+      "〜しようよ",
+      "〜しませんか"
+    ],
+    "note": "相手をさそうときの表現。Let's ~. と似た意味で使う。"
+  },
+  {
+    "id": "j1-P08-08-003",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜しませんか。",
+    "answer": "Why don't we ~?",
+    "choices": [
+      "Why don't we ~?",
+      "What are we ~?",
+      "Can we ~?",
+      "Do we like ~?"
+    ],
+    "alts": [
+      "Why don't we",
+      "why don't we ~?",
+      "why don't we"
+    ],
+    "note": "相手をさそうときの表現。Let's ~. と似た意味で使う。"
+  },
+  {
+    "id": "j1-P08-09-003",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜しませんか。",
+    "answer": "Why don't we ~?",
+    "choices": [],
+    "alts": [
+      "Why don't we",
+      "why don't we ~?",
+      "why don't we"
+    ],
+    "note": "相手をさそうときの表現。Let's ~. と似た意味で使う。"
+  },
+  {
+    "id": "j1-P08-07-004",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "prepare for",
+    "answer": "〜の準備をする",
+    "choices": [
+      "〜の準備をする",
+      "〜を楽しむ",
+      "〜を買う",
+      "〜を探す"
+    ],
+    "alts": [
+      "〜の用意をする"
+    ],
+    "note": "prepare の後ろに for を置いて「〜のために準備する」。"
+  },
+  {
+    "id": "j1-P08-08-004",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜の準備をする",
+    "answer": "prepare for",
+    "choices": [
+      "prepare for",
+      "enjoy",
+      "buy",
+      "look for"
+    ],
+    "alts": [],
+    "note": "prepare の後ろに for を置いて「〜のために準備する」。"
+  },
+  {
+    "id": "j1-P08-09-004",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜の準備をする",
+    "answer": "prepare for",
+    "choices": [],
+    "alts": [],
+    "note": "prepare の後ろに for を置いて「〜のために準備する」。"
+  },
+  {
+    "id": "j1-P08-07-005",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "look at",
+    "answer": "〜を見る",
+    "choices": [
+      "〜を見る",
+      "〜を聞く",
+      "〜を切る",
+      "〜を食べる"
+    ],
+    "alts": [],
+    "note": "視線を向けて「〜を見る」ときの基本熟語。I'm looking at the pastry chef."
+  },
+  {
+    "id": "j1-P08-08-005",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜を見る",
+    "answer": "look at",
+    "choices": [
+      "look at",
+      "listen to",
+      "cut",
+      "eat"
+    ],
+    "alts": [],
+    "note": "視線を向けて「〜を見る」ときの基本熟語。I'm looking at the pastry chef."
+  },
+  {
+    "id": "j1-P08-09-005",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜を見る",
+    "answer": "look at",
+    "choices": [],
+    "alts": [],
+    "note": "視線を向けて「〜を見る」ときの基本熟語。I'm looking at the pastry chef."
+  },
+  {
+    "id": "j1-P08-07-006",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "pastry chef",
+    "answer": "パティシエ、菓子職人",
+    "choices": [
+      "パティシエ、菓子職人",
+      "店員",
+      "漁師",
+      "運転手"
+    ],
+    "alts": [
+      "パティシエ",
+      "菓子職人"
+    ],
+    "note": "ケーキやお菓子を作る職人。Part 2 の本文に登場する。"
+  },
+  {
+    "id": "j1-P08-08-006",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "パティシエ、菓子職人",
+    "answer": "pastry chef",
+    "choices": [
+      "pastry chef",
+      "clerk",
+      "fisherman",
+      "driver"
+    ],
+    "alts": [],
+    "note": "ケーキやお菓子を作る職人。Part 2 の本文に登場する。"
+  },
+  {
+    "id": "j1-P08-09-006",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "パティシエ、菓子職人",
+    "answer": "pastry chef",
+    "choices": [],
+    "alts": [],
+    "note": "ケーキやお菓子を作る職人。Part 2 の本文に登場する。"
+  },
+  {
+    "id": "j1-P08-07-007",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "shoot a video",
+    "answer": "動画を撮影する",
+    "choices": [
+      "動画を撮影する",
+      "写真を飾る",
+      "音楽を聴く",
+      "絵を描く"
+    ],
+    "alts": [
+      "ビデオを撮る",
+      "動画を撮る"
+    ],
+    "note": "shoot は「（動画・写真などを）撮影する」という意味でも使う。"
+  },
+  {
+    "id": "j1-P08-08-007",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "動画を撮影する",
+    "answer": "shoot a video",
+    "choices": [
+      "shoot a video",
+      "take a bath",
+      "listen to music",
+      "draw a picture"
+    ],
+    "alts": [],
+    "note": "shoot は「（動画・写真などを）撮影する」という意味でも使う。"
+  },
+  {
+    "id": "j1-P08-09-007",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "動画を撮影する",
+    "answer": "shoot a video",
+    "choices": [],
+    "alts": [],
+    "note": "shoot は「（動画・写真などを）撮影する」という意味でも使う。"
+  },
+  {
+    "id": "j1-P08-07-008",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "a little",
+    "answer": "少し、ちょっと",
+    "choices": [
+      "少し、ちょっと",
+      "とても",
+      "まったく〜ない",
+      "いつも"
+    ],
+    "alts": [
+      "少し",
+      "ちょっと"
+    ],
+    "note": "It's a little expensive.（少し値段が高いです。）のように形容詞の前にも置ける。"
+  },
+  {
+    "id": "j1-P08-08-008",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "少し、ちょっと",
+    "answer": "a little",
+    "choices": [
+      "a little",
+      "very",
+      "not at all",
+      "always"
+    ],
+    "alts": [],
+    "note": "It's a little expensive.（少し値段が高いです。）のように形容詞の前にも置ける。"
+  },
+  {
+    "id": "j1-P08-09-008",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "少し、ちょっと",
+    "answer": "a little",
+    "choices": [],
+    "alts": [],
+    "note": "It's a little expensive.（少し値段が高いです。）のように形容詞の前にも置ける。"
+  },
+  {
+    "id": "j1-P08-07-009",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Can I help you?",
+    "answer": "いらっしゃいませ。",
+    "choices": [
+      "いらっしゃいませ。",
+      "ありがとう。",
+      "いくらですか。",
+      "こちらこそ。"
+    ],
+    "alts": [
+      "何かお手伝いしましょうか。",
+      "いらっしゃいませ"
+    ],
+    "note": "お店の店員が客に声をかけるときの決まり文句。"
+  },
+  {
+    "id": "j1-P08-08-009",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "いらっしゃいませ。",
+    "answer": "Can I help you?",
+    "choices": [
+      "Can I help you?",
+      "Thank you.",
+      "How much is it?",
+      "Here it is."
+    ],
+    "alts": [
+      "can I help you?",
+      "May I help you?"
+    ],
+    "note": "お店の店員が客に声をかけるときの決まり文句。"
+  },
+  {
+    "id": "j1-P08-09-009",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "いらっしゃいませ。",
+    "answer": "Can I help you?",
+    "choices": [],
+    "alts": [
+      "can I help you?",
+      "May I help you?"
+    ],
+    "note": "お店の店員が客に声をかけるときの決まり文句。"
+  },
+  {
+    "id": "j1-P08-07-010",
+    "unit": "P08",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Here it is.",
+    "answer": "こちらです。",
+    "choices": [
+      "こちらです。",
+      "いくらですか。",
+      "ごめんなさい。",
+      "さようなら。"
+    ],
+    "alts": [
+      "ここにあります。",
+      "はい、どうぞ。"
+    ],
+    "note": "探していた物や相手がほしがっていた物を渡すときの表現。"
+  },
+  {
+    "id": "j1-P08-08-010",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_choice",
+    "question": "こちらです。",
+    "answer": "Here it is.",
+    "choices": [
+      "Here it is.",
+      "How much is it?",
+      "I'm sorry.",
+      "See you."
+    ],
+    "alts": [
+      "here it is.",
+      "Here it is"
+    ],
+    "note": "探していた物や相手がほしがっていた物を渡すときの表現。"
+  },
+  {
+    "id": "j1-P08-09-010",
+    "unit": "P08",
+    "type": "idiom_ja_to_en_input",
+    "question": "こちらです。",
+    "answer": "Here it is.",
+    "choices": [],
+    "alts": [
+      "here it is.",
+      "Here it is"
+    ],
+    "note": "探していた物や相手がほしがっていた物を渡すときの表現。"
+  },
+  {
+    "id": "j1-P08-04-001",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Sorry, I'm studying now.",
+    "answer": "ごめんなさい、今勉強しています。",
+    "choices": [
+      "ごめんなさい、今勉強しています。",
+      "ごめんなさい、今テレビを見ています。",
+      "ごめんなさい、今料理しています。",
+      "ごめんなさい、今寝ています。"
+    ],
+    "alts": [],
+    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）〜しているところです」。"
+  },
+  {
+    "id": "j1-P08-05-001",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ごめんなさい、今勉強しています。",
+    "answer": "Sorry, I'm studying now.",
+    "choices": [
+      "Sorry, I'm studying now.",
+      "Sorry, I'm watching TV now.",
+      "Sorry, I'm cooking now.",
+      "Sorry, I'm sleeping now."
+    ],
+    "alts": [
+      "Sorry, I am studying now."
+    ],
+    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）〜しているところです」。"
+  },
+  {
+    "id": "j1-P08-06-001",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "ごめんなさい、今勉強しています。",
+    "answer": "Sorry, I'm studying now.",
+    "choices": [],
+    "alts": [
+      "Sorry, I am studying now."
+    ],
+    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）〜しているところです」。"
+  },
+  {
+    "id": "j1-P08-04-002",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm not doing anything now.",
+    "answer": "私は今何もしていません。",
+    "choices": [
+      "私は今何もしていません。",
+      "私は今勉強しています。",
+      "私は今買い物をしています。",
+      "私は今本を読んでいます。"
+    ],
+    "alts": [],
+    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も〜ない」。"
+  },
+  {
+    "id": "j1-P08-05-002",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は今何もしていません。",
+    "answer": "I'm not doing anything now.",
+    "choices": [
+      "I'm not doing anything now.",
+      "I'm studying now.",
+      "I'm shopping now.",
+      "I'm reading a book now."
+    ],
+    "alts": [
+      "I am not doing anything now."
+    ],
+    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も〜ない」。"
+  },
+  {
+    "id": "j1-P08-06-002",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は今何もしていません。",
+    "answer": "I'm not doing anything now.",
+    "choices": [],
+    "alts": [
+      "I am not doing anything now."
+    ],
+    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も〜ない」。"
+  },
+  {
+    "id": "j1-P08-04-003",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Are you still studying?",
+    "answer": "まだ勉強しているの？",
+    "choices": [
+      "まだ勉強しているの？",
+      "もうすぐ寝るの？",
+      "今食べているの？",
+      "もう終わったの？"
+    ],
+    "alts": [
+      "あなたはまだ勉強していますか。"
+    ],
+    "note": "現在進行形の疑問文は be 動詞を主語の前に出す。"
+  },
+  {
+    "id": "j1-P08-05-003",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "まだ勉強しているの？",
+    "answer": "Are you still studying?",
+    "choices": [
+      "Are you still studying?",
+      "Are you still sleeping?",
+      "Are you eating now?",
+      "Are you watching TV?"
+    ],
+    "alts": [
+      "Are you still studying"
+    ],
+    "note": "現在進行形の疑問文は be 動詞を主語の前に出す。"
+  },
+  {
+    "id": "j1-P08-06-003",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "まだ勉強しているの？",
+    "answer": "Are you still studying?",
+    "choices": [],
+    "alts": [
+      "Are you still studying"
+    ],
+    "note": "現在進行形の疑問文は be 動詞を主語の前に出す。"
+  },
+  {
+    "id": "j1-P08-04-004",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Then what are you doing?",
+    "answer": "じゃあ、何をしているの？",
+    "choices": [
+      "じゃあ、何をしているの？",
+      "じゃあ、どこへ行くの？",
+      "じゃあ、何時に寝るの？",
+      "じゃあ、だれと話しているの？"
+    ],
+    "alts": [
+      "それなら何をしているの？",
+      "では、あなたは何をしていますか。"
+    ],
+    "note": "then は「じゃあ・それでは」。What are you doing? は「何をしていますか」。"
+  },
+  {
+    "id": "j1-P08-05-004",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "じゃあ、何をしているの？",
+    "answer": "Then what are you doing?",
+    "choices": [
+      "Then what are you doing?",
+      "Then where are you going?",
+      "Then what are you eating?",
+      "Then who are you calling?"
+    ],
+    "alts": [],
+    "note": "then は「じゃあ・それでは」。What are you doing? は「何をしていますか」。"
+  },
+  {
+    "id": "j1-P08-06-004",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "じゃあ、何をしているの？",
+    "answer": "Then what are you doing?",
+    "choices": [],
+    "alts": [],
+    "note": "then は「じゃあ・それでは」。What are you doing? は「何をしていますか」。"
+  },
+  {
+    "id": "j1-P08-04-005",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm preparing for the New Year countdown event.",
+    "answer": "年越しのカウントダウンイベントの準備をしています。",
+    "choices": [
+      "年越しのカウントダウンイベントの準備をしています。",
+      "年越しのカウントダウンイベントを見ています。",
+      "年越しのカウントダウンイベントに行っています。",
+      "年越しのカウントダウンイベントの動画を撮っています。"
+    ],
+    "alts": [],
+    "note": "prepare は e を取って -ing をつけ、preparing にする。"
+  },
+  {
+    "id": "j1-P08-05-005",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "年越しのカウントダウンイベントの準備をしています。",
+    "answer": "I'm preparing for the New Year countdown event.",
+    "choices": [
+      "I'm preparing for the New Year countdown event.",
+      "I'm enjoying the New Year countdown event.",
+      "I'm watching the New Year countdown event.",
+      "I'm going to the New Year countdown event."
+    ],
+    "alts": [
+      "I am preparing for the New Year countdown event."
+    ],
+    "note": "prepare は e を取って -ing をつけ、preparing にする。"
+  },
+  {
+    "id": "j1-P08-06-005",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "年越しのカウントダウンイベントの準備をしています。",
+    "answer": "I'm preparing for the New Year countdown event.",
+    "choices": [],
+    "alts": [
+      "I am preparing for the New Year countdown event."
+    ],
+    "note": "prepare は e を取って -ing をつけ、preparing にする。"
+  },
+  {
+    "id": "j1-P08-04-006",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "We're enjoying the New Year countdown event.",
+    "answer": "私たちは年越しのカウントダウンイベントを楽しんでいます。",
+    "choices": [
+      "私たちは年越しのカウントダウンイベントを楽しんでいます。",
+      "私たちは年越しのカウントダウンイベントを準備しています。",
+      "私たちは公園でたこ焼きを食べています。",
+      "私たちは家でテレビを見ています。"
+    ],
+    "alts": [],
+    "note": "Part 1 の Today's Expression。we're は we are の短縮形。"
+  },
+  {
+    "id": "j1-P08-05-006",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私たちは年越しのカウントダウンイベントを楽しんでいます。",
+    "answer": "We're enjoying the New Year countdown event.",
+    "choices": [
+      "We're enjoying the New Year countdown event.",
+      "We're preparing for the New Year countdown event.",
+      "We're buying takoyaki at the stand.",
+      "We're watching TV at home."
+    ],
+    "alts": [
+      "We are enjoying the New Year countdown event."
+    ],
+    "note": "Part 1 の Today's Expression。we're は we are の短縮形。"
+  },
+  {
+    "id": "j1-P08-06-006",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "私たちは年越しのカウントダウンイベントを楽しんでいます。",
+    "answer": "We're enjoying the New Year countdown event.",
+    "choices": [],
+    "alts": [
+      "We are enjoying the New Year countdown event."
+    ],
+    "note": "Part 1 の Today's Expression。we're は we are の短縮形。"
+  },
+  {
+    "id": "j1-P08-04-007",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Mom is talking with Mao and her mother.",
+    "answer": "お母さんは真央と真央のお母さんと話しています。",
+    "choices": [
+      "お母さんは真央と真央のお母さんと話しています。",
+      "お父さんは真央と写真を撮っています。",
+      "お母さんは屋台の前でたこ焼きを買っています。",
+      "真央は私のお父さんと話しています。"
+    ],
+    "alts": [
+      "お母さんは真央とお母さんと話しています。",
+      "ママは真央と真央のお母さんと話しています。"
+    ],
+    "note": "talk with ~ で「〜と話す」。her mother は「真央のお母さん」のこと。"
+  },
+  {
+    "id": "j1-P08-05-007",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "お母さんは真央と真央のお母さんと話しています。",
+    "answer": "Mom is talking with Mao and her mother.",
+    "choices": [
+      "Mom is talking with Mao and her mother.",
+      "Dad is talking with Mao and her mother.",
+      "Mom is buying takoyaki with Mao.",
+      "Mao is talking with my mother."
+    ],
+    "alts": [],
+    "note": "talk with ~ で「〜と話す」。her mother は「真央のお母さん」のこと。"
+  },
+  {
+    "id": "j1-P08-06-007",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "お母さんは真央と真央のお母さんと話しています。",
+    "answer": "Mom is talking with Mao and her mother.",
+    "choices": [],
+    "alts": [],
+    "note": "talk with ~ で「〜と話す」。her mother は「真央のお母さん」のこと。"
+  },
+  {
+    "id": "j1-P08-04-008",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Dad is in front of the takoyaki stand.",
+    "answer": "お父さんはたこ焼き屋台の前にいます。",
+    "choices": [
+      "お父さんはたこ焼き屋台の前にいます。",
+      "お父さんはたこ焼き屋台の後ろにいます。",
+      "お母さんはたこ焼き屋台の前にいます。",
+      "お父さんは魚市場の前にいます。"
+    ],
+    "alts": [
+      "お父さんはたこ焼きの屋台の前にいます。",
+      "パパはたこ焼き屋台の前にいます。"
+    ],
+    "note": "in front of ~（〜の前に）を使って人や物の場所を説明している。"
+  },
+  {
+    "id": "j1-P08-05-008",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "お父さんはたこ焼き屋台の前にいます。",
+    "answer": "Dad is in front of the takoyaki stand.",
+    "choices": [
+      "Dad is in front of the takoyaki stand.",
+      "Dad is behind the takoyaki stand.",
+      "Mom is in front of the takoyaki stand.",
+      "Dad is in front of the fish market."
+    ],
+    "alts": [],
+    "note": "in front of ~（〜の前に）を使って人や物の場所を説明している。"
+  },
+  {
+    "id": "j1-P08-06-008",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "お父さんはたこ焼き屋台の前にいます。",
+    "answer": "Dad is in front of the takoyaki stand.",
+    "choices": [],
+    "alts": [],
+    "note": "in front of ~（〜の前に）を使って人や物の場所を説明している。"
+  },
+  {
+    "id": "j1-P08-04-009",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He's not buying takoyaki.",
+    "answer": "彼はたこ焼きを買っていません。",
+    "choices": [
+      "彼はたこ焼きを買っていません。",
+      "彼はたこ焼きを食べています。",
+      "彼はたこ焼きを作っています。",
+      "彼はたこ焼きを買っています。"
+    ],
+    "alts": [],
+    "note": "Part 1 の Today's Expression。is not を短縮して isn't にもできる。"
+  },
+  {
+    "id": "j1-P08-05-009",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はたこ焼きを買っていません。",
+    "answer": "He's not buying takoyaki.",
+    "choices": [
+      "He's not buying takoyaki.",
+      "He's buying takoyaki.",
+      "He's eating takoyaki.",
+      "He's making takoyaki."
+    ],
+    "alts": [
+      "He is not buying takoyaki.",
+      "He isn't buying takoyaki."
+    ],
+    "note": "Part 1 の Today's Expression。is not を短縮して isn't にもできる。"
+  },
+  {
+    "id": "j1-P08-06-009",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はたこ焼きを買っていません。",
+    "answer": "He's not buying takoyaki.",
+    "choices": [],
+    "alts": [
+      "He is not buying takoyaki.",
+      "He isn't buying takoyaki."
+    ],
+    "note": "Part 1 の Today's Expression。is not を短縮して isn't にもできる。"
+  },
+  {
+    "id": "j1-P08-04-010",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He's just shooting a video!",
+    "answer": "彼はただ動画を撮っているだけだよ！",
+    "choices": [
+      "彼はただ動画を撮っているだけだよ！",
+      "彼はただ音楽を聴いているだけだよ！",
+      "彼はただ電話をかけているだけだよ！",
+      "彼はただケーキを見ているだけだよ！"
+    ],
+    "alts": [
+      "彼はただビデオを撮っているだけです。"
+    ],
+    "note": "just は「ただ〜だけ」。shoot a video で「動画を撮影する」。"
+  },
+  {
+    "id": "j1-P08-05-010",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はただ動画を撮っているだけだよ！",
+    "answer": "He's just shooting a video!",
+    "choices": [
+      "He's just shooting a video!",
+      "He's just listening to music!",
+      "He's just making a call!",
+      "He's just looking at a cake!"
+    ],
+    "alts": [
+      "He is just shooting a video!",
+      "He's just shooting a video."
+    ],
+    "note": "just は「ただ〜だけ」。shoot a video で「動画を撮影する」。"
+  },
+  {
+    "id": "j1-P08-06-010",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はただ動画を撮っているだけだよ！",
+    "answer": "He's just shooting a video!",
+    "choices": [],
+    "alts": [
+      "He is just shooting a video!",
+      "He's just shooting a video."
+    ],
+    "note": "just は「ただ〜だけ」。shoot a video で「動画を撮影する」。"
+  },
+  {
+    "id": "j1-P08-04-011",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Oh! It's almost midnight.",
+    "answer": "ああ！もうすぐ真夜中です。",
+    "choices": [
+      "ああ！もうすぐ真夜中です。",
+      "ああ！もうすぐお昼です。",
+      "ああ！もうすぐ朝です。",
+      "ああ！もうすぐ夕方です。"
+    ],
+    "alts": [
+      "ああ！もうすぐ午前0時です。"
+    ],
+    "note": "時刻や時間が近いことを言うときは almost を使う。"
+  },
+  {
+    "id": "j1-P08-05-011",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ああ！もうすぐ真夜中です。",
+    "answer": "Oh! It's almost midnight.",
+    "choices": [
+      "Oh! It's almost midnight.",
+      "Oh! It's almost noon.",
+      "Oh! It's almost morning.",
+      "Oh! It's almost evening."
+    ],
+    "alts": [
+      "Oh! It is almost midnight."
+    ],
+    "note": "時刻や時間が近いことを言うときは almost を使う。"
+  },
+  {
+    "id": "j1-P08-06-011",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "ああ！もうすぐ真夜中です。",
+    "answer": "Oh! It's almost midnight.",
+    "choices": [],
+    "alts": [
+      "Oh! It is almost midnight."
+    ],
+    "note": "時刻や時間が近いことを言うときは almost を使う。"
+  },
+  {
+    "id": "j1-P08-04-012",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What are you doing?",
+    "answer": "あなたは何をしていますか。",
+    "choices": [
+      "あなたは何をしていますか。",
+      "あなたはどこに行きますか。",
+      "あなたは何が好きですか。",
+      "あなたはだれの友だちですか。"
+    ],
+    "alts": [
+      "何をしているの？"
+    ],
+    "note": "Part 2 の Today's Expression。相手の今の動作をたずねる基本の疑問文。"
+  },
+  {
+    "id": "j1-P08-05-012",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは何をしていますか。",
+    "answer": "What are you doing?",
+    "choices": [
+      "What are you doing?",
+      "Where are you going?",
+      "What do you like?",
+      "Who is she?"
+    ],
+    "alts": [],
+    "note": "Part 2 の Today's Expression。相手の今の動作をたずねる基本の疑問文。"
+  },
+  {
+    "id": "j1-P08-06-012",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは何をしていますか。",
+    "answer": "What are you doing?",
+    "choices": [],
+    "alts": [],
+    "note": "Part 2 の Today's Expression。相手の今の動作をたずねる基本の疑問文。"
+  },
+  {
+    "id": "j1-P08-04-013",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'm looking at the pastry chef.",
+    "answer": "私はパティシエを見ています。",
+    "choices": [
+      "私はパティシエを見ています。",
+      "私はパティシエと話しています。",
+      "私はケーキを食べています。",
+      "私は店員を待っています。"
+    ],
+    "alts": [
+      "私は菓子職人を見ています。"
+    ],
+    "note": "look at ~（〜を見る）の現在進行形。look はそのまま -ing をつける。"
+  },
+  {
+    "id": "j1-P08-05-013",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はパティシエを見ています。",
+    "answer": "I'm looking at the pastry chef.",
+    "choices": [
+      "I'm looking at the pastry chef.",
+      "I'm talking with the pastry chef.",
+      "I'm eating the cake.",
+      "I'm looking at the clerk."
+    ],
+    "alts": [
+      "I am looking at the pastry chef."
+    ],
+    "note": "look at ~（〜を見る）の現在進行形。look はそのまま -ing をつける。"
+  },
+  {
+    "id": "j1-P08-06-013",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はパティシエを見ています。",
+    "answer": "I'm looking at the pastry chef.",
+    "choices": [],
+    "alts": [
+      "I am looking at the pastry chef."
+    ],
+    "note": "look at ~（〜を見る）の現在進行形。look はそのまま -ing をつける。"
+  },
+  {
+    "id": "j1-P08-04-014",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She's putting a tiny figure in the cake.",
+    "answer": "彼女はケーキの中に小さな人形を入れています。",
+    "choices": [
+      "彼女はケーキの中に小さな人形を入れています。",
+      "彼女はケーキの上に大きなイチゴをのせています。",
+      "彼女は箱の中に大きなケーキを入れています。",
+      "彼女はテーブルの上に小さな人形を置いています。"
+    ],
+    "alts": [],
+    "note": "put は最後の t を重ねて putting にする。put A in B で「AをBの中に入れる」。"
+  },
+  {
+    "id": "j1-P08-05-014",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女はケーキの中に小さな人形を入れています。",
+    "answer": "She's putting a tiny figure in the cake.",
+    "choices": [
+      "She's putting a tiny figure in the cake.",
+      "She's cutting a big cake.",
+      "She's buying a tiny figure.",
+      "She's looking at a tiny cake."
+    ],
+    "alts": [
+      "She is putting a tiny figure in the cake."
+    ],
+    "note": "put は最後の t を重ねて putting にする。put A in B で「AをBの中に入れる」。"
+  },
+  {
+    "id": "j1-P08-06-014",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女はケーキの中に小さな人形を入れています。",
+    "answer": "She's putting a tiny figure in the cake.",
+    "choices": [],
+    "alts": [
+      "She is putting a tiny figure in the cake."
+    ],
+    "note": "put は最後の t を重ねて putting にする。put A in B で「AをBの中に入れる」。"
+  },
+  {
+    "id": "j1-P08-04-015",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "The figure is important for the cake.",
+    "answer": "その人形はそのケーキにとって大切です。",
+    "choices": [
+      "その人形はそのケーキにとって大切です。",
+      "その人形はそのケーキより高価です。",
+      "そのケーキはとても有名です。",
+      "その人形はとても小さいです。"
+    ],
+    "alts": [
+      "その人形はケーキにとって大切なものです。"
+    ],
+    "note": "be important for ~ で「〜にとって大切である／重要である」。"
+  },
+  {
+    "id": "j1-P08-05-015",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "その人形はそのケーキにとって大切です。",
+    "answer": "The figure is important for the cake.",
+    "choices": [
+      "The figure is important for the cake.",
+      "The figure is expensive for the cake.",
+      "The cake is famous in France.",
+      "The figure is tiny in the cake."
+    ],
+    "alts": [],
+    "note": "be important for ~ で「〜にとって大切である／重要である」。"
+  },
+  {
+    "id": "j1-P08-06-015",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "その人形はそのケーキにとって大切です。",
+    "answer": "The figure is important for the cake.",
+    "choices": [],
+    "alts": [],
+    "note": "be important for ~ で「〜にとって大切である／重要である」。"
+  },
+  {
+    "id": "j1-P08-04-016",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "My father is eating an oyster.",
+    "answer": "私の父はカキを食べています。",
+    "choices": [
+      "私の父はカキを食べています。",
+      "私の父はマグロを食べています。",
+      "私の母はタコを買っています。",
+      "私の父はカキを買っています。"
+    ],
+    "alts": [
+      "父はカキを食べています。",
+      "お父さんはカキを食べています。"
+    ],
+    "note": "oyster は母音で始まるので冠詞は a ではなく an を使う。"
+  },
+  {
+    "id": "j1-P08-05-016",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私の父はカキを食べています。",
+    "answer": "My father is eating an oyster.",
+    "choices": [
+      "My father is eating an oyster.",
+      "My father is eating a tuna.",
+      "My mother is buying an octopus.",
+      "My father is buying an oyster."
+    ],
+    "alts": [],
+    "note": "oyster は母音で始まるので冠詞は a ではなく an を使う。"
+  },
+  {
+    "id": "j1-P08-06-016",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "私の父はカキを食べています。",
+    "answer": "My father is eating an oyster.",
+    "choices": [],
+    "alts": [],
+    "note": "oyster は母音で始まるので冠詞は a ではなく an を使う。"
+  },
+  {
+    "id": "j1-P08-04-017",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "That man is cutting a big tuna.",
+    "answer": "あの男性は大きなマグロを切っています。",
+    "choices": [
+      "あの男性は大きなマグロを切っています。",
+      "あの男性は大きなタコを買っています。",
+      "あの女性は大きなマグロを切っています。",
+      "あの男性は大きな魚を食べています。"
+    ],
+    "alts": [
+      "あの男の人は大きなマグロを切っています。"
+    ],
+    "note": "cut は最後の t を重ねて cutting にする（Action Step 1 の本文）。"
+  },
+  {
+    "id": "j1-P08-05-017",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あの男性は大きなマグロを切っています。",
+    "answer": "That man is cutting a big tuna.",
+    "choices": [
+      "That man is cutting a big tuna.",
+      "That man is buying a big tuna.",
+      "That woman is cutting a big tuna.",
+      "That man is eating a big tuna."
+    ],
+    "alts": [],
+    "note": "cut は最後の t を重ねて cutting にする（Action Step 1 の本文）。"
+  },
+  {
+    "id": "j1-P08-06-017",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "あの男性は大きなマグロを切っています。",
+    "answer": "That man is cutting a big tuna.",
+    "choices": [],
+    "alts": [],
+    "note": "cut は最後の t を重ねて cutting にする（Action Step 1 の本文）。"
+  },
+  {
+    "id": "j1-P08-04-018",
+    "unit": "P08",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Is Yumi studying math now?",
+    "answer": "ユミは今、数学を勉強していますか。",
+    "choices": [
+      "ユミは今、数学を勉強していますか。",
+      "ユミは今、英語を勉強していますか。",
+      "ユミは毎日、数学を勉強していますか。",
+      "ユミは今、数学を教えていますか。"
+    ],
+    "alts": [
+      "ユミは今数学を勉強していますか。"
+    ],
+    "note": "答え方は Yes, she is. / No, she isn't.（英語早わかり p.107）。"
+  },
+  {
+    "id": "j1-P08-05-018",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ユミは今、数学を勉強していますか。",
+    "answer": "Is Yumi studying math now?",
+    "choices": [
+      "Is Yumi studying math now?",
+      "Is Yumi studying English now?",
+      "Does Yumi study math every day?",
+      "Is Yumi teaching math now?"
+    ],
+    "alts": [],
+    "note": "答え方は Yes, she is. / No, she isn't.（英語早わかり p.107）。"
+  },
+  {
+    "id": "j1-P08-06-018",
+    "unit": "P08",
+    "type": "sentence_ja_to_en_input",
+    "question": "ユミは今、数学を勉強していますか。",
+    "answer": "Is Yumi studying math now?",
+    "choices": [],
+    "alts": [],
+    "note": "答え方は Yes, she is. / No, she isn't.（英語早わかり p.107）。"
+  }
+]

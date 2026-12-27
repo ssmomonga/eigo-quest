@@ -1,0 +1,2322 @@
+[
+  {
+    "id": "j1-P09-01-001",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "holiday",
+    "answer": "休日、休暇",
+    "choices": [
+      "休日、休暇",
+      "宿題、課題",
+      "旅行、旅",
+      "日記、メモ"
+    ],
+    "alts": [
+      "休日",
+      "休暇",
+      "祝日"
+    ],
+    "note": "複数形 holidays で「連休・休暇」という意味でよく使います。"
+  },
+  {
+    "id": "j1-P09-02-001",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "休日、休暇",
+    "answer": "holiday",
+    "choices": [
+      "holiday",
+      "homework",
+      "country",
+      "winter"
+    ],
+    "alts": [
+      "holidays"
+    ],
+    "note": "複数形 holidays で「連休・休暇」という意味でよく使います。"
+  },
+  {
+    "id": "j1-P09-03-001",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "休日、休暇",
+    "answer": "holiday",
+    "choices": [],
+    "alts": [
+      "holidays"
+    ],
+    "note": "複数形 holidays で「連休・休暇」という意味でよく使います。"
+  },
+  {
+    "id": "j1-P09-01-002",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "relax",
+    "answer": "くつろぐ、リラックスする",
+    "choices": [
+      "くつろぐ、リラックスする",
+      "発明する",
+      "訪れる",
+      "料理する"
+    ],
+    "alts": [
+      "くつろぐ",
+      "リラックスする",
+      "休む"
+    ],
+    "note": "規則動詞で、過去形は relaxed です。"
+  },
+  {
+    "id": "j1-P09-02-002",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "くつろぐ、リラックスする",
+    "answer": "relax",
+    "choices": [
+      "relax",
+      "invent",
+      "visit",
+      "sleep"
+    ],
+    "alts": [
+      "relaxed"
+    ],
+    "note": "規則動詞で、過去形は relaxed です。"
+  },
+  {
+    "id": "j1-P09-03-002",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "くつろぐ、リラックスする",
+    "answer": "relax",
+    "choices": [],
+    "alts": [
+      "relaxed"
+    ],
+    "note": "規則動詞で、過去形は relaxed です。"
+  },
+  {
+    "id": "j1-P09-01-003",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "also",
+    "answer": "～もまた",
+    "choices": [
+      "～もまた",
+      "いつも",
+      "ときどき",
+      "決して～ない"
+    ],
+    "alts": [
+      "もまた",
+      "～も"
+    ],
+    "note": "文の途中（一般動詞の前・be動詞の後）に置いて「～もまた」と表します。"
+  },
+  {
+    "id": "j1-P09-02-003",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "～もまた",
+    "answer": "also",
+    "choices": [
+      "also",
+      "only",
+      "once",
+      "well"
+    ],
+    "alts": [],
+    "note": "文の途中（一般動詞の前・be動詞の後）に置いて「～もまた」と表します。"
+  },
+  {
+    "id": "j1-P09-03-003",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "～もまた",
+    "answer": "also",
+    "choices": [],
+    "alts": [],
+    "note": "文の途中（一般動詞の前・be動詞の後）に置いて「～もまた」と表します。"
+  },
+  {
+    "id": "j1-P09-01-004",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "last",
+    "answer": "この前の、昨～",
+    "choices": [
+      "この前の、昨～",
+      "次の、今度の",
+      "長い",
+      "美しい"
+    ],
+    "alts": [
+      "この前の",
+      "前の",
+      "昨",
+      "最後の"
+    ],
+    "note": "last week（先週）、last night（昨夜）のように過去を表す語句と使います。"
+  },
+  {
+    "id": "j1-P09-02-004",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "この前の、昨～",
+    "answer": "last",
+    "choices": [
+      "last",
+      "next",
+      "other",
+      "lucky"
+    ],
+    "alts": [],
+    "note": "last week（先週）、last night（昨夜）のように過去を表す語句と使います。"
+  },
+  {
+    "id": "j1-P09-03-004",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "この前の、昨～",
+    "answer": "last",
+    "choices": [],
+    "alts": [],
+    "note": "last week（先週）、last night（昨夜）のように過去を表す語句と使います。"
+  },
+  {
+    "id": "j1-P09-01-005",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "yesterday",
+    "answer": "昨日",
+    "choices": [
+      "昨日",
+      "今日",
+      "明日",
+      "今朝"
+    ],
+    "alts": [
+      "きのう"
+    ],
+    "note": "過去形といっしょに使う代表的な語です。"
+  },
+  {
+    "id": "j1-P09-02-005",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "昨日",
+    "answer": "yesterday",
+    "choices": [
+      "yesterday",
+      "today",
+      "tomorrow",
+      "holiday"
+    ],
+    "alts": [],
+    "note": "過去形といっしょに使う代表的な語です。"
+  },
+  {
+    "id": "j1-P09-03-005",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "昨日",
+    "answer": "yesterday",
+    "choices": [],
+    "alts": [],
+    "note": "過去形といっしょに使う代表的な語です。"
+  },
+  {
+    "id": "j1-P09-01-006",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "lucky",
+    "answer": "幸運な",
+    "choices": [
+      "幸運な",
+      "うらやましい",
+      "おいしい",
+      "塩からい"
+    ],
+    "alts": [
+      "ラッキーな",
+      "運がいい"
+    ],
+    "note": "How lucky! で「なんて幸運なの！／よかったね！」という感嘆表現になります。"
+  },
+  {
+    "id": "j1-P09-02-006",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "幸運な",
+    "answer": "lucky",
+    "choices": [
+      "lucky",
+      "jealous",
+      "tasty",
+      "bitter"
+    ],
+    "alts": [],
+    "note": "How lucky! で「なんて幸運なの！／よかったね！」という感嘆表現になります。"
+  },
+  {
+    "id": "j1-P09-03-006",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "幸運な",
+    "answer": "lucky",
+    "choices": [],
+    "alts": [],
+    "note": "How lucky! で「なんて幸運なの！／よかったね！」という感嘆表現になります。"
+  },
+  {
+    "id": "j1-P09-01-007",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "came",
+    "answer": "来た（comeの過去形）",
+    "choices": [
+      "来た（comeの過去形）",
+      "行った（goの過去形）",
+      "見た（seeの過去形）",
+      "食べた（eatの過去形）"
+    ],
+    "alts": [
+      "来た",
+      "きた"
+    ],
+    "note": "不規則動詞 come の過去形です。"
+  },
+  {
+    "id": "j1-P09-02-007",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "来た（comeの過去形）",
+    "answer": "came",
+    "choices": [
+      "came",
+      "went",
+      "saw",
+      "ate"
+    ],
+    "alts": [],
+    "note": "不規則動詞 come の過去形です。"
+  },
+  {
+    "id": "j1-P09-03-007",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "来た（comeの過去形）",
+    "answer": "came",
+    "choices": [],
+    "alts": [],
+    "note": "不規則動詞 come の過去形です。"
+  },
+  {
+    "id": "j1-P09-01-008",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "took",
+    "answer": "取った（takeの過去形）",
+    "choices": [
+      "取った（takeの過去形）",
+      "買った（buyの過去形）",
+      "見つけた（findの過去形）",
+      "持っていた（haveの過去形）"
+    ],
+    "alts": [
+      "取った",
+      "とった",
+      "撮った"
+    ],
+    "note": "不規則動詞 take の過去形です。take a picture の過去形は took a picture。"
+  },
+  {
+    "id": "j1-P09-02-008",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "取った（takeの過去形）",
+    "answer": "took",
+    "choices": [
+      "took",
+      "bought",
+      "found",
+      "had"
+    ],
+    "alts": [],
+    "note": "不規則動詞 take の過去形です。take a picture の過去形は took a picture。"
+  },
+  {
+    "id": "j1-P09-03-008",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "取った（takeの過去形）",
+    "answer": "took",
+    "choices": [],
+    "alts": [],
+    "note": "不規則動詞 take の過去形です。take a picture の過去形は took a picture。"
+  },
+  {
+    "id": "j1-P09-01-009",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "ago",
+    "answer": "～前に",
+    "choices": [
+      "～前に",
+      "～のあとに",
+      "～の間",
+      "～まで"
+    ],
+    "alts": [
+      "前に"
+    ],
+    "note": "three days ago（3日前）のように「期間＋ago」で使います。"
+  },
+  {
+    "id": "j1-P09-02-009",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "～前に",
+    "answer": "ago",
+    "choices": [
+      "ago",
+      "after",
+      "during",
+      "until"
+    ],
+    "alts": [],
+    "note": "three days ago（3日前）のように「期間＋ago」で使います。"
+  },
+  {
+    "id": "j1-P09-03-009",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "～前に",
+    "answer": "ago",
+    "choices": [],
+    "alts": [],
+    "note": "three days ago（3日前）のように「期間＋ago」で使います。"
+  },
+  {
+    "id": "j1-P09-01-010",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "sleep",
+    "answer": "眠る",
+    "choices": [
+      "眠る",
+      "昇る",
+      "沈む",
+      "勝つ"
+    ],
+    "alts": [
+      "ねむる",
+      "寝る",
+      "ねる"
+    ],
+    "note": "不規則動詞で、過去形は slept です。"
+  },
+  {
+    "id": "j1-P09-02-010",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "眠る",
+    "answer": "sleep",
+    "choices": [
+      "sleep",
+      "rise",
+      "set",
+      "win"
+    ],
+    "alts": [
+      "slept"
+    ],
+    "note": "不規則動詞で、過去形は slept です。"
+  },
+  {
+    "id": "j1-P09-03-010",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "眠る",
+    "answer": "sleep",
+    "choices": [],
+    "alts": [
+      "slept"
+    ],
+    "note": "不規則動詞で、過去形は slept です。"
+  },
+  {
+    "id": "j1-P09-01-011",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "win",
+    "answer": "勝つ",
+    "choices": [
+      "勝つ",
+      "負ける",
+      "跳ぶ",
+      "走る"
+    ],
+    "alts": [
+      "かつ"
+    ],
+    "note": "不規則動詞で、過去形は won です。"
+  },
+  {
+    "id": "j1-P09-02-011",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "勝つ",
+    "answer": "win",
+    "choices": [
+      "win",
+      "jump",
+      "run",
+      "stay"
+    ],
+    "alts": [
+      "won"
+    ],
+    "note": "不規則動詞で、過去形は won です。"
+  },
+  {
+    "id": "j1-P09-03-011",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "勝つ",
+    "answer": "win",
+    "choices": [],
+    "alts": [
+      "won"
+    ],
+    "note": "不規則動詞で、過去形は won です。"
+  },
+  {
+    "id": "j1-P09-01-012",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "pretty",
+    "answer": "かなり、とても",
+    "choices": [
+      "かなり、とても",
+      "一度だけ",
+      "あまり～ない",
+      "すぐに"
+    ],
+    "alts": [
+      "かなり",
+      "とても",
+      "かわいい"
+    ],
+    "note": "形容詞の前では「かなり・とても」という意味。Pretty good. は「とても元気です」。"
+  },
+  {
+    "id": "j1-P09-02-012",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "かなり、とても",
+    "answer": "pretty",
+    "choices": [
+      "pretty",
+      "only",
+      "about",
+      "well"
+    ],
+    "alts": [],
+    "note": "形容詞の前では「かなり・とても」という意味。Pretty good. は「とても元気です」。"
+  },
+  {
+    "id": "j1-P09-03-012",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "かなり、とても",
+    "answer": "pretty",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞の前では「かなり・とても」という意味。Pretty good. は「とても元気です」。"
+  },
+  {
+    "id": "j1-P09-01-013",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "invent",
+    "answer": "発明する",
+    "choices": [
+      "発明する",
+      "楽しむ",
+      "くつろぐ",
+      "滞在する"
+    ],
+    "alts": [
+      "はつめいする"
+    ],
+    "note": "規則動詞で、過去形は invented です。"
+  },
+  {
+    "id": "j1-P09-02-013",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "発明する",
+    "answer": "invent",
+    "choices": [
+      "invent",
+      "enjoy",
+      "relax",
+      "stay"
+    ],
+    "alts": [
+      "invented"
+    ],
+    "note": "規則動詞で、過去形は invented です。"
+  },
+  {
+    "id": "j1-P09-03-013",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "発明する",
+    "answer": "invent",
+    "choices": [],
+    "alts": [
+      "invented"
+    ],
+    "note": "規則動詞で、過去形は invented です。"
+  },
+  {
+    "id": "j1-P09-01-014",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "jealous",
+    "answer": "うらやましい、ねたましい",
+    "choices": [
+      "うらやましい、ねたましい",
+      "幸運な",
+      "有名な",
+      "素晴らしい"
+    ],
+    "alts": [
+      "うらやましい",
+      "ねたましい"
+    ],
+    "note": "I'm so jealous! で「すごくうらやましい！」と表せます。"
+  },
+  {
+    "id": "j1-P09-02-014",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "うらやましい、ねたましい",
+    "answer": "jealous",
+    "choices": [
+      "jealous",
+      "lucky",
+      "famous",
+      "amazing"
+    ],
+    "alts": [],
+    "note": "I'm so jealous! で「すごくうらやましい！」と表せます。"
+  },
+  {
+    "id": "j1-P09-03-014",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "うらやましい、ねたましい",
+    "answer": "jealous",
+    "choices": [],
+    "alts": [],
+    "note": "I'm so jealous! で「すごくうらやましい！」と表せます。"
+  },
+  {
+    "id": "j1-P09-01-015",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "into",
+    "answer": "～の中へ",
+    "choices": [
+      "～の中へ",
+      "～のあとに",
+      "～の前に",
+      "～の外で"
+    ],
+    "alts": [
+      "中へ",
+      "～の中に"
+    ],
+    "note": "jump into lakes（湖の中に飛び込む）のように動きの向きを表します。"
+  },
+  {
+    "id": "j1-P09-02-015",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "～の中へ",
+    "answer": "into",
+    "choices": [
+      "into",
+      "after",
+      "from",
+      "outside"
+    ],
+    "alts": [],
+    "note": "jump into lakes（湖の中に飛び込む）のように動きの向きを表します。"
+  },
+  {
+    "id": "j1-P09-03-015",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "～の中へ",
+    "answer": "into",
+    "choices": [],
+    "alts": [],
+    "note": "jump into lakes（湖の中に飛び込む）のように動きの向きを表します。"
+  },
+  {
+    "id": "j1-P09-01-016",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "once",
+    "answer": "一度、一回",
+    "choices": [
+      "一度、一回",
+      "毎日",
+      "いつも",
+      "一日中"
+    ],
+    "alts": [
+      "一度",
+      "一回",
+      "1回",
+      "1度"
+    ],
+    "note": "only once で「一度だけ」という意味になります。"
+  },
+  {
+    "id": "j1-P09-02-016",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "一度、一回",
+    "answer": "once",
+    "choices": [
+      "once",
+      "also",
+      "until",
+      "ago"
+    ],
+    "alts": [],
+    "note": "only once で「一度だけ」という意味になります。"
+  },
+  {
+    "id": "j1-P09-03-016",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "一度、一回",
+    "answer": "once",
+    "choices": [],
+    "alts": [],
+    "note": "only once で「一度だけ」という意味になります。"
+  },
+  {
+    "id": "j1-P09-01-017",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "tasty",
+    "answer": "おいしい",
+    "choices": [
+      "おいしい",
+      "苦い",
+      "塩からい",
+      "寒い"
+    ],
+    "alts": [
+      "美味しい",
+      "うまい"
+    ],
+    "note": "食べ物がおいしいことを表す形容詞です。"
+  },
+  {
+    "id": "j1-P09-02-017",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "おいしい",
+    "answer": "tasty",
+    "choices": [
+      "tasty",
+      "bitter",
+      "salty",
+      "cold"
+    ],
+    "alts": [],
+    "note": "食べ物がおいしいことを表す形容詞です。"
+  },
+  {
+    "id": "j1-P09-03-017",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "おいしい",
+    "answer": "tasty",
+    "choices": [],
+    "alts": [],
+    "note": "食べ物がおいしいことを表す形容詞です。"
+  },
+  {
+    "id": "j1-P09-01-018",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "bought",
+    "answer": "買った（buyの過去形）",
+    "choices": [
+      "買った（buyの過去形）",
+      "見つけた（findの過去形）",
+      "眠った（sleepの過去形）",
+      "走った（runの過去形）"
+    ],
+    "alts": [
+      "買った",
+      "かった"
+    ],
+    "note": "不規則動詞 buy の過去形です。発音は /bɔːt/。"
+  },
+  {
+    "id": "j1-P09-02-018",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "買った（buyの過去形）",
+    "answer": "bought",
+    "choices": [
+      "bought",
+      "found",
+      "slept",
+      "ran"
+    ],
+    "alts": [],
+    "note": "不規則動詞 buy の過去形です。発音は /bɔːt/。"
+  },
+  {
+    "id": "j1-P09-03-018",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "買った（buyの過去形）",
+    "answer": "bought",
+    "choices": [],
+    "alts": [],
+    "note": "不規則動詞 buy の過去形です。発音は /bɔːt/。"
+  },
+  {
+    "id": "j1-P09-01-019",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "found",
+    "answer": "見つけた（findの過去形）",
+    "choices": [
+      "見つけた（findの過去形）",
+      "買った（buyの過去形）",
+      "勝った（winの過去形）",
+      "来た（comeの過去形）"
+    ],
+    "alts": [
+      "見つけた",
+      "みつけた"
+    ],
+    "note": "不規則動詞 find の過去形です。"
+  },
+  {
+    "id": "j1-P09-02-019",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "見つけた（findの過去形）",
+    "answer": "found",
+    "choices": [
+      "found",
+      "bought",
+      "won",
+      "came"
+    ],
+    "alts": [],
+    "note": "不規則動詞 find の過去形です。"
+  },
+  {
+    "id": "j1-P09-03-019",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "見つけた（findの過去形）",
+    "answer": "found",
+    "choices": [],
+    "alts": [],
+    "note": "不規則動詞 find の過去形です。"
+  },
+  {
+    "id": "j1-P09-01-020",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "other",
+    "answer": "ほかの、別の",
+    "choices": [
+      "ほかの、別の",
+      "長い",
+      "有名な",
+      "たくさんの"
+    ],
+    "alts": [
+      "ほかの",
+      "他の",
+      "別の"
+    ],
+    "note": "any other experiences（ほかに何か経験）のように名詞の前で使います。"
+  },
+  {
+    "id": "j1-P09-02-020",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "ほかの、別の",
+    "answer": "other",
+    "choices": [
+      "other",
+      "long",
+      "famous",
+      "many"
+    ],
+    "alts": [],
+    "note": "any other experiences（ほかに何か経験）のように名詞の前で使います。"
+  },
+  {
+    "id": "j1-P09-03-020",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "ほかの、別の",
+    "answer": "other",
+    "choices": [],
+    "alts": [],
+    "note": "any other experiences（ほかに何か経験）のように名詞の前で使います。"
+  },
+  {
+    "id": "j1-P09-01-021",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "experience",
+    "answer": "経験、体験",
+    "choices": [
+      "経験、体験",
+      "旅行、旅",
+      "休日、休暇",
+      "道路、道"
+    ],
+    "alts": [
+      "経験",
+      "体験"
+    ],
+    "note": "数えられる名詞で、複数形は experiences です。"
+  },
+  {
+    "id": "j1-P09-02-021",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "経験、体験",
+    "answer": "experience",
+    "choices": [
+      "experience",
+      "trip",
+      "holiday",
+      "road"
+    ],
+    "alts": [
+      "experiences"
+    ],
+    "note": "数えられる名詞で、複数形は experiences です。"
+  },
+  {
+    "id": "j1-P09-03-021",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "経験、体験",
+    "answer": "experience",
+    "choices": [],
+    "alts": [
+      "experiences"
+    ],
+    "note": "数えられる名詞で、複数形は experiences です。"
+  },
+  {
+    "id": "j1-P09-01-022",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "rise",
+    "answer": "昇る、上がる",
+    "choices": [
+      "昇る、上がる",
+      "沈む、下がる",
+      "眠る",
+      "遊ぶ"
+    ],
+    "alts": [
+      "昇る",
+      "のぼる",
+      "上がる"
+    ],
+    "note": "太陽などが「昇る」ときに使います。反意語は set（沈む）。"
+  },
+  {
+    "id": "j1-P09-02-022",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "昇る、上がる",
+    "answer": "rise",
+    "choices": [
+      "rise",
+      "set",
+      "sleep",
+      "play"
+    ],
+    "alts": [
+      "rose"
+    ],
+    "note": "太陽などが「昇る」ときに使います。反意語は set（沈む）。"
+  },
+  {
+    "id": "j1-P09-03-022",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "昇る、上がる",
+    "answer": "rise",
+    "choices": [],
+    "alts": [
+      "rose"
+    ],
+    "note": "太陽などが「昇る」ときに使います。反意語は set（沈む）。"
+  },
+  {
+    "id": "j1-P09-01-023",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "until",
+    "answer": "～まで（ずっと）",
+    "choices": [
+      "～まで（ずっと）",
+      "～の間",
+      "～のあとに",
+      "～の前に"
+    ],
+    "alts": [
+      "～まで",
+      "まで"
+    ],
+    "note": "not ... until ~ で「～までずっと…しない」という意味になります。"
+  },
+  {
+    "id": "j1-P09-02-023",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "～まで（ずっと）",
+    "answer": "until",
+    "choices": [
+      "until",
+      "during",
+      "after",
+      "ago"
+    ],
+    "alts": [],
+    "note": "not ... until ~ で「～までずっと…しない」という意味になります。"
+  },
+  {
+    "id": "j1-P09-03-023",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "～まで（ずっと）",
+    "answer": "until",
+    "choices": [],
+    "alts": [],
+    "note": "not ... until ~ で「～までずっと…しない」という意味になります。"
+  },
+  {
+    "id": "j1-P09-01-024",
+    "unit": "P09",
+    "type": "word_en_to_ja_choice",
+    "question": "outside",
+    "answer": "外で、外に",
+    "choices": [
+      "外で、外に",
+      "家の中に",
+      "そこで",
+      "一度だけ"
+    ],
+    "alts": [
+      "外で",
+      "外に",
+      "そとで",
+      "そとに"
+    ],
+    "note": "play outside（外で遊ぶ）のように動詞のうしろに置きます。"
+  },
+  {
+    "id": "j1-P09-02-024",
+    "unit": "P09",
+    "type": "word_ja_to_en_choice",
+    "question": "外で、外に",
+    "answer": "outside",
+    "choices": [
+      "outside",
+      "there",
+      "here",
+      "once"
+    ],
+    "alts": [],
+    "note": "play outside（外で遊ぶ）のように動詞のうしろに置きます。"
+  },
+  {
+    "id": "j1-P09-03-024",
+    "unit": "P09",
+    "type": "word_ja_to_en_input",
+    "question": "外で、外に",
+    "answer": "outside",
+    "choices": [],
+    "alts": [],
+    "note": "play outside（外で遊ぶ）のように動詞のうしろに置きます。"
+  },
+  {
+    "id": "j1-P09-07-001",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "a lot",
+    "answer": "たくさん、大いに",
+    "choices": [
+      "たくさん、大いに",
+      "一度だけ",
+      "昨夜",
+      "一日中"
+    ],
+    "alts": [
+      "たくさん",
+      "大いに",
+      "とても"
+    ],
+    "note": "You relaxed a lot.（たくさんくつろいだね）のように動詞を修飾します。"
+  },
+  {
+    "id": "j1-P09-08-001",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "たくさん、大いに",
+    "answer": "a lot",
+    "choices": [
+      "a lot",
+      "at one time",
+      "last night",
+      "all day"
+    ],
+    "alts": [],
+    "note": "You relaxed a lot.（たくさんくつろいだね）のように動詞を修飾します。"
+  },
+  {
+    "id": "j1-P09-09-001",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "たくさん、大いに",
+    "answer": "a lot",
+    "choices": [],
+    "alts": [],
+    "note": "You relaxed a lot.（たくさんくつろいだね）のように動詞を修飾します。"
+  },
+  {
+    "id": "j1-P09-07-002",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "come back",
+    "answer": "帰ってくる、戻ってくる",
+    "choices": [
+      "帰ってくる、戻ってくる",
+      "外へ出る",
+      "散歩する",
+      "見つけ出す"
+    ],
+    "alts": [
+      "帰ってくる",
+      "戻ってくる",
+      "戻る"
+    ],
+    "note": "過去形は came back。come back from ~ で「～から帰ってくる」。"
+  },
+  {
+    "id": "j1-P09-08-002",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "帰ってくる、戻ってくる",
+    "answer": "come back",
+    "choices": [
+      "come back",
+      "go down",
+      "take a walk",
+      "find out"
+    ],
+    "alts": [
+      "came back"
+    ],
+    "note": "過去形は came back。come back from ~ で「～から帰ってくる」。"
+  },
+  {
+    "id": "j1-P09-09-002",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "帰ってくる、戻ってくる",
+    "answer": "come back",
+    "choices": [],
+    "alts": [
+      "came back"
+    ],
+    "note": "過去形は came back。come back from ~ で「～から帰ってくる」。"
+  },
+  {
+    "id": "j1-P09-07-003",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "take a picture",
+    "answer": "写真を撮る",
+    "choices": [
+      "写真を撮る",
+      "散歩する",
+      "昼食を作る",
+      "テレビを見る"
+    ],
+    "alts": [
+      "写真をとる"
+    ],
+    "note": "複数なら take pictures、過去形は took a picture(s) です。"
+  },
+  {
+    "id": "j1-P09-08-003",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "写真を撮る",
+    "answer": "take a picture",
+    "choices": [
+      "take a picture",
+      "take a walk",
+      "cook lunch",
+      "watch TV"
+    ],
+    "alts": [
+      "take pictures",
+      "took a picture",
+      "took pictures"
+    ],
+    "note": "複数なら take pictures、過去形は took a picture(s) です。"
+  },
+  {
+    "id": "j1-P09-09-003",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "写真を撮る",
+    "answer": "take a picture",
+    "choices": [],
+    "alts": [
+      "take pictures",
+      "took a picture",
+      "took pictures"
+    ],
+    "note": "複数なら take pictures、過去形は took a picture(s) です。"
+  },
+  {
+    "id": "j1-P09-07-004",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "take a walk",
+    "answer": "散歩する",
+    "choices": [
+      "散歩する",
+      "写真を撮る",
+      "帰ってくる",
+      "楽しい時間を過ごす"
+    ],
+    "alts": [
+      "さんぽする",
+      "散歩をする"
+    ],
+    "note": "take ~ for a walk で「～を散歩に連れていく」となります。"
+  },
+  {
+    "id": "j1-P09-08-004",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "散歩する",
+    "answer": "take a walk",
+    "choices": [
+      "take a walk",
+      "take a picture",
+      "come back",
+      "have a good time"
+    ],
+    "alts": [
+      "took a walk"
+    ],
+    "note": "take ~ for a walk で「～を散歩に連れていく」となります。"
+  },
+  {
+    "id": "j1-P09-09-004",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "散歩する",
+    "answer": "take a walk",
+    "choices": [],
+    "alts": [
+      "took a walk"
+    ],
+    "note": "take ~ for a walk で「～を散歩に連れていく」となります。"
+  },
+  {
+    "id": "j1-P09-07-005",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "last night",
+    "answer": "昨夜、昨日の夜",
+    "choices": [
+      "昨夜、昨日の夜",
+      "一日中",
+      "一度に",
+      "先週"
+    ],
+    "alts": [
+      "昨夜",
+      "昨日の夜",
+      "ゆうべ"
+    ],
+    "note": "yesterday night とは言わず、last night を使います。"
+  },
+  {
+    "id": "j1-P09-08-005",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "昨夜、昨日の夜",
+    "answer": "last night",
+    "choices": [
+      "last night",
+      "all day",
+      "at one time",
+      "last week"
+    ],
+    "alts": [],
+    "note": "yesterday night とは言わず、last night を使います。"
+  },
+  {
+    "id": "j1-P09-09-005",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "昨夜、昨日の夜",
+    "answer": "last night",
+    "choices": [],
+    "alts": [],
+    "note": "yesterday night とは言わず、last night を使います。"
+  },
+  {
+    "id": "j1-P09-07-006",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "have a good time",
+    "answer": "楽しい時間を過ごす",
+    "choices": [
+      "楽しい時間を過ごす",
+      "散歩する",
+      "帰ってくる",
+      "わかる、見つけ出す"
+    ],
+    "alts": [
+      "楽しむ",
+      "楽しく過ごす"
+    ],
+    "note": "過去形は had a good time。enjoy と同じように使えます。"
+  },
+  {
+    "id": "j1-P09-08-006",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "楽しい時間を過ごす",
+    "answer": "have a good time",
+    "choices": [
+      "have a good time",
+      "take a walk",
+      "come back",
+      "find out"
+    ],
+    "alts": [
+      "had a good time",
+      "have a very good time",
+      "had a very good time"
+    ],
+    "note": "過去形は had a good time。enjoy と同じように使えます。"
+  },
+  {
+    "id": "j1-P09-09-006",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "楽しい時間を過ごす",
+    "answer": "have a good time",
+    "choices": [],
+    "alts": [
+      "had a good time",
+      "have a very good time",
+      "had a very good time"
+    ],
+    "note": "過去形は had a good time。enjoy と同じように使えます。"
+  },
+  {
+    "id": "j1-P09-07-007",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "find out",
+    "answer": "わかる、見つけ出す",
+    "choices": [
+      "わかる、見つけ出す",
+      "帰ってくる",
+      "沈む、下がる",
+      "たくさん"
+    ],
+    "alts": [
+      "わかる",
+      "知る",
+      "見つけ出す",
+      "確かめる"
+    ],
+    "note": "調べて・試して「わかる／確かめる」という意味の熟語です。"
+  },
+  {
+    "id": "j1-P09-08-007",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "わかる、見つけ出す",
+    "answer": "find out",
+    "choices": [
+      "find out",
+      "come back",
+      "go down",
+      "a lot"
+    ],
+    "alts": [
+      "found out"
+    ],
+    "note": "調べて・試して「わかる／確かめる」という意味の熟語です。"
+  },
+  {
+    "id": "j1-P09-09-007",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "わかる、見つけ出す",
+    "answer": "find out",
+    "choices": [],
+    "alts": [
+      "found out"
+    ],
+    "note": "調べて・試して「わかる／確かめる」という意味の熟語です。"
+  },
+  {
+    "id": "j1-P09-07-008",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "of course",
+    "answer": "もちろん",
+    "choices": [
+      "もちろん",
+      "一度に",
+      "一日中",
+      "たくさん"
+    ],
+    "alts": [
+      "もちろんです",
+      "いいよ"
+    ],
+    "note": "Can I try it now? などの依頼に快く答えるときの決まり文句です。"
+  },
+  {
+    "id": "j1-P09-08-008",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "もちろん",
+    "answer": "of course",
+    "choices": [
+      "of course",
+      "at one time",
+      "all day",
+      "a lot"
+    ],
+    "alts": [],
+    "note": "Can I try it now? などの依頼に快く答えるときの決まり文句です。"
+  },
+  {
+    "id": "j1-P09-09-008",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "もちろん",
+    "answer": "of course",
+    "choices": [],
+    "alts": [],
+    "note": "Can I try it now? などの依頼に快く答えるときの決まり文句です。"
+  },
+  {
+    "id": "j1-P09-07-009",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "at one time",
+    "answer": "一度に",
+    "choices": [
+      "一度に",
+      "一日中",
+      "昨夜",
+      "もちろん"
+    ],
+    "alts": [
+      "いっぺんに",
+      "同時に"
+    ],
+    "note": "Don't eat too much at one time.（一度に食べすぎないで）。"
+  },
+  {
+    "id": "j1-P09-08-009",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "一度に",
+    "answer": "at one time",
+    "choices": [
+      "at one time",
+      "all day",
+      "last night",
+      "of course"
+    ],
+    "alts": [],
+    "note": "Don't eat too much at one time.（一度に食べすぎないで）。"
+  },
+  {
+    "id": "j1-P09-09-009",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "一度に",
+    "answer": "at one time",
+    "choices": [],
+    "alts": [],
+    "note": "Don't eat too much at one time.（一度に食べすぎないで）。"
+  },
+  {
+    "id": "j1-P09-07-010",
+    "unit": "P09",
+    "type": "idiom_en_to_ja_choice",
+    "question": "all day",
+    "answer": "一日中",
+    "choices": [
+      "一日中",
+      "昨夜",
+      "一度に",
+      "たくさん"
+    ],
+    "alts": [
+      "いちにちじゅう",
+      "ずっと"
+    ],
+    "note": "I can play outside all day.（一日中外で遊べます）。"
+  },
+  {
+    "id": "j1-P09-08-010",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_choice",
+    "question": "一日中",
+    "answer": "all day",
+    "choices": [
+      "all day",
+      "last night",
+      "at one time",
+      "a lot"
+    ],
+    "alts": [
+      "all day long"
+    ],
+    "note": "I can play outside all day.（一日中外で遊べます）。"
+  },
+  {
+    "id": "j1-P09-09-010",
+    "unit": "P09",
+    "type": "idiom_ja_to_en_input",
+    "question": "一日中",
+    "answer": "all day",
+    "choices": [],
+    "alts": [
+      "all day long"
+    ],
+    "note": "I can play outside all day.（一日中外で遊べます）。"
+  },
+  {
+    "id": "j1-P09-04-001",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Tell me about your holidays.",
+    "answer": "あなたの休日について教えてください。",
+    "choices": [
+      "あなたの休日について教えてください。",
+      "あなたの家族について教えてください。",
+      "あなたの学校について教えてください。",
+      "あなたの週末の宿題を教えてください。"
+    ],
+    "alts": [
+      "休日について教えて。"
+    ],
+    "note": "Tell me about ~. で「～について私に教えてください」。"
+  },
+  {
+    "id": "j1-P09-05-001",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたの休日について教えてください。",
+    "answer": "Tell me about your holidays.",
+    "choices": [
+      "Tell me about your holidays.",
+      "Did you enjoy your holidays?",
+      "What did you do on your holidays?",
+      "I enjoyed my holidays very much."
+    ],
+    "alts": [
+      "Tell me about your holiday."
+    ],
+    "note": "Tell me about ~. で「～について私に教えてください」。"
+  },
+  {
+    "id": "j1-P09-06-001",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたの休日について教えてください。",
+    "answer": "Tell me about your holidays.",
+    "choices": [],
+    "alts": [
+      "Tell me about your holiday."
+    ],
+    "note": "Tell me about ~. で「～について私に教えてください」。"
+  },
+  {
+    "id": "j1-P09-04-002",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I stayed home and watched TV.",
+    "answer": "私は家にいて、テレビを見ました。",
+    "choices": [
+      "私は家にいて、テレビを見ました。",
+      "私は公園に行って、テニスをしました。",
+      "私は家にいて、本を読みました。",
+      "私はスーパーに行って、昼食を作りました。"
+    ],
+    "alts": [
+      "家にいてテレビを見ました。",
+      "私は家でテレビを見ました。"
+    ],
+    "note": "and で結ばれた2つの動詞 stayed と watched はどちらも過去形にします。"
+  },
+  {
+    "id": "j1-P09-05-002",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は家にいて、テレビを見ました。",
+    "answer": "I stayed home and watched TV.",
+    "choices": [
+      "I stayed home and watched TV.",
+      "I stay home and watch TV.",
+      "I stayed home and read a book.",
+      "I went to the park and played tennis."
+    ],
+    "alts": [
+      "I stayed at home and watched TV."
+    ],
+    "note": "and で結ばれた2つの動詞 stayed と watched はどちらも過去形にします。"
+  },
+  {
+    "id": "j1-P09-06-002",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は家にいて、テレビを見ました。",
+    "answer": "I stayed home and watched TV.",
+    "choices": [],
+    "alts": [
+      "I stayed at home and watched TV."
+    ],
+    "note": "and で結ばれた2つの動詞 stayed と watched はどちらも過去形にします。"
+  },
+  {
+    "id": "j1-P09-04-003",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I came back from Finland yesterday.",
+    "answer": "私は昨日フィンランドから帰ってきました。",
+    "choices": [
+      "私は昨日フィンランドから帰ってきました。",
+      "私は先週フィンランドを訪れました。",
+      "私は昨日フィンランドへ行きました。",
+      "私は明日フィンランドから帰ってきます。"
+    ],
+    "alts": [
+      "昨日フィンランドから帰ってきたよ。"
+    ],
+    "note": "come back from ~ の過去形は came back from ~ です。"
+  },
+  {
+    "id": "j1-P09-05-003",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は昨日フィンランドから帰ってきました。",
+    "answer": "I came back from Finland yesterday.",
+    "choices": [
+      "I came back from Finland yesterday.",
+      "I come back from Finland yesterday.",
+      "I visited Finland last week.",
+      "I went to Finland yesterday."
+    ],
+    "alts": [],
+    "note": "come back from ~ の過去形は came back from ~ です。"
+  },
+  {
+    "id": "j1-P09-06-003",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は昨日フィンランドから帰ってきました。",
+    "answer": "I came back from Finland yesterday.",
+    "choices": [],
+    "alts": [],
+    "note": "come back from ~ の過去形は came back from ~ です。"
+  },
+  {
+    "id": "j1-P09-04-004",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I saw the aurora there.",
+    "answer": "私はそこでオーロラを見ました。",
+    "choices": [
+      "私はそこでオーロラを見ました。",
+      "私はそこでトナカイを見ました。",
+      "私はそこで写真をたくさん撮りました。",
+      "私はそこでオーロラを見ませんでした。"
+    ],
+    "alts": [
+      "そこでオーロラを見たよ。"
+    ],
+    "note": "saw は see の過去形です。"
+  },
+  {
+    "id": "j1-P09-05-004",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はそこでオーロラを見ました。",
+    "answer": "I saw the aurora there.",
+    "choices": [
+      "I saw the aurora there.",
+      "I see the aurora there.",
+      "I saw a reindeer there.",
+      "I didn't see the aurora there."
+    ],
+    "alts": [],
+    "note": "saw は see の過去形です。"
+  },
+  {
+    "id": "j1-P09-06-004",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はそこでオーロラを見ました。",
+    "answer": "I saw the aurora there.",
+    "choices": [],
+    "alts": [],
+    "note": "saw は see の過去形です。"
+  },
+  {
+    "id": "j1-P09-04-005",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Did you enjoy your trip to Finland?",
+    "answer": "フィンランドへの旅行を楽しみましたか。",
+    "choices": [
+      "フィンランドへの旅行を楽しみましたか。",
+      "フィンランドで何を楽しみましたか。",
+      "フィンランドへの旅行に行きますか。",
+      "フィンランドはサウナで有名ですか。"
+    ],
+    "alts": [
+      "フィンランド旅行は楽しかったですか。",
+      "フィンランドへの旅行は楽しかった？"
+    ],
+    "note": "一般動詞の過去の疑問文は Did ＋主語＋動詞の原形～? です。"
+  },
+  {
+    "id": "j1-P09-05-005",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "フィンランドへの旅行を楽しみましたか。",
+    "answer": "Did you enjoy your trip to Finland?",
+    "choices": [
+      "Did you enjoy your trip to Finland?",
+      "Do you enjoy your trip to Finland?",
+      "Did you enjoyed your trip to Finland?",
+      "When did you visit Finland?"
+    ],
+    "alts": [],
+    "note": "一般動詞の過去の疑問文は Did ＋主語＋動詞の原形～? です。"
+  },
+  {
+    "id": "j1-P09-06-005",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "フィンランドへの旅行を楽しみましたか。",
+    "answer": "Did you enjoy your trip to Finland?",
+    "choices": [],
+    "alts": [],
+    "note": "一般動詞の過去の疑問文は Did ＋主語＋動詞の原形～? です。"
+  },
+  {
+    "id": "j1-P09-04-006",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I didn't sleep well last night.",
+    "answer": "私は昨夜よく眠れませんでした。",
+    "choices": [
+      "私は昨夜よく眠れませんでした。",
+      "私は昨夜たくさん眠りました。",
+      "私は昨日よく勉強しませんでした。",
+      "私は今日あまり眠くありません。"
+    ],
+    "alts": [
+      "昨夜よく眠れませんでした。",
+      "私は昨晩よく眠れなかった。"
+    ],
+    "note": "一般動詞の過去の否定文は didn't（did not）＋動詞の原形 にします。"
+  },
+  {
+    "id": "j1-P09-05-006",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は昨夜よく眠れませんでした。",
+    "answer": "I didn't sleep well last night.",
+    "choices": [
+      "I didn't sleep well last night.",
+      "I didn't slept well last night.",
+      "I don't sleep well last night.",
+      "I slept well last night."
+    ],
+    "alts": [
+      "I did not sleep well last night."
+    ],
+    "note": "一般動詞の過去の否定文は didn't（did not）＋動詞の原形 にします。"
+  },
+  {
+    "id": "j1-P09-06-006",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は昨夜よく眠れませんでした。",
+    "answer": "I didn't sleep well last night.",
+    "choices": [],
+    "alts": [
+      "I did not sleep well last night."
+    ],
+    "note": "一般動詞の過去の否定文は didn't（did not）＋動詞の原形 にします。"
+  },
+  {
+    "id": "j1-P09-04-007",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I visited Finland last week.",
+    "answer": "私は先週フィンランドを訪れました。",
+    "choices": [
+      "私は先週フィンランドを訪れました。",
+      "私は先週フィンランドから帰りました。",
+      "私は来週フィンランドを訪れます。",
+      "私は昨日祖父母の家を訪れました。"
+    ],
+    "alts": [
+      "先週フィンランドを訪れました。",
+      "私は先週フィンランドに行きました。"
+    ],
+    "note": "visit の過去形は語尾に -ed をつけて visited にします。"
+  },
+  {
+    "id": "j1-P09-05-007",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は先週フィンランドを訪れました。",
+    "answer": "I visited Finland last week.",
+    "choices": [
+      "I visited Finland last week.",
+      "I visit Finland last week.",
+      "I will visit Finland next week.",
+      "I visited my grandparents' house yesterday."
+    ],
+    "alts": [],
+    "note": "visit の過去形は語尾に -ed をつけて visited にします。"
+  },
+  {
+    "id": "j1-P09-06-007",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は先週フィンランドを訪れました。",
+    "answer": "I visited Finland last week.",
+    "choices": [],
+    "alts": [],
+    "note": "visit の過去形は語尾に -ed をつけて visited にします。"
+  },
+  {
+    "id": "j1-P09-04-008",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Finland is famous for saunas.",
+    "answer": "フィンランドはサウナで有名です。",
+    "choices": [
+      "フィンランドはサウナで有名です。",
+      "フィンランドは湖で有名です。",
+      "フィンランドの人々はサウナを発明しました。",
+      "フィンランドではどんな食べ物が有名ですか。"
+    ],
+    "alts": [
+      "フィンランドはサウナが有名です。"
+    ],
+    "note": "be famous for ~ で「～で有名である」という表現です。"
+  },
+  {
+    "id": "j1-P09-05-008",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "フィンランドはサウナで有名です。",
+    "answer": "Finland is famous for saunas.",
+    "choices": [
+      "Finland is famous for saunas.",
+      "Finland is famous for lakes.",
+      "Finnish people invented saunas.",
+      "What food is famous in Finland?"
+    ],
+    "alts": [],
+    "note": "be famous for ~ で「～で有名である」という表現です。"
+  },
+  {
+    "id": "j1-P09-06-008",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "フィンランドはサウナで有名です。",
+    "answer": "Finland is famous for saunas.",
+    "choices": [],
+    "alts": [],
+    "note": "be famous for ~ で「～で有名である」という表現です。"
+  },
+  {
+    "id": "j1-P09-04-009",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Finnish people invented saunas.",
+    "answer": "フィンランドの人々はサウナを発明しました。",
+    "choices": [
+      "フィンランドの人々はサウナを発明しました。",
+      "フィンランドの人々はサウナを家に持っています。",
+      "フィンランドはサウナで有名です。",
+      "私は昨日サウナに入りました。"
+    ],
+    "alts": [
+      "フィンランド人がサウナを発明しました。"
+    ],
+    "note": "invent の過去形は invented（規則動詞）。"
+  },
+  {
+    "id": "j1-P09-05-009",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "フィンランドの人々はサウナを発明しました。",
+    "answer": "Finnish people invented saunas.",
+    "choices": [
+      "Finnish people invented saunas.",
+      "Finnish people invent saunas.",
+      "They have saunas in their homes.",
+      "Finland is famous for saunas."
+    ],
+    "alts": [],
+    "note": "invent の過去形は invented（規則動詞）。"
+  },
+  {
+    "id": "j1-P09-06-009",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "フィンランドの人々はサウナを発明しました。",
+    "answer": "Finnish people invented saunas.",
+    "choices": [],
+    "alts": [],
+    "note": "invent の過去形は invented（規則動詞）。"
+  },
+  {
+    "id": "j1-P09-04-010",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Some people jump into lakes after saunas.",
+    "answer": "サウナのあとに湖に飛び込む人もいます。",
+    "choices": [
+      "サウナのあとに湖に飛び込む人もいます。",
+      "サウナのあとに湖で泳ぐ人はいません。",
+      "サウナの前に湖に飛び込む人もいます。",
+      "多くの人が家にサウナを持っています。"
+    ],
+    "alts": [
+      "サウナの後に湖に飛び込む人もいます。"
+    ],
+    "note": "jump into ~ で「～の中に飛び込む」。"
+  },
+  {
+    "id": "j1-P09-05-010",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "サウナのあとに湖に飛び込む人もいます。",
+    "answer": "Some people jump into lakes after saunas.",
+    "choices": [
+      "Some people jump into lakes after saunas.",
+      "Some people jump into lakes before saunas.",
+      "They have saunas in their homes.",
+      "Many Finnish people like saunas."
+    ],
+    "alts": [],
+    "note": "jump into ~ で「～の中に飛び込む」。"
+  },
+  {
+    "id": "j1-P09-06-010",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "サウナのあとに湖に飛び込む人もいます。",
+    "answer": "Some people jump into lakes after saunas.",
+    "choices": [],
+    "alts": [],
+    "note": "jump into ~ で「～の中に飛び込む」。"
+  },
+  {
+    "id": "j1-P09-04-011",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I ate it only once during the trip.",
+    "answer": "私は旅行中にそれを一度だけ食べました。",
+    "choices": [
+      "私は旅行中にそれを一度だけ食べました。",
+      "私は旅行中にそれをたくさん食べました。",
+      "私は旅行中にそれをスーパーで買いました。",
+      "私はそれを一度も食べませんでした。"
+    ],
+    "alts": [
+      "旅行中にそれを一回だけ食べました。"
+    ],
+    "note": "ate は eat の過去形。during the trip は「旅行中に」。"
+  },
+  {
+    "id": "j1-P09-05-011",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は旅行中にそれを一度だけ食べました。",
+    "answer": "I ate it only once during the trip.",
+    "choices": [
+      "I ate it only once during the trip.",
+      "I eat it only once during the trip.",
+      "I ate it a lot during the trip.",
+      "I bought it during the trip."
+    ],
+    "alts": [],
+    "note": "ate は eat の過去形。during the trip は「旅行中に」。"
+  },
+  {
+    "id": "j1-P09-06-011",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は旅行中にそれを一度だけ食べました。",
+    "answer": "I ate it only once during the trip.",
+    "choices": [],
+    "alts": [],
+    "note": "ate は eat の過去形。during the trip は「旅行中に」。"
+  },
+  {
+    "id": "j1-P09-04-012",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I bought some for you.",
+    "answer": "私はあなたのためにいくつか買いました。",
+    "choices": [
+      "私はあなたのためにいくつか買いました。",
+      "私はあなたのために昼食を作りました。",
+      "私はスーパーでそれを見つけました。",
+      "私はそれを一度だけ食べました。"
+    ],
+    "alts": [
+      "あなたにいくつか買ってきました。",
+      "私はあなたにいくつか買いました。"
+    ],
+    "note": "bought は buy の過去形。buy A for B で「BにAを買う」。"
+  },
+  {
+    "id": "j1-P09-05-012",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はあなたのためにいくつか買いました。",
+    "answer": "I bought some for you.",
+    "choices": [
+      "I bought some for you.",
+      "I buy some for you.",
+      "I cooked lunch for you.",
+      "I found it at a supermarket."
+    ],
+    "alts": [],
+    "note": "bought は buy の過去形。buy A for B で「BにAを買う」。"
+  },
+  {
+    "id": "j1-P09-06-012",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はあなたのためにいくつか買いました。",
+    "answer": "I bought some for you.",
+    "choices": [],
+    "alts": [],
+    "note": "bought は buy の過去形。buy A for B で「BにAを買う」。"
+  },
+  {
+    "id": "j1-P09-04-013",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I found it at a supermarket.",
+    "answer": "私はそれをスーパーで見つけました。",
+    "choices": [
+      "私はそれをスーパーで見つけました。",
+      "私はそれをスーパーで買いました。",
+      "私はそれを昨日食べました。",
+      "私はそれを家に置きました。"
+    ],
+    "alts": [
+      "私はそれをスーパーマーケットで見つけました。",
+      "スーパーで見つけました。"
+    ],
+    "note": "found は find の過去形。at a supermarket は「スーパーで」。"
+  },
+  {
+    "id": "j1-P09-05-013",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はそれをスーパーで見つけました。",
+    "answer": "I found it at a supermarket.",
+    "choices": [
+      "I found it at a supermarket.",
+      "I find it at a supermarket.",
+      "I bought it at a supermarket.",
+      "I ate it at a supermarket."
+    ],
+    "alts": [],
+    "note": "found は find の過去形。at a supermarket は「スーパーで」。"
+  },
+  {
+    "id": "j1-P09-06-013",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はそれをスーパーで見つけました。",
+    "answer": "I found it at a supermarket.",
+    "choices": [],
+    "alts": [],
+    "note": "found は find の過去形。at a supermarket は「スーパーで」。"
+  },
+  {
+    "id": "j1-P09-04-014",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Did you have any other experiences?",
+    "answer": "ほかに何か経験をしましたか。",
+    "choices": [
+      "ほかに何か経験をしましたか。",
+      "ほかにおみやげを買いましたか。",
+      "そこでオーロラを見ましたか。",
+      "昨日どんな経験をしましたか。"
+    ],
+    "alts": [
+      "ほかに何か体験はありましたか。",
+      "ほかに何か経験はありましたか。"
+    ],
+    "note": "過去の疑問文なので Did ＋主語＋原形 have を使います。"
+  },
+  {
+    "id": "j1-P09-05-014",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "ほかに何か経験をしましたか。",
+    "answer": "Did you have any other experiences?",
+    "choices": [
+      "Did you have any other experiences?",
+      "Did you had any other experiences?",
+      "Do you have any other experiences?",
+      "Did you enjoy the long nights?"
+    ],
+    "alts": [],
+    "note": "過去の疑問文なので Did ＋主語＋原形 have を使います。"
+  },
+  {
+    "id": "j1-P09-06-014",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "ほかに何か経験をしましたか。",
+    "answer": "Did you have any other experiences?",
+    "choices": [],
+    "alts": [],
+    "note": "過去の疑問文なので Did ＋主語＋原形 have を使います。"
+  },
+  {
+    "id": "j1-P09-04-015",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I saw a reindeer on the road.",
+    "answer": "私は道路でトナカイを見ました。",
+    "choices": [
+      "私は道路でトナカイを見ました。",
+      "私は公園で犬を見ました。",
+      "私はそこでオーロラを見ました。",
+      "私は道路でトナカイに会いました。"
+    ],
+    "alts": [
+      "道路でトナカイを見ました。",
+      "道でトナカイを見たよ。"
+    ],
+    "note": "reindeer（トナカイ）は単数も複数も同じ形です。"
+  },
+  {
+    "id": "j1-P09-05-015",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は道路でトナカイを見ました。",
+    "answer": "I saw a reindeer on the road.",
+    "choices": [
+      "I saw a reindeer on the road.",
+      "I see a reindeer on the road.",
+      "I saw the aurora there.",
+      "I ran in the park."
+    ],
+    "alts": [],
+    "note": "reindeer（トナカイ）は単数も複数も同じ形です。"
+  },
+  {
+    "id": "j1-P09-06-015",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は道路でトナカイを見ました。",
+    "answer": "I saw a reindeer on the road.",
+    "choices": [],
+    "alts": [],
+    "note": "reindeer（トナカイ）は単数も複数も同じ形です。"
+  },
+  {
+    "id": "j1-P09-04-016",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "The sun didn't rise until 11 a.m.",
+    "answer": "太陽は午前11時まで昇りませんでした。",
+    "choices": [
+      "太陽は午前11時まで昇りませんでした。",
+      "太陽は午後2時ごろに沈みました。",
+      "太陽は午前11時に昇りました。",
+      "6月には太陽は沈みません。"
+    ],
+    "alts": [
+      "午前11時まで日が昇りませんでした。",
+      "太陽は11時まで昇りませんでした。"
+    ],
+    "note": "didn't ＋原形 rise ＋ until ~ で「～まで昇らなかった」。"
+  },
+  {
+    "id": "j1-P09-05-016",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "太陽は午前11時まで昇りませんでした。",
+    "answer": "The sun didn't rise until 11 a.m.",
+    "choices": [
+      "The sun didn't rise until 11 a.m.",
+      "The sun didn't rose until 11 a.m.",
+      "The sun rose at 11 a.m.",
+      "The sun doesn't go down in June."
+    ],
+    "alts": [
+      "The sun did not rise until 11 a.m.",
+      "The sun didn't rise until eleven a.m."
+    ],
+    "note": "didn't ＋原形 rise ＋ until ~ で「～まで昇らなかった」。"
+  },
+  {
+    "id": "j1-P09-06-016",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "太陽は午前11時まで昇りませんでした。",
+    "answer": "The sun didn't rise until 11 a.m.",
+    "choices": [],
+    "alts": [
+      "The sun did not rise until 11 a.m.",
+      "The sun didn't rise until eleven a.m."
+    ],
+    "note": "didn't ＋原形 rise ＋ until ~ で「～まで昇らなかった」。"
+  },
+  {
+    "id": "j1-P09-04-017",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What time did the sun set?",
+    "answer": "太陽は何時に沈みましたか。",
+    "choices": [
+      "太陽は何時に沈みましたか。",
+      "太陽は何時に昇りましたか。",
+      "昨日何時に寝ましたか。",
+      "あなたは何時に家に帰りましたか。"
+    ],
+    "alts": [
+      "日は何時に沈みましたか。",
+      "太陽は何時に沈んだの？"
+    ],
+    "note": "What time did ＋主語＋動詞の原形? で過去の時刻をたずねます。"
+  },
+  {
+    "id": "j1-P09-05-017",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "太陽は何時に沈みましたか。",
+    "answer": "What time did the sun set?",
+    "choices": [
+      "What time did the sun set?",
+      "What time did the sun rise?",
+      "What time do you get up?",
+      "What time did you go to bed?"
+    ],
+    "alts": [],
+    "note": "What time did ＋主語＋動詞の原形? で過去の時刻をたずねます。"
+  },
+  {
+    "id": "j1-P09-06-017",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "太陽は何時に沈みましたか。",
+    "answer": "What time did the sun set?",
+    "choices": [],
+    "alts": [],
+    "note": "What time did ＋主語＋動詞の原形? で過去の時刻をたずねます。"
+  },
+  {
+    "id": "j1-P09-04-018",
+    "unit": "P09",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can play outside all day.",
+    "answer": "私は一日中外で遊ぶことができます。",
+    "choices": [
+      "私は一日中外で遊ぶことができます。",
+      "私は一日中家でテレビを見ます。",
+      "私は昨日外で遊びました。",
+      "私は昨夜よく眠れませんでした。"
+    ],
+    "alts": [
+      "一日中外で遊べます。",
+      "私は一日中外で遊べる。"
+    ],
+    "note": "all day は「一日中」、outside は「外で」。"
+  },
+  {
+    "id": "j1-P09-05-018",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は一日中外で遊ぶことができます。",
+    "answer": "I can play outside all day.",
+    "choices": [
+      "I can play outside all day.",
+      "I can play inside all day.",
+      "I played outside yesterday.",
+      "I can sleep well all day."
+    ],
+    "alts": [],
+    "note": "all day は「一日中」、outside は「外で」。"
+  },
+  {
+    "id": "j1-P09-06-018",
+    "unit": "P09",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は一日中外で遊ぶことができます。",
+    "answer": "I can play outside all day.",
+    "choices": [],
+    "alts": [],
+    "note": "all day は「一日中」、outside は「外で」。"
+  }
+]

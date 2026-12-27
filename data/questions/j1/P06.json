@@ -1,0 +1,2239 @@
+[
+  {
+    "id": "j1-P06-01-001",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "him",
+    "answer": "彼に・彼を",
+    "choices": [
+      "彼に・彼を",
+      "彼女に・彼女を",
+      "私に・私を",
+      "彼らに・彼らを"
+    ],
+    "alts": [
+      "彼に",
+      "彼を"
+    ],
+    "note": "he の目的格です。動詞や前置詞の後ろに置きます。"
+  },
+  {
+    "id": "j1-P06-02-001",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "彼に・彼を",
+    "answer": "him",
+    "choices": [
+      "him",
+      "her",
+      "me",
+      "them"
+    ],
+    "alts": [],
+    "note": "he の目的格です。動詞や前置詞の後ろに置きます。"
+  },
+  {
+    "id": "j1-P06-03-001",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "彼に・彼を",
+    "answer": "him",
+    "choices": [],
+    "alts": [],
+    "note": "he の目的格です。動詞や前置詞の後ろに置きます。"
+  },
+  {
+    "id": "j1-P06-01-002",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "because",
+    "answer": "なぜなら・〜だから",
+    "choices": [
+      "なぜなら・〜だから",
+      "しかし",
+      "または",
+      "毎日"
+    ],
+    "alts": [
+      "〜だから",
+      "なぜなら"
+    ],
+    "note": "Why 〜? と理由を聞かれたときの答えに使います。"
+  },
+  {
+    "id": "j1-P06-02-002",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "なぜなら・〜だから",
+    "answer": "because",
+    "choices": [
+      "because",
+      "but",
+      "or",
+      "every day"
+    ],
+    "alts": [],
+    "note": "Why 〜? と理由を聞かれたときの答えに使います。"
+  },
+  {
+    "id": "j1-P06-03-002",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "なぜなら・〜だから",
+    "answer": "because",
+    "choices": [],
+    "alts": [],
+    "note": "Why 〜? と理由を聞かれたときの答えに使います。"
+  },
+  {
+    "id": "j1-P06-01-003",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "early",
+    "answer": "早い・早く",
+    "choices": [
+      "早い・早く",
+      "遅い",
+      "強い",
+      "安全な"
+    ],
+    "alts": [
+      "早い",
+      "早く"
+    ],
+    "note": "get up early で「早起きする」です。"
+  },
+  {
+    "id": "j1-P06-02-003",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "早い・早く",
+    "answer": "early",
+    "choices": [
+      "early",
+      "late",
+      "strong",
+      "safe"
+    ],
+    "alts": [],
+    "note": "get up early で「早起きする」です。"
+  },
+  {
+    "id": "j1-P06-03-003",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "早い・早く",
+    "answer": "early",
+    "choices": [],
+    "alts": [],
+    "note": "get up early で「早起きする」です。"
+  },
+  {
+    "id": "j1-P06-01-004",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "there",
+    "answer": "そこに・あそこに",
+    "choices": [
+      "そこに・あそこに",
+      "ここに",
+      "いつも",
+      "よく"
+    ],
+    "alts": [
+      "そこに",
+      "あそこに",
+      "そこで"
+    ],
+    "note": "方向や場所を表す副詞です。"
+  },
+  {
+    "id": "j1-P06-02-004",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "そこに・あそこに",
+    "answer": "there",
+    "choices": [
+      "there",
+      "here",
+      "always",
+      "often"
+    ],
+    "alts": [],
+    "note": "方向や場所を表す副詞です。"
+  },
+  {
+    "id": "j1-P06-03-004",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "そこに・あそこに",
+    "answer": "there",
+    "choices": [],
+    "alts": [],
+    "note": "方向や場所を表す副詞です。"
+  },
+  {
+    "id": "j1-P06-01-005",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "romantic",
+    "answer": "ロマンチックな",
+    "choices": [
+      "ロマンチックな",
+      "危険な",
+      "大変な",
+      "勇敢な"
+    ],
+    "alts": [
+      "ろまんちっくな"
+    ],
+    "note": "映画や物語などの感想を表す形容詞です。"
+  },
+  {
+    "id": "j1-P06-02-005",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "ロマンチックな",
+    "answer": "romantic",
+    "choices": [
+      "romantic",
+      "dangerous",
+      "tough",
+      "brave"
+    ],
+    "alts": [],
+    "note": "映画や物語などの感想を表す形容詞です。"
+  },
+  {
+    "id": "j1-P06-03-005",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "ロマンチックな",
+    "answer": "romantic",
+    "choices": [],
+    "alts": [],
+    "note": "映画や物語などの感想を表す形容詞です。"
+  },
+  {
+    "id": "j1-P06-01-006",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "respect",
+    "answer": "尊敬する",
+    "choices": [
+      "尊敬する",
+      "祈る",
+      "攻撃する",
+      "考える"
+    ],
+    "alts": [
+      "そんけいする"
+    ],
+    "note": "I respect him. で「私は彼を尊敬しています」です。"
+  },
+  {
+    "id": "j1-P06-02-006",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "尊敬する",
+    "answer": "respect",
+    "choices": [
+      "respect",
+      "pray",
+      "attack",
+      "think"
+    ],
+    "alts": [],
+    "note": "I respect him. で「私は彼を尊敬しています」です。"
+  },
+  {
+    "id": "j1-P06-03-006",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "尊敬する",
+    "answer": "respect",
+    "choices": [],
+    "alts": [],
+    "note": "I respect him. で「私は彼を尊敬しています」です。"
+  },
+  {
+    "id": "j1-P06-01-007",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "tell",
+    "answer": "教える・話す",
+    "choices": [
+      "教える・話す",
+      "歩く",
+      "祈る",
+      "支援する"
+    ],
+    "alts": [
+      "伝える",
+      "教える",
+      "話す"
+    ],
+    "note": "Tell me about him. で「彼について教えてください」です。"
+  },
+  {
+    "id": "j1-P06-02-007",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "教える・話す",
+    "answer": "tell",
+    "choices": [
+      "tell",
+      "walk",
+      "pray",
+      "support"
+    ],
+    "alts": [],
+    "note": "Tell me about him. で「彼について教えてください」です。"
+  },
+  {
+    "id": "j1-P06-03-007",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "教える・話す",
+    "answer": "tell",
+    "choices": [],
+    "alts": [],
+    "note": "Tell me about him. で「彼について教えてください」です。"
+  },
+  {
+    "id": "j1-P06-01-008",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "hour",
+    "answer": "（1）時間",
+    "choices": [
+      "（1）時間",
+      "分",
+      "日",
+      "夢"
+    ],
+    "alts": [
+      "時間",
+      "じかん"
+    ],
+    "note": "最初の h は発音しません（アワー）。"
+  },
+  {
+    "id": "j1-P06-02-008",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "（1）時間",
+    "answer": "hour",
+    "choices": [
+      "hour",
+      "minute",
+      "day",
+      "dream"
+    ],
+    "alts": [],
+    "note": "最初の h は発音しません（アワー）。"
+  },
+  {
+    "id": "j1-P06-03-008",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "（1）時間",
+    "answer": "hour",
+    "choices": [],
+    "alts": [],
+    "note": "最初の h は発音しません（アワー）。"
+  },
+  {
+    "id": "j1-P06-01-009",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "across",
+    "answer": "〜を横切って",
+    "choices": [
+      "〜を横切って",
+      "〜の前に",
+      "〜の後に",
+      "〜の間に"
+    ],
+    "alts": [
+      "横切って",
+      "〜を渡って"
+    ],
+    "note": "walks across the savanna で「サバンナを横切って歩く」です。"
+  },
+  {
+    "id": "j1-P06-02-009",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "〜を横切って",
+    "answer": "across",
+    "choices": [
+      "across",
+      "before",
+      "after",
+      "during"
+    ],
+    "alts": [],
+    "note": "walks across the savanna で「サバンナを横切って歩く」です。"
+  },
+  {
+    "id": "j1-P06-03-009",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "〜を横切って",
+    "answer": "across",
+    "choices": [],
+    "alts": [],
+    "note": "walks across the savanna で「サバンナを横切って歩く」です。"
+  },
+  {
+    "id": "j1-P06-01-010",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "tough",
+    "answer": "大変な・厳しい",
+    "choices": [
+      "大変な・厳しい",
+      "安全な",
+      "素晴らしい",
+      "ロマンチックな"
+    ],
+    "alts": [
+      "大変な",
+      "厳しい",
+      "きつい"
+    ],
+    "note": "That's tough. で「それは大変ですね」です。"
+  },
+  {
+    "id": "j1-P06-02-010",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "大変な・厳しい",
+    "answer": "tough",
+    "choices": [
+      "tough",
+      "safe",
+      "amazing",
+      "romantic"
+    ],
+    "alts": [],
+    "note": "That's tough. で「それは大変ですね」です。"
+  },
+  {
+    "id": "j1-P06-03-010",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "大変な・厳しい",
+    "answer": "tough",
+    "choices": [],
+    "alts": [],
+    "note": "That's tough. で「それは大変ですね」です。"
+  },
+  {
+    "id": "j1-P06-01-011",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "amazing",
+    "answer": "素晴らしい・驚くべき",
+    "choices": [
+      "素晴らしい・驚くべき",
+      "危険な",
+      "大変な",
+      "静かな"
+    ],
+    "alts": [
+      "素晴らしい",
+      "すごい",
+      "驚くべき"
+    ],
+    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。"
+  },
+  {
+    "id": "j1-P06-02-011",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "素晴らしい・驚くべき",
+    "answer": "amazing",
+    "choices": [
+      "amazing",
+      "dangerous",
+      "tough",
+      "quiet"
+    ],
+    "alts": [],
+    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。"
+  },
+  {
+    "id": "j1-P06-03-011",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "素晴らしい・驚くべき",
+    "answer": "amazing",
+    "choices": [],
+    "alts": [],
+    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。"
+  },
+  {
+    "id": "j1-P06-01-012",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "dangerous",
+    "answer": "危険な",
+    "choices": [
+      "危険な",
+      "安全な",
+      "有名な",
+      "親切な"
+    ],
+    "alts": [
+      "きけんな",
+      "危ない"
+    ],
+    "note": "反対語は safe（安全な）です。"
+  },
+  {
+    "id": "j1-P06-02-012",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "危険な",
+    "answer": "dangerous",
+    "choices": [
+      "dangerous",
+      "safe",
+      "famous",
+      "kind"
+    ],
+    "alts": [],
+    "note": "反対語は safe（安全な）です。"
+  },
+  {
+    "id": "j1-P06-03-012",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "危険な",
+    "answer": "dangerous",
+    "choices": [],
+    "alts": [],
+    "note": "反対語は safe（安全な）です。"
+  },
+  {
+    "id": "j1-P06-01-013",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "attack",
+    "answer": "おそう・攻撃する",
+    "choices": [
+      "おそう・攻撃する",
+      "尊敬する",
+      "祈る",
+      "助ける"
+    ],
+    "alts": [
+      "攻撃する",
+      "おそう"
+    ],
+    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。"
+  },
+  {
+    "id": "j1-P06-02-013",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "おそう・攻撃する",
+    "answer": "attack",
+    "choices": [
+      "attack",
+      "respect",
+      "pray",
+      "help"
+    ],
+    "alts": [],
+    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。"
+  },
+  {
+    "id": "j1-P06-03-013",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "おそう・攻撃する",
+    "answer": "attack",
+    "choices": [],
+    "alts": [],
+    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。"
+  },
+  {
+    "id": "j1-P06-01-014",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "safe",
+    "answer": "安全な",
+    "choices": [
+      "安全な",
+      "危険な",
+      "強い",
+      "勇敢な"
+    ],
+    "alts": [
+      "あんぜんな",
+      "無事な"
+    ],
+    "note": "名詞形は safety（安全・無事）です。"
+  },
+  {
+    "id": "j1-P06-02-014",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "安全な",
+    "answer": "safe",
+    "choices": [
+      "safe",
+      "dangerous",
+      "strong",
+      "brave"
+    ],
+    "alts": [],
+    "note": "名詞形は safety（安全・無事）です。"
+  },
+  {
+    "id": "j1-P06-03-014",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "安全な",
+    "answer": "safe",
+    "choices": [],
+    "alts": [],
+    "note": "名詞形は safety（安全・無事）です。"
+  },
+  {
+    "id": "j1-P06-01-015",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "parent",
+    "answer": "親",
+    "choices": [
+      "親",
+      "子",
+      "姉・妹",
+      "いとこ"
+    ],
+    "alts": [
+      "おや",
+      "両親"
+    ],
+    "note": "parents（複数形）で「両親」を意味します。"
+  },
+  {
+    "id": "j1-P06-02-015",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "親",
+    "answer": "parent",
+    "choices": [
+      "parent",
+      "child",
+      "sister",
+      "cousin"
+    ],
+    "alts": [],
+    "note": "parents（複数形）で「両親」を意味します。"
+  },
+  {
+    "id": "j1-P06-03-015",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "親",
+    "answer": "parent",
+    "choices": [],
+    "alts": [],
+    "note": "parents（複数形）で「両親」を意味します。"
+  },
+  {
+    "id": "j1-P06-01-016",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "pray",
+    "answer": "祈る",
+    "choices": [
+      "祈る",
+      "遊ぶ",
+      "尊敬する",
+      "攻撃する"
+    ],
+    "alts": [
+      "いのる"
+    ],
+    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。"
+  },
+  {
+    "id": "j1-P06-02-016",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "祈る",
+    "answer": "pray",
+    "choices": [
+      "pray",
+      "play",
+      "respect",
+      "attack"
+    ],
+    "alts": [],
+    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。"
+  },
+  {
+    "id": "j1-P06-03-016",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "祈る",
+    "answer": "pray",
+    "choices": [],
+    "alts": [],
+    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。"
+  },
+  {
+    "id": "j1-P06-01-017",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "safety",
+    "answer": "安全・無事",
+    "choices": [
+      "安全・無事",
+      "夢",
+      "場所",
+      "ヒント"
+    ],
+    "alts": [
+      "安全",
+      "無事",
+      "あんぜん"
+    ],
+    "note": "safe（安全な）の名詞形です。"
+  },
+  {
+    "id": "j1-P06-02-017",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "安全・無事",
+    "answer": "safety",
+    "choices": [
+      "safety",
+      "dream",
+      "place",
+      "hint"
+    ],
+    "alts": [],
+    "note": "safe（安全な）の名詞形です。"
+  },
+  {
+    "id": "j1-P06-03-017",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "安全・無事",
+    "answer": "safety",
+    "choices": [],
+    "alts": [],
+    "note": "safe（安全な）の名詞形です。"
+  },
+  {
+    "id": "j1-P06-01-018",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "has",
+    "answer": "持っている（三人称単数）",
+    "choices": [
+      "持っている（三人称単数）",
+      "する",
+      "行く",
+      "見る"
+    ],
+    "alts": [
+      "持っている",
+      "ある"
+    ],
+    "note": "have の三人称単数現在形です。"
+  },
+  {
+    "id": "j1-P06-02-018",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "持っている（三人称単数）",
+    "answer": "has",
+    "choices": [
+      "has",
+      "does",
+      "goes",
+      "sees"
+    ],
+    "alts": [],
+    "note": "have の三人称単数現在形です。"
+  },
+  {
+    "id": "j1-P06-03-018",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "持っている（三人称単数）",
+    "answer": "has",
+    "choices": [],
+    "alts": [],
+    "note": "have の三人称単数現在形です。"
+  },
+  {
+    "id": "j1-P06-01-019",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "airplane",
+    "answer": "飛行機",
+    "choices": [
+      "飛行機",
+      "自転車",
+      "公園",
+      "かばん"
+    ],
+    "alts": [
+      "ひこうき"
+    ],
+    "note": "air（空）＋ plane（飛行機）です。"
+  },
+  {
+    "id": "j1-P06-02-019",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "飛行機",
+    "answer": "airplane",
+    "choices": [
+      "airplane",
+      "bike",
+      "park",
+      "bag"
+    ],
+    "alts": [],
+    "note": "air（空）＋ plane（飛行機）です。"
+  },
+  {
+    "id": "j1-P06-03-019",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "飛行機",
+    "answer": "airplane",
+    "choices": [],
+    "alts": [],
+    "note": "air（空）＋ plane（飛行機）です。"
+  },
+  {
+    "id": "j1-P06-01-020",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "anything",
+    "answer": "何か（疑問文・否定文）",
+    "choices": [
+      "何か（疑問文・否定文）",
+      "すべて",
+      "いつも",
+      "早く"
+    ],
+    "alts": [
+      "何か",
+      "なにか"
+    ],
+    "note": "Anything else? で「ほかに何かありますか」です。"
+  },
+  {
+    "id": "j1-P06-02-020",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "何か（疑問文・否定文）",
+    "answer": "anything",
+    "choices": [
+      "anything",
+      "everything",
+      "always",
+      "early"
+    ],
+    "alts": [],
+    "note": "Anything else? で「ほかに何かありますか」です。"
+  },
+  {
+    "id": "j1-P06-03-020",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "何か（疑問文・否定文）",
+    "answer": "anything",
+    "choices": [],
+    "alts": [],
+    "note": "Anything else? で「ほかに何かありますか」です。"
+  },
+  {
+    "id": "j1-P06-01-021",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "them",
+    "answer": "彼らに・それらを",
+    "choices": [
+      "彼らに・それらを",
+      "私たちに・私たちを",
+      "彼に・彼を",
+      "彼女に・彼女を"
+    ],
+    "alts": [
+      "彼らに",
+      "彼らを",
+      "それらを"
+    ],
+    "note": "they の目的格です。"
+  },
+  {
+    "id": "j1-P06-02-021",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "彼らに・それらを",
+    "answer": "them",
+    "choices": [
+      "them",
+      "us",
+      "him",
+      "her"
+    ],
+    "alts": [],
+    "note": "they の目的格です。"
+  },
+  {
+    "id": "j1-P06-03-021",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "彼らに・それらを",
+    "answer": "them",
+    "choices": [],
+    "alts": [],
+    "note": "they の目的格です。"
+  },
+  {
+    "id": "j1-P06-01-022",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "us",
+    "answer": "私たちに・私たちを",
+    "choices": [
+      "私たちに・私たちを",
+      "彼らに・彼らを",
+      "彼に・彼を",
+      "私に・私を"
+    ],
+    "alts": [
+      "私たちに",
+      "私たちを"
+    ],
+    "note": "we の目的格です。"
+  },
+  {
+    "id": "j1-P06-02-022",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "私たちに・私たちを",
+    "answer": "us",
+    "choices": [
+      "us",
+      "them",
+      "him",
+      "me"
+    ],
+    "alts": [],
+    "note": "we の目的格です。"
+  },
+  {
+    "id": "j1-P06-03-022",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "私たちに・私たちを",
+    "answer": "us",
+    "choices": [],
+    "alts": [],
+    "note": "we の目的格です。"
+  },
+  {
+    "id": "j1-P06-01-023",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "theirs",
+    "answer": "彼らのもの・それらのもの",
+    "choices": [
+      "彼らのもの・それらのもの",
+      "私たちのもの",
+      "彼女のもの",
+      "あなたのもの"
+    ],
+    "alts": [
+      "彼らのもの",
+      "彼女たちのもの"
+    ],
+    "note": "their＋名詞 を1語で表します。"
+  },
+  {
+    "id": "j1-P06-02-023",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "彼らのもの・それらのもの",
+    "answer": "theirs",
+    "choices": [
+      "theirs",
+      "ours",
+      "hers",
+      "yours"
+    ],
+    "alts": [],
+    "note": "their＋名詞 を1語で表します。"
+  },
+  {
+    "id": "j1-P06-03-023",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "彼らのもの・それらのもの",
+    "answer": "theirs",
+    "choices": [],
+    "alts": [],
+    "note": "their＋名詞 を1語で表します。"
+  },
+  {
+    "id": "j1-P06-01-024",
+    "unit": "P06",
+    "type": "word_en_to_ja_choice",
+    "question": "strong",
+    "answer": "強い",
+    "choices": [
+      "強い",
+      "危険な",
+      "安全な",
+      "かわいい"
+    ],
+    "alts": [
+      "つよい"
+    ],
+    "note": "He is brave and strong. で「彼は勇敢で強いです」です。"
+  },
+  {
+    "id": "j1-P06-02-024",
+    "unit": "P06",
+    "type": "word_ja_to_en_choice",
+    "question": "強い",
+    "answer": "strong",
+    "choices": [
+      "strong",
+      "dangerous",
+      "safe",
+      "cute"
+    ],
+    "alts": [],
+    "note": "He is brave and strong. で「彼は勇敢で強いです」です。"
+  },
+  {
+    "id": "j1-P06-03-024",
+    "unit": "P06",
+    "type": "word_ja_to_en_input",
+    "question": "強い",
+    "answer": "strong",
+    "choices": [],
+    "alts": [],
+    "note": "He is brave and strong. で「彼は勇敢で強いです」です。"
+  },
+  {
+    "id": "j1-P06-07-001",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "How about",
+    "answer": "〜はどうですか",
+    "choices": [
+      "〜はどうですか",
+      "いくつ",
+      "何時",
+      "どこ"
+    ],
+    "alts": [
+      "〜はどう",
+      "〜についてはどうですか"
+    ],
+    "note": "話題を変えたり相手をさそったりするときに使います。"
+  },
+  {
+    "id": "j1-P06-08-001",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜はどうですか",
+    "answer": "How about",
+    "choices": [
+      "How about",
+      "How many",
+      "What time",
+      "Where"
+    ],
+    "alts": [],
+    "note": "話題を変えたり相手をさそったりするときに使います。"
+  },
+  {
+    "id": "j1-P06-09-001",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜はどうですか",
+    "answer": "How about",
+    "choices": [],
+    "alts": [],
+    "note": "話題を変えたり相手をさそったりするときに使います。"
+  },
+  {
+    "id": "j1-P06-07-002",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "No way!",
+    "answer": "まさか！・うそでしょう！",
+    "choices": [
+      "まさか！・うそでしょう！",
+      "その通り。",
+      "冗談だよ。",
+      "がんばって！"
+    ],
+    "alts": [
+      "まさか",
+      "うそでしょ",
+      "信じられない"
+    ],
+    "note": "強いおどろきを表す口語表現です。"
+  },
+  {
+    "id": "j1-P06-08-002",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "まさか！・うそでしょう！",
+    "answer": "No way!",
+    "choices": [
+      "No way!",
+      "That's right.",
+      "Just kidding.",
+      "Good luck!"
+    ],
+    "alts": [],
+    "note": "強いおどろきを表す口語表現です。"
+  },
+  {
+    "id": "j1-P06-09-002",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "まさか！・うそでしょう！",
+    "answer": "No way!",
+    "choices": [],
+    "alts": [],
+    "note": "強いおどろきを表す口語表現です。"
+  },
+  {
+    "id": "j1-P06-07-003",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "you know",
+    "answer": "ほら・ご存じの通り",
+    "choices": [
+      "ほら・ご存じの通り",
+      "冗談だよ",
+      "その通り",
+      "なるほど"
+    ],
+    "alts": [
+      "知ってるよね",
+      "あのね",
+      "ほら"
+    ],
+    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。"
+  },
+  {
+    "id": "j1-P06-08-003",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "ほら・ご存じの通り",
+    "answer": "you know",
+    "choices": [
+      "you know",
+      "just kidding",
+      "that's right",
+      "I see"
+    ],
+    "alts": [],
+    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。"
+  },
+  {
+    "id": "j1-P06-09-003",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "ほら・ご存じの通り",
+    "answer": "you know",
+    "choices": [],
+    "alts": [],
+    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。"
+  },
+  {
+    "id": "j1-P06-07-004",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Anything else?",
+    "answer": "ほかに何かありますか。",
+    "choices": [
+      "ほかに何かありますか。",
+      "どういう意味ですか。",
+      "もう一度言ってください。",
+      "大丈夫ですか。"
+    ],
+    "alts": [
+      "ほかに何か？",
+      "他には？"
+    ],
+    "note": "会話で追加の情報をたずねるときの便利な表現です。"
+  },
+  {
+    "id": "j1-P06-08-004",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "ほかに何かありますか。",
+    "answer": "Anything else?",
+    "choices": [
+      "Anything else?",
+      "What do you mean?",
+      "Pardon me?",
+      "Are you OK?"
+    ],
+    "alts": [],
+    "note": "会話で追加の情報をたずねるときの便利な表現です。"
+  },
+  {
+    "id": "j1-P06-09-004",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "ほかに何かありますか。",
+    "answer": "Anything else?",
+    "choices": [],
+    "alts": [],
+    "note": "会話で追加の情報をたずねるときの便利な表現です。"
+  },
+  {
+    "id": "j1-P06-07-005",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "for example",
+    "answer": "たとえば",
+    "choices": [
+      "たとえば",
+      "一日中",
+      "放課後に",
+      "毎日"
+    ],
+    "alts": [
+      "例えば",
+      "例をあげると"
+    ],
+    "note": "具体例を挙げるときに文頭などに置きます。"
+  },
+  {
+    "id": "j1-P06-08-005",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "たとえば",
+    "answer": "for example",
+    "choices": [
+      "for example",
+      "all day",
+      "after school",
+      "every day"
+    ],
+    "alts": [],
+    "note": "具体例を挙げるときに文頭などに置きます。"
+  },
+  {
+    "id": "j1-P06-09-005",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "たとえば",
+    "answer": "for example",
+    "choices": [],
+    "alts": [],
+    "note": "具体例を挙げるときに文頭などに置きます。"
+  },
+  {
+    "id": "j1-P06-07-006",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be nice to",
+    "answer": "〜に親切にする",
+    "choices": [
+      "〜に親切にする",
+      "〜が得意である",
+      "〜を誇りに思う",
+      "〜の出身である"
+    ],
+    "alts": [
+      "〜にやさしい",
+      "〜に親切である"
+    ],
+    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。"
+  },
+  {
+    "id": "j1-P06-08-006",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜に親切にする",
+    "answer": "be nice to",
+    "choices": [
+      "be nice to",
+      "be good at",
+      "be proud of",
+      "be from"
+    ],
+    "alts": [],
+    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。"
+  },
+  {
+    "id": "j1-P06-09-006",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜に親切にする",
+    "answer": "be nice to",
+    "choices": [],
+    "alts": [],
+    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。"
+  },
+  {
+    "id": "j1-P06-07-007",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "think about",
+    "answer": "〜について考える",
+    "choices": [
+      "〜について考える",
+      "〜を見る",
+      "〜の世話をする",
+      "〜について話す"
+    ],
+    "alts": [
+      "〜を考える"
+    ],
+    "note": "Think about it. で「考えてみてください」です。"
+  },
+  {
+    "id": "j1-P06-08-007",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜について考える",
+    "answer": "think about",
+    "choices": [
+      "think about",
+      "look at",
+      "take care of",
+      "talk about"
+    ],
+    "alts": [],
+    "note": "Think about it. で「考えてみてください」です。"
+  },
+  {
+    "id": "j1-P06-09-007",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜について考える",
+    "answer": "think about",
+    "choices": [],
+    "alts": [],
+    "note": "Think about it. で「考えてみてください」です。"
+  },
+  {
+    "id": "j1-P06-07-008",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "pray for",
+    "answer": "〜を祈る",
+    "choices": [
+      "〜を祈る",
+      "〜を見る",
+      "〜を助ける",
+      "〜が好きである"
+    ],
+    "alts": [
+      "〜のために祈る"
+    ],
+    "note": "pray for their safety で「彼らの安全を祈る」です。"
+  },
+  {
+    "id": "j1-P06-08-008",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜を祈る",
+    "answer": "pray for",
+    "choices": [
+      "pray for",
+      "look at",
+      "help",
+      "like"
+    ],
+    "alts": [],
+    "note": "pray for their safety で「彼らの安全を祈る」です。"
+  },
+  {
+    "id": "j1-P06-09-008",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜を祈る",
+    "answer": "pray for",
+    "choices": [],
+    "alts": [],
+    "note": "pray for their safety で「彼らの安全を祈る」です。"
+  },
+  {
+    "id": "j1-P06-07-009",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "in many ways",
+    "answer": "いろいろな方法で",
+    "choices": [
+      "いろいろな方法で",
+      "一日中",
+      "たとえば",
+      "放課後に"
+    ],
+    "alts": [
+      "さまざまな方法で",
+      "多くの方法で"
+    ],
+    "note": "way は「方法・道」という意味です。"
+  },
+  {
+    "id": "j1-P06-08-009",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "いろいろな方法で",
+    "answer": "in many ways",
+    "choices": [
+      "in many ways",
+      "all day",
+      "for example",
+      "after school"
+    ],
+    "alts": [],
+    "note": "way は「方法・道」という意味です。"
+  },
+  {
+    "id": "j1-P06-09-009",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "いろいろな方法で",
+    "answer": "in many ways",
+    "choices": [],
+    "alts": [],
+    "note": "way は「方法・道」という意味です。"
+  },
+  {
+    "id": "j1-P06-07-010",
+    "unit": "P06",
+    "type": "idiom_en_to_ja_choice",
+    "question": "every morning",
+    "answer": "毎朝",
+    "choices": [
+      "毎朝",
+      "毎日",
+      "毎週",
+      "放課後"
+    ],
+    "alts": [
+      "まいあさ"
+    ],
+    "note": "習慣を表すときによく使います。"
+  },
+  {
+    "id": "j1-P06-08-010",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_choice",
+    "question": "毎朝",
+    "answer": "every morning",
+    "choices": [
+      "every morning",
+      "every day",
+      "every week",
+      "after school"
+    ],
+    "alts": [],
+    "note": "習慣を表すときによく使います。"
+  },
+  {
+    "id": "j1-P06-09-010",
+    "unit": "P06",
+    "type": "idiom_ja_to_en_input",
+    "question": "毎朝",
+    "answer": "every morning",
+    "choices": [],
+    "alts": [],
+    "note": "習慣を表すときによく使います。"
+  },
+  {
+    "id": "j1-P06-04-001",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Do you know that girl?",
+    "answer": "あなたはあの女の子を知っていますか。",
+    "choices": [
+      "あなたはあの女の子を知っていますか。",
+      "あなたはあの男の子を知っていますか。",
+      "あなたはこの女の子を知っていますか。",
+      "あなたはあの女の子が好きですか。"
+    ],
+    "alts": [
+      "あの女の子を知っていますか。"
+    ],
+    "note": "that girl で「あの女の子」です。"
+  },
+  {
+    "id": "j1-P06-05-001",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはあの女の子を知っていますか。",
+    "answer": "Do you know that girl?",
+    "choices": [
+      "Do you know that girl?",
+      "Do you know that boy?",
+      "Do you know this girl?",
+      "Do you like that girl?"
+    ],
+    "alts": [],
+    "note": "that girl で「あの女の子」です。"
+  },
+  {
+    "id": "j1-P06-06-001",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはあの女の子を知っていますか。",
+    "answer": "Do you know that girl?",
+    "choices": [],
+    "alts": [],
+    "note": "that girl で「あの女の子」です。"
+  },
+  {
+    "id": "j1-P06-04-002",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "No, I don't know her.",
+    "answer": "いいえ、私は彼女を知りません。",
+    "choices": [
+      "いいえ、私は彼女を知りません。",
+      "いいえ、私は彼を知りません。",
+      "はい、私は彼女を知っています。",
+      "いいえ、私は彼女が好きではありません。"
+    ],
+    "alts": [
+      "いいえ、彼女を知りません。"
+    ],
+    "note": "know の後ろなので「彼女を」は her を使います。"
+  },
+  {
+    "id": "j1-P06-05-002",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いいえ、私は彼女を知りません。",
+    "answer": "No, I don't know her.",
+    "choices": [
+      "No, I don't know her.",
+      "No, I don't know him.",
+      "Yes, I know her.",
+      "No, I don't like her."
+    ],
+    "alts": [
+      "No, I do not know her."
+    ],
+    "note": "know の後ろなので「彼女を」は her を使います。"
+  },
+  {
+    "id": "j1-P06-06-002",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "いいえ、私は彼女を知りません。",
+    "answer": "No, I don't know her.",
+    "choices": [],
+    "alts": [
+      "No, I do not know her."
+    ],
+    "note": "know の後ろなので「彼女を」は her を使います。"
+  },
+  {
+    "id": "j1-P06-04-003",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Do you know him?",
+    "answer": "あなたは彼を知っていますか。",
+    "choices": [
+      "あなたは彼を知っていますか。",
+      "あなたは彼女を知っていますか。",
+      "あなたは彼が好きですか。",
+      "あなたは彼を尊敬していますか。"
+    ],
+    "alts": [
+      "彼を知っていますか。"
+    ],
+    "note": "「彼を」は目的格の him を使います。"
+  },
+  {
+    "id": "j1-P06-05-003",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは彼を知っていますか。",
+    "answer": "Do you know him?",
+    "choices": [
+      "Do you know him?",
+      "Do you know her?",
+      "Do you like him?",
+      "Do you respect him?"
+    ],
+    "alts": [],
+    "note": "「彼を」は目的格の him を使います。"
+  },
+  {
+    "id": "j1-P06-06-003",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは彼を知っていますか。",
+    "answer": "Do you know him?",
+    "choices": [],
+    "alts": [],
+    "note": "「彼を」は目的格の him を使います。"
+  },
+  {
+    "id": "j1-P06-04-004",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Why do you like her?",
+    "answer": "あなたはなぜ彼女が好きなのですか。",
+    "choices": [
+      "あなたはなぜ彼女が好きなのですか。",
+      "あなたはなぜ彼が好きなのですか。",
+      "あなたはなぜそれが好きなのですか。",
+      "あなたは彼女が好きですか。"
+    ],
+    "alts": [
+      "なぜ彼女が好きですか。"
+    ],
+    "note": "理由をたずねるときは文頭に Why を置きます。"
+  },
+  {
+    "id": "j1-P06-05-004",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはなぜ彼女が好きなのですか。",
+    "answer": "Why do you like her?",
+    "choices": [
+      "Why do you like her?",
+      "Why do you like him?",
+      "Why do you like it?",
+      "Do you like her?"
+    ],
+    "alts": [],
+    "note": "理由をたずねるときは文頭に Why を置きます。"
+  },
+  {
+    "id": "j1-P06-06-004",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはなぜ彼女が好きなのですか。",
+    "answer": "Why do you like her?",
+    "choices": [],
+    "alts": [],
+    "note": "理由をたずねるときは文頭に Why を置きます。"
+  },
+  {
+    "id": "j1-P06-04-005",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Because she is always nice to me.",
+    "answer": "なぜなら彼女はいつも私に親切だからです。",
+    "choices": [
+      "なぜなら彼女はいつも私に親切だからです。",
+      "なぜなら彼はいつも私に親切だからです。",
+      "なぜなら彼女はいつも私に厳しいからです。",
+      "彼女はいつも私に親切です。"
+    ],
+    "alts": [
+      "いつも私に親切だからです。",
+      "彼女はいつも私にやさしいからです。"
+    ],
+    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。"
+  },
+  {
+    "id": "j1-P06-05-005",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "なぜなら彼女はいつも私に親切だからです。",
+    "answer": "Because she is always nice to me.",
+    "choices": [
+      "Because she is always nice to me.",
+      "Because he is always nice to me.",
+      "Because she is always strict with me.",
+      "She is always nice to me."
+    ],
+    "alts": [
+      "Because she's always nice to me."
+    ],
+    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。"
+  },
+  {
+    "id": "j1-P06-06-005",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "なぜなら彼女はいつも私に親切だからです。",
+    "answer": "Because she is always nice to me.",
+    "choices": [],
+    "alts": [
+      "Because she's always nice to me."
+    ],
+    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。"
+  },
+  {
+    "id": "j1-P06-04-006",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I respect him.",
+    "answer": "私は彼を尊敬しています。",
+    "choices": [
+      "私は彼を尊敬しています。",
+      "私は彼女を尊敬しています。",
+      "私は彼を知っています。",
+      "私は彼を支援しています。"
+    ],
+    "alts": [
+      "わたしは彼を尊敬しています。",
+      "彼を尊敬しています。"
+    ],
+    "note": "respect は「尊敬する」という一般動詞です。"
+  },
+  {
+    "id": "j1-P06-05-006",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は彼を尊敬しています。",
+    "answer": "I respect him.",
+    "choices": [
+      "I respect him.",
+      "I respect her.",
+      "I know him.",
+      "I support him."
+    ],
+    "alts": [],
+    "note": "respect は「尊敬する」という一般動詞です。"
+  },
+  {
+    "id": "j1-P06-06-006",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は彼を尊敬しています。",
+    "answer": "I respect him.",
+    "choices": [],
+    "alts": [],
+    "note": "respect は「尊敬する」という一般動詞です。"
+  },
+  {
+    "id": "j1-P06-04-007",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Tell me about him.",
+    "answer": "彼について私に教えてください。",
+    "choices": [
+      "彼について私に教えてください。",
+      "彼女について私に教えてください。",
+      "彼について私に考えてください。",
+      "彼について話しましょう。"
+    ],
+    "alts": [
+      "彼について教えてください。",
+      "彼のことを教えてください。"
+    ],
+    "note": "tell 人 about 〜 で「人に〜について教える」です。"
+  },
+  {
+    "id": "j1-P06-05-007",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼について私に教えてください。",
+    "answer": "Tell me about him.",
+    "choices": [
+      "Tell me about him.",
+      "Tell me about her.",
+      "Think about him.",
+      "Let's talk about him."
+    ],
+    "alts": [],
+    "note": "tell 人 about 〜 で「人に〜について教える」です。"
+  },
+  {
+    "id": "j1-P06-06-007",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼について私に教えてください。",
+    "answer": "Tell me about him.",
+    "choices": [],
+    "alts": [],
+    "note": "tell 人 about 〜 で「人に〜について教える」です。"
+  },
+  {
+    "id": "j1-P06-04-008",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "It takes two hours.",
+    "answer": "それは2時間かかります。",
+    "choices": [
+      "それは2時間かかります。",
+      "それは1時間かかります。",
+      "それは2日間かかります。",
+      "それは2時に始まります。"
+    ],
+    "alts": [
+      "2時間かかります。"
+    ],
+    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。"
+  },
+  {
+    "id": "j1-P06-05-008",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "それは2時間かかります。",
+    "answer": "It takes two hours.",
+    "choices": [
+      "It takes two hours.",
+      "It takes one hour.",
+      "It takes two days.",
+      "It starts at two o'clock."
+    ],
+    "alts": [],
+    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。"
+  },
+  {
+    "id": "j1-P06-06-008",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "それは2時間かかります。",
+    "answer": "It takes two hours.",
+    "choices": [],
+    "alts": [],
+    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。"
+  },
+  {
+    "id": "j1-P06-04-009",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He walks across the savanna with her.",
+    "answer": "彼は彼女といっしょにサバンナを横切って歩きます。",
+    "choices": [
+      "彼は彼女といっしょにサバンナを横切って歩きます。",
+      "彼は彼といっしょにサバンナを横切って歩きます。",
+      "彼女は彼といっしょにサバンナを走ります。",
+      "彼は一人でサバンナを歩きます。"
+    ],
+    "alts": [
+      "彼は彼女とサバンナを横切って歩きます。"
+    ],
+    "note": "with her で「彼女といっしょに」です。"
+  },
+  {
+    "id": "j1-P06-05-009",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼は彼女といっしょにサバンナを横切って歩きます。",
+    "answer": "He walks across the savanna with her.",
+    "choices": [
+      "He walks across the savanna with her.",
+      "He walks across the savanna with him.",
+      "She runs across the savanna with him.",
+      "He walks across the savanna alone."
+    ],
+    "alts": [],
+    "note": "with her で「彼女といっしょに」です。"
+  },
+  {
+    "id": "j1-P06-06-009",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼は彼女といっしょにサバンナを横切って歩きます。",
+    "answer": "He walks across the savanna with her.",
+    "choices": [],
+    "alts": [],
+    "note": "with her で「彼女といっしょに」です。"
+  },
+  {
+    "id": "j1-P06-04-010",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "The savanna is amazing.",
+    "answer": "サバンナは素晴らしいです。",
+    "choices": [
+      "サバンナは素晴らしいです。",
+      "サバンナは危険です。",
+      "サバンナは安全です。",
+      "サバンナは静かです。"
+    ],
+    "alts": [
+      "サバンナはすごいですね。"
+    ],
+    "note": "amazing は「驚くほど素晴らしい」という意味です。"
+  },
+  {
+    "id": "j1-P06-05-010",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "サバンナは素晴らしいです。",
+    "answer": "The savanna is amazing.",
+    "choices": [
+      "The savanna is amazing.",
+      "The savanna is dangerous.",
+      "The savanna is safe.",
+      "The savanna is quiet."
+    ],
+    "alts": [],
+    "note": "amazing は「驚くほど素晴らしい」という意味です。"
+  },
+  {
+    "id": "j1-P06-06-010",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "サバンナは素晴らしいです。",
+    "answer": "The savanna is amazing.",
+    "choices": [],
+    "alts": [],
+    "note": "amazing は「驚くほど素晴らしい」という意味です。"
+  },
+  {
+    "id": "j1-P06-04-011",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Why is it dangerous?",
+    "answer": "なぜそれは危険なのですか。",
+    "choices": [
+      "なぜそれは危険なのですか。",
+      "なぜそれは安全なのですか。",
+      "なぜそれは有名なのですか。",
+      "それは危険ですか。"
+    ],
+    "alts": [
+      "どうしてそれは危険ですか。"
+    ],
+    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。"
+  },
+  {
+    "id": "j1-P06-05-011",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "なぜそれは危険なのですか。",
+    "answer": "Why is it dangerous?",
+    "choices": [
+      "Why is it dangerous?",
+      "Why is it safe?",
+      "Why is it famous?",
+      "Is it dangerous?"
+    ],
+    "alts": [],
+    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。"
+  },
+  {
+    "id": "j1-P06-06-011",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "なぜそれは危険なのですか。",
+    "answer": "Why is it dangerous?",
+    "choices": [],
+    "alts": [],
+    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。"
+  },
+  {
+    "id": "j1-P06-04-012",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Their parents pray for their safety.",
+    "answer": "彼らの両親は彼らの安全を祈っています。",
+    "choices": [
+      "彼らの両親は彼らの安全を祈っています。",
+      "私たちの両親は私たちの安全を祈っています。",
+      "彼らの両親は毎日働いています。",
+      "彼の両親は彼の安全を祈っています。"
+    ],
+    "alts": [
+      "彼らの両親は彼らの無事を祈っています。"
+    ],
+    "note": "主語が parents（複数）なので pray に s はつきません。"
+  },
+  {
+    "id": "j1-P06-05-012",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼らの両親は彼らの安全を祈っています。",
+    "answer": "Their parents pray for their safety.",
+    "choices": [
+      "Their parents pray for their safety.",
+      "Our parents pray for our safety.",
+      "Their parents work every day.",
+      "His parents pray for his safety."
+    ],
+    "alts": [],
+    "note": "主語が parents（複数）なので pray に s はつきません。"
+  },
+  {
+    "id": "j1-P06-06-012",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼らの両親は彼らの安全を祈っています。",
+    "answer": "Their parents pray for their safety.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が parents（複数）なので pray に s はつきません。"
+  },
+  {
+    "id": "j1-P06-04-013",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Because he has a dream.",
+    "answer": "なぜなら彼には夢があるからです。",
+    "choices": [
+      "なぜなら彼には夢があるからです。",
+      "なぜなら彼女には夢があるからです。",
+      "なぜなら彼には質問があるからです。",
+      "彼には夢があります。"
+    ],
+    "alts": [
+      "彼に夢があるからです。"
+    ],
+    "note": "主語が he なので have ではなく has を使います。"
+  },
+  {
+    "id": "j1-P06-05-013",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "なぜなら彼には夢があるからです。",
+    "answer": "Because he has a dream.",
+    "choices": [
+      "Because he has a dream.",
+      "Because she has a dream.",
+      "Because he has a question.",
+      "He has a dream."
+    ],
+    "alts": [],
+    "note": "主語が he なので have ではなく has を使います。"
+  },
+  {
+    "id": "j1-P06-06-013",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "なぜなら彼には夢があるからです。",
+    "answer": "Because he has a dream.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が he なので have ではなく has を使います。"
+  },
+  {
+    "id": "j1-P06-04-014",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Who is your favorite character?",
+    "answer": "あなたの一番好きなキャラクターはだれですか。",
+    "choices": [
+      "あなたの一番好きなキャラクターはだれですか。",
+      "あなたの一番好きな教科は何ですか。",
+      "あなたの一番好きな映画は何ですか。",
+      "彼はだれですか。"
+    ],
+    "alts": [
+      "あなたの好きなキャラクターはだれですか。"
+    ],
+    "note": "人・キャラクターを聞くときは Who を使います。"
+  },
+  {
+    "id": "j1-P06-05-014",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたの一番好きなキャラクターはだれですか。",
+    "answer": "Who is your favorite character?",
+    "choices": [
+      "Who is your favorite character?",
+      "What is your favorite subject?",
+      "What is your favorite movie?",
+      "Who is he?"
+    ],
+    "alts": [
+      "Who's your favorite character?"
+    ],
+    "note": "人・キャラクターを聞くときは Who を使います。"
+  },
+  {
+    "id": "j1-P06-06-014",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたの一番好きなキャラクターはだれですか。",
+    "answer": "Who is your favorite character?",
+    "choices": [],
+    "alts": [
+      "Who's your favorite character?"
+    ],
+    "note": "人・キャラクターを聞くときは Who を使います。"
+  },
+  {
+    "id": "j1-P06-04-015",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Because he is brave and strong.",
+    "answer": "なぜなら彼は勇敢で強いからです。",
+    "choices": [
+      "なぜなら彼は勇敢で強いからです。",
+      "なぜなら彼女は勇敢で強いからです。",
+      "なぜなら彼は親切で明るいからです。",
+      "彼は勇敢で強いです。"
+    ],
+    "alts": [
+      "彼は勇敢で強いからです。"
+    ],
+    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。"
+  },
+  {
+    "id": "j1-P06-05-015",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "なぜなら彼は勇敢で強いからです。",
+    "answer": "Because he is brave and strong.",
+    "choices": [
+      "Because he is brave and strong.",
+      "Because she is brave and strong.",
+      "Because he is kind and cheerful.",
+      "He is brave and strong."
+    ],
+    "alts": [
+      "Because he's brave and strong."
+    ],
+    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。"
+  },
+  {
+    "id": "j1-P06-06-015",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "なぜなら彼は勇敢で強いからです。",
+    "answer": "Because he is brave and strong.",
+    "choices": [],
+    "alts": [
+      "Because he's brave and strong."
+    ],
+    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。"
+  },
+  {
+    "id": "j1-P06-04-016",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He has many good friends.",
+    "answer": "彼にはたくさんのよい友だちがいます。",
+    "choices": [
+      "彼にはたくさんのよい友だちがいます。",
+      "彼女にはたくさんのよい友だちがいます。",
+      "彼にはよい友だちがいません。",
+      "私はたくさんのよい友だちがいます。"
+    ],
+    "alts": [
+      "彼はたくさんのよい友だちを持っています。"
+    ],
+    "note": "many の後ろは複数形 friends にします。"
+  },
+  {
+    "id": "j1-P06-05-016",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼にはたくさんのよい友だちがいます。",
+    "answer": "He has many good friends.",
+    "choices": [
+      "He has many good friends.",
+      "She has many good friends.",
+      "He doesn't have good friends.",
+      "I have many good friends."
+    ],
+    "alts": [],
+    "note": "many の後ろは複数形 friends にします。"
+  },
+  {
+    "id": "j1-P06-06-016",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼にはたくさんのよい友だちがいます。",
+    "answer": "He has many good friends.",
+    "choices": [],
+    "alts": [],
+    "note": "many の後ろは複数形 friends にします。"
+  },
+  {
+    "id": "j1-P06-04-017",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He often helps them.",
+    "answer": "彼はよく彼らを助けます。",
+    "choices": [
+      "彼はよく彼らを助けます。",
+      "彼はよく私たちを助けます。",
+      "彼女はよく彼らを助けます。",
+      "彼はよく彼らと遊びます。"
+    ],
+    "alts": [
+      "彼はしばしば彼らを助けます。"
+    ],
+    "note": "help の後ろの「彼らを」は them です。"
+  },
+  {
+    "id": "j1-P06-05-017",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はよく彼らを助けます。",
+    "answer": "He often helps them.",
+    "choices": [
+      "He often helps them.",
+      "He often helps us.",
+      "She often helps them.",
+      "He often plays with them."
+    ],
+    "alts": [],
+    "note": "help の後ろの「彼らを」は them です。"
+  },
+  {
+    "id": "j1-P06-06-017",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はよく彼らを助けます。",
+    "answer": "He often helps them.",
+    "choices": [],
+    "alts": [],
+    "note": "help の後ろの「彼らを」は them です。"
+  },
+  {
+    "id": "j1-P06-04-018",
+    "unit": "P06",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She likes us too.",
+    "answer": "彼女も私たちのことが好きです。",
+    "choices": [
+      "彼女も私たちのことが好きです。",
+      "彼も私たちのことが好きです。",
+      "彼女も彼らのことが好きです。",
+      "私たちは彼女のことが好きです。"
+    ],
+    "alts": [
+      "彼女も私たちを好きです。"
+    ],
+    "note": "we の目的格 us を使っています。"
+  },
+  {
+    "id": "j1-P06-05-018",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女も私たちのことが好きです。",
+    "answer": "She likes us too.",
+    "choices": [
+      "She likes us too.",
+      "He likes us too.",
+      "She likes them too.",
+      "We like her too."
+    ],
+    "alts": [],
+    "note": "we の目的格 us を使っています。"
+  },
+  {
+    "id": "j1-P06-06-018",
+    "unit": "P06",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女も私たちのことが好きです。",
+    "answer": "She likes us too.",
+    "choices": [],
+    "alts": [],
+    "note": "we の目的格 us を使っています。"
+  }
+]

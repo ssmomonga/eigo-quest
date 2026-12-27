@@ -1,0 +1,2075 @@
+[
+  {
+    "id": "j1-GR-01-001",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "apple",
+    "answer": "りんご",
+    "choices": [
+      "りんご",
+      "みかん",
+      "レモン",
+      "バナナ"
+    ],
+    "alts": [
+      "リンゴ",
+      "林檎"
+    ],
+    "note": "「a」から始まる果物の名前です。"
+  },
+  {
+    "id": "j1-GR-02-001",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "りんご",
+    "answer": "apple",
+    "choices": [
+      "apple",
+      "angel",
+      "lemon",
+      "orange"
+    ],
+    "alts": [],
+    "note": "「a」から始まる果物の名前です。"
+  },
+  {
+    "id": "j1-GR-03-001",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "りんご",
+    "answer": "apple",
+    "choices": [],
+    "alts": [],
+    "note": "「a」から始まる果物の名前です。"
+  },
+  {
+    "id": "j1-GR-01-002",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "bear",
+    "answer": "くま",
+    "choices": [
+      "くま",
+      "きつね",
+      "とら",
+      "おおかみ"
+    ],
+    "alts": [
+      "クマ",
+      "熊"
+    ],
+    "note": "森にすむ大きな動物です。"
+  },
+  {
+    "id": "j1-GR-02-002",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "くま",
+    "answer": "bear",
+    "choices": [
+      "bear",
+      "wolf",
+      "fox",
+      "tiger"
+    ],
+    "alts": [],
+    "note": "森にすむ大きな動物です。"
+  },
+  {
+    "id": "j1-GR-03-002",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "くま",
+    "answer": "bear",
+    "choices": [],
+    "alts": [],
+    "note": "森にすむ大きな動物です。"
+  },
+  {
+    "id": "j1-GR-01-003",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "doctor",
+    "answer": "医者",
+    "choices": [
+      "医者",
+      "看護師",
+      "先生",
+      "料理人"
+    ],
+    "alts": [
+      "いしゃ",
+      "お医者さん"
+    ],
+    "note": "病院で患者さんを診る職業です。"
+  },
+  {
+    "id": "j1-GR-02-003",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "医者",
+    "answer": "doctor",
+    "choices": [
+      "doctor",
+      "nurse",
+      "teacher",
+      "cook"
+    ],
+    "alts": [],
+    "note": "病院で患者さんを診る職業です。"
+  },
+  {
+    "id": "j1-GR-03-003",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "医者",
+    "answer": "doctor",
+    "choices": [],
+    "alts": [],
+    "note": "病院で患者さんを診る職業です。"
+  },
+  {
+    "id": "j1-GR-01-004",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "evening",
+    "answer": "夕方・夜",
+    "choices": [
+      "夕方・夜",
+      "朝",
+      "昼",
+      "週末"
+    ],
+    "alts": [
+      "夕方",
+      "夜",
+      "晩"
+    ],
+    "note": "Good evening. は「こんばんは」のあいさつです。"
+  },
+  {
+    "id": "j1-GR-02-004",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "夕方・夜",
+    "answer": "evening",
+    "choices": [
+      "evening",
+      "morning",
+      "afternoon",
+      "weekend"
+    ],
+    "alts": [],
+    "note": "Good evening. は「こんばんは」のあいさつです。"
+  },
+  {
+    "id": "j1-GR-03-004",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "夕方・夜",
+    "answer": "evening",
+    "choices": [],
+    "alts": [],
+    "note": "Good evening. は「こんばんは」のあいさつです。"
+  },
+  {
+    "id": "j1-GR-01-005",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "fox",
+    "answer": "きつね",
+    "choices": [
+      "きつね",
+      "おおかみ",
+      "うさぎ",
+      "さる"
+    ],
+    "alts": [
+      "キツネ",
+      "狐"
+    ],
+    "note": "しっぽがふさふさした動物です。"
+  },
+  {
+    "id": "j1-GR-02-005",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "きつね",
+    "answer": "fox",
+    "choices": [
+      "fox",
+      "wolf",
+      "rabbit",
+      "monkey"
+    ],
+    "alts": [],
+    "note": "しっぽがふさふさした動物です。"
+  },
+  {
+    "id": "j1-GR-03-005",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "きつね",
+    "answer": "fox",
+    "choices": [],
+    "alts": [],
+    "note": "しっぽがふさふさした動物です。"
+  },
+  {
+    "id": "j1-GR-01-006",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "jellyfish",
+    "answer": "くらげ",
+    "choices": [
+      "くらげ",
+      "たこ",
+      "さかな",
+      "かめ"
+    ],
+    "alts": [
+      "クラゲ",
+      "海月"
+    ],
+    "note": "海の中をふわふわ泳ぐ生き物です。"
+  },
+  {
+    "id": "j1-GR-02-006",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "くらげ",
+    "answer": "jellyfish",
+    "choices": [
+      "jellyfish",
+      "octopus",
+      "fish",
+      "turtle"
+    ],
+    "alts": [],
+    "note": "海の中をふわふわ泳ぐ生き物です。"
+  },
+  {
+    "id": "j1-GR-03-006",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "くらげ",
+    "answer": "jellyfish",
+    "choices": [],
+    "alts": [],
+    "note": "海の中をふわふわ泳ぐ生き物です。"
+  },
+  {
+    "id": "j1-GR-01-007",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "nurse",
+    "answer": "看護師",
+    "choices": [
+      "看護師",
+      "医者",
+      "歌手",
+      "運転手"
+    ],
+    "alts": [
+      "かんごし",
+      "看護婦"
+    ],
+    "note": "病院で医者といっしょに働く職業です。"
+  },
+  {
+    "id": "j1-GR-02-007",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "看護師",
+    "answer": "nurse",
+    "choices": [
+      "nurse",
+      "doctor",
+      "singer",
+      "driver"
+    ],
+    "alts": [],
+    "note": "病院で医者といっしょに働く職業です。"
+  },
+  {
+    "id": "j1-GR-03-007",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "看護師",
+    "answer": "nurse",
+    "choices": [],
+    "alts": [],
+    "note": "病院で医者といっしょに働く職業です。"
+  },
+  {
+    "id": "j1-GR-01-008",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "octopus",
+    "answer": "たこ",
+    "choices": [
+      "たこ",
+      "くらげ",
+      "さかな",
+      "いか"
+    ],
+    "alts": [
+      "タコ",
+      "蛸"
+    ],
+    "note": "8本のあしを持つ海の生き物です。"
+  },
+  {
+    "id": "j1-GR-02-008",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "たこ",
+    "answer": "octopus",
+    "choices": [
+      "octopus",
+      "jellyfish",
+      "fish",
+      "squid"
+    ],
+    "alts": [],
+    "note": "8本のあしを持つ海の生き物です。"
+  },
+  {
+    "id": "j1-GR-03-008",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "たこ",
+    "answer": "octopus",
+    "choices": [],
+    "alts": [],
+    "note": "8本のあしを持つ海の生き物です。"
+  },
+  {
+    "id": "j1-GR-01-009",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "queen",
+    "answer": "女王",
+    "choices": [
+      "女王",
+      "王様",
+      "王子",
+      "姫"
+    ],
+    "alts": [
+      "じょおう"
+    ],
+    "note": "「q」の後ろにはほとんどの場合「u」が続きます。"
+  },
+  {
+    "id": "j1-GR-02-009",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "女王",
+    "answer": "queen",
+    "choices": [
+      "queen",
+      "king",
+      "prince",
+      "princess"
+    ],
+    "alts": [],
+    "note": "「q」の後ろにはほとんどの場合「u」が続きます。"
+  },
+  {
+    "id": "j1-GR-03-009",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "女王",
+    "answer": "queen",
+    "choices": [],
+    "alts": [],
+    "note": "「q」の後ろにはほとんどの場合「u」が続きます。"
+  },
+  {
+    "id": "j1-GR-01-010",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "rabbit",
+    "answer": "うさぎ",
+    "choices": [
+      "うさぎ",
+      "さる",
+      "とら",
+      "パンダ"
+    ],
+    "alts": [
+      "ウサギ",
+      "兎"
+    ],
+    "note": "b が2つ重なるのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-GR-02-010",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "うさぎ",
+    "answer": "rabbit",
+    "choices": [
+      "rabbit",
+      "monkey",
+      "tiger",
+      "panda"
+    ],
+    "alts": [],
+    "note": "b が2つ重なるのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-GR-03-010",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "うさぎ",
+    "answer": "rabbit",
+    "choices": [],
+    "alts": [],
+    "note": "b が2つ重なるのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-GR-01-011",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "umbrella",
+    "answer": "かさ",
+    "choices": [
+      "かさ",
+      "ぼうし",
+      "制服",
+      "かばん"
+    ],
+    "alts": [
+      "カサ",
+      "傘"
+    ],
+    "note": "雨の日に使うものです。l が2つ重なります。"
+  },
+  {
+    "id": "j1-GR-02-011",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "かさ",
+    "answer": "umbrella",
+    "choices": [
+      "umbrella",
+      "hat",
+      "uniform",
+      "bag"
+    ],
+    "alts": [],
+    "note": "雨の日に使うものです。l が2つ重なります。"
+  },
+  {
+    "id": "j1-GR-03-011",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "かさ",
+    "answer": "umbrella",
+    "choices": [],
+    "alts": [],
+    "note": "雨の日に使うものです。l が2つ重なります。"
+  },
+  {
+    "id": "j1-GR-01-012",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "uniform",
+    "answer": "制服",
+    "choices": [
+      "制服",
+      "ぼうし",
+      "かさ",
+      "くつ"
+    ],
+    "alts": [
+      "せいふく",
+      "ユニフォーム"
+    ],
+    "note": "学校や部活で着るそろいの服です。"
+  },
+  {
+    "id": "j1-GR-02-012",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "制服",
+    "answer": "uniform",
+    "choices": [
+      "uniform",
+      "hat",
+      "umbrella",
+      "shoes"
+    ],
+    "alts": [],
+    "note": "学校や部活で着るそろいの服です。"
+  },
+  {
+    "id": "j1-GR-03-012",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "制服",
+    "answer": "uniform",
+    "choices": [],
+    "alts": [],
+    "note": "学校や部活で着るそろいの服です。"
+  },
+  {
+    "id": "j1-GR-01-013",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "violin",
+    "answer": "バイオリン",
+    "choices": [
+      "バイオリン",
+      "ギター",
+      "フルート",
+      "ピアノ"
+    ],
+    "alts": [
+      "ヴァイオリン"
+    ],
+    "note": "v で始まる弦楽器です。"
+  },
+  {
+    "id": "j1-GR-02-013",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "バイオリン",
+    "answer": "violin",
+    "choices": [
+      "violin",
+      "guitar",
+      "flute",
+      "piano"
+    ],
+    "alts": [],
+    "note": "v で始まる弦楽器です。"
+  },
+  {
+    "id": "j1-GR-03-013",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "バイオリン",
+    "answer": "violin",
+    "choices": [],
+    "alts": [],
+    "note": "v で始まる弦楽器です。"
+  },
+  {
+    "id": "j1-GR-01-014",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "wolf",
+    "answer": "おおかみ",
+    "choices": [
+      "おおかみ",
+      "きつね",
+      "くま",
+      "とら"
+    ],
+    "alts": [
+      "オオカミ",
+      "狼"
+    ],
+    "note": "犬に似た野生の動物です。"
+  },
+  {
+    "id": "j1-GR-02-014",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "おおかみ",
+    "answer": "wolf",
+    "choices": [
+      "wolf",
+      "fox",
+      "bear",
+      "tiger"
+    ],
+    "alts": [],
+    "note": "犬に似た野生の動物です。"
+  },
+  {
+    "id": "j1-GR-03-014",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "おおかみ",
+    "answer": "wolf",
+    "choices": [],
+    "alts": [],
+    "note": "犬に似た野生の動物です。"
+  },
+  {
+    "id": "j1-GR-01-015",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "nature",
+    "answer": "自然",
+    "choices": [
+      "自然",
+      "音楽",
+      "教科",
+      "時間"
+    ],
+    "alts": [
+      "しぜん"
+    ],
+    "note": "Do you like nature? で「自然は好きですか」です。"
+  },
+  {
+    "id": "j1-GR-02-015",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "自然",
+    "answer": "nature",
+    "choices": [
+      "nature",
+      "music",
+      "subject",
+      "time"
+    ],
+    "alts": [],
+    "note": "Do you like nature? で「自然は好きですか」です。"
+  },
+  {
+    "id": "j1-GR-03-015",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "自然",
+    "answer": "nature",
+    "choices": [],
+    "alts": [],
+    "note": "Do you like nature? で「自然は好きですか」です。"
+  },
+  {
+    "id": "j1-GR-01-016",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "subject",
+    "answer": "教科",
+    "choices": [
+      "教科",
+      "部活",
+      "誕生日",
+      "動物"
+    ],
+    "alts": [
+      "きょうか",
+      "科目"
+    ],
+    "note": "What subject do you like? で「何の教科が好きですか」です。"
+  },
+  {
+    "id": "j1-GR-02-016",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "教科",
+    "answer": "subject",
+    "choices": [
+      "subject",
+      "club",
+      "birthday",
+      "animal"
+    ],
+    "alts": [],
+    "note": "What subject do you like? で「何の教科が好きですか」です。"
+  },
+  {
+    "id": "j1-GR-03-016",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "教科",
+    "answer": "subject",
+    "choices": [],
+    "alts": [],
+    "note": "What subject do you like? で「何の教科が好きですか」です。"
+  },
+  {
+    "id": "j1-GR-01-017",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "birthday",
+    "answer": "誕生日",
+    "choices": [
+      "誕生日",
+      "休日",
+      "土曜日",
+      "春休み"
+    ],
+    "alts": [
+      "たんじょうび"
+    ],
+    "note": "birth（誕生）＋ day（日）の組み合わせです。"
+  },
+  {
+    "id": "j1-GR-02-017",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "誕生日",
+    "answer": "birthday",
+    "choices": [
+      "birthday",
+      "holiday",
+      "Saturday",
+      "vacation"
+    ],
+    "alts": [],
+    "note": "birth（誕生）＋ day（日）の組み合わせです。"
+  },
+  {
+    "id": "j1-GR-03-017",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "誕生日",
+    "answer": "birthday",
+    "choices": [],
+    "alts": [],
+    "note": "birth（誕生）＋ day（日）の組み合わせです。"
+  },
+  {
+    "id": "j1-GR-01-018",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "gym",
+    "answer": "体育館",
+    "choices": [
+      "体育館",
+      "音楽室",
+      "教室",
+      "図書館"
+    ],
+    "alts": [
+      "たいいくかん"
+    ],
+    "note": "in the gym で「体育館で」という意味になります。"
+  },
+  {
+    "id": "j1-GR-02-018",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "体育館",
+    "answer": "gym",
+    "choices": [
+      "gym",
+      "music room",
+      "classroom",
+      "library"
+    ],
+    "alts": [],
+    "note": "in the gym で「体育館で」という意味になります。"
+  },
+  {
+    "id": "j1-GR-03-018",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "体育館",
+    "answer": "gym",
+    "choices": [],
+    "alts": [],
+    "note": "in the gym で「体育館で」という意味になります。"
+  },
+  {
+    "id": "j1-GR-01-019",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "chorus",
+    "answer": "合唱（部）",
+    "choices": [
+      "合唱（部）",
+      "美術（部）",
+      "演劇（部）",
+      "料理（部）"
+    ],
+    "alts": [
+      "合唱",
+      "合唱部",
+      "コーラス"
+    ],
+    "note": "ch を「ク（コ）」と発音します。"
+  },
+  {
+    "id": "j1-GR-02-019",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "合唱（部）",
+    "answer": "chorus",
+    "choices": [
+      "chorus",
+      "art club",
+      "drama club",
+      "cooking club"
+    ],
+    "alts": [],
+    "note": "ch を「ク（コ）」と発音します。"
+  },
+  {
+    "id": "j1-GR-03-019",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "合唱（部）",
+    "answer": "chorus",
+    "choices": [],
+    "alts": [],
+    "note": "ch を「ク（コ）」と発音します。"
+  },
+  {
+    "id": "j1-GR-01-020",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "exciting",
+    "answer": "わくわくする・おもしろい",
+    "choices": [
+      "わくわくする・おもしろい",
+      "むずかしい",
+      "しずかな",
+      "さむい"
+    ],
+    "alts": [
+      "わくわくする",
+      "おもしろい",
+      "興奮する"
+    ],
+    "note": "It's very exciting. で「とてもわくわくします」です。"
+  },
+  {
+    "id": "j1-GR-02-020",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "わくわくする・おもしろい",
+    "answer": "exciting",
+    "choices": [
+      "exciting",
+      "difficult",
+      "quiet",
+      "cold"
+    ],
+    "alts": [],
+    "note": "It's very exciting. で「とてもわくわくします」です。"
+  },
+  {
+    "id": "j1-GR-03-020",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "わくわくする・おもしろい",
+    "answer": "exciting",
+    "choices": [],
+    "alts": [],
+    "note": "It's very exciting. で「とてもわくわくします」です。"
+  },
+  {
+    "id": "j1-GR-01-021",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "practice",
+    "answer": "練習する",
+    "choices": [
+      "練習する",
+      "料理する",
+      "楽しむ",
+      "走る"
+    ],
+    "alts": [
+      "れんしゅうする"
+    ],
+    "note": "We practice in the music room. で「音楽室で練習します」です。"
+  },
+  {
+    "id": "j1-GR-02-021",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "練習する",
+    "answer": "practice",
+    "choices": [
+      "practice",
+      "cook",
+      "enjoy",
+      "run"
+    ],
+    "alts": [],
+    "note": "We practice in the music room. で「音楽室で練習します」です。"
+  },
+  {
+    "id": "j1-GR-03-021",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "練習する",
+    "answer": "practice",
+    "choices": [],
+    "alts": [],
+    "note": "We practice in the music room. で「音楽室で練習します」です。"
+  },
+  {
+    "id": "j1-GR-01-022",
+    "unit": "GR",
+    "type": "word_en_to_ja_choice",
+    "question": "enjoy",
+    "answer": "楽しむ",
+    "choices": [
+      "楽しむ",
+      "食べる",
+      "見る",
+      "持つ"
+    ],
+    "alts": [
+      "たのしむ"
+    ],
+    "note": "過去形は enjoyed（楽しんだ）になります。"
+  },
+  {
+    "id": "j1-GR-02-022",
+    "unit": "GR",
+    "type": "word_ja_to_en_choice",
+    "question": "楽しむ",
+    "answer": "enjoy",
+    "choices": [
+      "enjoy",
+      "eat",
+      "see",
+      "have"
+    ],
+    "alts": [],
+    "note": "過去形は enjoyed（楽しんだ）になります。"
+  },
+  {
+    "id": "j1-GR-03-022",
+    "unit": "GR",
+    "type": "word_ja_to_en_input",
+    "question": "楽しむ",
+    "answer": "enjoy",
+    "choices": [],
+    "alts": [],
+    "note": "過去形は enjoyed（楽しんだ）になります。"
+  },
+  {
+    "id": "j1-GR-07-001",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "get up",
+    "answer": "起きる",
+    "choices": [
+      "起きる",
+      "寝る",
+      "帰る",
+      "歩く"
+    ],
+    "alts": [
+      "おきる",
+      "起床する"
+    ],
+    "note": "What time do you get up? で「何時に起きますか」です。"
+  },
+  {
+    "id": "j1-GR-08-001",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "起きる",
+    "answer": "get up",
+    "choices": [
+      "get up",
+      "go to bed",
+      "go home",
+      "sit down"
+    ],
+    "alts": [],
+    "note": "What time do you get up? で「何時に起きますか」です。"
+  },
+  {
+    "id": "j1-GR-09-001",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "起きる",
+    "answer": "get up",
+    "choices": [],
+    "alts": [],
+    "note": "What time do you get up? で「何時に起きますか」です。"
+  },
+  {
+    "id": "j1-GR-07-002",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "every day",
+    "answer": "毎日",
+    "choices": [
+      "毎日",
+      "毎週",
+      "毎月",
+      "毎年"
+    ],
+    "alts": [
+      "まいにち"
+    ],
+    "note": "every と day の間にはスペースを入れます。"
+  },
+  {
+    "id": "j1-GR-08-002",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "毎日",
+    "answer": "every day",
+    "choices": [
+      "every day",
+      "every week",
+      "every month",
+      "every year"
+    ],
+    "alts": [],
+    "note": "every と day の間にはスペースを入れます。"
+  },
+  {
+    "id": "j1-GR-09-002",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "毎日",
+    "answer": "every day",
+    "choices": [],
+    "alts": [],
+    "note": "every と day の間にはスペースを入れます。"
+  },
+  {
+    "id": "j1-GR-07-003",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "every Saturday",
+    "answer": "毎週土曜日",
+    "choices": [
+      "毎週土曜日",
+      "毎週日曜日",
+      "毎週水曜日",
+      "毎日"
+    ],
+    "alts": [
+      "まいしゅうどようび",
+      "毎週土曜"
+    ],
+    "note": "曜日の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-GR-08-003",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "毎週土曜日",
+    "answer": "every Saturday",
+    "choices": [
+      "every Saturday",
+      "every Sunday",
+      "every Wednesday",
+      "every day"
+    ],
+    "alts": [],
+    "note": "曜日の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-GR-09-003",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "毎週土曜日",
+    "answer": "every Saturday",
+    "choices": [],
+    "alts": [],
+    "note": "曜日の先頭は大文字で書きます。"
+  },
+  {
+    "id": "j1-GR-07-004",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "every Wednesday",
+    "answer": "毎週水曜日",
+    "choices": [
+      "毎週水曜日",
+      "毎週木曜日",
+      "毎週火曜日",
+      "毎週土曜日"
+    ],
+    "alts": [
+      "まいしゅうすいようび",
+      "毎週水曜"
+    ],
+    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-GR-08-004",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "毎週水曜日",
+    "answer": "every Wednesday",
+    "choices": [
+      "every Wednesday",
+      "every Thursday",
+      "every Tuesday",
+      "every Saturday"
+    ],
+    "alts": [],
+    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-GR-09-004",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "毎週水曜日",
+    "answer": "every Wednesday",
+    "choices": [],
+    "alts": [],
+    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。"
+  },
+  {
+    "id": "j1-GR-07-005",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "want to",
+    "answer": "〜したい",
+    "choices": [
+      "〜したい",
+      "〜が好きだ",
+      "〜ができる",
+      "〜を持っている"
+    ],
+    "alts": [
+      "～したい",
+      "したい"
+    ],
+    "note": "後ろに動詞の原形を続けて「〜したい」を表します。"
+  },
+  {
+    "id": "j1-GR-08-005",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜したい",
+    "answer": "want to",
+    "choices": [
+      "want to",
+      "like to",
+      "can",
+      "have to"
+    ],
+    "alts": [],
+    "note": "後ろに動詞の原形を続けて「〜したい」を表します。"
+  },
+  {
+    "id": "j1-GR-09-005",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜したい",
+    "answer": "want to",
+    "choices": [],
+    "alts": [],
+    "note": "後ろに動詞の原形を続けて「〜したい」を表します。"
+  },
+  {
+    "id": "j1-GR-07-006",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be from",
+    "answer": "〜出身である",
+    "choices": [
+      "〜出身である",
+      "〜に住んでいる",
+      "〜へ行く",
+      "〜が好きである"
+    ],
+    "alts": [
+      "～出身である",
+      "〜の出身である",
+      "〜出身だ"
+    ],
+    "note": "Where are you from? で出身地をたずねます。"
+  },
+  {
+    "id": "j1-GR-08-006",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜出身である",
+    "answer": "be from",
+    "choices": [
+      "be from",
+      "live in",
+      "go to",
+      "be good at"
+    ],
+    "alts": [],
+    "note": "Where are you from? で出身地をたずねます。"
+  },
+  {
+    "id": "j1-GR-09-006",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜出身である",
+    "answer": "be from",
+    "choices": [],
+    "alts": [],
+    "note": "Where are you from? で出身地をたずねます。"
+  },
+  {
+    "id": "j1-GR-07-007",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "music room",
+    "answer": "音楽室",
+    "choices": [
+      "音楽室",
+      "体育館",
+      "図書室",
+      "理科室"
+    ],
+    "alts": [
+      "おんがくしつ"
+    ],
+    "note": "in the music room で「音楽室で」という意味です。"
+  },
+  {
+    "id": "j1-GR-08-007",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "音楽室",
+    "answer": "music room",
+    "choices": [
+      "music room",
+      "gym",
+      "library",
+      "science room"
+    ],
+    "alts": [],
+    "note": "in the music room で「音楽室で」という意味です。"
+  },
+  {
+    "id": "j1-GR-09-007",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "音楽室",
+    "answer": "music room",
+    "choices": [],
+    "alts": [],
+    "note": "in the music room で「音楽室で」という意味です。"
+  },
+  {
+    "id": "j1-GR-07-008",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "brass band",
+    "answer": "吹奏楽部",
+    "choices": [
+      "吹奏楽部",
+      "合唱部",
+      "美術部",
+      "演劇部"
+    ],
+    "alts": [
+      "すいそうがくぶ",
+      "ブラスバンド"
+    ],
+    "note": "トランペットやフルートなどを演奏する部活です。"
+  },
+  {
+    "id": "j1-GR-08-008",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "吹奏楽部",
+    "answer": "brass band",
+    "choices": [
+      "brass band",
+      "chorus",
+      "art club",
+      "drama club"
+    ],
+    "alts": [],
+    "note": "トランペットやフルートなどを演奏する部活です。"
+  },
+  {
+    "id": "j1-GR-09-008",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "吹奏楽部",
+    "answer": "brass band",
+    "choices": [],
+    "alts": [],
+    "note": "トランペットやフルートなどを演奏する部活です。"
+  },
+  {
+    "id": "j1-GR-07-009",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "table tennis",
+    "answer": "卓球",
+    "choices": [
+      "卓球",
+      "野球",
+      "テニス",
+      "バドミントン"
+    ],
+    "alts": [
+      "たっきゅう",
+      "ピンポン"
+    ],
+    "note": "テーブルの上でするテニスなので table tennis です。"
+  },
+  {
+    "id": "j1-GR-08-009",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "卓球",
+    "answer": "table tennis",
+    "choices": [
+      "table tennis",
+      "baseball",
+      "tennis",
+      "badminton"
+    ],
+    "alts": [],
+    "note": "テーブルの上でするテニスなので table tennis です。"
+  },
+  {
+    "id": "j1-GR-09-009",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "卓球",
+    "answer": "table tennis",
+    "choices": [],
+    "alts": [],
+    "note": "テーブルの上でするテニスなので table tennis です。"
+  },
+  {
+    "id": "j1-GR-07-010",
+    "unit": "GR",
+    "type": "idiom_en_to_ja_choice",
+    "question": "I see.",
+    "answer": "なるほど。",
+    "choices": [
+      "なるほど。",
+      "すごいね。",
+      "私もです。",
+      "ほんとうに？"
+    ],
+    "alts": [
+      "なるほど",
+      "わかりました。",
+      "わかりました"
+    ],
+    "note": "相手の話を聞いて理解したときのあいづちです。"
+  },
+  {
+    "id": "j1-GR-08-010",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_choice",
+    "question": "なるほど。",
+    "answer": "I see.",
+    "choices": [
+      "I see.",
+      "Great!",
+      "Me too.",
+      "Really?"
+    ],
+    "alts": [
+      "I see"
+    ],
+    "note": "相手の話を聞いて理解したときのあいづちです。"
+  },
+  {
+    "id": "j1-GR-09-010",
+    "unit": "GR",
+    "type": "idiom_ja_to_en_input",
+    "question": "なるほど。",
+    "answer": "I see.",
+    "choices": [],
+    "alts": [
+      "I see"
+    ],
+    "note": "相手の話を聞いて理解したときのあいづちです。"
+  },
+  {
+    "id": "j1-GR-04-001",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What can you do?",
+    "answer": "あなたは何ができますか。",
+    "choices": [
+      "あなたは何ができますか。",
+      "あなたは何がしたいですか。",
+      "あなたは何が好きですか。",
+      "あなたは何を持っていますか。"
+    ],
+    "alts": [
+      "何ができますか。",
+      "君は何ができますか。"
+    ],
+    "note": "相手の特技やできることをたずねる表現です。"
+  },
+  {
+    "id": "j1-GR-05-001",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは何ができますか。",
+    "answer": "What can you do?",
+    "choices": [
+      "What can you do?",
+      "What do you want to be?",
+      "What do you like?",
+      "What do you have?"
+    ],
+    "alts": [],
+    "note": "相手の特技やできることをたずねる表現です。"
+  },
+  {
+    "id": "j1-GR-06-001",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは何ができますか。",
+    "answer": "What can you do?",
+    "choices": [],
+    "alts": [],
+    "note": "相手の特技やできることをたずねる表現です。"
+  },
+  {
+    "id": "j1-GR-04-002",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "When is your birthday?",
+    "answer": "あなたの誕生日はいつですか。",
+    "choices": [
+      "あなたの誕生日はいつですか。",
+      "あなたの出身地はどこですか。",
+      "あなたの名前は何ですか。",
+      "あなたの好きな教科は何ですか。"
+    ],
+    "alts": [
+      "誕生日はいつですか。",
+      "君の誕生日はいつですか。"
+    ],
+    "note": "「いつ」をたずねるときは When を使います。"
+  },
+  {
+    "id": "j1-GR-05-002",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたの誕生日はいつですか。",
+    "answer": "When is your birthday?",
+    "choices": [
+      "When is your birthday?",
+      "Where are you from?",
+      "What is your name?",
+      "What subject do you like?"
+    ],
+    "alts": [
+      "When's your birthday?"
+    ],
+    "note": "「いつ」をたずねるときは When を使います。"
+  },
+  {
+    "id": "j1-GR-06-002",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたの誕生日はいつですか。",
+    "answer": "When is your birthday?",
+    "choices": [],
+    "alts": [
+      "When's your birthday?"
+    ],
+    "note": "「いつ」をたずねるときは When を使います。"
+  },
+  {
+    "id": "j1-GR-04-003",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Where are you from?",
+    "answer": "あなたの出身地はどこですか。",
+    "choices": [
+      "あなたの出身地はどこですか。",
+      "あなたはどこに住んでいますか。",
+      "あなたの誕生日はいつですか。",
+      "あなたは何時に起きますか。"
+    ],
+    "alts": [
+      "あなたはどこの出身ですか。",
+      "出身はどこですか。"
+    ],
+    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。"
+  },
+  {
+    "id": "j1-GR-05-003",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたの出身地はどこですか。",
+    "answer": "Where are you from?",
+    "choices": [
+      "Where are you from?",
+      "Where do you live?",
+      "When is your birthday?",
+      "What time do you get up?"
+    ],
+    "alts": [],
+    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。"
+  },
+  {
+    "id": "j1-GR-06-003",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたの出身地はどこですか。",
+    "answer": "Where are you from?",
+    "choices": [],
+    "alts": [],
+    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。"
+  },
+  {
+    "id": "j1-GR-04-004",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What subject do you like?",
+    "answer": "あなたはどの教科が好きですか。",
+    "choices": [
+      "あなたはどの教科が好きですか。",
+      "あなたはどの食べ物が好きですか。",
+      "あなたはどの動物が好きですか。",
+      "あなたは何のスポーツが好きですか。"
+    ],
+    "alts": [
+      "あなたは何の教科が好きですか。",
+      "好きな教科は何ですか。"
+    ],
+    "note": "What の直後に subject（教科）を置いて種類をたずねます。"
+  },
+  {
+    "id": "j1-GR-05-004",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはどの教科が好きですか。",
+    "answer": "What subject do you like?",
+    "choices": [
+      "What subject do you like?",
+      "What food do you like?",
+      "What animal do you like?",
+      "What sport do you like?"
+    ],
+    "alts": [],
+    "note": "What の直後に subject（教科）を置いて種類をたずねます。"
+  },
+  {
+    "id": "j1-GR-06-004",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはどの教科が好きですか。",
+    "answer": "What subject do you like?",
+    "choices": [],
+    "alts": [],
+    "note": "What の直後に subject（教科）を置いて種類をたずねます。"
+  },
+  {
+    "id": "j1-GR-04-005",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What do you want to be?",
+    "answer": "あなたは何になりたいですか。",
+    "choices": [
+      "あなたは何になりたいですか。",
+      "あなたは何が食べたいですか。",
+      "あなたは何ができますか。",
+      "あなたはどこへ行きたいですか。"
+    ],
+    "alts": [
+      "将来の夢は何ですか。",
+      "何になりたいですか。"
+    ],
+    "note": "want to be 〜 で「〜になりたい」を表します。"
+  },
+  {
+    "id": "j1-GR-05-005",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは何になりたいですか。",
+    "answer": "What do you want to be?",
+    "choices": [
+      "What do you want to be?",
+      "What do you want to eat?",
+      "What can you do?",
+      "Where do you want to go?"
+    ],
+    "alts": [],
+    "note": "want to be 〜 で「〜になりたい」を表します。"
+  },
+  {
+    "id": "j1-GR-06-005",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは何になりたいですか。",
+    "answer": "What do you want to be?",
+    "choices": [],
+    "alts": [],
+    "note": "want to be 〜 で「〜になりたい」を表します。"
+  },
+  {
+    "id": "j1-GR-04-006",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What food do you like?",
+    "answer": "あなたは何の食べ物が好きですか。",
+    "choices": [
+      "あなたは何の食べ物が好きですか。",
+      "あなたは何の教科が好きですか。",
+      "あなたは何時に起きますか。",
+      "あなたは料理ができますか。"
+    ],
+    "alts": [
+      "あなたはどんな食べ物が好きですか。",
+      "好きな食べ物は何ですか。"
+    ],
+    "note": "What food 〜? で好きな食べ物をたずねます。"
+  },
+  {
+    "id": "j1-GR-05-006",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは何の食べ物が好きですか。",
+    "answer": "What food do you like?",
+    "choices": [
+      "What food do you like?",
+      "What subject do you like?",
+      "What time do you get up?",
+      "Can you cook?"
+    ],
+    "alts": [],
+    "note": "What food 〜? で好きな食べ物をたずねます。"
+  },
+  {
+    "id": "j1-GR-06-006",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは何の食べ物が好きですか。",
+    "answer": "What food do you like?",
+    "choices": [],
+    "alts": [],
+    "note": "What food 〜? で好きな食べ物をたずねます。"
+  },
+  {
+    "id": "j1-GR-04-007",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What time do you get up?",
+    "answer": "あなたは何時に起きますか。",
+    "choices": [
+      "あなたは何時に起きますか。",
+      "今何時ですか。",
+      "あなたは何時に寝ますか。",
+      "あなたの誕生日はいつですか。"
+    ],
+    "alts": [
+      "何時に起きますか。",
+      "ふだん何時に起きますか。"
+    ],
+    "note": "What time で「何時に」という意味になります。"
+  },
+  {
+    "id": "j1-GR-05-007",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは何時に起きますか。",
+    "answer": "What time do you get up?",
+    "choices": [
+      "What time do you get up?",
+      "What time is it now?",
+      "What time do you go to bed?",
+      "When is your birthday?"
+    ],
+    "alts": [],
+    "note": "What time で「何時に」という意味になります。"
+  },
+  {
+    "id": "j1-GR-06-007",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは何時に起きますか。",
+    "answer": "What time do you get up?",
+    "choices": [],
+    "alts": [],
+    "note": "What time で「何時に」という意味になります。"
+  },
+  {
+    "id": "j1-GR-04-008",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Do you like sports?",
+    "answer": "あなたはスポーツが好きですか。",
+    "choices": [
+      "あなたはスポーツが好きですか。",
+      "あなたは自然が好きですか。",
+      "あなたは料理ができますか。",
+      "あなたはスポーツをしますか。"
+    ],
+    "alts": [
+      "スポーツは好きですか。",
+      "君はスポーツが好きですか。"
+    ],
+    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。"
+  },
+  {
+    "id": "j1-GR-05-008",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはスポーツが好きですか。",
+    "answer": "Do you like sports?",
+    "choices": [
+      "Do you like sports?",
+      "Do you like nature?",
+      "Can you cook?",
+      "Do you play sports?"
+    ],
+    "alts": [],
+    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。"
+  },
+  {
+    "id": "j1-GR-06-008",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはスポーツが好きですか。",
+    "answer": "Do you like sports?",
+    "choices": [],
+    "alts": [],
+    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。"
+  },
+  {
+    "id": "j1-GR-04-009",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "We run every day.",
+    "answer": "私たちは毎日走ります。",
+    "choices": [
+      "私たちは毎日走ります。",
+      "私たちは毎週走ります。",
+      "私たちは毎日料理します。",
+      "私は毎日走ります。"
+    ],
+    "alts": [
+      "わたしたちは毎日走ります。",
+      "僕たちは毎日走ります。"
+    ],
+    "note": "we は「私たち（は）」という意味です。"
+  },
+  {
+    "id": "j1-GR-05-009",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私たちは毎日走ります。",
+    "answer": "We run every day.",
+    "choices": [
+      "We run every day.",
+      "We run every week.",
+      "We cook every day.",
+      "I run every day."
+    ],
+    "alts": [],
+    "note": "we は「私たち（は）」という意味です。"
+  },
+  {
+    "id": "j1-GR-06-009",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "私たちは毎日走ります。",
+    "answer": "We run every day.",
+    "choices": [],
+    "alts": [],
+    "note": "we は「私たち（は）」という意味です。"
+  },
+  {
+    "id": "j1-GR-04-010",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's meet in the gym.",
+    "answer": "体育館で会いましょう。",
+    "choices": [
+      "体育館で会いましょう。",
+      "音楽室で会いましょう。",
+      "体育館で走りましょう。",
+      "いっしょに音楽を演奏しましょう。"
+    ],
+    "alts": [
+      "体育館に集まりましょう。",
+      "体育館で待ち合わせましょう。"
+    ],
+    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。"
+  },
+  {
+    "id": "j1-GR-05-010",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "体育館で会いましょう。",
+    "answer": "Let's meet in the gym.",
+    "choices": [
+      "Let's meet in the gym.",
+      "Let's meet in the music room.",
+      "Let's run in the gym.",
+      "Let's play music together."
+    ],
+    "alts": [],
+    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。"
+  },
+  {
+    "id": "j1-GR-06-010",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "体育館で会いましょう。",
+    "answer": "Let's meet in the gym.",
+    "choices": [],
+    "alts": [],
+    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。"
+  },
+  {
+    "id": "j1-GR-04-011",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Can you cook?",
+    "answer": "あなたは料理ができますか。",
+    "choices": [
+      "あなたは料理ができますか。",
+      "あなたは料理が好きですか。",
+      "あなたは泳ぐことができますか。",
+      "あなたは毎日料理しますか。"
+    ],
+    "alts": [
+      "料理はできますか。",
+      "料理ができますか。"
+    ],
+    "note": "Can you 〜? で「〜できますか」とたずねます。"
+  },
+  {
+    "id": "j1-GR-05-011",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたは料理ができますか。",
+    "answer": "Can you cook?",
+    "choices": [
+      "Can you cook?",
+      "Do you like cooking?",
+      "Can you swim?",
+      "Do you cook every day?"
+    ],
+    "alts": [],
+    "note": "Can you 〜? で「〜できますか」とたずねます。"
+  },
+  {
+    "id": "j1-GR-06-011",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたは料理ができますか。",
+    "answer": "Can you cook?",
+    "choices": [],
+    "alts": [],
+    "note": "Can you 〜? で「〜できますか」とたずねます。"
+  },
+  {
+    "id": "j1-GR-04-012",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's play music together.",
+    "answer": "いっしょに音楽を演奏しましょう。",
+    "choices": [
+      "いっしょに音楽を演奏しましょう。",
+      "いっしょにテニスをしましょう。",
+      "音楽室で練習しましょう。",
+      "いっしょに昼食を食べましょう。"
+    ],
+    "alts": [
+      "一緒に音楽を演奏しましょう。",
+      "いっしょに音楽をしましょう。"
+    ],
+    "note": "together は「いっしょに」という意味です。"
+  },
+  {
+    "id": "j1-GR-05-012",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いっしょに音楽を演奏しましょう。",
+    "answer": "Let's play music together.",
+    "choices": [
+      "Let's play music together.",
+      "Let's play tennis together.",
+      "Let's practice in the music room.",
+      "Let's eat lunch together."
+    ],
+    "alts": [],
+    "note": "together は「いっしょに」という意味です。"
+  },
+  {
+    "id": "j1-GR-06-012",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "いっしょに音楽を演奏しましょう。",
+    "answer": "Let's play music together.",
+    "choices": [],
+    "alts": [],
+    "note": "together は「いっしょに」という意味です。"
+  },
+  {
+    "id": "j1-GR-04-013",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I want to join the basketball team.",
+    "answer": "私はバスケットボール部に入りたいです。",
+    "choices": [
+      "私はバスケットボール部に入りたいです。",
+      "私は野球部に入りたいです。",
+      "私はバスケットボール部が好きです。",
+      "私はバスケットボールができます。"
+    ],
+    "alts": [
+      "わたしはバスケットボール部に入りたいです。",
+      "私はバスケ部に入りたいです。"
+    ],
+    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。"
+  },
+  {
+    "id": "j1-GR-05-013",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はバスケットボール部に入りたいです。",
+    "answer": "I want to join the basketball team.",
+    "choices": [
+      "I want to join the basketball team.",
+      "I want to join the baseball team.",
+      "I like the basketball team.",
+      "I can play basketball."
+    ],
+    "alts": [],
+    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。"
+  },
+  {
+    "id": "j1-GR-06-013",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はバスケットボール部に入りたいです。",
+    "answer": "I want to join the basketball team.",
+    "choices": [],
+    "alts": [],
+    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。"
+  },
+  {
+    "id": "j1-GR-04-014",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can jump high.",
+    "answer": "私は高く跳ぶことができます。",
+    "choices": [
+      "私は高く跳ぶことができます。",
+      "私は速く走ることができます。",
+      "私は高く跳びたいです。",
+      "私は毎日跳びます。"
+    ],
+    "alts": [
+      "私は高く飛べます。",
+      "私は高く跳べます。",
+      "わたしは高く跳ぶことができます。"
+    ],
+    "note": "can＋動詞の原形で「〜できる」を表します。"
+  },
+  {
+    "id": "j1-GR-05-014",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は高く跳ぶことができます。",
+    "answer": "I can jump high.",
+    "choices": [
+      "I can jump high.",
+      "I can run fast.",
+      "I want to jump high.",
+      "I jump every day."
+    ],
+    "alts": [],
+    "note": "can＋動詞の原形で「〜できる」を表します。"
+  },
+  {
+    "id": "j1-GR-06-014",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は高く跳ぶことができます。",
+    "answer": "I can jump high.",
+    "choices": [],
+    "alts": [],
+    "note": "can＋動詞の原形で「〜できる」を表します。"
+  },
+  {
+    "id": "j1-GR-04-015",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I saw a fox.",
+    "answer": "私はきつねを見ました。",
+    "choices": [
+      "私はきつねを見ました。",
+      "私はパンダを見ました。",
+      "私はきつねが好きです。",
+      "きつねが私を見ました。"
+    ],
+    "alts": [
+      "わたしはきつねを見ました。",
+      "私はキツネを見ました。"
+    ],
+    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。"
+  },
+  {
+    "id": "j1-GR-05-015",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私はきつねを見ました。",
+    "answer": "I saw a fox.",
+    "choices": [
+      "I saw a fox.",
+      "I saw a panda.",
+      "I like a fox.",
+      "A fox saw me."
+    ],
+    "alts": [],
+    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。"
+  },
+  {
+    "id": "j1-GR-06-015",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "私はきつねを見ました。",
+    "answer": "I saw a fox.",
+    "choices": [],
+    "alts": [],
+    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。"
+  },
+  {
+    "id": "j1-GR-04-016",
+    "unit": "GR",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I am a baseball fan.",
+    "answer": "私は野球ファンです。",
+    "choices": [
+      "私は野球ファンです。",
+      "私はサッカーファンです。",
+      "私は野球部です。",
+      "私は野球が好きです。"
+    ],
+    "alts": [
+      "わたしは野球ファンです。",
+      "僕は野球ファンです。"
+    ],
+    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。"
+  },
+  {
+    "id": "j1-GR-05-016",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は野球ファンです。",
+    "answer": "I am a baseball fan.",
+    "choices": [
+      "I am a baseball fan.",
+      "I am a soccer fan.",
+      "I am on the baseball team.",
+      "I like baseball."
+    ],
+    "alts": [
+      "I'm a baseball fan."
+    ],
+    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。"
+  },
+  {
+    "id": "j1-GR-06-016",
+    "unit": "GR",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は野球ファンです。",
+    "answer": "I am a baseball fan.",
+    "choices": [],
+    "alts": [
+      "I'm a baseball fan."
+    ],
+    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。"
+  }
+]

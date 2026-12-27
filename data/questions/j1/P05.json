@@ -1,0 +1,2249 @@
+[
+  {
+    "id": "j1-P05-01-001",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "design",
+    "answer": "デザイン・設計",
+    "choices": [
+      "デザイン・設計",
+      "服",
+      "会社",
+      "行事"
+    ],
+    "alts": [
+      "デザイン",
+      "設計"
+    ],
+    "note": "s は「ザ」の音に近い発音です。"
+  },
+  {
+    "id": "j1-P05-02-001",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "デザイン・設計",
+    "answer": "design",
+    "choices": [
+      "design",
+      "clothes",
+      "company",
+      "event"
+    ],
+    "alts": [],
+    "note": "s は「ザ」の音に近い発音です。"
+  },
+  {
+    "id": "j1-P05-03-001",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "デザイン・設計",
+    "answer": "design",
+    "choices": [],
+    "alts": [],
+    "note": "s は「ザ」の音に近い発音です。"
+  },
+  {
+    "id": "j1-P05-01-002",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "sew",
+    "answer": "ぬう",
+    "choices": [
+      "ぬう",
+      "働く",
+      "支える",
+      "過ごす"
+    ],
+    "alts": [
+      "縫う"
+    ],
+    "note": "He sews very well. で「彼はぬうのがとても上手です」です。"
+  },
+  {
+    "id": "j1-P05-02-002",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "ぬう",
+    "answer": "sew",
+    "choices": [
+      "sew",
+      "work",
+      "support",
+      "spend"
+    ],
+    "alts": [],
+    "note": "He sews very well. で「彼はぬうのがとても上手です」です。"
+  },
+  {
+    "id": "j1-P05-03-002",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "ぬう",
+    "answer": "sew",
+    "choices": [],
+    "alts": [],
+    "note": "He sews very well. で「彼はぬうのがとても上手です」です。"
+  },
+  {
+    "id": "j1-P05-01-003",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "doesn't",
+    "answer": "〜しない（三人称単数）",
+    "choices": [
+      "〜しない（三人称単数）",
+      "〜できない",
+      "〜ではない",
+      "〜する"
+    ],
+    "alts": [
+      "〜しない"
+    ],
+    "note": "does not の短縮形です。"
+  },
+  {
+    "id": "j1-P05-02-003",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "〜しない（三人称単数）",
+    "answer": "doesn't",
+    "choices": [
+      "doesn't",
+      "can't",
+      "isn't",
+      "does"
+    ],
+    "alts": [
+      "does not"
+    ],
+    "note": "does not の短縮形です。"
+  },
+  {
+    "id": "j1-P05-03-003",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "〜しない（三人称単数）",
+    "answer": "doesn't",
+    "choices": [],
+    "alts": [
+      "does not"
+    ],
+    "note": "does not の短縮形です。"
+  },
+  {
+    "id": "j1-P05-01-004",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "his",
+    "answer": "彼の・彼のもの",
+    "choices": [
+      "彼の・彼のもの",
+      "彼女の",
+      "私たちの",
+      "彼らの"
+    ],
+    "alts": [
+      "彼の",
+      "彼のもの"
+    ],
+    "note": "he の所有格・所有代名詞です。"
+  },
+  {
+    "id": "j1-P05-02-004",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "彼の・彼のもの",
+    "answer": "his",
+    "choices": [
+      "his",
+      "her",
+      "our",
+      "their"
+    ],
+    "alts": [],
+    "note": "he の所有格・所有代名詞です。"
+  },
+  {
+    "id": "j1-P05-03-004",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "彼の・彼のもの",
+    "answer": "his",
+    "choices": [],
+    "alts": [],
+    "note": "he の所有格・所有代名詞です。"
+  },
+  {
+    "id": "j1-P05-01-005",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "clothes",
+    "answer": "服・衣服",
+    "choices": [
+      "服・衣服",
+      "写真",
+      "パジャマ",
+      "自転車"
+    ],
+    "alts": [
+      "服",
+      "衣服",
+      "洋服"
+    ],
+    "note": "いつも複数形で使います。"
+  },
+  {
+    "id": "j1-P05-02-005",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "服・衣服",
+    "answer": "clothes",
+    "choices": [
+      "clothes",
+      "photo",
+      "pajama",
+      "bike"
+    ],
+    "alts": [],
+    "note": "いつも複数形で使います。"
+  },
+  {
+    "id": "j1-P05-03-005",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "服・衣服",
+    "answer": "clothes",
+    "choices": [],
+    "alts": [],
+    "note": "いつも複数形で使います。"
+  },
+  {
+    "id": "j1-P05-01-006",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "pajama",
+    "answer": "パジャマ",
+    "choices": [
+      "パジャマ",
+      "制服",
+      "ぼうし",
+      "服"
+    ],
+    "alts": [
+      "ぱじゃま"
+    ],
+    "note": "上下セットなので in pajamas のように複数形で使います。"
+  },
+  {
+    "id": "j1-P05-02-006",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "パジャマ",
+    "answer": "pajama",
+    "choices": [
+      "pajama",
+      "uniform",
+      "hat",
+      "clothes"
+    ],
+    "alts": [],
+    "note": "上下セットなので in pajamas のように複数形で使います。"
+  },
+  {
+    "id": "j1-P05-03-006",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "パジャマ",
+    "answer": "pajama",
+    "choices": [],
+    "alts": [],
+    "note": "上下セットなので in pajamas のように複数形で使います。"
+  },
+  {
+    "id": "j1-P05-01-007",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "common",
+    "answer": "よくある・一般的な",
+    "choices": [
+      "よくある・一般的な",
+      "誇りに思う",
+      "病気の",
+      "唯一の"
+    ],
+    "alts": [
+      "一般的な",
+      "普通の",
+      "よくある"
+    ],
+    "note": "Is that common in the U.S.? で「アメリカではよくあることですか」です。"
+  },
+  {
+    "id": "j1-P05-02-007",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "よくある・一般的な",
+    "answer": "common",
+    "choices": [
+      "common",
+      "proud",
+      "sick",
+      "only"
+    ],
+    "alts": [],
+    "note": "Is that common in the U.S.? で「アメリカではよくあることですか」です。"
+  },
+  {
+    "id": "j1-P05-03-007",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "よくある・一般的な",
+    "answer": "common",
+    "choices": [],
+    "alts": [],
+    "note": "Is that common in the U.S.? で「アメリカではよくあることですか」です。"
+  },
+  {
+    "id": "j1-P05-01-008",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "spend",
+    "answer": "（時間を）過ごす",
+    "choices": [
+      "（時間を）過ごす",
+      "働く",
+      "意味する",
+      "支援する"
+    ],
+    "alts": [
+      "過ごす",
+      "すごす",
+      "費やす"
+    ],
+    "note": "spend the day in pajamas で「一日をパジャマで過ごす」です。"
+  },
+  {
+    "id": "j1-P05-02-008",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "（時間を）過ごす",
+    "answer": "spend",
+    "choices": [
+      "spend",
+      "work",
+      "mean",
+      "support"
+    ],
+    "alts": [],
+    "note": "spend the day in pajamas で「一日をパジャマで過ごす」です。"
+  },
+  {
+    "id": "j1-P05-03-008",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "（時間を）過ごす",
+    "answer": "spend",
+    "choices": [],
+    "alts": [],
+    "note": "spend the day in pajamas で「一日をパジャマで過ごす」です。"
+  },
+  {
+    "id": "j1-P05-01-009",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "only",
+    "answer": "〜だけの・ただ",
+    "choices": [
+      "〜だけの・ただ",
+      "すべての",
+      "よく",
+      "とても"
+    ],
+    "alts": [
+      "だけ",
+      "ただ",
+      "唯一の"
+    ],
+    "note": "only for schools で「学校だけのもの」です。"
+  },
+  {
+    "id": "j1-P05-02-009",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "〜だけの・ただ",
+    "answer": "only",
+    "choices": [
+      "only",
+      "all",
+      "often",
+      "very"
+    ],
+    "alts": [],
+    "note": "only for schools で「学校だけのもの」です。"
+  },
+  {
+    "id": "j1-P05-03-009",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "〜だけの・ただ",
+    "answer": "only",
+    "choices": [],
+    "alts": [],
+    "note": "only for schools で「学校だけのもの」です。"
+  },
+  {
+    "id": "j1-P05-01-010",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "company",
+    "answer": "会社",
+    "choices": [
+      "会社",
+      "病院",
+      "小学校",
+      "行事"
+    ],
+    "alts": [
+      "かいしゃ",
+      "企業"
+    ],
+    "note": "複数形は y を i に変えて companies です。"
+  },
+  {
+    "id": "j1-P05-02-010",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "会社",
+    "answer": "company",
+    "choices": [
+      "company",
+      "hospital",
+      "elementary school",
+      "event"
+    ],
+    "alts": [],
+    "note": "複数形は y を i に変えて companies です。"
+  },
+  {
+    "id": "j1-P05-03-010",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "会社",
+    "answer": "company",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は y を i に変えて companies です。"
+  },
+  {
+    "id": "j1-P05-01-011",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "work",
+    "answer": "働く",
+    "choices": [
+      "働く",
+      "過ごす",
+      "ぬう",
+      "意味する"
+    ],
+    "alts": [
+      "はたらく",
+      "仕事をする"
+    ],
+    "note": "work in pajamas で「パジャマで働く」です。"
+  },
+  {
+    "id": "j1-P05-02-011",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "働く",
+    "answer": "work",
+    "choices": [
+      "work",
+      "spend",
+      "sew",
+      "mean"
+    ],
+    "alts": [],
+    "note": "work in pajamas で「パジャマで働く」です。"
+  },
+  {
+    "id": "j1-P05-03-011",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "働く",
+    "answer": "work",
+    "choices": [],
+    "alts": [],
+    "note": "work in pajamas で「パジャマで働く」です。"
+  },
+  {
+    "id": "j1-P05-01-012",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "all",
+    "answer": "すべての・ずっと",
+    "choices": [
+      "すべての・ずっと",
+      "唯一の",
+      "いくつかの",
+      "よくある"
+    ],
+    "alts": [
+      "すべて",
+      "全部",
+      "ずっと"
+    ],
+    "note": "all day で「一日中」という意味になります。"
+  },
+  {
+    "id": "j1-P05-02-012",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "すべての・ずっと",
+    "answer": "all",
+    "choices": [
+      "all",
+      "only",
+      "some",
+      "common"
+    ],
+    "alts": [],
+    "note": "all day で「一日中」という意味になります。"
+  },
+  {
+    "id": "j1-P05-03-012",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "すべての・ずっと",
+    "answer": "all",
+    "choices": [],
+    "alts": [],
+    "note": "all day で「一日中」という意味になります。"
+  },
+  {
+    "id": "j1-P05-01-013",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "proud",
+    "answer": "誇りに思っている",
+    "choices": [
+      "誇りに思っている",
+      "わくわくしている",
+      "注意深い",
+      "親しみやすい"
+    ],
+    "alts": [
+      "誇りに思う",
+      "自慢に思う"
+    ],
+    "note": "be proud of 〜 で「〜を誇りに思っている」です。"
+  },
+  {
+    "id": "j1-P05-02-013",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "誇りに思っている",
+    "answer": "proud",
+    "choices": [
+      "proud",
+      "excited",
+      "careful",
+      "friendly"
+    ],
+    "alts": [],
+    "note": "be proud of 〜 で「〜を誇りに思っている」です。"
+  },
+  {
+    "id": "j1-P05-03-013",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "誇りに思っている",
+    "answer": "proud",
+    "choices": [],
+    "alts": [],
+    "note": "be proud of 〜 で「〜を誇りに思っている」です。"
+  },
+  {
+    "id": "j1-P05-01-014",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "mean",
+    "answer": "意味する",
+    "choices": [
+      "意味する",
+      "支援する",
+      "参加する",
+      "話す"
+    ],
+    "alts": [
+      "いみする",
+      "つもりである"
+    ],
+    "note": "What do you mean? で「どういう意味ですか」です。"
+  },
+  {
+    "id": "j1-P05-02-014",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "意味する",
+    "answer": "mean",
+    "choices": [
+      "mean",
+      "support",
+      "join",
+      "talk"
+    ],
+    "alts": [],
+    "note": "What do you mean? で「どういう意味ですか」です。"
+  },
+  {
+    "id": "j1-P05-03-014",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "意味する",
+    "answer": "mean",
+    "choices": [],
+    "alts": [],
+    "note": "What do you mean? で「どういう意味ですか」です。"
+  },
+  {
+    "id": "j1-P05-01-015",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "charity",
+    "answer": "チャリティー・慈善",
+    "choices": [
+      "チャリティー・慈善",
+      "会社",
+      "病院",
+      "行事"
+    ],
+    "alts": [
+      "チャリティー",
+      "慈善",
+      "募金活動"
+    ],
+    "note": "for charity で「チャリティーのために」です。"
+  },
+  {
+    "id": "j1-P05-02-015",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "チャリティー・慈善",
+    "answer": "charity",
+    "choices": [
+      "charity",
+      "company",
+      "hospital",
+      "event"
+    ],
+    "alts": [],
+    "note": "for charity で「チャリティーのために」です。"
+  },
+  {
+    "id": "j1-P05-03-015",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "チャリティー・慈善",
+    "answer": "charity",
+    "choices": [],
+    "alts": [],
+    "note": "for charity で「チャリティーのために」です。"
+  },
+  {
+    "id": "j1-P05-01-016",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "support",
+    "answer": "支援する・支える",
+    "choices": [
+      "支援する・支える",
+      "働く",
+      "過ごす",
+      "ぬう"
+    ],
+    "alts": [
+      "支援する",
+      "支える",
+      "サポートする"
+    ],
+    "note": "support sick children で「病気の子どもたちを支援する」です。"
+  },
+  {
+    "id": "j1-P05-02-016",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "支援する・支える",
+    "answer": "support",
+    "choices": [
+      "support",
+      "work",
+      "spend",
+      "sew"
+    ],
+    "alts": [],
+    "note": "support sick children で「病気の子どもたちを支援する」です。"
+  },
+  {
+    "id": "j1-P05-03-016",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "支援する・支える",
+    "answer": "support",
+    "choices": [],
+    "alts": [],
+    "note": "support sick children で「病気の子どもたちを支援する」です。"
+  },
+  {
+    "id": "j1-P05-01-017",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "event",
+    "answer": "行事・出来事",
+    "choices": [
+      "行事・出来事",
+      "会社",
+      "写真",
+      "服"
+    ],
+    "alts": [
+      "イベント",
+      "行事"
+    ],
+    "note": "school event で「学校行事」です。"
+  },
+  {
+    "id": "j1-P05-02-017",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "行事・出来事",
+    "answer": "event",
+    "choices": [
+      "event",
+      "company",
+      "photo",
+      "clothes"
+    ],
+    "alts": [],
+    "note": "school event で「学校行事」です。"
+  },
+  {
+    "id": "j1-P05-03-017",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "行事・出来事",
+    "answer": "event",
+    "choices": [],
+    "alts": [],
+    "note": "school event で「学校行事」です。"
+  },
+  {
+    "id": "j1-P05-01-018",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "which",
+    "answer": "どちらの・どれ",
+    "choices": [
+      "どちらの・どれ",
+      "だれの",
+      "いつ",
+      "どこ"
+    ],
+    "alts": [
+      "どちら",
+      "どれ",
+      "どの"
+    ],
+    "note": "2つ以上の中から選ぶときに使う疑問詞です。"
+  },
+  {
+    "id": "j1-P05-02-018",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "どちらの・どれ",
+    "answer": "which",
+    "choices": [
+      "which",
+      "whose",
+      "when",
+      "where"
+    ],
+    "alts": [],
+    "note": "2つ以上の中から選ぶときに使う疑問詞です。"
+  },
+  {
+    "id": "j1-P05-03-018",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "どちらの・どれ",
+    "answer": "which",
+    "choices": [],
+    "alts": [],
+    "note": "2つ以上の中から選ぶときに使う疑問詞です。"
+  },
+  {
+    "id": "j1-P05-01-019",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "whose",
+    "answer": "だれの",
+    "choices": [
+      "だれの",
+      "どちらの",
+      "だれ",
+      "何"
+    ],
+    "alts": [
+      "誰の"
+    ],
+    "note": "持ち主をたずねるときに使う疑問詞です。"
+  },
+  {
+    "id": "j1-P05-02-019",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "だれの",
+    "answer": "whose",
+    "choices": [
+      "whose",
+      "which",
+      "who",
+      "what"
+    ],
+    "alts": [],
+    "note": "持ち主をたずねるときに使う疑問詞です。"
+  },
+  {
+    "id": "j1-P05-03-019",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "だれの",
+    "answer": "whose",
+    "choices": [],
+    "alts": [],
+    "note": "持ち主をたずねるときに使う疑問詞です。"
+  },
+  {
+    "id": "j1-P05-01-020",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "mine",
+    "answer": "私のもの",
+    "choices": [
+      "私のもの",
+      "あなたのもの",
+      "彼女のもの",
+      "私たちのもの"
+    ],
+    "alts": [
+      "わたしのもの",
+      "ぼくのもの"
+    ],
+    "note": "my＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-02-020",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "私のもの",
+    "answer": "mine",
+    "choices": [
+      "mine",
+      "yours",
+      "hers",
+      "ours"
+    ],
+    "alts": [],
+    "note": "my＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-03-020",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "私のもの",
+    "answer": "mine",
+    "choices": [],
+    "alts": [],
+    "note": "my＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-01-021",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "yours",
+    "answer": "あなたのもの",
+    "choices": [
+      "あなたのもの",
+      "私のもの",
+      "彼女のもの",
+      "私たちのもの"
+    ],
+    "alts": [
+      "きみのもの",
+      "あなたたちのもの"
+    ],
+    "note": "s はつきますがアポストロフィーはつけません。"
+  },
+  {
+    "id": "j1-P05-02-021",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "あなたのもの",
+    "answer": "yours",
+    "choices": [
+      "yours",
+      "mine",
+      "hers",
+      "ours"
+    ],
+    "alts": [],
+    "note": "s はつきますがアポストロフィーはつけません。"
+  },
+  {
+    "id": "j1-P05-03-021",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "あなたのもの",
+    "answer": "yours",
+    "choices": [],
+    "alts": [],
+    "note": "s はつきますがアポストロフィーはつけません。"
+  },
+  {
+    "id": "j1-P05-01-022",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "hers",
+    "answer": "彼女のもの",
+    "choices": [
+      "彼女のもの",
+      "私のもの",
+      "あなたのもの",
+      "私たちのもの"
+    ],
+    "alts": [
+      "かのじょのもの"
+    ],
+    "note": "her＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-02-022",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "彼女のもの",
+    "answer": "hers",
+    "choices": [
+      "hers",
+      "mine",
+      "yours",
+      "ours"
+    ],
+    "alts": [],
+    "note": "her＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-03-022",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "彼女のもの",
+    "answer": "hers",
+    "choices": [],
+    "alts": [],
+    "note": "her＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-01-023",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "ours",
+    "answer": "私たちのもの",
+    "choices": [
+      "私たちのもの",
+      "私のもの",
+      "あなたのもの",
+      "彼女のもの"
+    ],
+    "alts": [
+      "わたしたちのもの"
+    ],
+    "note": "our＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-02-023",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "私たちのもの",
+    "answer": "ours",
+    "choices": [
+      "ours",
+      "mine",
+      "yours",
+      "hers"
+    ],
+    "alts": [],
+    "note": "our＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-03-023",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "私たちのもの",
+    "answer": "ours",
+    "choices": [],
+    "alts": [],
+    "note": "our＋名詞 を1語で表す語です。"
+  },
+  {
+    "id": "j1-P05-01-024",
+    "unit": "P05",
+    "type": "word_en_to_ja_choice",
+    "question": "bike",
+    "answer": "自転車",
+    "choices": [
+      "自転車",
+      "傘",
+      "服",
+      "写真"
+    ],
+    "alts": [
+      "じてんしゃ",
+      "バイク"
+    ],
+    "note": "bicycle の短い言い方です。"
+  },
+  {
+    "id": "j1-P05-02-024",
+    "unit": "P05",
+    "type": "word_ja_to_en_choice",
+    "question": "自転車",
+    "answer": "bike",
+    "choices": [
+      "bike",
+      "umbrella",
+      "clothes",
+      "photo"
+    ],
+    "alts": [],
+    "note": "bicycle の短い言い方です。"
+  },
+  {
+    "id": "j1-P05-03-024",
+    "unit": "P05",
+    "type": "word_ja_to_en_input",
+    "question": "自転車",
+    "answer": "bike",
+    "choices": [],
+    "alts": [],
+    "note": "bicycle の短い言い方です。"
+  },
+  {
+    "id": "j1-P05-07-001",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "home economics",
+    "answer": "家庭科",
+    "choices": [
+      "家庭科",
+      "社会科",
+      "理科",
+      "体育"
+    ],
+    "alts": [
+      "かていか",
+      "家庭"
+    ],
+    "note": "教科名のひとつです。"
+  },
+  {
+    "id": "j1-P05-08-001",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "家庭科",
+    "answer": "home economics",
+    "choices": [
+      "home economics",
+      "social studies",
+      "science",
+      "P.E."
+    ],
+    "alts": [],
+    "note": "教科名のひとつです。"
+  },
+  {
+    "id": "j1-P05-09-001",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "家庭科",
+    "answer": "home economics",
+    "choices": [],
+    "alts": [],
+    "note": "教科名のひとつです。"
+  },
+  {
+    "id": "j1-P05-07-002",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "curry and rice",
+    "answer": "カレーライス",
+    "choices": [
+      "カレーライス",
+      "アイスホッケー",
+      "コーヒーゼリー",
+      "油揚げ"
+    ],
+    "alts": [
+      "かれーらいす"
+    ],
+    "note": "英語では and を入れて表します。"
+  },
+  {
+    "id": "j1-P05-08-002",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "カレーライス",
+    "answer": "curry and rice",
+    "choices": [
+      "curry and rice",
+      "ice hockey",
+      "coffee jelly",
+      "deep-fried tofu"
+    ],
+    "alts": [],
+    "note": "英語では and を入れて表します。"
+  },
+  {
+    "id": "j1-P05-09-002",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "カレーライス",
+    "answer": "curry and rice",
+    "choices": [],
+    "alts": [],
+    "note": "英語では and を入れて表します。"
+  },
+  {
+    "id": "j1-P05-07-003",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "ice hockey",
+    "answer": "アイスホッケー",
+    "choices": [
+      "アイスホッケー",
+      "野球",
+      "卓球",
+      "陸上競技"
+    ],
+    "alts": [
+      "あいすほっけー"
+    ],
+    "note": "氷の上でするホッケーです。"
+  },
+  {
+    "id": "j1-P05-08-003",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "アイスホッケー",
+    "answer": "ice hockey",
+    "choices": [
+      "ice hockey",
+      "baseball",
+      "table tennis",
+      "track and field"
+    ],
+    "alts": [],
+    "note": "氷の上でするホッケーです。"
+  },
+  {
+    "id": "j1-P05-09-003",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "アイスホッケー",
+    "answer": "ice hockey",
+    "choices": [],
+    "alts": [],
+    "note": "氷の上でするホッケーです。"
+  },
+  {
+    "id": "j1-P05-07-004",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Just kidding.",
+    "answer": "冗談だよ。",
+    "choices": [
+      "冗談だよ。",
+      "その通り。",
+      "すごいね。",
+      "心配しないで。"
+    ],
+    "alts": [
+      "冗談です。",
+      "じょうだんだよ",
+      "うそだよ"
+    ],
+    "note": "軽く冗談を言った後にすぐつけ加える表現です。"
+  },
+  {
+    "id": "j1-P05-08-004",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "冗談だよ。",
+    "answer": "Just kidding.",
+    "choices": [
+      "Just kidding.",
+      "That's right.",
+      "That's wonderful!",
+      "Don't worry."
+    ],
+    "alts": [],
+    "note": "軽く冗談を言った後にすぐつけ加える表現です。"
+  },
+  {
+    "id": "j1-P05-09-004",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "冗談だよ。",
+    "answer": "Just kidding.",
+    "choices": [],
+    "alts": [],
+    "note": "軽く冗談を言った後にすぐつけ加える表現です。"
+  },
+  {
+    "id": "j1-P05-07-005",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "all day",
+    "answer": "一日中",
+    "choices": [
+      "一日中",
+      "毎日",
+      "放課後に",
+      "週末に"
+    ],
+    "alts": [
+      "いちにちじゅう",
+      "丸一日"
+    ],
+    "note": "work in pajamas all day で「一日中パジャマで働く」です。"
+  },
+  {
+    "id": "j1-P05-08-005",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "一日中",
+    "answer": "all day",
+    "choices": [
+      "all day",
+      "every day",
+      "after school",
+      "on weekends"
+    ],
+    "alts": [],
+    "note": "work in pajamas all day で「一日中パジャマで働く」です。"
+  },
+  {
+    "id": "j1-P05-09-005",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "一日中",
+    "answer": "all day",
+    "choices": [],
+    "alts": [],
+    "note": "work in pajamas all day で「一日中パジャマで働く」です。"
+  },
+  {
+    "id": "j1-P05-07-006",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be proud of",
+    "answer": "〜を誇りに思っている",
+    "choices": [
+      "〜を誇りに思っている",
+      "〜が得意である",
+      "〜の出身である",
+      "〜のファンである"
+    ],
+    "alts": [
+      "〜を誇りに思う",
+      "〜を自慢に思う"
+    ],
+    "note": "He's proud of that. で「彼はそれを誇りに思っています」です。"
+  },
+  {
+    "id": "j1-P05-08-006",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜を誇りに思っている",
+    "answer": "be proud of",
+    "choices": [
+      "be proud of",
+      "be good at",
+      "be from",
+      "be a fan of"
+    ],
+    "alts": [],
+    "note": "He's proud of that. で「彼はそれを誇りに思っています」です。"
+  },
+  {
+    "id": "j1-P05-09-006",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜を誇りに思っている",
+    "answer": "be proud of",
+    "choices": [],
+    "alts": [],
+    "note": "He's proud of that. で「彼はそれを誇りに思っています」です。"
+  },
+  {
+    "id": "j1-P05-07-007",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "for charity",
+    "answer": "チャリティーのために",
+    "choices": [
+      "チャリティーのために",
+      "一日中",
+      "学校で",
+      "パジャマ姿で"
+    ],
+    "alts": [
+      "慈善のために",
+      "募金のために"
+    ],
+    "note": "目的を表す前置詞 for を使います。"
+  },
+  {
+    "id": "j1-P05-08-007",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "チャリティーのために",
+    "answer": "for charity",
+    "choices": [
+      "for charity",
+      "all day",
+      "at school",
+      "in pajamas"
+    ],
+    "alts": [],
+    "note": "目的を表す前置詞 for を使います。"
+  },
+  {
+    "id": "j1-P05-09-007",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "チャリティーのために",
+    "answer": "for charity",
+    "choices": [],
+    "alts": [],
+    "note": "目的を表す前置詞 for を使います。"
+  },
+  {
+    "id": "j1-P05-07-008",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "would like to",
+    "answer": "〜したい（ていねい）",
+    "choices": [
+      "〜したい（ていねい）",
+      "〜ができる",
+      "〜が得意である",
+      "〜を誇りに思う"
+    ],
+    "alts": [
+      "〜したいです",
+      "〜したいと思います"
+    ],
+    "note": "I'd like to talk about 〜 で「〜について話したいです」です。"
+  },
+  {
+    "id": "j1-P05-08-008",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜したい（ていねい）",
+    "answer": "would like to",
+    "choices": [
+      "would like to",
+      "can",
+      "be good at",
+      "be proud of"
+    ],
+    "alts": [],
+    "note": "I'd like to talk about 〜 で「〜について話したいです」です。"
+  },
+  {
+    "id": "j1-P05-09-008",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜したい（ていねい）",
+    "answer": "would like to",
+    "choices": [],
+    "alts": [],
+    "note": "I'd like to talk about 〜 で「〜について話したいです」です。"
+  },
+  {
+    "id": "j1-P05-07-009",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "elementary school",
+    "answer": "小学校",
+    "choices": [
+      "小学校",
+      "中学校",
+      "高校",
+      "図書館"
+    ],
+    "alts": [
+      "しょうがっこう"
+    ],
+    "note": "an elementary school student で「小学生」です。"
+  },
+  {
+    "id": "j1-P05-08-009",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "小学校",
+    "answer": "elementary school",
+    "choices": [
+      "elementary school",
+      "junior high school",
+      "high school",
+      "library"
+    ],
+    "alts": [],
+    "note": "an elementary school student で「小学生」です。"
+  },
+  {
+    "id": "j1-P05-09-009",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "小学校",
+    "answer": "elementary school",
+    "choices": [],
+    "alts": [],
+    "note": "an elementary school student で「小学生」です。"
+  },
+  {
+    "id": "j1-P05-07-010",
+    "unit": "P05",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Here you are.",
+    "answer": "はい、どうぞ。",
+    "choices": [
+      "はい、どうぞ。",
+      "ありがとう。",
+      "冗談だよ。",
+      "どういう意味ですか。"
+    ],
+    "alts": [
+      "どうぞ。",
+      "はいどうぞ"
+    ],
+    "note": "物を相手に手渡すときの定番表現です。"
+  },
+  {
+    "id": "j1-P05-08-010",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_choice",
+    "question": "はい、どうぞ。",
+    "answer": "Here you are.",
+    "choices": [
+      "Here you are.",
+      "Thank you.",
+      "Just kidding.",
+      "What do you mean?"
+    ],
+    "alts": [],
+    "note": "物を相手に手渡すときの定番表現です。"
+  },
+  {
+    "id": "j1-P05-09-010",
+    "unit": "P05",
+    "type": "idiom_ja_to_en_input",
+    "question": "はい、どうぞ。",
+    "answer": "Here you are.",
+    "choices": [],
+    "alts": [],
+    "note": "物を相手に手渡すときの定番表現です。"
+  },
+  {
+    "id": "j1-P05-04-001",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "My brother likes home economics.",
+    "answer": "私の兄（弟）は家庭科が好きです。",
+    "choices": [
+      "私の兄（弟）は家庭科が好きです。",
+      "私の兄（弟）は家庭科が好きではありません。",
+      "私は家庭科が好きです。",
+      "私の兄（弟）は社会科が好きです。"
+    ],
+    "alts": [
+      "私の兄は家庭科が好きです。",
+      "私の弟は家庭科が好きです。"
+    ],
+    "note": "主語が三人称単数の現在形なので like に s をつけます。"
+  },
+  {
+    "id": "j1-P05-05-001",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私の兄（弟）は家庭科が好きです。",
+    "answer": "My brother likes home economics.",
+    "choices": [
+      "My brother likes home economics.",
+      "My brother doesn't like home economics.",
+      "I like home economics.",
+      "My brother likes social studies."
+    ],
+    "alts": [],
+    "note": "主語が三人称単数の現在形なので like に s をつけます。"
+  },
+  {
+    "id": "j1-P05-06-001",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "私の兄（弟）は家庭科が好きです。",
+    "answer": "My brother likes home economics.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が三人称単数の現在形なので like に s をつけます。"
+  },
+  {
+    "id": "j1-P05-04-002",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He sews very well.",
+    "answer": "彼はとても上手にぬいます。",
+    "choices": [
+      "彼はとても上手にぬいます。",
+      "彼女はがとても上手にぬいます。",
+      "彼はとても上手に料理します。",
+      "彼はぬうのが得意ではありません。"
+    ],
+    "alts": [
+      "彼はぬうのがとても上手です。"
+    ],
+    "note": "主語が he なので sew に s がつきます。"
+  },
+  {
+    "id": "j1-P05-05-002",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はとても上手にぬいます。",
+    "answer": "He sews very well.",
+    "choices": [
+      "He sews very well.",
+      "She sews very well.",
+      "He cooks very well.",
+      "He doesn't sew well."
+    ],
+    "alts": [],
+    "note": "主語が he なので sew に s がつきます。"
+  },
+  {
+    "id": "j1-P05-06-002",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はとても上手にぬいます。",
+    "answer": "He sews very well.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が he なので sew に s がつきます。"
+  },
+  {
+    "id": "j1-P05-04-003",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "But he doesn't cook.",
+    "answer": "でも彼は料理をしません。",
+    "choices": [
+      "でも彼は料理をしません。",
+      "でも彼は料理をします。",
+      "でも彼女は料理をしません。",
+      "でも彼は料理ができません。"
+    ],
+    "alts": [
+      "しかし彼は料理をしません。"
+    ],
+    "note": "doesn't の後ろの動詞は原形にします。"
+  },
+  {
+    "id": "j1-P05-05-003",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "でも彼は料理をしません。",
+    "answer": "But he doesn't cook.",
+    "choices": [
+      "But he doesn't cook.",
+      "But he cooks.",
+      "But she doesn't cook.",
+      "But he can't cook."
+    ],
+    "alts": [
+      "But he does not cook."
+    ],
+    "note": "doesn't の後ろの動詞は原形にします。"
+  },
+  {
+    "id": "j1-P05-06-003",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "でも彼は料理をしません。",
+    "answer": "But he doesn't cook.",
+    "choices": [],
+    "alts": [
+      "But he does not cook."
+    ],
+    "note": "doesn't の後ろの動詞は原形にします。"
+  },
+  {
+    "id": "j1-P05-04-004",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Does your brother make clothes?",
+    "answer": "あなたのお兄さん（弟さん）は服を作りますか。",
+    "choices": [
+      "あなたのお兄さん（弟さん）は服を作りますか。",
+      "あなたは服を作りますか。",
+      "あなたのお兄さん（弟さん）は料理をしますか。",
+      "彼は何を作りますか。"
+    ],
+    "alts": [
+      "あなたの兄は服を作りますか。",
+      "あなたの弟は服を作りますか。"
+    ],
+    "note": "三人称単数の疑問文は文頭に Does を置き、動詞は原形にします。"
+  },
+  {
+    "id": "j1-P05-05-004",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたのお兄さん（弟さん）は服を作りますか。",
+    "answer": "Does your brother make clothes?",
+    "choices": [
+      "Does your brother make clothes?",
+      "Do you make clothes?",
+      "Does your brother cook?",
+      "What does he make?"
+    ],
+    "alts": [],
+    "note": "三人称単数の疑問文は文頭に Does を置き、動詞は原形にします。"
+  },
+  {
+    "id": "j1-P05-06-004",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたのお兄さん（弟さん）は服を作りますか。",
+    "answer": "Does your brother make clothes?",
+    "choices": [],
+    "alts": [],
+    "note": "三人称単数の疑問文は文頭に Does を置き、動詞は原形にします。"
+  },
+  {
+    "id": "j1-P05-04-005",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Yes, he does.",
+    "answer": "はい、作ります（します）。",
+    "choices": [
+      "はい、作ります（します）。",
+      "いいえ、しません。",
+      "はい、できます。",
+      "はい、そうです。"
+    ],
+    "alts": [
+      "はい、そうです。",
+      "はい、します。"
+    ],
+    "note": "Does he 〜? には does / doesn't で答えます。"
+  },
+  {
+    "id": "j1-P05-05-005",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "はい、作ります（します）。",
+    "answer": "Yes, he does.",
+    "choices": [
+      "Yes, he does.",
+      "No, he doesn't.",
+      "Yes, he can.",
+      "Yes, he is."
+    ],
+    "alts": [],
+    "note": "Does he 〜? には does / doesn't で答えます。"
+  },
+  {
+    "id": "j1-P05-06-005",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "はい、作ります（します）。",
+    "answer": "Yes, he does.",
+    "choices": [],
+    "alts": [],
+    "note": "Does he 〜? には does / doesn't で答えます。"
+  },
+  {
+    "id": "j1-P05-04-006",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He makes pajamas.",
+    "answer": "彼はパジャマを作ります。",
+    "choices": [
+      "彼はパジャマを作ります。",
+      "彼はパジャマを着ます。",
+      "彼は制服を作ります。",
+      "彼はパジャマを作りません。"
+    ],
+    "alts": [
+      "彼はパジャマを作る。"
+    ],
+    "note": "pajamas は複数形で表します。"
+  },
+  {
+    "id": "j1-P05-05-006",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はパジャマを作ります。",
+    "answer": "He makes pajamas.",
+    "choices": [
+      "He makes pajamas.",
+      "He wears pajamas.",
+      "He makes uniforms.",
+      "He doesn't make pajamas."
+    ],
+    "alts": [],
+    "note": "pajamas は複数形で表します。"
+  },
+  {
+    "id": "j1-P05-06-006",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はパジャマを作ります。",
+    "answer": "He makes pajamas.",
+    "choices": [],
+    "alts": [],
+    "note": "pajamas は複数形で表します。"
+  },
+  {
+    "id": "j1-P05-04-007",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She lives in New York.",
+    "answer": "彼女はニューヨークに住んでいます。",
+    "choices": [
+      "彼女はニューヨークに住んでいます。",
+      "彼はニューヨークに住んでいます。",
+      "彼女はニューヨーク出身です。",
+      "彼女はニューヨークに住んでいません。"
+    ],
+    "alts": [
+      "彼女はニューヨークにすんでいます。"
+    ],
+    "note": "主語が she なので live に s がつきます。"
+  },
+  {
+    "id": "j1-P05-05-007",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女はニューヨークに住んでいます。",
+    "answer": "She lives in New York.",
+    "choices": [
+      "She lives in New York.",
+      "He lives in New York.",
+      "She is from New York.",
+      "She doesn't live in New York."
+    ],
+    "alts": [],
+    "note": "主語が she なので live に s がつきます。"
+  },
+  {
+    "id": "j1-P05-06-007",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女はニューヨークに住んでいます。",
+    "answer": "She lives in New York.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が she なので live に s がつきます。"
+  },
+  {
+    "id": "j1-P05-04-008",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She doesn't like her school uniform.",
+    "answer": "彼女は学校の制服が好きではありません。",
+    "choices": [
+      "彼女は学校の制服が好きではありません。",
+      "彼女は学校の制服が好きです。",
+      "彼は学校の制服が好きではありません。",
+      "彼女はパジャマが好きではありません。"
+    ],
+    "alts": [
+      "彼女は自分の制服が好きではありません。"
+    ],
+    "note": "「彼女の」は her を使います。"
+  },
+  {
+    "id": "j1-P05-05-008",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女は学校の制服が好きではありません。",
+    "answer": "She doesn't like her school uniform.",
+    "choices": [
+      "She doesn't like her school uniform.",
+      "She likes her school uniform.",
+      "He doesn't like his school uniform.",
+      "She doesn't like pajamas."
+    ],
+    "alts": [
+      "She does not like her school uniform."
+    ],
+    "note": "「彼女の」は her を使います。"
+  },
+  {
+    "id": "j1-P05-06-008",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女は学校の制服が好きではありません。",
+    "answer": "She doesn't like her school uniform.",
+    "choices": [],
+    "alts": [
+      "She does not like her school uniform."
+    ],
+    "note": "「彼女の」は her を使います。"
+  },
+  {
+    "id": "j1-P05-04-009",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Is that common in the U.S.?",
+    "answer": "それはアメリカではよくあることですか。",
+    "choices": [
+      "それはアメリカではよくあることですか。",
+      "それは日本ではよくあることですか。",
+      "それはアメリカで有名ですか。",
+      "それは学校だけのことですか。"
+    ],
+    "alts": [
+      "それはアメリカでは一般的ですか。"
+    ],
+    "note": "common は「よくある・一般的な」という意味です。"
+  },
+  {
+    "id": "j1-P05-05-009",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "それはアメリカではよくあることですか。",
+    "answer": "Is that common in the U.S.?",
+    "choices": [
+      "Is that common in the U.S.?",
+      "Is that common in Japan?",
+      "Is that famous in the U.S.?",
+      "Is that only for schools?"
+    ],
+    "alts": [
+      "Is that common in the US?"
+    ],
+    "note": "common は「よくある・一般的な」という意味です。"
+  },
+  {
+    "id": "j1-P05-06-009",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "それはアメリカではよくあることですか。",
+    "answer": "Is that common in the U.S.?",
+    "choices": [],
+    "alts": [
+      "Is that common in the US?"
+    ],
+    "note": "common は「よくある・一般的な」という意味です。"
+  },
+  {
+    "id": "j1-P05-04-010",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Students and teachers spend the day in pajamas.",
+    "answer": "生徒と先生はその日をパジャマで過ごします。",
+    "choices": [
+      "生徒と先生はその日をパジャマで過ごします。",
+      "生徒と先生は毎日パジャマで過ごします。",
+      "生徒だけはその日をパジャマで過ごします。",
+      "生徒と先生はその日を制服で過ごします。"
+    ],
+    "alts": [
+      "生徒と先生はパジャマで一日を過ごします。"
+    ],
+    "note": "主語が複数なので spend に s はつきません。"
+  },
+  {
+    "id": "j1-P05-05-010",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "生徒と先生はその日をパジャマで過ごします。",
+    "answer": "Students and teachers spend the day in pajamas.",
+    "choices": [
+      "Students and teachers spend the day in pajamas.",
+      "Students and teachers spend every day in pajamas.",
+      "Only students spend the day in pajamas.",
+      "Students and teachers spend the day in uniforms."
+    ],
+    "alts": [],
+    "note": "主語が複数なので spend に s はつきません。"
+  },
+  {
+    "id": "j1-P05-06-010",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "生徒と先生はその日をパジャマで過ごします。",
+    "answer": "Students and teachers spend the day in pajamas.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が複数なので spend に s はつきません。"
+  },
+  {
+    "id": "j1-P05-04-011",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Does he work in pajamas all day?",
+    "answer": "彼は一日中パジャマで働きますか。",
+    "choices": [
+      "彼は一日中パジャマで働きますか。",
+      "彼は一日中パジャマで寝ますか。",
+      "彼は週末にパジャマで働きますか。",
+      "彼女は一日中パジャマで働きますか。"
+    ],
+    "alts": [
+      "彼は一日中パジャマ姿で働くのですか。"
+    ],
+    "note": "Does が前にあるので work は原形です。"
+  },
+  {
+    "id": "j1-P05-05-011",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼は一日中パジャマで働きますか。",
+    "answer": "Does he work in pajamas all day?",
+    "choices": [
+      "Does he work in pajamas all day?",
+      "Does he sleep in pajamas all day?",
+      "Does he work in pajamas on weekends?",
+      "Does she work in pajamas all day?"
+    ],
+    "alts": [],
+    "note": "Does が前にあるので work は原形です。"
+  },
+  {
+    "id": "j1-P05-06-011",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼は一日中パジャマで働きますか。",
+    "answer": "Does he work in pajamas all day?",
+    "choices": [],
+    "alts": [],
+    "note": "Does が前にあるので work は原形です。"
+  },
+  {
+    "id": "j1-P05-04-012",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He's proud of that.",
+    "answer": "彼はそれを誇りに思っています。",
+    "choices": [
+      "彼はそれを誇りに思っています。",
+      "彼女はそれを誇りに思っています。",
+      "彼はそれが得意です。",
+      "彼はそれが好きです。"
+    ],
+    "alts": [
+      "彼はそれを自慢に思っています。"
+    ],
+    "note": "be proud of 〜 で「〜を誇りに思う」です。"
+  },
+  {
+    "id": "j1-P05-05-012",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はそれを誇りに思っています。",
+    "answer": "He's proud of that.",
+    "choices": [
+      "He's proud of that.",
+      "She's proud of that.",
+      "He's good at that.",
+      "He likes that."
+    ],
+    "alts": [
+      "He is proud of that."
+    ],
+    "note": "be proud of 〜 で「〜を誇りに思う」です。"
+  },
+  {
+    "id": "j1-P05-06-012",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はそれを誇りに思っています。",
+    "answer": "He's proud of that.",
+    "choices": [],
+    "alts": [
+      "He is proud of that."
+    ],
+    "note": "be proud of 〜 で「〜を誇りに思う」です。"
+  },
+  {
+    "id": "j1-P05-04-013",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "What do you mean?",
+    "answer": "どういう意味ですか。",
+    "choices": [
+      "どういう意味ですか。",
+      "あなたは何ができますか。",
+      "あなたは何が好きですか。",
+      "いつ行きますか。"
+    ],
+    "alts": [
+      "それはどういう意味ですか。",
+      "何を意味していますか。"
+    ],
+    "note": "相手の発言の意図をたずねるときに使います。"
+  },
+  {
+    "id": "j1-P05-05-013",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "どういう意味ですか。",
+    "answer": "What do you mean?",
+    "choices": [
+      "What do you mean?",
+      "What can you do?",
+      "What do you like?",
+      "When do you go?"
+    ],
+    "alts": [],
+    "note": "相手の発言の意図をたずねるときに使います。"
+  },
+  {
+    "id": "j1-P05-06-013",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "どういう意味ですか。",
+    "answer": "What do you mean?",
+    "choices": [],
+    "alts": [],
+    "note": "相手の発言の意図をたずねるときに使います。"
+  },
+  {
+    "id": "j1-P05-04-014",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "They support sick children in hospitals.",
+    "answer": "彼らは病院の病気の子どもたちを支援しています。",
+    "choices": [
+      "彼らは病院の病気の子どもたちを支援しています。",
+      "彼らは学校の子どもたちを支援しています。",
+      "彼らは病院で働いています。",
+      "彼女は病気の子どもを支援しています。"
+    ],
+    "alts": [
+      "彼らは病院にいる病気の子どもたちを支えています。"
+    ],
+    "note": "children は child（子ども）の複数形です。"
+  },
+  {
+    "id": "j1-P05-05-014",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼らは病院の病気の子どもたちを支援しています。",
+    "answer": "They support sick children in hospitals.",
+    "choices": [
+      "They support sick children in hospitals.",
+      "They support children in schools.",
+      "They work in hospitals.",
+      "She supports a sick child."
+    ],
+    "alts": [],
+    "note": "children は child（子ども）の複数形です。"
+  },
+  {
+    "id": "j1-P05-06-014",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼らは病院の病気の子どもたちを支援しています。",
+    "answer": "They support sick children in hospitals.",
+    "choices": [],
+    "alts": [],
+    "note": "children は child（子ども）の複数形です。"
+  },
+  {
+    "id": "j1-P05-04-015",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I'd like to talk about my cousin Jenny.",
+    "answer": "私のいとこのジェニーについて話したいです。",
+    "choices": [
+      "私のいとこのジェニーについて話したいです。",
+      "私の友だちのジェニーについて話したいです。",
+      "私のいとこのジェニーに会いたいです。",
+      "私はいとこのジェニーと住んでいます。"
+    ],
+    "alts": [
+      "いとこのジェニーについてお話ししたいです。"
+    ],
+    "note": "I'd like to 〜 は I want to 〜 よりていねいな表現です。"
+  },
+  {
+    "id": "j1-P05-05-015",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私のいとこのジェニーについて話したいです。",
+    "answer": "I'd like to talk about my cousin Jenny.",
+    "choices": [
+      "I'd like to talk about my cousin Jenny.",
+      "I'd like to talk about my friend Jenny.",
+      "I'd like to meet my cousin Jenny.",
+      "I live with my cousin Jenny."
+    ],
+    "alts": [
+      "I would like to talk about my cousin Jenny."
+    ],
+    "note": "I'd like to 〜 は I want to 〜 よりていねいな表現です。"
+  },
+  {
+    "id": "j1-P05-06-015",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "私のいとこのジェニーについて話したいです。",
+    "answer": "I'd like to talk about my cousin Jenny.",
+    "choices": [],
+    "alts": [
+      "I would like to talk about my cousin Jenny."
+    ],
+    "note": "I'd like to 〜 は I want to 〜 よりていねいな表現です。"
+  },
+  {
+    "id": "j1-P05-04-016",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Which umbrella is yours?",
+    "answer": "どちらのかさがあなたのものですか。",
+    "choices": [
+      "どちらのかさがあなたのものですか。",
+      "だれのかさがあなたのものですか。",
+      "どちらのかさが私のものですか。",
+      "これはあなたのかさですか。"
+    ],
+    "alts": [
+      "どのかさがあなたのものですか。"
+    ],
+    "note": "Which ＋名詞 で「どちらの〜」をたずねます。"
+  },
+  {
+    "id": "j1-P05-05-016",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "どちらのかさがあなたのものですか。",
+    "answer": "Which umbrella is yours?",
+    "choices": [
+      "Which umbrella is yours?",
+      "Whose umbrella is yours?",
+      "Which umbrella is mine?",
+      "Is this your umbrella?"
+    ],
+    "alts": [],
+    "note": "Which ＋名詞 で「どちらの〜」をたずねます。"
+  },
+  {
+    "id": "j1-P05-06-016",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "どちらのかさがあなたのものですか。",
+    "answer": "Which umbrella is yours?",
+    "choices": [],
+    "alts": [],
+    "note": "Which ＋名詞 で「どちらの〜」をたずねます。"
+  },
+  {
+    "id": "j1-P05-04-017",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "The yellow one is mine.",
+    "answer": "黄色いのが私のものです。",
+    "choices": [
+      "黄色いのが私のものです。",
+      "青いのが私のものです。",
+      "黄色いのがあなたのものです。",
+      "黄色いのが彼女のものです。"
+    ],
+    "alts": [
+      "黄色いものが私のものです。",
+      "黄色のものが私のです。"
+    ],
+    "note": "one は前に出てきた名詞（umbrella）のくり返しを避けます。"
+  },
+  {
+    "id": "j1-P05-05-017",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "黄色いのが私のものです。",
+    "answer": "The yellow one is mine.",
+    "choices": [
+      "The yellow one is mine.",
+      "The blue one is mine.",
+      "The yellow one is yours.",
+      "The yellow one is hers."
+    ],
+    "alts": [],
+    "note": "one は前に出てきた名詞（umbrella）のくり返しを避けます。"
+  },
+  {
+    "id": "j1-P05-06-017",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "黄色いのが私のものです。",
+    "answer": "The yellow one is mine.",
+    "choices": [],
+    "alts": [],
+    "note": "one は前に出てきた名詞（umbrella）のくり返しを避けます。"
+  },
+  {
+    "id": "j1-P05-04-018",
+    "unit": "P05",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Whose pen is this?",
+    "answer": "これはだれのペンですか。",
+    "choices": [
+      "これはだれのペンですか。",
+      "あれはだれのペンですか。",
+      "どちらがあなたのペンですか。",
+      "これは私のペンです。"
+    ],
+    "alts": [
+      "このペンはだれのものですか。"
+    ],
+    "note": "Whose ＋名詞 の語順で持ち主をたずねます。"
+  },
+  {
+    "id": "j1-P05-05-018",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_choice",
+    "question": "これはだれのペンですか。",
+    "answer": "Whose pen is this?",
+    "choices": [
+      "Whose pen is this?",
+      "Whose pen is that?",
+      "Which pen is yours?",
+      "This is my pen."
+    ],
+    "alts": [],
+    "note": "Whose ＋名詞 の語順で持ち主をたずねます。"
+  },
+  {
+    "id": "j1-P05-06-018",
+    "unit": "P05",
+    "type": "sentence_ja_to_en_input",
+    "question": "これはだれのペンですか。",
+    "answer": "Whose pen is this?",
+    "choices": [],
+    "alts": [],
+    "note": "Whose ＋名詞 の語順で持ち主をたずねます。"
+  }
+]

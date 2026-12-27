@@ -1,0 +1,2265 @@
+[
+  {
+    "id": "j1-P04-01-001",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "isn't",
+    "answer": "〜ではない",
+    "choices": [
+      "〜ではない",
+      "〜できない",
+      "〜しない",
+      "〜である"
+    ],
+    "alts": [
+      "ではない",
+      "ではありません"
+    ],
+    "note": "is not の短縮形です。"
+  },
+  {
+    "id": "j1-P04-02-001",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "〜ではない",
+    "answer": "isn't",
+    "choices": [
+      "isn't",
+      "can't",
+      "don't",
+      "is"
+    ],
+    "alts": [
+      "is not"
+    ],
+    "note": "is not の短縮形です。"
+  },
+  {
+    "id": "j1-P04-03-001",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "〜ではない",
+    "answer": "isn't",
+    "choices": [],
+    "alts": [
+      "is not"
+    ],
+    "note": "is not の短縮形です。"
+  },
+  {
+    "id": "j1-P04-01-002",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "jelly",
+    "answer": "ゼリー",
+    "choices": [
+      "ゼリー",
+      "クッキー",
+      "プリン",
+      "ちょうちょ"
+    ],
+    "alts": [
+      "ぜりー"
+    ],
+    "note": "coffee jelly で「コーヒーゼリー」です。"
+  },
+  {
+    "id": "j1-P04-02-002",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "ゼリー",
+    "answer": "jelly",
+    "choices": [
+      "jelly",
+      "cookie",
+      "pudding",
+      "butterfly"
+    ],
+    "alts": [],
+    "note": "coffee jelly で「コーヒーゼリー」です。"
+  },
+  {
+    "id": "j1-P04-03-002",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "ゼリー",
+    "answer": "jelly",
+    "choices": [],
+    "alts": [],
+    "note": "coffee jelly で「コーヒーゼリー」です。"
+  },
+  {
+    "id": "j1-P04-01-003",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "butterfly",
+    "answer": "ちょう（ちょ）",
+    "choices": [
+      "ちょう（ちょ）",
+      "しまうま",
+      "あり",
+      "うま"
+    ],
+    "alts": [
+      "ちょう",
+      "ちょうちょ",
+      "蝶"
+    ],
+    "note": "butter ＋ fly の組み合わせです。"
+  },
+  {
+    "id": "j1-P04-02-003",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "ちょう（ちょ）",
+    "answer": "butterfly",
+    "choices": [
+      "butterfly",
+      "zebra",
+      "ant",
+      "horse"
+    ],
+    "alts": [],
+    "note": "butter ＋ fly の組み合わせです。"
+  },
+  {
+    "id": "j1-P04-03-003",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "ちょう（ちょ）",
+    "answer": "butterfly",
+    "choices": [],
+    "alts": [],
+    "note": "butter ＋ fly の組み合わせです。"
+  },
+  {
+    "id": "j1-P04-01-004",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "zebra",
+    "answer": "しまうま",
+    "choices": [
+      "しまうま",
+      "うま",
+      "ぞう",
+      "ちょう"
+    ],
+    "alts": [
+      "シマウマ",
+      "縞馬"
+    ],
+    "note": "z で始まる動物です。"
+  },
+  {
+    "id": "j1-P04-02-004",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "しまうま",
+    "answer": "zebra",
+    "choices": [
+      "zebra",
+      "horse",
+      "elephant",
+      "butterfly"
+    ],
+    "alts": [],
+    "note": "z で始まる動物です。"
+  },
+  {
+    "id": "j1-P04-03-004",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "しまうま",
+    "answer": "zebra",
+    "choices": [],
+    "alts": [],
+    "note": "z で始まる動物です。"
+  },
+  {
+    "id": "j1-P04-01-005",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "cookie",
+    "answer": "クッキー",
+    "choices": [
+      "クッキー",
+      "ゼリー",
+      "肉",
+      "お茶"
+    ],
+    "alts": [
+      "くっきー"
+    ],
+    "note": "複数形は cookies です。"
+  },
+  {
+    "id": "j1-P04-02-005",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "クッキー",
+    "answer": "cookie",
+    "choices": [
+      "cookie",
+      "jelly",
+      "meat",
+      "tea"
+    ],
+    "alts": [],
+    "note": "複数形は cookies です。"
+  },
+  {
+    "id": "j1-P04-03-005",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "クッキー",
+    "answer": "cookie",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は cookies です。"
+  },
+  {
+    "id": "j1-P04-01-006",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "brand",
+    "answer": "ブランド・銘柄",
+    "choices": [
+      "ブランド・銘柄",
+      "伝説",
+      "料理",
+      "答え"
+    ],
+    "alts": [
+      "ブランド",
+      "メーカー"
+    ],
+    "note": "I like this brand. で「このブランドが好きです」です。"
+  },
+  {
+    "id": "j1-P04-02-006",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "ブランド・銘柄",
+    "answer": "brand",
+    "choices": [
+      "brand",
+      "legend",
+      "dish",
+      "answer"
+    ],
+    "alts": [],
+    "note": "I like this brand. で「このブランドが好きです」です。"
+  },
+  {
+    "id": "j1-P04-03-006",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "ブランド・銘柄",
+    "answer": "brand",
+    "choices": [],
+    "alts": [],
+    "note": "I like this brand. で「このブランドが好きです」です。"
+  },
+  {
+    "id": "j1-P04-01-007",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "woman",
+    "answer": "女性",
+    "choices": [
+      "女性",
+      "男性",
+      "女の子",
+      "男の子"
+    ],
+    "alts": [
+      "じょせい",
+      "女の人"
+    ],
+    "note": "単数形は woman（ウーマン）、複数形は women です。"
+  },
+  {
+    "id": "j1-P04-02-007",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "女性",
+    "answer": "woman",
+    "choices": [
+      "woman",
+      "man",
+      "girl",
+      "boy"
+    ],
+    "alts": [],
+    "note": "単数形は woman（ウーマン）、複数形は women です。"
+  },
+  {
+    "id": "j1-P04-03-007",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "女性",
+    "answer": "woman",
+    "choices": [],
+    "alts": [],
+    "note": "単数形は woman（ウーマン）、複数形は women です。"
+  },
+  {
+    "id": "j1-P04-01-008",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "man",
+    "answer": "男性",
+    "choices": [
+      "男性",
+      "女性",
+      "男の子",
+      "少年"
+    ],
+    "alts": [
+      "だんせい",
+      "男の人"
+    ],
+    "note": "単数形は man、複数形は men です。"
+  },
+  {
+    "id": "j1-P04-02-008",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "男性",
+    "answer": "man",
+    "choices": [
+      "man",
+      "woman",
+      "boy",
+      "runner"
+    ],
+    "alts": [],
+    "note": "単数形は man、複数形は men です。"
+  },
+  {
+    "id": "j1-P04-03-008",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "男性",
+    "answer": "man",
+    "choices": [],
+    "alts": [],
+    "note": "単数形は man、複数形は men です。"
+  },
+  {
+    "id": "j1-P04-01-009",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "towel",
+    "answer": "タオル",
+    "choices": [
+      "タオル",
+      "クッキー",
+      "ドローン",
+      "ゼリー"
+    ],
+    "alts": [
+      "たおる"
+    ],
+    "note": "w の発音に注意しましょう。"
+  },
+  {
+    "id": "j1-P04-02-009",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "タオル",
+    "answer": "towel",
+    "choices": [
+      "towel",
+      "cookie",
+      "drone",
+      "jelly"
+    ],
+    "alts": [],
+    "note": "w の発音に注意しましょう。"
+  },
+  {
+    "id": "j1-P04-03-009",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "タオル",
+    "answer": "towel",
+    "choices": [],
+    "alts": [],
+    "note": "w の発音に注意しましょう。"
+  },
+  {
+    "id": "j1-P04-01-010",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "runner",
+    "answer": "ランナー・走者",
+    "choices": [
+      "ランナー・走者",
+      "料理人",
+      "歌手",
+      "プログラマー"
+    ],
+    "alts": [
+      "ランナー",
+      "走る人"
+    ],
+    "note": "run ＋ n ＋ er で「走る人」です。"
+  },
+  {
+    "id": "j1-P04-02-010",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "ランナー・走者",
+    "answer": "runner",
+    "choices": [
+      "runner",
+      "chef",
+      "singer",
+      "programmer"
+    ],
+    "alts": [],
+    "note": "run ＋ n ＋ er で「走る人」です。"
+  },
+  {
+    "id": "j1-P04-03-010",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "ランナー・走者",
+    "answer": "runner",
+    "choices": [],
+    "alts": [],
+    "note": "run ＋ n ＋ er で「走る人」です。"
+  },
+  {
+    "id": "j1-P04-01-011",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "boy",
+    "answer": "男の子・少年",
+    "choices": [
+      "男の子・少年",
+      "女の子",
+      "男性",
+      "女性"
+    ],
+    "alts": [
+      "男の子",
+      "少年"
+    ],
+    "note": "複数形は s をつけて boys です。"
+  },
+  {
+    "id": "j1-P04-02-011",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "男の子・少年",
+    "answer": "boy",
+    "choices": [
+      "boy",
+      "girl",
+      "man",
+      "woman"
+    ],
+    "alts": [],
+    "note": "複数形は s をつけて boys です。"
+  },
+  {
+    "id": "j1-P04-03-011",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "男の子・少年",
+    "answer": "boy",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は s をつけて boys です。"
+  },
+  {
+    "id": "j1-P04-01-012",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "classmate",
+    "answer": "クラスメート・同級生",
+    "choices": [
+      "クラスメート・同級生",
+      "先生",
+      "姉・妹",
+      "ランナー"
+    ],
+    "alts": [
+      "クラスメート",
+      "同級生"
+    ],
+    "note": "class ＋ mate（仲間）です。"
+  },
+  {
+    "id": "j1-P04-02-012",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "クラスメート・同級生",
+    "answer": "classmate",
+    "choices": [
+      "classmate",
+      "teacher",
+      "sister",
+      "runner"
+    ],
+    "alts": [],
+    "note": "class ＋ mate（仲間）です。"
+  },
+  {
+    "id": "j1-P04-03-012",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "クラスメート・同級生",
+    "answer": "classmate",
+    "choices": [],
+    "alts": [],
+    "note": "class ＋ mate（仲間）です。"
+  },
+  {
+    "id": "j1-P04-01-013",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "ready",
+    "answer": "準備ができて",
+    "choices": [
+      "準備ができて",
+      "伝統的な",
+      "甘い",
+      "丸い"
+    ],
+    "alts": [
+      "用意ができて",
+      "できている"
+    ],
+    "note": "Lunch is ready. で「昼食の準備ができました」です。"
+  },
+  {
+    "id": "j1-P04-02-013",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "準備ができて",
+    "answer": "ready",
+    "choices": [
+      "ready",
+      "traditional",
+      "sweet",
+      "round"
+    ],
+    "alts": [],
+    "note": "Lunch is ready. で「昼食の準備ができました」です。"
+  },
+  {
+    "id": "j1-P04-03-013",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "準備ができて",
+    "answer": "ready",
+    "choices": [],
+    "alts": [],
+    "note": "Lunch is ready. で「昼食の準備ができました」です。"
+  },
+  {
+    "id": "j1-P04-01-014",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "meat",
+    "answer": "肉",
+    "choices": [
+      "肉",
+      "魚",
+      "野菜",
+      "果物"
+    ],
+    "alts": [
+      "にく",
+      "お肉"
+    ],
+    "note": "ea は「イー」と長く発音します。"
+  },
+  {
+    "id": "j1-P04-02-014",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "肉",
+    "answer": "meat",
+    "choices": [
+      "meat",
+      "fish",
+      "vegetable",
+      "fruit"
+    ],
+    "alts": [],
+    "note": "ea は「イー」と長く発音します。"
+  },
+  {
+    "id": "j1-P04-03-014",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "肉",
+    "answer": "meat",
+    "choices": [],
+    "alts": [],
+    "note": "ea は「イー」と長く発音します。"
+  },
+  {
+    "id": "j1-P04-01-015",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "worry",
+    "answer": "心配する",
+    "choices": [
+      "心配する",
+      "買う",
+      "見つける",
+      "選ぶ"
+    ],
+    "alts": [
+      "しんぱいする",
+      "不安に思う"
+    ],
+    "note": "Don't worry. で「心配しないで」です。"
+  },
+  {
+    "id": "j1-P04-02-015",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "心配する",
+    "answer": "worry",
+    "choices": [
+      "worry",
+      "buy",
+      "find",
+      "choose"
+    ],
+    "alts": [],
+    "note": "Don't worry. で「心配しないで」です。"
+  },
+  {
+    "id": "j1-P04-03-015",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "心配する",
+    "answer": "worry",
+    "choices": [],
+    "alts": [],
+    "note": "Don't worry. で「心配しないで」です。"
+  },
+  {
+    "id": "j1-P04-01-016",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "legend",
+    "answer": "伝説",
+    "choices": [
+      "伝説",
+      "答え",
+      "ブランド",
+      "ヒント"
+    ],
+    "alts": [
+      "でんせつ",
+      "言い伝え"
+    ],
+    "note": "in Japanese legend で「日本の伝説では」です。"
+  },
+  {
+    "id": "j1-P04-02-016",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "伝説",
+    "answer": "legend",
+    "choices": [
+      "legend",
+      "answer",
+      "brand",
+      "hint"
+    ],
+    "alts": [],
+    "note": "in Japanese legend で「日本の伝説では」です。"
+  },
+  {
+    "id": "j1-P04-03-016",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "伝説",
+    "answer": "legend",
+    "choices": [],
+    "alts": [],
+    "note": "in Japanese legend で「日本の伝説では」です。"
+  },
+  {
+    "id": "j1-P04-01-017",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "lady",
+    "answer": "女性・ご婦人",
+    "choices": [
+      "女性・ご婦人",
+      "男性",
+      "少年",
+      "歌手"
+    ],
+    "alts": [
+      "女性",
+      "婦人",
+      "レディー"
+    ],
+    "note": "woman よりていねいな言い方です。"
+  },
+  {
+    "id": "j1-P04-02-017",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "女性・ご婦人",
+    "answer": "lady",
+    "choices": [
+      "lady",
+      "man",
+      "boy",
+      "singer"
+    ],
+    "alts": [],
+    "note": "woman よりていねいな言い方です。"
+  },
+  {
+    "id": "j1-P04-03-017",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "女性・ご婦人",
+    "answer": "lady",
+    "choices": [],
+    "alts": [],
+    "note": "woman よりていねいな言い方です。"
+  },
+  {
+    "id": "j1-P04-01-018",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "traditional",
+    "answer": "伝統的な",
+    "choices": [
+      "伝統的な",
+      "有名な",
+      "甘い",
+      "すっぱい"
+    ],
+    "alts": [
+      "でんとうてきな"
+    ],
+    "note": "a Japanese traditional dish で「日本の伝統料理」です。"
+  },
+  {
+    "id": "j1-P04-02-018",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "伝統的な",
+    "answer": "traditional",
+    "choices": [
+      "traditional",
+      "famous",
+      "sweet",
+      "sour"
+    ],
+    "alts": [],
+    "note": "a Japanese traditional dish で「日本の伝統料理」です。"
+  },
+  {
+    "id": "j1-P04-03-018",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "伝統的な",
+    "answer": "traditional",
+    "choices": [],
+    "alts": [],
+    "note": "a Japanese traditional dish で「日本の伝統料理」です。"
+  },
+  {
+    "id": "j1-P04-01-019",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "famous",
+    "answer": "有名な",
+    "choices": [
+      "有名な",
+      "伝統的な",
+      "丸い",
+      "大きい"
+    ],
+    "alts": [
+      "ゆうめいな"
+    ],
+    "note": "a famous cook で「有名な料理人」です。"
+  },
+  {
+    "id": "j1-P04-02-019",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "有名な",
+    "answer": "famous",
+    "choices": [
+      "famous",
+      "traditional",
+      "round",
+      "large"
+    ],
+    "alts": [],
+    "note": "a famous cook で「有名な料理人」です。"
+  },
+  {
+    "id": "j1-P04-03-019",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "有名な",
+    "answer": "famous",
+    "choices": [],
+    "alts": [],
+    "note": "a famous cook で「有名な料理人」です。"
+  },
+  {
+    "id": "j1-P04-01-020",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "sweet",
+    "answer": "甘い",
+    "choices": [
+      "甘い",
+      "すっぱい",
+      "重い",
+      "大きい"
+    ],
+    "alts": [
+      "あまい"
+    ],
+    "note": "反対の味は sour（すっぱい）などです。"
+  },
+  {
+    "id": "j1-P04-02-020",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "甘い",
+    "answer": "sweet",
+    "choices": [
+      "sweet",
+      "sour",
+      "heavy",
+      "large"
+    ],
+    "alts": [],
+    "note": "反対の味は sour（すっぱい）などです。"
+  },
+  {
+    "id": "j1-P04-03-020",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "甘い",
+    "answer": "sweet",
+    "choices": [],
+    "alts": [],
+    "note": "反対の味は sour（すっぱい）などです。"
+  },
+  {
+    "id": "j1-P04-01-021",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "sour",
+    "answer": "すっぱい",
+    "choices": [
+      "すっぱい",
+      "甘い",
+      "丸い",
+      "長い"
+    ],
+    "alts": [
+      "酸っぱい"
+    ],
+    "note": "レモンなどの味を表します。"
+  },
+  {
+    "id": "j1-P04-02-021",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "すっぱい",
+    "answer": "sour",
+    "choices": [
+      "sour",
+      "sweet",
+      "round",
+      "long"
+    ],
+    "alts": [],
+    "note": "レモンなどの味を表します。"
+  },
+  {
+    "id": "j1-P04-03-021",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "すっぱい",
+    "answer": "sour",
+    "choices": [],
+    "alts": [],
+    "note": "レモンなどの味を表します。"
+  },
+  {
+    "id": "j1-P04-01-022",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "answer",
+    "answer": "答え",
+    "choices": [
+      "答え",
+      "質問",
+      "ヒント",
+      "伝説"
+    ],
+    "alts": [
+      "こたえ",
+      "回答"
+    ],
+    "note": "w は発音しません（アンサー）。"
+  },
+  {
+    "id": "j1-P04-02-022",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "答え",
+    "answer": "answer",
+    "choices": [
+      "answer",
+      "question",
+      "hint",
+      "legend"
+    ],
+    "alts": [],
+    "note": "w は発音しません（アンサー）。"
+  },
+  {
+    "id": "j1-P04-03-022",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "答え",
+    "answer": "answer",
+    "choices": [],
+    "alts": [],
+    "note": "w は発音しません（アンサー）。"
+  },
+  {
+    "id": "j1-P04-01-023",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "round",
+    "answer": "丸い",
+    "choices": [
+      "丸い",
+      "長い",
+      "大きい",
+      "小さい"
+    ],
+    "alts": [
+      "まるい"
+    ],
+    "note": "It's round. で「それは丸いです」です。"
+  },
+  {
+    "id": "j1-P04-02-023",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "丸い",
+    "answer": "round",
+    "choices": [
+      "round",
+      "long",
+      "large",
+      "small"
+    ],
+    "alts": [],
+    "note": "It's round. で「それは丸いです」です。"
+  },
+  {
+    "id": "j1-P04-03-023",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "丸い",
+    "answer": "round",
+    "choices": [],
+    "alts": [],
+    "note": "It's round. で「それは丸いです」です。"
+  },
+  {
+    "id": "j1-P04-01-024",
+    "unit": "P04",
+    "type": "word_en_to_ja_choice",
+    "question": "programmer",
+    "answer": "プログラマー",
+    "choices": [
+      "プログラマー",
+      "料理人",
+      "歌手",
+      "ランナー"
+    ],
+    "alts": [
+      "プログラムを作る人"
+    ],
+    "note": "m が2つ重なります。"
+  },
+  {
+    "id": "j1-P04-02-024",
+    "unit": "P04",
+    "type": "word_ja_to_en_choice",
+    "question": "プログラマー",
+    "answer": "programmer",
+    "choices": [
+      "programmer",
+      "chef",
+      "singer",
+      "runner"
+    ],
+    "alts": [],
+    "note": "m が2つ重なります。"
+  },
+  {
+    "id": "j1-P04-03-024",
+    "unit": "P04",
+    "type": "word_ja_to_en_input",
+    "question": "プログラマー",
+    "answer": "programmer",
+    "choices": [],
+    "alts": [],
+    "note": "m が2つ重なります。"
+  },
+  {
+    "id": "j1-P04-07-001",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "track and field",
+    "answer": "陸上競技",
+    "choices": [
+      "陸上競技",
+      "野球",
+      "水泳",
+      "卓球"
+    ],
+    "alts": [
+      "りくじょうきょうぎ",
+      "陸上"
+    ],
+    "note": "トラックとフィールドの競技のことです。"
+  },
+  {
+    "id": "j1-P04-08-001",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "陸上競技",
+    "answer": "track and field",
+    "choices": [
+      "track and field",
+      "baseball",
+      "swimming",
+      "table tennis"
+    ],
+    "alts": [],
+    "note": "トラックとフィールドの競技のことです。"
+  },
+  {
+    "id": "j1-P04-09-001",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "陸上競技",
+    "answer": "track and field",
+    "choices": [],
+    "alts": [],
+    "note": "トラックとフィールドの競技のことです。"
+  },
+  {
+    "id": "j1-P04-07-002",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "deep-fried",
+    "answer": "油で揚げた",
+    "choices": [
+      "油で揚げた",
+      "甘い",
+      "すっぱい",
+      "冷たい"
+    ],
+    "alts": [
+      "揚げた",
+      "あげた"
+    ],
+    "note": "deep-fried tofu で「油揚げ」という意味です。"
+  },
+  {
+    "id": "j1-P04-08-002",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "油で揚げた",
+    "answer": "deep-fried",
+    "choices": [
+      "deep-fried",
+      "sweet",
+      "sour",
+      "cold"
+    ],
+    "alts": [],
+    "note": "deep-fried tofu で「油揚げ」という意味です。"
+  },
+  {
+    "id": "j1-P04-09-002",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "油で揚げた",
+    "answer": "deep-fried",
+    "choices": [],
+    "alts": [],
+    "note": "deep-fried tofu で「油揚げ」という意味です。"
+  },
+  {
+    "id": "j1-P04-07-003",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Would you like",
+    "answer": "〜はいかがですか",
+    "choices": [
+      "〜はいかがですか",
+      "〜は好きですか",
+      "〜ができますか",
+      "〜はどこですか"
+    ],
+    "alts": [
+      "いかがですか",
+      "〜を飲みませんか"
+    ],
+    "note": "相手に飲み物などをていねいにすすめるときに使います。"
+  },
+  {
+    "id": "j1-P04-08-003",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜はいかがですか",
+    "answer": "Would you like",
+    "choices": [
+      "Would you like",
+      "Do you like",
+      "Can you",
+      "Where is"
+    ],
+    "alts": [],
+    "note": "相手に飲み物などをていねいにすすめるときに使います。"
+  },
+  {
+    "id": "j1-P04-09-003",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜はいかがですか",
+    "answer": "Would you like",
+    "choices": [],
+    "alts": [],
+    "note": "相手に飲み物などをていねいにすすめるときに使います。"
+  },
+  {
+    "id": "j1-P04-07-004",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "high school",
+    "answer": "高校",
+    "choices": [
+      "高校",
+      "中学校",
+      "小学校",
+      "図書館"
+    ],
+    "alts": [
+      "こうこう",
+      "高等学校"
+    ],
+    "note": "high school student で「高校生」です。"
+  },
+  {
+    "id": "j1-P04-08-004",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "高校",
+    "answer": "high school",
+    "choices": [
+      "high school",
+      "junior high school",
+      "elementary school",
+      "library"
+    ],
+    "alts": [],
+    "note": "high school student で「高校生」です。"
+  },
+  {
+    "id": "j1-P04-09-004",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "高校",
+    "answer": "high school",
+    "choices": [],
+    "alts": [],
+    "note": "high school student で「高校生」です。"
+  },
+  {
+    "id": "j1-P04-07-005",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "I got it!",
+    "answer": "わかった！",
+    "choices": [
+      "わかった！",
+      "その通り。",
+      "心配しないで。",
+      "どうぞ召し上がれ。"
+    ],
+    "alts": [
+      "わかった",
+      "わかりました"
+    ],
+    "note": "クイズの答えなどを思いついたときに使います。"
+  },
+  {
+    "id": "j1-P04-08-005",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "わかった！",
+    "answer": "I got it!",
+    "choices": [
+      "I got it!",
+      "That's right.",
+      "Don't worry.",
+      "Let's eat."
+    ],
+    "alts": [],
+    "note": "クイズの答えなどを思いついたときに使います。"
+  },
+  {
+    "id": "j1-P04-09-005",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "わかった！",
+    "answer": "I got it!",
+    "choices": [],
+    "alts": [],
+    "note": "クイズの答えなどを思いついたときに使います。"
+  },
+  {
+    "id": "j1-P04-07-006",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "That's right.",
+    "answer": "その通りです。",
+    "choices": [
+      "その通りです。",
+      "わかりません。",
+      "心配しないで。",
+      "ごめんなさい。"
+    ],
+    "alts": [
+      "正解です",
+      "その通り",
+      "合っています"
+    ],
+    "note": "相手の答えが正しいときの返事です。"
+  },
+  {
+    "id": "j1-P04-08-006",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "その通りです。",
+    "answer": "That's right.",
+    "choices": [
+      "That's right.",
+      "I don't know.",
+      "Don't worry.",
+      "I'm sorry."
+    ],
+    "alts": [],
+    "note": "相手の答えが正しいときの返事です。"
+  },
+  {
+    "id": "j1-P04-09-006",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "その通りです。",
+    "answer": "That's right.",
+    "choices": [],
+    "alts": [],
+    "note": "相手の答えが正しいときの返事です。"
+  },
+  {
+    "id": "j1-P04-07-007",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Don't worry.",
+    "answer": "心配しないで。",
+    "choices": [
+      "心配しないで。",
+      "準備できました。",
+      "わかりました。",
+      "その通りです。"
+    ],
+    "alts": [
+      "しんぱいしないで",
+      "気にしないで",
+      "大丈夫だよ"
+    ],
+    "note": "相手を安心させるときの表現です。"
+  },
+  {
+    "id": "j1-P04-08-007",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "心配しないで。",
+    "answer": "Don't worry.",
+    "choices": [
+      "Don't worry.",
+      "It's ready.",
+      "I got it.",
+      "That's right."
+    ],
+    "alts": [],
+    "note": "相手を安心させるときの表現です。"
+  },
+  {
+    "id": "j1-P04-09-007",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "心配しないで。",
+    "answer": "Don't worry.",
+    "choices": [],
+    "alts": [],
+    "note": "相手を安心させるときの表現です。"
+  },
+  {
+    "id": "j1-P04-07-008",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "years old",
+    "answer": "〜歳",
+    "choices": [
+      "〜歳",
+      "〜時",
+      "〜人",
+      "〜個"
+    ],
+    "alts": [
+      "歳",
+      "さい"
+    ],
+    "note": "12 years old で「12歳」です。1歳のときは year old。"
+  },
+  {
+    "id": "j1-P04-08-008",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜歳",
+    "answer": "years old",
+    "choices": [
+      "years old",
+      "o'clock",
+      "people",
+      "things"
+    ],
+    "alts": [],
+    "note": "12 years old で「12歳」です。1歳のときは year old。"
+  },
+  {
+    "id": "j1-P04-09-008",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜歳",
+    "answer": "years old",
+    "choices": [],
+    "alts": [],
+    "note": "12 years old で「12歳」です。1歳のときは year old。"
+  },
+  {
+    "id": "j1-P04-07-009",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "custard pudding",
+    "answer": "カスタードプリン",
+    "choices": [
+      "カスタードプリン",
+      "コーヒーゼリー",
+      "油揚げ",
+      "茶わんむし"
+    ],
+    "alts": [
+      "プリン",
+      "ぷりん"
+    ],
+    "note": "茶わんむしを英語で説明するときに例として出てきます。"
+  },
+  {
+    "id": "j1-P04-08-009",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "カスタードプリン",
+    "answer": "custard pudding",
+    "choices": [
+      "custard pudding",
+      "coffee jelly",
+      "deep-fried tofu",
+      "chawan-mushi"
+    ],
+    "alts": [],
+    "note": "茶わんむしを英語で説明するときに例として出てきます。"
+  },
+  {
+    "id": "j1-P04-09-009",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "カスタードプリン",
+    "answer": "custard pudding",
+    "choices": [],
+    "alts": [],
+    "note": "茶わんむしを英語で説明するときに例として出てきます。"
+  },
+  {
+    "id": "j1-P04-07-010",
+    "unit": "P04",
+    "type": "idiom_en_to_ja_choice",
+    "question": "favorite food",
+    "answer": "一番好きな食べ物",
+    "choices": [
+      "一番好きな食べ物",
+      "伝統料理",
+      "昼食",
+      "甘いお菓子"
+    ],
+    "alts": [
+      "大好きな食べ物",
+      "好物"
+    ],
+    "note": "favorite は「一番好きな」という意味です。"
+  },
+  {
+    "id": "j1-P04-08-010",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_choice",
+    "question": "一番好きな食べ物",
+    "answer": "favorite food",
+    "choices": [
+      "favorite food",
+      "traditional dish",
+      "lunch",
+      "sweet cookie"
+    ],
+    "alts": [],
+    "note": "favorite は「一番好きな」という意味です。"
+  },
+  {
+    "id": "j1-P04-09-010",
+    "unit": "P04",
+    "type": "idiom_ja_to_en_input",
+    "question": "一番好きな食べ物",
+    "answer": "favorite food",
+    "choices": [],
+    "alts": [],
+    "note": "favorite は「一番好きな」という意味です。"
+  },
+  {
+    "id": "j1-P04-04-001",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "This is yokan.",
+    "answer": "これはようかんです。",
+    "choices": [
+      "これはようかんです。",
+      "あれはようかんです。",
+      "これはようかんではありません。",
+      "あれはようかんですか。"
+    ],
+    "alts": [
+      "これは羊羹です。"
+    ],
+    "note": "近くにある1つのものを紹介するときは This is 〜. を使います。"
+  },
+  {
+    "id": "j1-P04-05-001",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "これはようかんです。",
+    "answer": "This is yokan.",
+    "choices": [
+      "This is yokan.",
+      "That is yokan.",
+      "This isn't yokan.",
+      "Is that yokan?"
+    ],
+    "alts": [],
+    "note": "近くにある1つのものを紹介するときは This is 〜. を使います。"
+  },
+  {
+    "id": "j1-P04-06-001",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "これはようかんです。",
+    "answer": "This is yokan.",
+    "choices": [],
+    "alts": [],
+    "note": "近くにある1つのものを紹介するときは This is 〜. を使います。"
+  },
+  {
+    "id": "j1-P04-04-002",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Is that yokan too?",
+    "answer": "あれもようかんですか。",
+    "choices": [
+      "あれもようかんですか。",
+      "これもようかんですか。",
+      "あれはようかんです。",
+      "あれはゼリーですか。"
+    ],
+    "alts": [
+      "あれも羊羹ですか。"
+    ],
+    "note": "遠くにある1つのものを指すときは that を使います。"
+  },
+  {
+    "id": "j1-P04-05-002",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あれもようかんですか。",
+    "answer": "Is that yokan too?",
+    "choices": [
+      "Is that yokan too?",
+      "Is this yokan too?",
+      "That is yokan.",
+      "Is that jelly?"
+    ],
+    "alts": [],
+    "note": "遠くにある1つのものを指すときは that を使います。"
+  },
+  {
+    "id": "j1-P04-06-002",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "あれもようかんですか。",
+    "answer": "Is that yokan too?",
+    "choices": [],
+    "alts": [],
+    "note": "遠くにある1つのものを指すときは that を使います。"
+  },
+  {
+    "id": "j1-P04-04-003",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "No, it isn't.",
+    "answer": "いいえ、違います。",
+    "choices": [
+      "いいえ、違います。",
+      "はい、そうです。",
+      "いいえ、しません。",
+      "いいえ、できません。"
+    ],
+    "alts": [
+      "いいえ、ちがいます。",
+      "いいえ、そうではありません。"
+    ],
+    "note": "Is this [that] 〜? には it を使って答えます。"
+  },
+  {
+    "id": "j1-P04-05-003",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いいえ、違います。",
+    "answer": "No, it isn't.",
+    "choices": [
+      "No, it isn't.",
+      "Yes, it is.",
+      "No, I don't.",
+      "No, I can't."
+    ],
+    "alts": [
+      "No, it is not."
+    ],
+    "note": "Is this [that] 〜? には it を使って答えます。"
+  },
+  {
+    "id": "j1-P04-06-003",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "いいえ、違います。",
+    "answer": "No, it isn't.",
+    "choices": [],
+    "alts": [
+      "No, it is not."
+    ],
+    "note": "Is this [that] 〜? には it を使って答えます。"
+  },
+  {
+    "id": "j1-P04-04-004",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Let's buy some cookies.",
+    "answer": "クッキーをいくつか買いましょう。",
+    "choices": [
+      "クッキーをいくつか買いましょう。",
+      "クッキーをいくつか作りましょう。",
+      "クッキーを食べましょう。",
+      "ゼリーをいくつか買いましょう。"
+    ],
+    "alts": [
+      "クッキーを買いましょう。"
+    ],
+    "note": "buy は「買う」という意味です。"
+  },
+  {
+    "id": "j1-P04-05-004",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "クッキーをいくつか買いましょう。",
+    "answer": "Let's buy some cookies.",
+    "choices": [
+      "Let's buy some cookies.",
+      "Let's make some cookies.",
+      "Let's eat cookies.",
+      "Let's buy some jelly."
+    ],
+    "alts": [],
+    "note": "buy は「買う」という意味です。"
+  },
+  {
+    "id": "j1-P04-06-004",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "クッキーをいくつか買いましょう。",
+    "answer": "Let's buy some cookies.",
+    "choices": [],
+    "alts": [],
+    "note": "buy は「買う」という意味です。"
+  },
+  {
+    "id": "j1-P04-04-005",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Who is this woman?",
+    "answer": "この女性はだれですか。",
+    "choices": [
+      "この女性はだれですか。",
+      "あの女性はだれですか。",
+      "この男性はだれですか。",
+      "彼女はだれですか。"
+    ],
+    "alts": [
+      "この女の人はだれですか。"
+    ],
+    "note": "「だれ」をたずねるときは文の最初に Who を置きます。"
+  },
+  {
+    "id": "j1-P04-05-005",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "この女性はだれですか。",
+    "answer": "Who is this woman?",
+    "choices": [
+      "Who is this woman?",
+      "Who is that woman?",
+      "Who is this man?",
+      "Who is she?"
+    ],
+    "alts": [
+      "Who's this woman?"
+    ],
+    "note": "「だれ」をたずねるときは文の最初に Who を置きます。"
+  },
+  {
+    "id": "j1-P04-06-005",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "この女性はだれですか。",
+    "answer": "Who is this woman?",
+    "choices": [],
+    "alts": [
+      "Who's this woman?"
+    ],
+    "note": "「だれ」をたずねるときは文の最初に Who を置きます。"
+  },
+  {
+    "id": "j1-P04-04-006",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She is Rami, a famous cook.",
+    "answer": "彼女は有名な料理人のラミです。",
+    "choices": [
+      "彼女は有名な料理人のラミです。",
+      "彼は有名な料理人のラミです。",
+      "彼女は有名な歌手のラミです。",
+      "彼女は有名な先生です。"
+    ],
+    "alts": [
+      "彼女は有名なコックのラミです。"
+    ],
+    "note": "コンマ（,）で人名に説明をつけ加えています。"
+  },
+  {
+    "id": "j1-P04-05-006",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女は有名な料理人のラミです。",
+    "answer": "She is Rami, a famous cook.",
+    "choices": [
+      "She is Rami, a famous cook.",
+      "He is Rami, a famous cook.",
+      "She is Rami, a famous singer.",
+      "She is a famous teacher."
+    ],
+    "alts": [
+      "She's Rami, a famous cook."
+    ],
+    "note": "コンマ（,）で人名に説明をつけ加えています。"
+  },
+  {
+    "id": "j1-P04-06-006",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女は有名な料理人のラミです。",
+    "answer": "She is Rami, a famous cook.",
+    "choices": [],
+    "alts": [
+      "She's Rami, a famous cook."
+    ],
+    "note": "コンマ（,）で人名に説明をつけ加えています。"
+  },
+  {
+    "id": "j1-P04-04-007",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Is this a dog?",
+    "answer": "これは犬ですか。",
+    "choices": [
+      "これは犬ですか。",
+      "あれは犬ですか。",
+      "これはうまですか。",
+      "これは犬です。"
+    ],
+    "alts": [
+      "これはいぬですか。"
+    ],
+    "note": "be動詞の is を主語の前に出して疑問文にします。"
+  },
+  {
+    "id": "j1-P04-05-007",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "これは犬ですか。",
+    "answer": "Is this a dog?",
+    "choices": [
+      "Is this a dog?",
+      "Is that a dog?",
+      "Is this a horse?",
+      "This is a dog."
+    ],
+    "alts": [],
+    "note": "be動詞の is を主語の前に出して疑問文にします。"
+  },
+  {
+    "id": "j1-P04-06-007",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "これは犬ですか。",
+    "answer": "Is this a dog?",
+    "choices": [],
+    "alts": [],
+    "note": "be動詞の is を主語の前に出して疑問文にします。"
+  },
+  {
+    "id": "j1-P04-04-008",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Lunch is ready.",
+    "answer": "昼食の準備ができました。",
+    "choices": [
+      "昼食の準備ができました。",
+      "夕食の準備ができました。",
+      "昼食は美味しいです。",
+      "昼食を食べましょう。"
+    ],
+    "alts": [
+      "お昼ごはんができました。",
+      "ランチができました。"
+    ],
+    "note": "食事の用意ができたときの決まり文句です。"
+  },
+  {
+    "id": "j1-P04-05-008",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "昼食の準備ができました。",
+    "answer": "Lunch is ready.",
+    "choices": [
+      "Lunch is ready.",
+      "Dinner is ready.",
+      "Lunch is delicious.",
+      "Let's eat lunch."
+    ],
+    "alts": [],
+    "note": "食事の用意ができたときの決まり文句です。"
+  },
+  {
+    "id": "j1-P04-06-008",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "昼食の準備ができました。",
+    "answer": "Lunch is ready.",
+    "choices": [],
+    "alts": [],
+    "note": "食事の用意ができたときの決まり文句です。"
+  },
+  {
+    "id": "j1-P04-04-009",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "This is deep-fried tofu.",
+    "answer": "これは油揚げです。",
+    "choices": [
+      "これは油揚げです。",
+      "あれは油揚げです。",
+      "これはきつねうどんです。",
+      "これは茶わんむしです。"
+    ],
+    "alts": [
+      "これは油で揚げた豆腐です。"
+    ],
+    "note": "日本の食べ物を英語で説明するときに便利な言い方です。"
+  },
+  {
+    "id": "j1-P04-05-009",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "これは油揚げです。",
+    "answer": "This is deep-fried tofu.",
+    "choices": [
+      "This is deep-fried tofu.",
+      "That is deep-fried tofu.",
+      "This is kitsune udon.",
+      "This is chawan-mushi."
+    ],
+    "alts": [],
+    "note": "日本の食べ物を英語で説明するときに便利な言い方です。"
+  },
+  {
+    "id": "j1-P04-06-009",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "これは油揚げです。",
+    "answer": "This is deep-fried tofu.",
+    "choices": [],
+    "alts": [],
+    "note": "日本の食べ物を英語で説明するときに便利な言い方です。"
+  },
+  {
+    "id": "j1-P04-04-010",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Would you like some tea?",
+    "answer": "お茶はいかがですか。",
+    "choices": [
+      "お茶はいかがですか。",
+      "お茶は好きですか。",
+      "お茶を飲みますか。",
+      "お茶を持っていますか。"
+    ],
+    "alts": [
+      "お茶をいかがですか。",
+      "紅茶はいかがですか。"
+    ],
+    "note": "肯定の返事は Yes, please. などです。"
+  },
+  {
+    "id": "j1-P04-05-010",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "お茶はいかがですか。",
+    "answer": "Would you like some tea?",
+    "choices": [
+      "Would you like some tea?",
+      "Do you like tea?",
+      "Do you drink tea?",
+      "Do you have tea?"
+    ],
+    "alts": [],
+    "note": "肯定の返事は Yes, please. などです。"
+  },
+  {
+    "id": "j1-P04-06-010",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "お茶はいかがですか。",
+    "answer": "Would you like some tea?",
+    "choices": [],
+    "alts": [],
+    "note": "肯定の返事は Yes, please. などです。"
+  },
+  {
+    "id": "j1-P04-04-011",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Who's this lady?",
+    "answer": "このご婦人はだれですか。",
+    "choices": [
+      "このご婦人はだれですか。",
+      "この男性はだれですか。",
+      "あの女性はだれですか。",
+      "この女性は先生ですか。"
+    ],
+    "alts": [
+      "この女性はだれですか。",
+      "この女の人はだれですか。"
+    ],
+    "note": "Who's は Who is の短縮形です。lady は woman よりていねいな言い方です。"
+  },
+  {
+    "id": "j1-P04-05-011",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "このご婦人はだれですか。",
+    "answer": "Who's this lady?",
+    "choices": [
+      "Who's this lady?",
+      "Who's this man?",
+      "Who's that lady?",
+      "Is this lady a teacher?"
+    ],
+    "alts": [
+      "Who is this lady?"
+    ],
+    "note": "Who's は Who is の短縮形です。lady は woman よりていねいな言い方です。"
+  },
+  {
+    "id": "j1-P04-06-011",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "このご婦人はだれですか。",
+    "answer": "Who's this lady?",
+    "choices": [],
+    "alts": [
+      "Who is this lady?"
+    ],
+    "note": "Who's は Who is の短縮形です。lady は woman よりていねいな言い方です。"
+  },
+  {
+    "id": "j1-P04-04-012",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She's my sister Aki.",
+    "answer": "彼女は私の妹（姉）のアキです。",
+    "choices": [
+      "彼女は私の妹（姉）のアキです。",
+      "彼女は私の友だちのアキです。",
+      "彼は私の兄（弟）のアキです。",
+      "彼女は私の母です。"
+    ],
+    "alts": [
+      "彼女は私の妹のアキです。",
+      "彼女は私の姉のアキです。"
+    ],
+    "note": "sister は姉にも妹にも使います。"
+  },
+  {
+    "id": "j1-P04-05-012",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女は私の妹（姉）のアキです。",
+    "answer": "She's my sister Aki.",
+    "choices": [
+      "She's my sister Aki.",
+      "She's my friend Aki.",
+      "He's my brother Aki.",
+      "She's my mother."
+    ],
+    "alts": [
+      "She is my sister Aki."
+    ],
+    "note": "sister は姉にも妹にも使います。"
+  },
+  {
+    "id": "j1-P04-06-012",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女は私の妹（姉）のアキです。",
+    "answer": "She's my sister Aki.",
+    "choices": [],
+    "alts": [
+      "She is my sister Aki."
+    ],
+    "note": "sister は姉にも妹にも使います。"
+  },
+  {
+    "id": "j1-P04-04-013",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She's a chef in Texas.",
+    "answer": "彼女はテキサスのシェフです。",
+    "choices": [
+      "彼女はテキサスのシェフです。",
+      "彼女は日本のシェフです。",
+      "彼はテキサスのシェフです。",
+      "彼女はテキサスの先生です。"
+    ],
+    "alts": [
+      "彼女はテキサスにいるシェフです。"
+    ],
+    "note": "職業の前には a / an をつけます。"
+  },
+  {
+    "id": "j1-P04-05-013",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女はテキサスのシェフです。",
+    "answer": "She's a chef in Texas.",
+    "choices": [
+      "She's a chef in Texas.",
+      "She's a chef in Japan.",
+      "He's a chef in Texas.",
+      "She's a teacher in Texas."
+    ],
+    "alts": [
+      "She is a chef in Texas."
+    ],
+    "note": "職業の前には a / an をつけます。"
+  },
+  {
+    "id": "j1-P04-06-013",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女はテキサスのシェフです。",
+    "answer": "She's a chef in Texas.",
+    "choices": [],
+    "alts": [
+      "She is a chef in Texas."
+    ],
+    "note": "職業の前には a / an をつけます。"
+  },
+  {
+    "id": "j1-P04-04-014",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "It's a Japanese traditional dish.",
+    "answer": "それは日本の伝統料理です。",
+    "choices": [
+      "それは日本の伝統料理です。",
+      "それは有名な日本食です。",
+      "それは甘いお菓子です。",
+      "それは私の好きな料理です。"
+    ],
+    "alts": [
+      "これは日本の伝統料理です。"
+    ],
+    "note": "dish は「料理」という意味です。"
+  },
+  {
+    "id": "j1-P04-05-014",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "それは日本の伝統料理です。",
+    "answer": "It's a Japanese traditional dish.",
+    "choices": [
+      "It's a Japanese traditional dish.",
+      "It's a famous Japanese food.",
+      "It's a sweet cookie.",
+      "It's my favorite dish."
+    ],
+    "alts": [
+      "It is a Japanese traditional dish."
+    ],
+    "note": "dish は「料理」という意味です。"
+  },
+  {
+    "id": "j1-P04-06-014",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "それは日本の伝統料理です。",
+    "answer": "It's a Japanese traditional dish.",
+    "choices": [],
+    "alts": [
+      "It is a Japanese traditional dish."
+    ],
+    "note": "dish は「料理」という意味です。"
+  },
+  {
+    "id": "j1-P04-04-015",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Is chawan-mushi sweet?",
+    "answer": "茶わんむしは甘いですか。",
+    "choices": [
+      "茶わんむしは甘いですか。",
+      "茶わんむしはおいしいですか。",
+      "茶わんむしはすっぱいですか。",
+      "茶わんむしは日本の料理ですか。"
+    ],
+    "alts": [
+      "茶碗蒸しは甘いですか。"
+    ],
+    "note": "形容詞 sweet を文末に置いて性質をたずねています。"
+  },
+  {
+    "id": "j1-P04-05-015",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "茶わんむしは甘いですか。",
+    "answer": "Is chawan-mushi sweet?",
+    "choices": [
+      "Is chawan-mushi sweet?",
+      "Is chawan-mushi delicious?",
+      "Is chawan-mushi sour?",
+      "Is chawan-mushi a Japanese dish?"
+    ],
+    "alts": [],
+    "note": "形容詞 sweet を文末に置いて性質をたずねています。"
+  },
+  {
+    "id": "j1-P04-06-015",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "茶わんむしは甘いですか。",
+    "answer": "Is chawan-mushi sweet?",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞 sweet を文末に置いて性質をたずねています。"
+  },
+  {
+    "id": "j1-P04-04-016",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "No, but it's delicious.",
+    "answer": "いいえ、でもおいしいですよ。",
+    "choices": [
+      "いいえ、でもおいしいですよ。",
+      "はい、とても甘いです。",
+      "いいえ、すっぱいです。",
+      "いいえ、高すぎます。"
+    ],
+    "alts": [
+      "いいえ、でも美味しいです。",
+      "違います、でもおいしいですよ。"
+    ],
+    "note": "but（でも）で反対の意味の文をつないでいます。"
+  },
+  {
+    "id": "j1-P04-05-016",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "いいえ、でもおいしいですよ。",
+    "answer": "No, but it's delicious.",
+    "choices": [
+      "No, but it's delicious.",
+      "Yes, it's very sweet.",
+      "No, it's sour.",
+      "No, it's too expensive."
+    ],
+    "alts": [
+      "No, but it is delicious."
+    ],
+    "note": "but（でも）で反対の意味の文をつないでいます。"
+  },
+  {
+    "id": "j1-P04-06-016",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "いいえ、でもおいしいですよ。",
+    "answer": "No, but it's delicious.",
+    "choices": [],
+    "alts": [
+      "No, but it is delicious."
+    ],
+    "note": "but（でも）で反対の意味の文をつないでいます。"
+  },
+  {
+    "id": "j1-P04-04-017",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "He is a programmer.",
+    "answer": "彼はプログラマーです。",
+    "choices": [
+      "彼はプログラマーです。",
+      "彼女はプログラマーです。",
+      "彼は高校生です。",
+      "彼は料理人です。"
+    ],
+    "alts": [
+      "彼はプログラマーだ。"
+    ],
+    "note": "男性1人を受ける代名詞は he です。"
+  },
+  {
+    "id": "j1-P04-05-017",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼はプログラマーです。",
+    "answer": "He is a programmer.",
+    "choices": [
+      "He is a programmer.",
+      "She is a programmer.",
+      "He is a high school student.",
+      "He is a chef."
+    ],
+    "alts": [
+      "He's a programmer."
+    ],
+    "note": "男性1人を受ける代名詞は he です。"
+  },
+  {
+    "id": "j1-P04-06-017",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼はプログラマーです。",
+    "answer": "He is a programmer.",
+    "choices": [],
+    "alts": [
+      "He's a programmer."
+    ],
+    "note": "男性1人を受ける代名詞は he です。"
+  },
+  {
+    "id": "j1-P04-04-018",
+    "unit": "P04",
+    "type": "sentence_en_to_ja_choice",
+    "question": "She is a high school student.",
+    "answer": "彼女は高校生です。",
+    "choices": [
+      "彼女は高校生です。",
+      "彼は高校生です。",
+      "彼女は中学生です。",
+      "彼女は先生です。"
+    ],
+    "alts": [
+      "彼女は高校の生徒です。"
+    ],
+    "note": "女性1人を受ける代名詞は she です。"
+  },
+  {
+    "id": "j1-P04-05-018",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_choice",
+    "question": "彼女は高校生です。",
+    "answer": "She is a high school student.",
+    "choices": [
+      "She is a high school student.",
+      "He is a high school student.",
+      "She is a junior high school student.",
+      "She is a teacher."
+    ],
+    "alts": [
+      "She's a high school student."
+    ],
+    "note": "女性1人を受ける代名詞は she です。"
+  },
+  {
+    "id": "j1-P04-06-018",
+    "unit": "P04",
+    "type": "sentence_ja_to_en_input",
+    "question": "彼女は高校生です。",
+    "answer": "She is a high school student.",
+    "choices": [],
+    "alts": [
+      "She's a high school student."
+    ],
+    "note": "女性1人を受ける代名詞は she です。"
+  }
+]

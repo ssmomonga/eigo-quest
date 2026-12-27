@@ -20,8 +20,9 @@ description: Eigo Quest の .agent/rules/*.md に新しい開発・設計・試�
 3. `.agent/rules/data-and-security-rules.md`（`trigger: manual`）— プライバシー・XSS/セキュリティ・データ互換性・問題データ品質
 4. `.agent/rules/development-workflow.md`（`trigger: manual`）— 開発ワークフロー（Step 1〜6）・5体エージェント運用・承認ゲート
 5. `.agent/rules/testing-rules.md`（`trigger: manual`）— コードレビュー5観点・静的/単体/ブラウザ/セキュリティ試験・PDCA
+6. `.agent/rules/question-authoring-rules.md`（`trigger: manual`）— 問題JSON作成規約・ID体系・9種パターン・選択肢品質・元画像安全運用
 
-※新規ファイルは上記 1〜5 に収まらない独立テーマのみとし、**詳細ルールは原則 `trigger: manual`** で作成して常時ロードの肥大化を防ぐ。
+※新規ファイルは上記 1〜6 に収まらない独立テーマのみとし、**詳細ルールは原則 `trigger: manual`** で作成して常時ロードの肥大化を防ぐ。
 
 ## 手順
 

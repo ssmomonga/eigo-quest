@@ -1,0 +1,2217 @@
+[
+  {
+    "id": "j1-P07-01-001",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "near",
+    "answer": "〜の近くに",
+    "choices": [
+      "〜の近くに",
+      "〜の後ろに",
+      "〜の下に",
+      "〜の遠くに"
+    ],
+    "alts": [],
+    "note": "場所を表す前置詞。near my house（私の家の近くに）。"
+  },
+  {
+    "id": "j1-P07-02-001",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "〜の近くに",
+    "answer": "near",
+    "choices": [
+      "near",
+      "far",
+      "under",
+      "next"
+    ],
+    "alts": [],
+    "note": "場所を表す前置詞。near my house（私の家の近くに）。"
+  },
+  {
+    "id": "j1-P07-03-001",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "〜の近くに",
+    "answer": "near",
+    "choices": [],
+    "alts": [],
+    "note": "場所を表す前置詞。near my house（私の家の近くに）。"
+  },
+  {
+    "id": "j1-P07-01-002",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "those",
+    "answer": "あれらの",
+    "choices": [
+      "あれらの",
+      "これらの",
+      "あの",
+      "この"
+    ],
+    "alts": [],
+    "note": "that（あれ／あの）の複数形。遠くにある複数のものを指す。"
+  },
+  {
+    "id": "j1-P07-02-002",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "あれらの",
+    "answer": "those",
+    "choices": [
+      "those",
+      "these",
+      "that",
+      "this"
+    ],
+    "alts": [],
+    "note": "that（あれ／あの）の複数形。遠くにある複数のものを指す。"
+  },
+  {
+    "id": "j1-P07-03-002",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "あれらの",
+    "answer": "those",
+    "choices": [],
+    "alts": [],
+    "note": "that（あれ／あの）の複数形。遠くにある複数のものを指す。"
+  },
+  {
+    "id": "j1-P07-01-003",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "college",
+    "answer": "大学",
+    "choices": [
+      "大学",
+      "図書館",
+      "博物館",
+      "動物園"
+    ],
+    "alts": [],
+    "note": "（単科）大学。university よりも身近な大学を指すことも多い。"
+  },
+  {
+    "id": "j1-P07-02-003",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "大学",
+    "answer": "college",
+    "choices": [
+      "college",
+      "library",
+      "museum",
+      "park"
+    ],
+    "alts": [],
+    "note": "（単科）大学。university よりも身近な大学を指すことも多い。"
+  },
+  {
+    "id": "j1-P07-03-003",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "大学",
+    "answer": "college",
+    "choices": [],
+    "alts": [],
+    "note": "（単科）大学。university よりも身近な大学を指すことも多い。"
+  },
+  {
+    "id": "j1-P07-01-004",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "full",
+    "answer": "おなかがいっぱいの",
+    "choices": [
+      "おなかがいっぱいの",
+      "おなかがすいた",
+      "のどがかわいた",
+      "ねむい"
+    ],
+    "alts": [
+      "満腹の",
+      "いっぱいの"
+    ],
+    "note": "I'm full. で「おなかがいっぱいです」。「〜でいっぱいの」の意味もある。"
+  },
+  {
+    "id": "j1-P07-02-004",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "おなかがいっぱいの",
+    "answer": "full",
+    "choices": [
+      "full",
+      "hungry",
+      "sweet",
+      "busy"
+    ],
+    "alts": [],
+    "note": "I'm full. で「おなかがいっぱいです」。「〜でいっぱいの」の意味もある。"
+  },
+  {
+    "id": "j1-P07-03-004",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "おなかがいっぱいの",
+    "answer": "full",
+    "choices": [],
+    "alts": [],
+    "note": "I'm full. で「おなかがいっぱいです」。「〜でいっぱいの」の意味もある。"
+  },
+  {
+    "id": "j1-P07-01-005",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "something",
+    "answer": "何か",
+    "choices": [
+      "何か",
+      "何も〜ない",
+      "すべて",
+      "だれか"
+    ],
+    "alts": [],
+    "note": "something sweet（何か甘いもの）のように、形容詞を後ろに置ける。"
+  },
+  {
+    "id": "j1-P07-02-005",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "何か",
+    "answer": "something",
+    "choices": [
+      "something",
+      "someone",
+      "everything",
+      "nothing"
+    ],
+    "alts": [],
+    "note": "something sweet（何か甘いもの）のように、形容詞を後ろに置ける。"
+  },
+  {
+    "id": "j1-P07-03-005",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "何か",
+    "answer": "something",
+    "choices": [],
+    "alts": [],
+    "note": "something sweet（何か甘いもの）のように、形容詞を後ろに置ける。"
+  },
+  {
+    "id": "j1-P07-01-006",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "far",
+    "answer": "遠くに",
+    "choices": [
+      "遠くに",
+      "近くに",
+      "まっすぐ",
+      "右に"
+    ],
+    "alts": [
+      "遠い"
+    ],
+    "note": "距離が遠いことを表す副詞・形容詞。反意語は near。"
+  },
+  {
+    "id": "j1-P07-02-006",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "遠くに",
+    "answer": "far",
+    "choices": [
+      "far",
+      "near",
+      "over",
+      "around"
+    ],
+    "alts": [],
+    "note": "距離が遠いことを表す副詞・形容詞。反意語は near。"
+  },
+  {
+    "id": "j1-P07-03-006",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "遠くに",
+    "answer": "far",
+    "choices": [],
+    "alts": [],
+    "note": "距離が遠いことを表す副詞・形容詞。反意語は near。"
+  },
+  {
+    "id": "j1-P07-01-007",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "plane",
+    "answer": "飛行機",
+    "choices": [
+      "飛行機",
+      "電車",
+      "自転車",
+      "船"
+    ],
+    "alts": [],
+    "note": "by plane で「飛行機で」。airplane の省略形。"
+  },
+  {
+    "id": "j1-P07-02-007",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "飛行機",
+    "answer": "plane",
+    "choices": [
+      "plane",
+      "train",
+      "bus",
+      "bike"
+    ],
+    "alts": [
+      "airplane"
+    ],
+    "note": "by plane で「飛行機で」。airplane の省略形。"
+  },
+  {
+    "id": "j1-P07-03-007",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "飛行機",
+    "answer": "plane",
+    "choices": [],
+    "alts": [
+      "airplane"
+    ],
+    "note": "by plane で「飛行機で」。airplane の省略形。"
+  },
+  {
+    "id": "j1-P07-01-008",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "exactly",
+    "answer": "そのとおり",
+    "choices": [
+      "そのとおり",
+      "たぶん",
+      "ときどき",
+      "ちがいます"
+    ],
+    "alts": [
+      "まさに"
+    ],
+    "note": "相手の言ったことに強く同意するときに使う表現。"
+  },
+  {
+    "id": "j1-P07-02-008",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "そのとおり",
+    "answer": "exactly",
+    "choices": [
+      "exactly",
+      "usually",
+      "someday",
+      "smoothly"
+    ],
+    "alts": [],
+    "note": "相手の言ったことに強く同意するときに使う表現。"
+  },
+  {
+    "id": "j1-P07-03-008",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "そのとおり",
+    "answer": "exactly",
+    "choices": [],
+    "alts": [],
+    "note": "相手の言ったことに強く同意するときに使う表現。"
+  },
+  {
+    "id": "j1-P07-01-009",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "unique",
+    "answer": "独特の",
+    "choices": [
+      "独特の",
+      "普通の",
+      "有名な",
+      "人気のある"
+    ],
+    "alts": [
+      "ユニークな",
+      "珍しい"
+    ],
+    "note": "他にない珍しい特徴があること。a unique animal（珍しい動物）。"
+  },
+  {
+    "id": "j1-P07-02-009",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "独特の",
+    "answer": "unique",
+    "choices": [
+      "unique",
+      "famous",
+      "popular",
+      "rich"
+    ],
+    "alts": [],
+    "note": "他にない珍しい特徴があること。a unique animal（珍しい動物）。"
+  },
+  {
+    "id": "j1-P07-03-009",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "独特の",
+    "answer": "unique",
+    "choices": [],
+    "alts": [],
+    "note": "他にない珍しい特徴があること。a unique animal（珍しい動物）。"
+  },
+  {
+    "id": "j1-P07-01-010",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "rich",
+    "answer": "豊かな",
+    "choices": [
+      "豊かな",
+      "低い",
+      "小さい",
+      "古い"
+    ],
+    "alts": [
+      "豊富な",
+      "お金持ちの"
+    ],
+    "note": "rich nature で「豊かな自然」。「お金持ちの」という意味もある。"
+  },
+  {
+    "id": "j1-P07-02-010",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "豊かな",
+    "answer": "rich",
+    "choices": [
+      "rich",
+      "low",
+      "small",
+      "old"
+    ],
+    "alts": [],
+    "note": "rich nature で「豊かな自然」。「お金持ちの」という意味もある。"
+  },
+  {
+    "id": "j1-P07-03-010",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "豊かな",
+    "answer": "rich",
+    "choices": [],
+    "alts": [],
+    "note": "rich nature で「豊かな自然」。「お金持ちの」という意味もある。"
+  },
+  {
+    "id": "j1-P07-01-011",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "helicopter",
+    "answer": "ヘリコプター",
+    "choices": [
+      "ヘリコプター",
+      "水上飛行機",
+      "自転車",
+      "新幹線"
+    ],
+    "alts": [],
+    "note": "上空のプロペラで飛ぶ乗り物。by helicopter（ヘリコプターで）。"
+  },
+  {
+    "id": "j1-P07-02-011",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "ヘリコプター",
+    "answer": "helicopter",
+    "choices": [
+      "helicopter",
+      "seaplane",
+      "plane",
+      "bus"
+    ],
+    "alts": [],
+    "note": "上空のプロペラで飛ぶ乗り物。by helicopter（ヘリコプターで）。"
+  },
+  {
+    "id": "j1-P07-03-011",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "ヘリコプター",
+    "answer": "helicopter",
+    "choices": [],
+    "alts": [],
+    "note": "上空のプロペラで飛ぶ乗り物。by helicopter（ヘリコプターで）。"
+  },
+  {
+    "id": "j1-P07-01-012",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "seaplane",
+    "answer": "水上飛行機",
+    "choices": [
+      "水上飛行機",
+      "ヘリコプター",
+      "大型船",
+      "潜水艦"
+    ],
+    "alts": [],
+    "note": "sea（海）＋ plane（飛行機）で、水面から離着陸できる飛行機。"
+  },
+  {
+    "id": "j1-P07-02-012",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "水上飛行機",
+    "answer": "seaplane",
+    "choices": [
+      "seaplane",
+      "helicopter",
+      "plane",
+      "boat"
+    ],
+    "alts": [],
+    "note": "sea（海）＋ plane（飛行機）で、水面から離着陸できる飛行機。"
+  },
+  {
+    "id": "j1-P07-03-012",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "水上飛行機",
+    "answer": "seaplane",
+    "choices": [],
+    "alts": [],
+    "note": "sea（海）＋ plane（飛行機）で、水面から離着陸できる飛行機。"
+  },
+  {
+    "id": "j1-P07-01-013",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "scenery",
+    "answer": "景色",
+    "choices": [
+      "景色",
+      "写真",
+      "地図",
+      "歴史"
+    ],
+    "alts": [
+      "風景"
+    ],
+    "note": "自然などの美しい風景全体を表す。数えない名詞として使う。"
+  },
+  {
+    "id": "j1-P07-02-013",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "景色",
+    "answer": "scenery",
+    "choices": [
+      "scenery",
+      "picture",
+      "island",
+      "nature"
+    ],
+    "alts": [],
+    "note": "自然などの美しい風景全体を表す。数えない名詞として使う。"
+  },
+  {
+    "id": "j1-P07-03-013",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "景色",
+    "answer": "scenery",
+    "choices": [],
+    "alts": [],
+    "note": "自然などの美しい風景全体を表す。数えない名詞として使う。"
+  },
+  {
+    "id": "j1-P07-01-014",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "gorgeous",
+    "answer": "とてもすてきな",
+    "choices": [
+      "とてもすてきな",
+      "こわい",
+      "退屈な",
+      "むずかしい"
+    ],
+    "alts": [
+      "豪華な",
+      "美しい"
+    ],
+    "note": "景色やドレスなどをほめるときに使う形容詞。"
+  },
+  {
+    "id": "j1-P07-02-014",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "とてもすてきな",
+    "answer": "gorgeous",
+    "choices": [
+      "gorgeous",
+      "famous",
+      "foreign",
+      "unique"
+    ],
+    "alts": [],
+    "note": "景色やドレスなどをほめるときに使う形容詞。"
+  },
+  {
+    "id": "j1-P07-03-014",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "とてもすてきな",
+    "answer": "gorgeous",
+    "choices": [],
+    "alts": [],
+    "note": "景色やドレスなどをほめるときに使う形容詞。"
+  },
+  {
+    "id": "j1-P07-01-015",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "land",
+    "answer": "着陸する",
+    "choices": [
+      "着陸する",
+      "出発する",
+      "泳ぐ",
+      "飛ぶ"
+    ],
+    "alts": [
+      "上陸する"
+    ],
+    "note": "動詞で「着陸する／上陸する」。名詞では「陸、土地」。"
+  },
+  {
+    "id": "j1-P07-02-015",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "着陸する",
+    "answer": "land",
+    "choices": [
+      "land",
+      "swim",
+      "fly",
+      "turn"
+    ],
+    "alts": [],
+    "note": "動詞で「着陸する／上陸する」。名詞では「陸、土地」。"
+  },
+  {
+    "id": "j1-P07-03-015",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "着陸する",
+    "answer": "land",
+    "choices": [],
+    "alts": [],
+    "note": "動詞で「着陸する／上陸する」。名詞では「陸、土地」。"
+  },
+  {
+    "id": "j1-P07-01-016",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "someday",
+    "answer": "いつか",
+    "choices": [
+      "いつか",
+      "昨日",
+      "毎日",
+      "今"
+    ],
+    "alts": [],
+    "note": "未来のある日を表す副詞。let's go there someday（いつかそこへ行こう）。"
+  },
+  {
+    "id": "j1-P07-02-016",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "いつか",
+    "answer": "someday",
+    "choices": [
+      "someday",
+      "today",
+      "now",
+      "usually"
+    ],
+    "alts": [],
+    "note": "未来のある日を表す副詞。let's go there someday（いつかそこへ行こう）。"
+  },
+  {
+    "id": "j1-P07-03-016",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "いつか",
+    "answer": "someday",
+    "choices": [],
+    "alts": [],
+    "note": "未来のある日を表す副詞。let's go there someday（いつかそこへ行こう）。"
+  },
+  {
+    "id": "j1-P07-01-017",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "popular",
+    "answer": "人気がある",
+    "choices": [
+      "人気がある",
+      "珍しい",
+      "安い",
+      "高い"
+    ],
+    "alts": [
+      "人気のある"
+    ],
+    "note": "多くの人に好かれていること。very popular（とても人気がある）。"
+  },
+  {
+    "id": "j1-P07-02-017",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "人気がある",
+    "answer": "popular",
+    "choices": [
+      "popular",
+      "unique",
+      "cheap",
+      "rich"
+    ],
+    "alts": [],
+    "note": "多くの人に好かれていること。very popular（とても人気がある）。"
+  },
+  {
+    "id": "j1-P07-03-017",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "人気がある",
+    "answer": "popular",
+    "choices": [],
+    "alts": [],
+    "note": "多くの人に好かれていること。very popular（とても人気がある）。"
+  },
+  {
+    "id": "j1-P07-01-018",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "turtle",
+    "answer": "カメ",
+    "choices": [
+      "カメ",
+      "パンダ",
+      "ライオン",
+      "コアラ"
+    ],
+    "alts": [
+      "かめ",
+      "亀"
+    ],
+    "note": "複数形は turtles。ウミガメやリクガメなど。"
+  },
+  {
+    "id": "j1-P07-02-018",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "カメ",
+    "answer": "turtle",
+    "choices": [
+      "turtle",
+      "panda",
+      "lion",
+      "koala"
+    ],
+    "alts": [],
+    "note": "複数形は turtles。ウミガメやリクガメなど。"
+  },
+  {
+    "id": "j1-P07-03-018",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "カメ",
+    "answer": "turtle",
+    "choices": [],
+    "alts": [],
+    "note": "複数形は turtles。ウミガメやリクガメなど。"
+  },
+  {
+    "id": "j1-P07-01-019",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "cost",
+    "answer": "費用",
+    "choices": [
+      "費用",
+      "時間",
+      "場所",
+      "えさ"
+    ],
+    "alts": [
+      "値段",
+      "コスト"
+    ],
+    "note": "the cost of their feed（それらのえさ代）のように使う。"
+  },
+  {
+    "id": "j1-P07-02-019",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "費用",
+    "answer": "cost",
+    "choices": [
+      "cost",
+      "feed",
+      "gate",
+      "floor"
+    ],
+    "alts": [],
+    "note": "the cost of their feed（それらのえさ代）のように使う。"
+  },
+  {
+    "id": "j1-P07-03-019",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "費用",
+    "answer": "cost",
+    "choices": [],
+    "alts": [],
+    "note": "the cost of their feed（それらのえさ代）のように使う。"
+  },
+  {
+    "id": "j1-P07-01-020",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "guest",
+    "answer": "客",
+    "choices": [
+      "客",
+      "先生",
+      "生徒",
+      "選手"
+    ],
+    "alts": [
+      "来校者",
+      "ゲスト"
+    ],
+    "note": "招待された客や、学校を訪れた来校者のこと。"
+  },
+  {
+    "id": "j1-P07-02-020",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "客",
+    "answer": "guest",
+    "choices": [
+      "guest",
+      "teacher",
+      "student",
+      "player"
+    ],
+    "alts": [],
+    "note": "招待された客や、学校を訪れた来校者のこと。"
+  },
+  {
+    "id": "j1-P07-03-020",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "客",
+    "answer": "guest",
+    "choices": [],
+    "alts": [],
+    "note": "招待された客や、学校を訪れた来校者のこと。"
+  },
+  {
+    "id": "j1-P07-01-021",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "floor",
+    "answer": "階",
+    "choices": [
+      "階",
+      "門",
+      "角",
+      "階段"
+    ],
+    "alts": [
+      "床"
+    ],
+    "note": "on the third floor（3階に）。建物の「階」や「床」を表す。"
+  },
+  {
+    "id": "j1-P07-02-021",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "階",
+    "answer": "floor",
+    "choices": [
+      "floor",
+      "gate",
+      "corner",
+      "stair"
+    ],
+    "alts": [],
+    "note": "on the third floor（3階に）。建物の「階」や「床」を表す。"
+  },
+  {
+    "id": "j1-P07-03-021",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "階",
+    "answer": "floor",
+    "choices": [],
+    "alts": [],
+    "note": "on the third floor（3階に）。建物の「階」や「床」を表す。"
+  },
+  {
+    "id": "j1-P07-01-022",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "foreign",
+    "answer": "外国の",
+    "choices": [
+      "外国の",
+      "地元の",
+      "有名な",
+      "新しい"
+    ],
+    "alts": [],
+    "note": "foreign languages（外国語）のように名詞の前で使う。"
+  },
+  {
+    "id": "j1-P07-02-022",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "外国の",
+    "answer": "foreign",
+    "choices": [
+      "foreign",
+      "famous",
+      "local",
+      "popular"
+    ],
+    "alts": [],
+    "note": "foreign languages（外国語）のように名詞の前で使う。"
+  },
+  {
+    "id": "j1-P07-03-022",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "外国の",
+    "answer": "foreign",
+    "choices": [],
+    "alts": [],
+    "note": "foreign languages（外国語）のように名詞の前で使う。"
+  },
+  {
+    "id": "j1-P07-01-023",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "language",
+    "answer": "言語",
+    "choices": [
+      "言語",
+      "技術",
+      "手本",
+      "動画"
+    ],
+    "alts": [
+      "ことば",
+      "言葉"
+    ],
+    "note": "英語や日本語などのことば。複数形は languages。"
+  },
+  {
+    "id": "j1-P07-02-023",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "言語",
+    "answer": "language",
+    "choices": [
+      "language",
+      "skill",
+      "model",
+      "video"
+    ],
+    "alts": [],
+    "note": "英語や日本語などのことば。複数形は languages。"
+  },
+  {
+    "id": "j1-P07-03-023",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "言語",
+    "answer": "language",
+    "choices": [],
+    "alts": [],
+    "note": "英語や日本語などのことば。複数形は languages。"
+  },
+  {
+    "id": "j1-P07-01-024",
+    "unit": "P07",
+    "type": "word_en_to_ja_choice",
+    "question": "smoothly",
+    "answer": "スムーズに",
+    "choices": [
+      "スムーズに",
+      "ゆっくりと",
+      "大きな声で",
+      "突然に"
+    ],
+    "alts": [
+      "円滑に",
+      "なめらかに"
+    ],
+    "note": "とどこおりなく進む様子。communicate smoothly（円滑に意思疎通する）。"
+  },
+  {
+    "id": "j1-P07-02-024",
+    "unit": "P07",
+    "type": "word_ja_to_en_choice",
+    "question": "スムーズに",
+    "answer": "smoothly",
+    "choices": [
+      "smoothly",
+      "exactly",
+      "usually",
+      "someday"
+    ],
+    "alts": [],
+    "note": "とどこおりなく進む様子。communicate smoothly（円滑に意思疎通する）。"
+  },
+  {
+    "id": "j1-P07-03-024",
+    "unit": "P07",
+    "type": "word_ja_to_en_input",
+    "question": "スムーズに",
+    "answer": "smoothly",
+    "choices": [],
+    "alts": [],
+    "note": "とどこおりなく進む様子。communicate smoothly（円滑に意思疎通する）。"
+  },
+  {
+    "id": "j1-P07-07-001",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "over there",
+    "answer": "あそこに",
+    "choices": [
+      "あそこに",
+      "ここに",
+      "近くに",
+      "後ろに"
+    ],
+    "alts": [
+      "あちらに",
+      "むこうに"
+    ],
+    "note": "話し手から少し離れた場所を指す表現。"
+  },
+  {
+    "id": "j1-P07-08-001",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "あそこに",
+    "answer": "over there",
+    "choices": [
+      "over there",
+      "next to",
+      "a little",
+      "a lot of"
+    ],
+    "alts": [],
+    "note": "話し手から少し離れた場所を指す表現。"
+  },
+  {
+    "id": "j1-P07-09-001",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "あそこに",
+    "answer": "over there",
+    "choices": [],
+    "alts": [],
+    "note": "話し手から少し離れた場所を指す表現。"
+  },
+  {
+    "id": "j1-P07-07-002",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "a little",
+    "answer": "少し",
+    "choices": [
+      "少し",
+      "たくさんの",
+      "全く〜ない",
+      "いつも"
+    ],
+    "alts": [
+      "ちょっと"
+    ],
+    "note": "量や程度が「少し」であることを表す。"
+  },
+  {
+    "id": "j1-P07-08-002",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "少し",
+    "answer": "a little",
+    "choices": [
+      "a little",
+      "a lot of",
+      "over there",
+      "on top of"
+    ],
+    "alts": [],
+    "note": "量や程度が「少し」であることを表す。"
+  },
+  {
+    "id": "j1-P07-09-002",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "少し",
+    "answer": "a little",
+    "choices": [],
+    "alts": [],
+    "note": "量や程度が「少し」であることを表す。"
+  },
+  {
+    "id": "j1-P07-07-003",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "a lot of ~",
+    "answer": "たくさんの〜",
+    "choices": [
+      "たくさんの〜",
+      "少しの〜",
+      "〜の隣に",
+      "〜で有名である"
+    ],
+    "alts": [],
+    "note": "数えられる名詞にも数えられない名詞にも使える。"
+  },
+  {
+    "id": "j1-P07-08-003",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "たくさんの〜",
+    "answer": "a lot of ~",
+    "choices": [
+      "a lot of ~",
+      "a little ~",
+      "next to ~",
+      "look like ~"
+    ],
+    "alts": [
+      "a lot of"
+    ],
+    "note": "数えられる名詞にも数えられない名詞にも使える。"
+  },
+  {
+    "id": "j1-P07-09-003",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "たくさんの〜",
+    "answer": "a lot of ~",
+    "choices": [],
+    "alts": [
+      "a lot of"
+    ],
+    "note": "数えられる名詞にも数えられない名詞にも使える。"
+  },
+  {
+    "id": "j1-P07-07-004",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be famous for ~",
+    "answer": "〜で有名である",
+    "choices": [
+      "〜で有名である",
+      "〜のように見える",
+      "〜に案内する",
+      "〜の隣にある"
+    ],
+    "alts": [],
+    "note": "主語の特徴や名物を紹介するときに使う。"
+  },
+  {
+    "id": "j1-P07-08-004",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜で有名である",
+    "answer": "be famous for ~",
+    "choices": [
+      "be famous for ~",
+      "look like ~",
+      "show ~ around",
+      "next to ~"
+    ],
+    "alts": [
+      "be famous for"
+    ],
+    "note": "主語の特徴や名物を紹介するときに使う。"
+  },
+  {
+    "id": "j1-P07-09-004",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜で有名である",
+    "answer": "be famous for ~",
+    "choices": [],
+    "alts": [
+      "be famous for"
+    ],
+    "note": "主語の特徴や名物を紹介するときに使う。"
+  },
+  {
+    "id": "j1-P07-07-005",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "look like ~",
+    "answer": "〜のように見える",
+    "choices": [
+      "〜のように見える",
+      "〜で有名である",
+      "〜を案内する",
+      "〜に気をつける"
+    ],
+    "alts": [],
+    "note": "like は「〜のような」という前置詞。後ろに名詞を置く。"
+  },
+  {
+    "id": "j1-P07-08-005",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜のように見える",
+    "answer": "look like ~",
+    "choices": [
+      "look like ~",
+      "be famous for ~",
+      "show ~ around",
+      "on top of ~"
+    ],
+    "alts": [
+      "look like"
+    ],
+    "note": "like は「〜のような」という前置詞。後ろに名詞を置く。"
+  },
+  {
+    "id": "j1-P07-09-005",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜のように見える",
+    "answer": "look like ~",
+    "choices": [],
+    "alts": [
+      "look like"
+    ],
+    "note": "like は「〜のような」という前置詞。後ろに名詞を置く。"
+  },
+  {
+    "id": "j1-P07-07-006",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "show ~ around",
+    "answer": "〜に（あたりを）案内する",
+    "choices": [
+      "〜に（あたりを）案内する",
+      "〜のように見える",
+      "〜で有名である",
+      "〜の隣に立つ"
+    ],
+    "alts": [
+      "〜を案内する"
+    ],
+    "note": "I can show you around.（私が案内してあげられます）のように使う。"
+  },
+  {
+    "id": "j1-P07-08-006",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜に（あたりを）案内する",
+    "answer": "show ~ around",
+    "choices": [
+      "show ~ around",
+      "look like ~",
+      "be famous for ~",
+      "next to ~"
+    ],
+    "alts": [
+      "show around"
+    ],
+    "note": "I can show you around.（私が案内してあげられます）のように使う。"
+  },
+  {
+    "id": "j1-P07-09-006",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜に（あたりを）案内する",
+    "answer": "show ~ around",
+    "choices": [],
+    "alts": [
+      "show around"
+    ],
+    "note": "I can show you around.（私が案内してあげられます）のように使う。"
+  },
+  {
+    "id": "j1-P07-07-007",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "next to ~",
+    "answer": "〜の隣に",
+    "choices": [
+      "〜の隣に",
+      "〜の遠くに",
+      "〜の向こうに",
+      "〜の中に"
+    ],
+    "alts": [],
+    "note": "すぐ横の位置を表す。next to the gate（門の隣に）。"
+  },
+  {
+    "id": "j1-P07-08-007",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "〜の隣に",
+    "answer": "next to ~",
+    "choices": [
+      "next to ~",
+      "over there",
+      "a lot of ~",
+      "on top of ~"
+    ],
+    "alts": [
+      "next to"
+    ],
+    "note": "すぐ横の位置を表す。next to the gate（門の隣に）。"
+  },
+  {
+    "id": "j1-P07-09-007",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "〜の隣に",
+    "answer": "next to ~",
+    "choices": [],
+    "alts": [
+      "next to"
+    ],
+    "note": "すぐ横の位置を表す。next to the gate（門の隣に）。"
+  },
+  {
+    "id": "j1-P07-07-008",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "Excuse me, but ~.",
+    "answer": "すみませんが、〜。",
+    "choices": [
+      "すみませんが、〜。",
+      "どういたしまして。",
+      "ありがとうございます。",
+      "こちらこそ。"
+    ],
+    "alts": [
+      "すみませんが、〜"
+    ],
+    "note": "人に話しかけて場所などをたずねるときのていねいな表現。"
+  },
+  {
+    "id": "j1-P07-08-008",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "すみませんが、〜。",
+    "answer": "Excuse me, but ~.",
+    "choices": [
+      "Excuse me, but ~.",
+      "You're welcome.",
+      "I'm full.",
+      "Me too."
+    ],
+    "alts": [
+      "Excuse me, but ~",
+      "Excuse me, but"
+    ],
+    "note": "人に話しかけて場所などをたずねるときのていねいな表現。"
+  },
+  {
+    "id": "j1-P07-09-008",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "すみませんが、〜。",
+    "answer": "Excuse me, but ~.",
+    "choices": [],
+    "alts": [
+      "Excuse me, but ~",
+      "Excuse me, but"
+    ],
+    "note": "人に話しかけて場所などをたずねるときのていねいな表現。"
+  },
+  {
+    "id": "j1-P07-07-009",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "You're welcome.",
+    "answer": "どういたしまして。",
+    "choices": [
+      "どういたしまして。",
+      "すみません。",
+      "こんにちは。",
+      "お元気ですか。"
+    ],
+    "alts": [
+      "どういたしまして"
+    ],
+    "note": "Thank you. に対する返事の定番表現。"
+  },
+  {
+    "id": "j1-P07-08-009",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "どういたしまして。",
+    "answer": "You're welcome.",
+    "choices": [
+      "You're welcome.",
+      "Excuse me.",
+      "Nice to meet you.",
+      "Let's go!"
+    ],
+    "alts": [
+      "You are welcome.",
+      "You're welcome"
+    ],
+    "note": "Thank you. に対する返事の定番表現。"
+  },
+  {
+    "id": "j1-P07-09-009",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "どういたしまして。",
+    "answer": "You're welcome.",
+    "choices": [],
+    "alts": [
+      "You are welcome.",
+      "You're welcome"
+    ],
+    "note": "Thank you. に対する返事の定番表現。"
+  },
+  {
+    "id": "j1-P07-07-010",
+    "unit": "P07",
+    "type": "idiom_en_to_ja_choice",
+    "question": "on top of ~",
+    "answer": "そのうえ",
+    "choices": [
+      "そのうえ",
+      "〜の下に",
+      "〜の隣に",
+      "〜の代わりに"
+    ],
+    "alts": [
+      "さらに",
+      "〜に加えて"
+    ],
+    "note": "On top of that, ...（さらに、そのうえ…）で情報を付け加える。"
+  },
+  {
+    "id": "j1-P07-08-010",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_choice",
+    "question": "そのうえ",
+    "answer": "on top of ~",
+    "choices": [
+      "on top of ~",
+      "next to ~",
+      "a lot of ~",
+      "look like ~"
+    ],
+    "alts": [
+      "on top of"
+    ],
+    "note": "On top of that, ...（さらに、そのうえ…）で情報を付け加える。"
+  },
+  {
+    "id": "j1-P07-09-010",
+    "unit": "P07",
+    "type": "idiom_ja_to_en_input",
+    "question": "そのうえ",
+    "answer": "on top of ~",
+    "choices": [],
+    "alts": [
+      "on top of"
+    ],
+    "note": "On top of that, ...（さらに、そのうえ…）で情報を付け加える。"
+  },
+  {
+    "id": "j1-P07-04-001",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "There is a steak restaurant over there.",
+    "answer": "あそこにステーキレストランがあります。",
+    "choices": [
+      "あそこにステーキレストランがあります。",
+      "この近くにケーキ屋があります。",
+      "あそこに大きな公園が3つあります。",
+      "私はステーキレストランに行きたいです。"
+    ],
+    "alts": [],
+    "note": "単数名詞が主語なので There is を使う。"
+  },
+  {
+    "id": "j1-P07-05-001",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あそこにステーキレストランがあります。",
+    "answer": "There is a steak restaurant over there.",
+    "choices": [
+      "There is a steak restaurant over there.",
+      "There are three steak restaurants over there.",
+      "There is a cake shop near my house.",
+      "Is there a steak restaurant over there?"
+    ],
+    "alts": [
+      "There's a steak restaurant over there."
+    ],
+    "note": "単数名詞が主語なので There is を使う。"
+  },
+  {
+    "id": "j1-P07-06-001",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "あそこにステーキレストランがあります。",
+    "answer": "There is a steak restaurant over there.",
+    "choices": [],
+    "alts": [
+      "There's a steak restaurant over there."
+    ],
+    "note": "単数名詞が主語なので There is を使う。"
+  },
+  {
+    "id": "j1-P07-04-002",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "There are three parks near my house.",
+    "answer": "私の家の近くに公園が3つあります。",
+    "choices": [
+      "私の家の近くに公園が3つあります。",
+      "私の家の近くに図書館が1つあります。",
+      "私の家の前に公園があります。",
+      "私はよくそれらの公園に行きます。"
+    ],
+    "alts": [],
+    "note": "複数名詞（three parks）なので There are を使う。"
+  },
+  {
+    "id": "j1-P07-05-002",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私の家の近くに公園が3つあります。",
+    "answer": "There are three parks near my house.",
+    "choices": [
+      "There are three parks near my house.",
+      "There is three parks near my house.",
+      "There are three libraries near my house.",
+      "Are there three parks near my house?"
+    ],
+    "alts": [],
+    "note": "複数名詞（three parks）なので There are を使う。"
+  },
+  {
+    "id": "j1-P07-06-002",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "私の家の近くに公園が3つあります。",
+    "answer": "There are three parks near my house.",
+    "choices": [],
+    "alts": [],
+    "note": "複数名詞（three parks）なので There are を使う。"
+  },
+  {
+    "id": "j1-P07-04-003",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I want something sweet.",
+    "answer": "私は何か甘いものが欲しいです。",
+    "choices": [
+      "私は何か甘いものが欲しいです。",
+      "私は何か冷たい飲み物が欲しいです。",
+      "私はおなかがいっぱいです。",
+      "私は新しいケーキ屋を知っています。"
+    ],
+    "alts": [],
+    "note": "something の後ろに形容詞 sweet を置く語順に注意。"
+  },
+  {
+    "id": "j1-P07-05-003",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は何か甘いものが欲しいです。",
+    "answer": "I want something sweet.",
+    "choices": [
+      "I want something sweet.",
+      "I want sweet something.",
+      "I know something sweet.",
+      "I like something sweet."
+    ],
+    "alts": [],
+    "note": "something の後ろに形容詞 sweet を置く語順に注意。"
+  },
+  {
+    "id": "j1-P07-06-003",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は何か甘いものが欲しいです。",
+    "answer": "I want something sweet.",
+    "choices": [],
+    "alts": [],
+    "note": "something の後ろに形容詞 sweet を置く語順に注意。"
+  },
+  {
+    "id": "j1-P07-04-004",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "How can we go there?",
+    "answer": "どうやってそこに行けますか？",
+    "choices": [
+      "どうやってそこに行けますか？",
+      "いつそこに行けますか？",
+      "そこはどこですか？",
+      "だれとそこに行きますか？"
+    ],
+    "alts": [
+      "どのようにしてそこに行けますか？"
+    ],
+    "note": "手段・方法をたずねるときは How を使う。"
+  },
+  {
+    "id": "j1-P07-05-004",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "どうやってそこに行けますか？",
+    "answer": "How can we go there?",
+    "choices": [
+      "How can we go there?",
+      "Where can we go there?",
+      "When can we go there?",
+      "Why can we go there?"
+    ],
+    "alts": [
+      "How can we go there"
+    ],
+    "note": "手段・方法をたずねるときは How を使う。"
+  },
+  {
+    "id": "j1-P07-06-004",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "どうやってそこに行けますか？",
+    "answer": "How can we go there?",
+    "choices": [],
+    "alts": [
+      "How can we go there"
+    ],
+    "note": "手段・方法をたずねるときは How を使う。"
+  },
+  {
+    "id": "j1-P07-04-005",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I go to Fukuoka by plane.",
+    "answer": "私は飛行機で福岡に行きます。",
+    "choices": [
+      "私は飛行機で福岡に行きます。",
+      "私はバスで福岡に行きます。",
+      "私は電車で福岡に行きます。",
+      "私は自転車で学校に行きます。"
+    ],
+    "alts": [],
+    "note": "交通手段を表すときは by ＋ 乗り物（無冠詞）。"
+  },
+  {
+    "id": "j1-P07-05-005",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私は飛行機で福岡に行きます。",
+    "answer": "I go to Fukuoka by plane.",
+    "choices": [
+      "I go to Fukuoka by plane.",
+      "I go to Fukuoka on plane.",
+      "I go to Fukuoka by bus.",
+      "I go to Fukuoka by train."
+    ],
+    "alts": [
+      "I go to Fukuoka by airplane."
+    ],
+    "note": "交通手段を表すときは by ＋ 乗り物（無冠詞）。"
+  },
+  {
+    "id": "j1-P07-06-005",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "私は飛行機で福岡に行きます。",
+    "answer": "I go to Fukuoka by plane.",
+    "choices": [],
+    "alts": [
+      "I go to Fukuoka by airplane."
+    ],
+    "note": "交通手段を表すときは by ＋ 乗り物（無冠詞）。"
+  },
+  {
+    "id": "j1-P07-04-006",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Can you tell me about Australia?",
+    "answer": "オーストラリアについて教えてくれますか？",
+    "choices": [
+      "オーストラリアについて教えてくれますか？",
+      "オーストラリアに住んでいますか？",
+      "オーストラリアは好きですか？",
+      "オーストラリアに行ったことがありますか？"
+    ],
+    "alts": [],
+    "note": "Can you ~? は「〜してくれますか？」という依頼の表現。"
+  },
+  {
+    "id": "j1-P07-05-006",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "オーストラリアについて教えてくれますか？",
+    "answer": "Can you tell me about Australia?",
+    "choices": [
+      "Can you tell me about Australia?",
+      "Do you tell me about Australia?",
+      "Can I tell you about Australia?",
+      "Can you talk me about Australia?"
+    ],
+    "alts": [],
+    "note": "Can you ~? は「〜してくれますか？」という依頼の表現。"
+  },
+  {
+    "id": "j1-P07-06-006",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "オーストラリアについて教えてくれますか？",
+    "answer": "Can you tell me about Australia?",
+    "choices": [],
+    "alts": [],
+    "note": "Can you ~? は「〜してくれますか？」という依頼の表現。"
+  },
+  {
+    "id": "j1-P07-04-007",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "There is a famous place in Sydney.",
+    "answer": "シドニーには有名な場所があります。",
+    "choices": [
+      "シドニーには有名な場所があります。",
+      "シドニーはオーストラリアで有名です。",
+      "オーストラリアにはたくさんの動物がいます。",
+      "シドニーの景色はとてもすてきです。"
+    ],
+    "alts": [],
+    "note": "初めて話題に出す「〜がある」は There is ~. で表す。"
+  },
+  {
+    "id": "j1-P07-05-007",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "シドニーには有名な場所があります。",
+    "answer": "There is a famous place in Sydney.",
+    "choices": [
+      "There is a famous place in Sydney.",
+      "There are a famous place in Sydney.",
+      "There is a unique animal in Sydney.",
+      "Is there a famous place in Sydney?"
+    ],
+    "alts": [
+      "There's a famous place in Sydney."
+    ],
+    "note": "初めて話題に出す「〜がある」は There is ~. で表す。"
+  },
+  {
+    "id": "j1-P07-06-007",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "シドニーには有名な場所があります。",
+    "answer": "There is a famous place in Sydney.",
+    "choices": [],
+    "alts": [
+      "There's a famous place in Sydney."
+    ],
+    "note": "初めて話題に出す「〜がある」は There is ~. で表す。"
+  },
+  {
+    "id": "j1-P07-04-008",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "There are a lot of unique animals in Australia too.",
+    "answer": "オーストラリアには珍しい動物もたくさんいます。",
+    "choices": [
+      "オーストラリアには珍しい動物もたくさんいます。",
+      "オーストラリアの動物はとてもかわいいです。",
+      "私はオーストラリアの動物を少し知っています。",
+      "この動物園には動物が1匹います。"
+    ],
+    "alts": [
+      "オーストラリアにはユニークな動物もたくさんいます。"
+    ],
+    "note": "unique animals が複数なので There are。文末の too は「〜も」。"
+  },
+  {
+    "id": "j1-P07-05-008",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "オーストラリアには珍しい動物もたくさんいます。",
+    "answer": "There are a lot of unique animals in Australia too.",
+    "choices": [
+      "There are a lot of unique animals in Australia too.",
+      "There is a lot of unique animals in Australia too.",
+      "There are a little unique animals in Australia too.",
+      "There are a lot of famous places in Australia too."
+    ],
+    "alts": [
+      "There are a lot of unique animals in Australia, too."
+    ],
+    "note": "unique animals が複数なので There are。文末の too は「〜も」。"
+  },
+  {
+    "id": "j1-P07-06-008",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "オーストラリアには珍しい動物もたくさんいます。",
+    "answer": "There are a lot of unique animals in Australia too.",
+    "choices": [],
+    "alts": [
+      "There are a lot of unique animals in Australia, too."
+    ],
+    "note": "unique animals が複数なので There are。文末の too は「〜も」。"
+  },
+  {
+    "id": "j1-P07-04-009",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "They are like small kangaroos.",
+    "answer": "それらは小さなカンガルーのようです。",
+    "choices": [
+      "それらは小さなカンガルーのようです。",
+      "それらは小さなカンガルーが好きです。",
+      "それらはとても大きいコアラです。",
+      "私はクオッカの写真を持っています。"
+    ],
+    "alts": [],
+    "note": "be like ~ で「〜のようである」。動詞 like（好き）との違いに注意。"
+  },
+  {
+    "id": "j1-P07-05-009",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "それらは小さなカンガルーのようです。",
+    "answer": "They are like small kangaroos.",
+    "choices": [
+      "They are like small kangaroos.",
+      "They like small kangaroos.",
+      "They are small kangaroos.",
+      "It is like a small kangaroo."
+    ],
+    "alts": [
+      "They're like small kangaroos."
+    ],
+    "note": "be like ~ で「〜のようである」。動詞 like（好き）との違いに注意。"
+  },
+  {
+    "id": "j1-P07-06-009",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "それらは小さなカンガルーのようです。",
+    "answer": "They are like small kangaroos.",
+    "choices": [],
+    "alts": [
+      "They're like small kangaroos."
+    ],
+    "note": "be like ~ で「〜のようである」。動詞 like（好き）との違いに注意。"
+  },
+  {
+    "id": "j1-P07-04-010",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Australia is famous for its rich nature too.",
+    "answer": "オーストラリアはその豊かな自然でも有名です。",
+    "choices": [
+      "オーストラリアはその豊かな自然でも有名です。",
+      "オーストラリアはその広い海が好きです。",
+      "オーストラリアには珍しい自然があります。",
+      "私はオーストラリアの自然を見たいです。"
+    ],
+    "alts": [],
+    "note": "be famous for ~（〜で有名である）。its は「その」。"
+  },
+  {
+    "id": "j1-P07-05-010",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "オーストラリアはその豊かな自然でも有名です。",
+    "answer": "Australia is famous for its rich nature too.",
+    "choices": [
+      "Australia is famous for its rich nature too.",
+      "Australia is famous to its rich nature too.",
+      "Australia is popular for its rich nature too.",
+      "Australia is famous for its small island too."
+    ],
+    "alts": [
+      "Australia is famous for its rich nature, too."
+    ],
+    "note": "be famous for ~（〜で有名である）。its は「その」。"
+  },
+  {
+    "id": "j1-P07-06-010",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "オーストラリアはその豊かな自然でも有名です。",
+    "answer": "Australia is famous for its rich nature too.",
+    "choices": [],
+    "alts": [
+      "Australia is famous for its rich nature, too."
+    ],
+    "note": "be famous for ~（〜で有名である）。its は「その」。"
+  },
+  {
+    "id": "j1-P07-04-011",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Wow, that looks like a heart.",
+    "answer": "わあ、あれはハートのように見えます。",
+    "choices": [
+      "わあ、あれはハートのように見えます。",
+      "わあ、あれは本当に美しい島ですね。",
+      "わあ、あれは大きなサンゴ礁ですね。",
+      "わあ、あれはとてもかわいらしいですね。"
+    ],
+    "alts": [
+      "わあ、あれはハート形に見えます。"
+    ],
+    "note": "主語が that（三人称単数）なので look に s をつける。"
+  },
+  {
+    "id": "j1-P07-05-011",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "わあ、あれはハートのように見えます。",
+    "answer": "Wow, that looks like a heart.",
+    "choices": [
+      "Wow, that looks like a heart.",
+      "Wow, that look like a heart.",
+      "Wow, that is like a heart.",
+      "Wow, this looks like a heart."
+    ],
+    "alts": [],
+    "note": "主語が that（三人称単数）なので look に s をつける。"
+  },
+  {
+    "id": "j1-P07-06-011",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "わあ、あれはハートのように見えます。",
+    "answer": "Wow, that looks like a heart.",
+    "choices": [],
+    "alts": [],
+    "note": "主語が that（三人称単数）なので look に s をつける。"
+  },
+  {
+    "id": "j1-P07-04-012",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "The scenery from the sky is gorgeous.",
+    "answer": "空からの景色はとてもすてきです。",
+    "choices": [
+      "空からの景色はとてもすてきです。",
+      "海からの風はとても気持ちいいです。",
+      "空はとても青くて広いです。",
+      "この島の景色はとても有名です。"
+    ],
+    "alts": [
+      "空からの風景はとてもすてきです。"
+    ],
+    "note": "scenery は数えない名詞なので be動詞は is を使う。"
+  },
+  {
+    "id": "j1-P07-05-012",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "空からの景色はとてもすてきです。",
+    "answer": "The scenery from the sky is gorgeous.",
+    "choices": [
+      "The scenery from the sky is gorgeous.",
+      "The scenery from the sky are gorgeous.",
+      "The scenery in the sky is gorgeous.",
+      "The nature from the sky is gorgeous."
+    ],
+    "alts": [],
+    "note": "scenery は数えない名詞なので be動詞は is を使う。"
+  },
+  {
+    "id": "j1-P07-06-012",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "空からの景色はとてもすてきです。",
+    "answer": "The scenery from the sky is gorgeous.",
+    "choices": [],
+    "alts": [],
+    "note": "scenery は数えない名詞なので be動詞は is を使う。"
+  },
+  {
+    "id": "j1-P07-04-013",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Can I land on the island?",
+    "answer": "その島に着陸できますか？",
+    "choices": [
+      "その島に着陸できますか？",
+      "その島は有名ですか？",
+      "その島に行きたいですか？",
+      "その島で泳げますか？"
+    ],
+    "alts": [
+      "私はその島に上陸できますか？"
+    ],
+    "note": "Can I ~? は「〜してもいいですか／できますか？」という許可や質問。"
+  },
+  {
+    "id": "j1-P07-05-013",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "その島に着陸できますか？",
+    "answer": "Can I land on the island?",
+    "choices": [
+      "Can I land on the island?",
+      "Can I go to the island?",
+      "Do I land on the island?",
+      "Can I swim on the island?"
+    ],
+    "alts": [],
+    "note": "Can I ~? は「〜してもいいですか／できますか？」という許可や質問。"
+  },
+  {
+    "id": "j1-P07-06-013",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "その島に着陸できますか？",
+    "answer": "Can I land on the island?",
+    "choices": [],
+    "alts": [],
+    "note": "Can I ~? は「〜してもいいですか／できますか？」という許可や質問。"
+  },
+  {
+    "id": "j1-P07-04-014",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "I can show you around.",
+    "answer": "私があなたを案内できますよ。",
+    "choices": [
+      "私があなたを案内できますよ。",
+      "私はそこに行けますよ。",
+      "私はあなたに写真をあげられます。",
+      "いつか一緒にそこへ行きましょう。"
+    ],
+    "alts": [
+      "私が案内してあげられます。"
+    ],
+    "note": "show＋代名詞＋around の語順に注意（× show around you）。"
+  },
+  {
+    "id": "j1-P07-05-014",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "私があなたを案内できますよ。",
+    "answer": "I can show you around.",
+    "choices": [
+      "I can show you around.",
+      "I can show around you.",
+      "I can tell you around.",
+      "You can show me around."
+    ],
+    "alts": [],
+    "note": "show＋代名詞＋around の語順に注意（× show around you）。"
+  },
+  {
+    "id": "j1-P07-06-014",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "私があなたを案内できますよ。",
+    "answer": "I can show you around.",
+    "choices": [],
+    "alts": [],
+    "note": "show＋代名詞＋around の語順に注意（× show around you）。"
+  },
+  {
+    "id": "j1-P07-04-015",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "There are three quokkas next to the gate.",
+    "answer": "門の隣にクオッカが3匹います。",
+    "choices": [
+      "門の隣にクオッカが3匹います。",
+      "ゾウの近くにカメが2匹います。",
+      "門の前にクオッカが1匹います。",
+      "クオッカは動物園でとても人気があります。"
+    ],
+    "alts": [],
+    "note": "next to ~ は「〜の隣に」。three quokkas は複数なので are。"
+  },
+  {
+    "id": "j1-P07-05-015",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "門の隣にクオッカが3匹います。",
+    "answer": "There are three quokkas next to the gate.",
+    "choices": [
+      "There are three quokkas next to the gate.",
+      "There is three quokkas next to the gate.",
+      "There are two turtles near the elephant.",
+      "There are three quokkas near the gate."
+    ],
+    "alts": [],
+    "note": "next to ~ は「〜の隣に」。three quokkas は複数なので are。"
+  },
+  {
+    "id": "j1-P07-06-015",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "門の隣にクオッカが3匹います。",
+    "answer": "There are three quokkas next to the gate.",
+    "choices": [],
+    "alts": [],
+    "note": "next to ~ は「〜の隣に」。three quokkas は複数なので are。"
+  },
+  {
+    "id": "j1-P07-04-016",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Are there any convenience stores in this town?",
+    "answer": "この町にコンビニエンスストアはありますか？",
+    "choices": [
+      "この町にコンビニエンスストアはありますか？",
+      "この町にコンビニエンスストアはありません。",
+      "この町には公園がたくさんあります。",
+      "あなたの家の近くに学校はありますか？"
+    ],
+    "alts": [],
+    "note": "There are の疑問文では any を使うのが自然。答えは Yes, there are. / No, there aren't."
+  },
+  {
+    "id": "j1-P07-05-016",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "この町にコンビニエンスストアはありますか？",
+    "answer": "Are there any convenience stores in this town?",
+    "choices": [
+      "Are there any convenience stores in this town?",
+      "Is there any convenience stores in this town?",
+      "There are some convenience stores in this town.",
+      "Do there any convenience stores in this town?"
+    ],
+    "alts": [],
+    "note": "There are の疑問文では any を使うのが自然。答えは Yes, there are. / No, there aren't."
+  },
+  {
+    "id": "j1-P07-06-016",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "この町にコンビニエンスストアはありますか？",
+    "answer": "Are there any convenience stores in this town?",
+    "choices": [],
+    "alts": [],
+    "note": "There are の疑問文では any を使うのが自然。答えは Yes, there are. / No, there aren't."
+  },
+  {
+    "id": "j1-P07-04-017",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "How do you come to school?",
+    "answer": "あなたはどのように学校に来ますか？",
+    "choices": [
+      "あなたはどのように学校に来ますか？",
+      "あなたはいつ学校に来ますか？",
+      "あなたは何時に学校に行きますか？",
+      "あなたはどこで昼食を食べますか？"
+    ],
+    "alts": [
+      "どうやって学校に来ますか？"
+    ],
+    "note": "通学の手段をたずねる定番表現。By bike. のように答える。"
+  },
+  {
+    "id": "j1-P07-05-017",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "あなたはどのように学校に来ますか？",
+    "answer": "How do you come to school?",
+    "choices": [
+      "How do you come to school?",
+      "What do you come to school?",
+      "When do you come to school?",
+      "How are you come to school?"
+    ],
+    "alts": [],
+    "note": "通学の手段をたずねる定番表現。By bike. のように答える。"
+  },
+  {
+    "id": "j1-P07-06-017",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "あなたはどのように学校に来ますか？",
+    "answer": "How do you come to school?",
+    "choices": [],
+    "alts": [],
+    "note": "通学の手段をたずねる定番表現。By bike. のように答える。"
+  },
+  {
+    "id": "j1-P07-04-018",
+    "unit": "P07",
+    "type": "sentence_en_to_ja_choice",
+    "question": "Go up the stairs to the third floor, and turn left.",
+    "answer": "階段を3階まで上がって、左に曲がってください。",
+    "choices": [
+      "階段を3階まで上がって、左に曲がってください。",
+      "階段を2階まで降りて、右に曲がってください。",
+      "3階まで上がって、まっすぐ進んでください。",
+      "右手に3年B組が見えますよ。"
+    ],
+    "alts": [],
+    "note": "go up the stairs（階段を上がる）、turn left（左に曲がる）。"
+  },
+  {
+    "id": "j1-P07-05-018",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_choice",
+    "question": "階段を3階まで上がって、左に曲がってください。",
+    "answer": "Go up the stairs to the third floor, and turn left.",
+    "choices": [
+      "Go up the stairs to the third floor, and turn left.",
+      "Go down the stairs to the third floor, and turn left.",
+      "Go up the stairs to the third floor, and turn right.",
+      "Go up the stairs to the second floor, and turn left."
+    ],
+    "alts": [],
+    "note": "go up the stairs（階段を上がる）、turn left（左に曲がる）。"
+  },
+  {
+    "id": "j1-P07-06-018",
+    "unit": "P07",
+    "type": "sentence_ja_to_en_input",
+    "question": "階段を3階まで上がって、左に曲がってください。",
+    "answer": "Go up the stairs to the third floor, and turn left.",
+    "choices": [],
+    "alts": [],
+    "note": "go up the stairs（階段を上がる）、turn left（左に曲がる）。"
+  }
+]

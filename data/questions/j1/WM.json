@@ -1,0 +1,2576 @@
+[
+  {
+    "id": "j1-WM-01-001",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "always",
+    "answer": "いつも",
+    "choices": [
+      "いつも",
+      "ときどき",
+      "たいてい",
+      "まったく"
+    ],
+    "alts": [],
+    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-02-001",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "いつも",
+    "answer": "always",
+    "choices": [
+      "always",
+      "sometimes",
+      "usually",
+      "never"
+    ],
+    "alts": [],
+    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-03-001",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "いつも",
+    "answer": "always",
+    "choices": [],
+    "alts": [],
+    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-01-002",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "across",
+    "answer": "～を横切って",
+    "choices": [
+      "～を横切って",
+      "～の前に",
+      "～の隣に",
+      "～の下に"
+    ],
+    "alts": [
+      "を横切って",
+      "横切って"
+    ],
+    "note": "前置詞。道や川などの向こう側へ渡るイメージ。"
+  },
+  {
+    "id": "j1-WM-02-002",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "～を横切って",
+    "answer": "across",
+    "choices": [
+      "across",
+      "before",
+      "under",
+      "during"
+    ],
+    "alts": [],
+    "note": "前置詞。道や川などの向こう側へ渡るイメージ。"
+  },
+  {
+    "id": "j1-WM-03-002",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "～を横切って",
+    "answer": "across",
+    "choices": [],
+    "alts": [],
+    "note": "前置詞。道や川などの向こう側へ渡るイメージ。"
+  },
+  {
+    "id": "j1-WM-01-003",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "around",
+    "answer": "～のあちこちを",
+    "choices": [
+      "～のあちこちを",
+      "～の後ろに",
+      "～のために",
+      "～について"
+    ],
+    "alts": [
+      "あちこちを",
+      "～のあちこちに",
+      "あちこちに"
+    ],
+    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。"
+  },
+  {
+    "id": "j1-WM-02-003",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "～のあちこちを",
+    "answer": "around",
+    "choices": [
+      "around",
+      "about",
+      "after",
+      "near"
+    ],
+    "alts": [],
+    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。"
+  },
+  {
+    "id": "j1-WM-03-003",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "～のあちこちを",
+    "answer": "around",
+    "choices": [],
+    "alts": [],
+    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。"
+  },
+  {
+    "id": "j1-WM-01-004",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "autumn",
+    "answer": "秋",
+    "choices": [
+      "秋",
+      "春",
+      "夏",
+      "冬"
+    ],
+    "alts": [],
+    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。"
+  },
+  {
+    "id": "j1-WM-02-004",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "秋",
+    "answer": "autumn",
+    "choices": [
+      "autumn",
+      "spring",
+      "summer",
+      "winter"
+    ],
+    "alts": [],
+    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。"
+  },
+  {
+    "id": "j1-WM-03-004",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "秋",
+    "answer": "autumn",
+    "choices": [],
+    "alts": [],
+    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。"
+  },
+  {
+    "id": "j1-WM-01-005",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "because",
+    "answer": "（なぜなら）～だから",
+    "choices": [
+      "（なぜなら）～だから",
+      "～だけれども",
+      "～するとき",
+      "～の前に"
+    ],
+    "alts": [
+      "～だから",
+      "なぜなら～だから",
+      "～なので"
+    ],
+    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。"
+  },
+  {
+    "id": "j1-WM-02-005",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "（なぜなら）～だから",
+    "answer": "because",
+    "choices": [
+      "because",
+      "before",
+      "during",
+      "until"
+    ],
+    "alts": [],
+    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。"
+  },
+  {
+    "id": "j1-WM-03-005",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "（なぜなら）～だから",
+    "answer": "because",
+    "choices": [],
+    "alts": [],
+    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。"
+  },
+  {
+    "id": "j1-WM-01-006",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "before",
+    "answer": "～の前に",
+    "choices": [
+      "～の前に",
+      "～のあとに",
+      "～の間に",
+      "～まで"
+    ],
+    "alts": [
+      "の前に"
+    ],
+    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。"
+  },
+  {
+    "id": "j1-WM-02-006",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "～の前に",
+    "answer": "before",
+    "choices": [
+      "before",
+      "after",
+      "during",
+      "until"
+    ],
+    "alts": [],
+    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。"
+  },
+  {
+    "id": "j1-WM-03-006",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "～の前に",
+    "answer": "before",
+    "choices": [],
+    "alts": [],
+    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。"
+  },
+  {
+    "id": "j1-WM-01-007",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "busy",
+    "answer": "忙しい",
+    "choices": [
+      "忙しい",
+      "ひまな",
+      "静かな",
+      "ねむい"
+    ],
+    "alts": [],
+    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。"
+  },
+  {
+    "id": "j1-WM-02-007",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "忙しい",
+    "answer": "busy",
+    "choices": [
+      "busy",
+      "quiet",
+      "sleepy",
+      "early"
+    ],
+    "alts": [],
+    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。"
+  },
+  {
+    "id": "j1-WM-03-007",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "忙しい",
+    "answer": "busy",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。"
+  },
+  {
+    "id": "j1-WM-01-008",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "careful",
+    "answer": "注意深い",
+    "choices": [
+      "注意深い",
+      "勇敢な",
+      "不注意な",
+      "親切な"
+    ],
+    "alts": [],
+    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。"
+  },
+  {
+    "id": "j1-WM-02-008",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "注意深い",
+    "answer": "careful",
+    "choices": [
+      "careful",
+      "brave",
+      "careless",
+      "kind"
+    ],
+    "alts": [],
+    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。"
+  },
+  {
+    "id": "j1-WM-03-008",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "注意深い",
+    "answer": "careful",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。"
+  },
+  {
+    "id": "j1-WM-01-009",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "choose",
+    "answer": "選ぶ",
+    "choices": [
+      "選ぶ",
+      "終える",
+      "準備する",
+      "参加する"
+    ],
+    "alts": [],
+    "note": "動詞。いくつかの中から1つを決めるときに使う。"
+  },
+  {
+    "id": "j1-WM-02-009",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "選ぶ",
+    "answer": "choose",
+    "choices": [
+      "choose",
+      "finish",
+      "prepare",
+      "join"
+    ],
+    "alts": [],
+    "note": "動詞。いくつかの中から1つを決めるときに使う。"
+  },
+  {
+    "id": "j1-WM-03-009",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "選ぶ",
+    "answer": "choose",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。いくつかの中から1つを決めるときに使う。"
+  },
+  {
+    "id": "j1-WM-01-010",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "clean",
+    "answer": "掃除する",
+    "choices": [
+      "掃除する",
+      "料理する",
+      "洗う",
+      "閉じる"
+    ],
+    "alts": [],
+    "note": "動詞。clean my room（部屋を掃除する）のように使う。"
+  },
+  {
+    "id": "j1-WM-02-010",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "掃除する",
+    "answer": "clean",
+    "choices": [
+      "clean",
+      "cook",
+      "wash",
+      "close"
+    ],
+    "alts": [],
+    "note": "動詞。clean my room（部屋を掃除する）のように使う。"
+  },
+  {
+    "id": "j1-WM-03-010",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "掃除する",
+    "answer": "clean",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。clean my room（部屋を掃除する）のように使う。"
+  },
+  {
+    "id": "j1-WM-01-011",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "climb",
+    "answer": "登る",
+    "choices": [
+      "登る",
+      "泳ぐ",
+      "飛ぶ",
+      "歩く"
+    ],
+    "alts": [],
+    "note": "動詞。最後の b は発音しない（サイレント b）。"
+  },
+  {
+    "id": "j1-WM-02-011",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "登る",
+    "answer": "climb",
+    "choices": [
+      "climb",
+      "swim",
+      "fly",
+      "walk"
+    ],
+    "alts": [],
+    "note": "動詞。最後の b は発音しない（サイレント b）。"
+  },
+  {
+    "id": "j1-WM-03-011",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "登る",
+    "answer": "climb",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。最後の b は発音しない（サイレント b）。"
+  },
+  {
+    "id": "j1-WM-01-012",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "close",
+    "answer": "閉じる",
+    "choices": [
+      "閉じる",
+      "開ける",
+      "動かす",
+      "運ぶ"
+    ],
+    "alts": [
+      "閉める"
+    ],
+    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。"
+  },
+  {
+    "id": "j1-WM-02-012",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "閉じる",
+    "answer": "close",
+    "choices": [
+      "close",
+      "open",
+      "move",
+      "carry"
+    ],
+    "alts": [],
+    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。"
+  },
+  {
+    "id": "j1-WM-03-012",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "閉じる",
+    "answer": "close",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。"
+  },
+  {
+    "id": "j1-WM-01-013",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "country",
+    "answer": "国",
+    "choices": [
+      "国",
+      "都市",
+      "島",
+      "世界"
+    ],
+    "alts": [],
+    "note": "名詞。複数形は y を i に変えて countries になる。"
+  },
+  {
+    "id": "j1-WM-02-013",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "国",
+    "answer": "country",
+    "choices": [
+      "country",
+      "city",
+      "island",
+      "world"
+    ],
+    "alts": [],
+    "note": "名詞。複数形は y を i に変えて countries になる。"
+  },
+  {
+    "id": "j1-WM-03-013",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "国",
+    "answer": "country",
+    "choices": [],
+    "alts": [],
+    "note": "名詞。複数形は y を i に変えて countries になる。"
+  },
+  {
+    "id": "j1-WM-01-014",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "dangerous",
+    "answer": "危険な",
+    "choices": [
+      "危険な",
+      "安全な",
+      "有名な",
+      "重要な"
+    ],
+    "alts": [],
+    "note": "形容詞。反対語は safe（安全な）。"
+  },
+  {
+    "id": "j1-WM-02-014",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "危険な",
+    "answer": "dangerous",
+    "choices": [
+      "dangerous",
+      "safe",
+      "famous",
+      "important"
+    ],
+    "alts": [],
+    "note": "形容詞。反対語は safe（安全な）。"
+  },
+  {
+    "id": "j1-WM-03-014",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "危険な",
+    "answer": "dangerous",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。反対語は safe（安全な）。"
+  },
+  {
+    "id": "j1-WM-01-015",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "delicious",
+    "answer": "とてもおいしい",
+    "choices": [
+      "とてもおいしい",
+      "とても寒い",
+      "とても大きい",
+      "とても速い"
+    ],
+    "alts": [
+      "おいしい"
+    ],
+    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。"
+  },
+  {
+    "id": "j1-WM-02-015",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "とてもおいしい",
+    "answer": "delicious",
+    "choices": [
+      "delicious",
+      "cold",
+      "big",
+      "fast"
+    ],
+    "alts": [],
+    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。"
+  },
+  {
+    "id": "j1-WM-03-015",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "とてもおいしい",
+    "answer": "delicious",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。"
+  },
+  {
+    "id": "j1-WM-01-016",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "during",
+    "answer": "～の間に",
+    "choices": [
+      "～の間に",
+      "～の前に",
+      "～のあとに",
+      "～について"
+    ],
+    "alts": [
+      "～の間の（いつしか）に",
+      "の間に"
+    ],
+    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-02-016",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "～の間に",
+    "answer": "during",
+    "choices": [
+      "during",
+      "before",
+      "after",
+      "about"
+    ],
+    "alts": [],
+    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-03-016",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "～の間に",
+    "answer": "during",
+    "choices": [],
+    "alts": [],
+    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-01-017",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "early",
+    "answer": "早く",
+    "choices": [
+      "早く",
+      "おそく",
+      "ゆっくり",
+      "まっすぐに"
+    ],
+    "alts": [
+      "（時間が）早く"
+    ],
+    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。"
+  },
+  {
+    "id": "j1-WM-02-017",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "早く",
+    "answer": "early",
+    "choices": [
+      "early",
+      "late",
+      "slowly",
+      "straight"
+    ],
+    "alts": [],
+    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。"
+  },
+  {
+    "id": "j1-WM-03-017",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "早く",
+    "answer": "early",
+    "choices": [],
+    "alts": [],
+    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。"
+  },
+  {
+    "id": "j1-WM-01-018",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "enjoy",
+    "answer": "楽しむ",
+    "choices": [
+      "楽しむ",
+      "終える",
+      "始まる",
+      "探す"
+    ],
+    "alts": [],
+    "note": "動詞。enjoy ～ing で「～することを楽しむ」。"
+  },
+  {
+    "id": "j1-WM-02-018",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "楽しむ",
+    "answer": "enjoy",
+    "choices": [
+      "enjoy",
+      "finish",
+      "start",
+      "find"
+    ],
+    "alts": [],
+    "note": "動詞。enjoy ～ing で「～することを楽しむ」。"
+  },
+  {
+    "id": "j1-WM-03-018",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "楽しむ",
+    "answer": "enjoy",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。enjoy ～ing で「～することを楽しむ」。"
+  },
+  {
+    "id": "j1-WM-01-019",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "everyone",
+    "answer": "みんな、だれでも",
+    "choices": [
+      "みんな、だれでも",
+      "だれか",
+      "なにか",
+      "ひとつも～ない"
+    ],
+    "alts": [
+      "みんな",
+      "だれでも"
+    ],
+    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。"
+  },
+  {
+    "id": "j1-WM-02-019",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "みんな、だれでも",
+    "answer": "everyone",
+    "choices": [
+      "everyone",
+      "someone",
+      "something",
+      "nothing"
+    ],
+    "alts": [],
+    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。"
+  },
+  {
+    "id": "j1-WM-03-019",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "みんな、だれでも",
+    "answer": "everyone",
+    "choices": [],
+    "alts": [],
+    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。"
+  },
+  {
+    "id": "j1-WM-01-020",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "famous",
+    "answer": "有名な",
+    "choices": [
+      "有名な",
+      "親切な",
+      "静かな",
+      "若い"
+    ],
+    "alts": [],
+    "note": "形容詞。be famous for ～ で「～で有名である」。"
+  },
+  {
+    "id": "j1-WM-02-020",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "有名な",
+    "answer": "famous",
+    "choices": [
+      "famous",
+      "kind",
+      "quiet",
+      "young"
+    ],
+    "alts": [],
+    "note": "形容詞。be famous for ～ で「～で有名である」。"
+  },
+  {
+    "id": "j1-WM-03-020",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "有名な",
+    "answer": "famous",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。be famous for ～ で「～で有名である」。"
+  },
+  {
+    "id": "j1-WM-01-021",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "favorite",
+    "answer": "お気に入りの、大好きな",
+    "choices": [
+      "お気に入りの、大好きな",
+      "退屈な",
+      "むずかしい",
+      "新しい"
+    ],
+    "alts": [
+      "お気に入りの",
+      "大好きな"
+    ],
+    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。"
+  },
+  {
+    "id": "j1-WM-02-021",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "お気に入りの、大好きな",
+    "answer": "favorite",
+    "choices": [
+      "favorite",
+      "boring",
+      "difficult",
+      "new"
+    ],
+    "alts": [],
+    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。"
+  },
+  {
+    "id": "j1-WM-03-021",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "お気に入りの、大好きな",
+    "answer": "favorite",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。"
+  },
+  {
+    "id": "j1-WM-01-022",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "finish",
+    "answer": "終える",
+    "choices": [
+      "終える",
+      "始める",
+      "選ぶ",
+      "教える"
+    ],
+    "alts": [
+      "終わる"
+    ],
+    "note": "動詞。finish my homework（宿題を終える）のように使う。"
+  },
+  {
+    "id": "j1-WM-02-022",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "終える",
+    "answer": "finish",
+    "choices": [
+      "finish",
+      "start",
+      "choose",
+      "teach"
+    ],
+    "alts": [],
+    "note": "動詞。finish my homework（宿題を終える）のように使う。"
+  },
+  {
+    "id": "j1-WM-03-022",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "終える",
+    "answer": "finish",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。finish my homework（宿題を終える）のように使う。"
+  },
+  {
+    "id": "j1-WM-01-023",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "friendly",
+    "answer": "人なつっこい",
+    "choices": [
+      "人なつっこい",
+      "はずかしがりやの",
+      "きびしい",
+      "こわい"
+    ],
+    "alts": [
+      "親しみやすい",
+      "フレンドリーな"
+    ],
+    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。"
+  },
+  {
+    "id": "j1-WM-02-023",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "人なつっこい",
+    "answer": "friendly",
+    "choices": [
+      "friendly",
+      "shy",
+      "strict",
+      "scary"
+    ],
+    "alts": [],
+    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。"
+  },
+  {
+    "id": "j1-WM-03-023",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "人なつっこい",
+    "answer": "friendly",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。"
+  },
+  {
+    "id": "j1-WM-01-024",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "important",
+    "answer": "重要な、大切な",
+    "choices": [
+      "重要な、大切な",
+      "ふつうの",
+      "ちいさな",
+      "高価な"
+    ],
+    "alts": [
+      "重要な",
+      "大切な"
+    ],
+    "note": "形容詞。試験や会話でよく使う基本語。"
+  },
+  {
+    "id": "j1-WM-02-024",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "重要な、大切な",
+    "answer": "important",
+    "choices": [
+      "important",
+      "common",
+      "small",
+      "expensive"
+    ],
+    "alts": [],
+    "note": "形容詞。試験や会話でよく使う基本語。"
+  },
+  {
+    "id": "j1-WM-03-024",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "重要な、大切な",
+    "answer": "important",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。試験や会話でよく使う基本語。"
+  },
+  {
+    "id": "j1-WM-01-025",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "interesting",
+    "answer": "興味深い、おもしろい",
+    "choices": [
+      "興味深い、おもしろい",
+      "退屈な",
+      "かなしい",
+      "つかれた"
+    ],
+    "alts": [
+      "興味深い",
+      "おもしろい"
+    ],
+    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。"
+  },
+  {
+    "id": "j1-WM-02-025",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "興味深い、おもしろい",
+    "answer": "interesting",
+    "choices": [
+      "interesting",
+      "boring",
+      "sad",
+      "tired"
+    ],
+    "alts": [],
+    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。"
+  },
+  {
+    "id": "j1-WM-03-025",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "興味深い、おもしろい",
+    "answer": "interesting",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。"
+  },
+  {
+    "id": "j1-WM-01-026",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "join",
+    "answer": "参加する、加わる",
+    "choices": [
+      "参加する、加わる",
+      "滞在する",
+      "訪問する",
+      "出発する"
+    ],
+    "alts": [
+      "参加する",
+      "加わる"
+    ],
+    "note": "動詞。部活動やイベントなどに加わるときに使う。"
+  },
+  {
+    "id": "j1-WM-02-026",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "参加する、加わる",
+    "answer": "join",
+    "choices": [
+      "join",
+      "stay",
+      "visit",
+      "start"
+    ],
+    "alts": [],
+    "note": "動詞。部活動やイベントなどに加わるときに使う。"
+  },
+  {
+    "id": "j1-WM-03-026",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "参加する、加わる",
+    "answer": "join",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。部活動やイベントなどに加わるときに使う。"
+  },
+  {
+    "id": "j1-WM-01-027",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "library",
+    "answer": "図書館",
+    "choices": [
+      "図書館",
+      "病院",
+      "美術館",
+      "動物園"
+    ],
+    "alts": [
+      "図書室"
+    ],
+    "note": "名詞。本を借りたり読んだりする場所。"
+  },
+  {
+    "id": "j1-WM-02-027",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "図書館",
+    "answer": "library",
+    "choices": [
+      "library",
+      "hospital",
+      "museum",
+      "zoo"
+    ],
+    "alts": [],
+    "note": "名詞。本を借りたり読んだりする場所。"
+  },
+  {
+    "id": "j1-WM-03-027",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "図書館",
+    "answer": "library",
+    "choices": [],
+    "alts": [],
+    "note": "名詞。本を借りたり読んだりする場所。"
+  },
+  {
+    "id": "j1-WM-01-028",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "listen",
+    "answer": "聞く、耳を傾ける",
+    "choices": [
+      "聞く、耳を傾ける",
+      "話す",
+      "見る",
+      "書く"
+    ],
+    "alts": [
+      "聞く",
+      "耳を傾ける"
+    ],
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。"
+  },
+  {
+    "id": "j1-WM-02-028",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "聞く、耳を傾ける",
+    "answer": "listen",
+    "choices": [
+      "listen",
+      "speak",
+      "watch",
+      "write"
+    ],
+    "alts": [],
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。"
+  },
+  {
+    "id": "j1-WM-03-028",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "聞く、耳を傾ける",
+    "answer": "listen",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。"
+  },
+  {
+    "id": "j1-WM-01-029",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "nervous",
+    "answer": "不安で、緊張して",
+    "choices": [
+      "不安で、緊張して",
+      "わくわくして",
+      "おこって",
+      "うれしくて"
+    ],
+    "alts": [
+      "不安で",
+      "緊張して",
+      "緊張した"
+    ],
+    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。"
+  },
+  {
+    "id": "j1-WM-02-029",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "不安で、緊張して",
+    "answer": "nervous",
+    "choices": [
+      "nervous",
+      "excited",
+      "angry",
+      "happy"
+    ],
+    "alts": [],
+    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。"
+  },
+  {
+    "id": "j1-WM-03-029",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "不安で、緊張して",
+    "answer": "nervous",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。"
+  },
+  {
+    "id": "j1-WM-01-030",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "often",
+    "answer": "しばしば、よく",
+    "choices": [
+      "しばしば、よく",
+      "いつも",
+      "ときどき",
+      "一度も～ない"
+    ],
+    "alts": [
+      "しばしば",
+      "よく"
+    ],
+    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。"
+  },
+  {
+    "id": "j1-WM-02-030",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "しばしば、よく",
+    "answer": "often",
+    "choices": [
+      "often",
+      "always",
+      "sometimes",
+      "never"
+    ],
+    "alts": [],
+    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。"
+  },
+  {
+    "id": "j1-WM-03-030",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "しばしば、よく",
+    "answer": "often",
+    "choices": [],
+    "alts": [],
+    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。"
+  },
+  {
+    "id": "j1-WM-01-031",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "popular",
+    "answer": "人気のある",
+    "choices": [
+      "人気のある",
+      "危険な",
+      "有名な",
+      "静かな"
+    ],
+    "alts": [
+      "人気の"
+    ],
+    "note": "形容詞。be popular with ～ で「～に人気がある」。"
+  },
+  {
+    "id": "j1-WM-02-031",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "人気のある",
+    "answer": "popular",
+    "choices": [
+      "popular",
+      "dangerous",
+      "famous",
+      "quiet"
+    ],
+    "alts": [],
+    "note": "形容詞。be popular with ～ で「～に人気がある」。"
+  },
+  {
+    "id": "j1-WM-03-031",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "人気のある",
+    "answer": "popular",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。be popular with ～ で「～に人気がある」。"
+  },
+  {
+    "id": "j1-WM-01-032",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "prepare",
+    "answer": "準備する",
+    "choices": [
+      "準備する",
+      "掃除する",
+      "料理する",
+      "応援する"
+    ],
+    "alts": [
+      "用意する"
+    ],
+    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。"
+  },
+  {
+    "id": "j1-WM-02-032",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "準備する",
+    "answer": "prepare",
+    "choices": [
+      "prepare",
+      "clean",
+      "cook",
+      "support"
+    ],
+    "alts": [],
+    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。"
+  },
+  {
+    "id": "j1-WM-03-032",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "準備する",
+    "answer": "prepare",
+    "choices": [],
+    "alts": [],
+    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。"
+  },
+  {
+    "id": "j1-WM-01-033",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "quiet",
+    "answer": "おとなしい、静かな",
+    "choices": [
+      "おとなしい、静かな",
+      "元気のよい",
+      "うるさい",
+      "にぎやかな"
+    ],
+    "alts": [
+      "おとなしい",
+      "静かな"
+    ],
+    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。"
+  },
+  {
+    "id": "j1-WM-02-033",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "おとなしい、静かな",
+    "answer": "quiet",
+    "choices": [
+      "quiet",
+      "cheerful",
+      "noisy",
+      "loud"
+    ],
+    "alts": [],
+    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。"
+  },
+  {
+    "id": "j1-WM-03-033",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "おとなしい、静かな",
+    "answer": "quiet",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。"
+  },
+  {
+    "id": "j1-WM-01-034",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "ready",
+    "answer": "準備ができて",
+    "choices": [
+      "準備ができて",
+      "つかれて",
+      "おなかがすいて",
+      "ねむくて"
+    ],
+    "alts": [
+      "準備ができた",
+      "用意ができて"
+    ],
+    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。"
+  },
+  {
+    "id": "j1-WM-02-034",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "準備ができて",
+    "answer": "ready",
+    "choices": [
+      "ready",
+      "tired",
+      "hungry",
+      "sleepy"
+    ],
+    "alts": [],
+    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。"
+  },
+  {
+    "id": "j1-WM-03-034",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "準備ができて",
+    "answer": "ready",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。"
+  },
+  {
+    "id": "j1-WM-01-035",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "season",
+    "answer": "季節",
+    "choices": [
+      "季節",
+      "天気",
+      "温度",
+      "休日"
+    ],
+    "alts": [],
+    "note": "名詞。spring, summer, autumn, winter の4つがある。"
+  },
+  {
+    "id": "j1-WM-02-035",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "季節",
+    "answer": "season",
+    "choices": [
+      "season",
+      "weather",
+      "size",
+      "holiday"
+    ],
+    "alts": [],
+    "note": "名詞。spring, summer, autumn, winter の4つがある。"
+  },
+  {
+    "id": "j1-WM-03-035",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "季節",
+    "answer": "season",
+    "choices": [],
+    "alts": [],
+    "note": "名詞。spring, summer, autumn, winter の4つがある。"
+  },
+  {
+    "id": "j1-WM-01-036",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "sometimes",
+    "answer": "ときどき",
+    "choices": [
+      "ときどき",
+      "いつも",
+      "しばしば、よく",
+      "ふつう、たいてい"
+    ],
+    "alts": [],
+    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-02-036",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "ときどき",
+    "answer": "sometimes",
+    "choices": [
+      "sometimes",
+      "always",
+      "often",
+      "usually"
+    ],
+    "alts": [],
+    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-03-036",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "ときどき",
+    "answer": "sometimes",
+    "choices": [],
+    "alts": [],
+    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。"
+  },
+  {
+    "id": "j1-WM-01-037",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "together",
+    "answer": "いっしょに",
+    "choices": [
+      "いっしょに",
+      "ひとりで",
+      "すぐに",
+      "やっと"
+    ],
+    "alts": [
+      "一緒に"
+    ],
+    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。"
+  },
+  {
+    "id": "j1-WM-02-037",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "いっしょに",
+    "answer": "together",
+    "choices": [
+      "together",
+      "alone",
+      "soon",
+      "finally"
+    ],
+    "alts": [],
+    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。"
+  },
+  {
+    "id": "j1-WM-03-037",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "いっしょに",
+    "answer": "together",
+    "choices": [],
+    "alts": [],
+    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。"
+  },
+  {
+    "id": "j1-WM-01-038",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "usually",
+    "answer": "ふつう、たいてい",
+    "choices": [
+      "ふつう、たいてい",
+      "ときどき",
+      "いつも",
+      "まったく～ない"
+    ],
+    "alts": [
+      "ふつう",
+      "たいてい"
+    ],
+    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。"
+  },
+  {
+    "id": "j1-WM-02-038",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "ふつう、たいてい",
+    "answer": "usually",
+    "choices": [
+      "usually",
+      "sometimes",
+      "always",
+      "never"
+    ],
+    "alts": [],
+    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。"
+  },
+  {
+    "id": "j1-WM-03-038",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "ふつう、たいてい",
+    "answer": "usually",
+    "choices": [],
+    "alts": [],
+    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。"
+  },
+  {
+    "id": "j1-WM-01-039",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "weather",
+    "answer": "天気",
+    "choices": [
+      "天気",
+      "季節",
+      "空",
+      "風"
+    ],
+    "alts": [],
+    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。"
+  },
+  {
+    "id": "j1-WM-02-039",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "天気",
+    "answer": "weather",
+    "choices": [
+      "weather",
+      "season",
+      "sky",
+      "wind"
+    ],
+    "alts": [],
+    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。"
+  },
+  {
+    "id": "j1-WM-03-039",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "天気",
+    "answer": "weather",
+    "choices": [],
+    "alts": [],
+    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。"
+  },
+  {
+    "id": "j1-WM-01-040",
+    "unit": "WM",
+    "type": "word_en_to_ja_choice",
+    "question": "wonderful",
+    "answer": "すばらしい",
+    "choices": [
+      "すばらしい",
+      "こわい",
+      "退屈な",
+      "小さな"
+    ],
+    "alts": [],
+    "note": "形容詞。体験や景色、人などをほめるときに使う。"
+  },
+  {
+    "id": "j1-WM-02-040",
+    "unit": "WM",
+    "type": "word_ja_to_en_choice",
+    "question": "すばらしい",
+    "answer": "wonderful",
+    "choices": [
+      "wonderful",
+      "scary",
+      "boring",
+      "small"
+    ],
+    "alts": [],
+    "note": "形容詞。体験や景色、人などをほめるときに使う。"
+  },
+  {
+    "id": "j1-WM-03-040",
+    "unit": "WM",
+    "type": "word_ja_to_en_input",
+    "question": "すばらしい",
+    "answer": "wonderful",
+    "choices": [],
+    "alts": [],
+    "note": "形容詞。体験や景色、人などをほめるときに使う。"
+  },
+  {
+    "id": "j1-WM-07-001",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "a lot of ~",
+    "answer": "たくさんの～",
+    "choices": [
+      "たくさんの～",
+      "少しの～",
+      "～の隣に",
+      "～のために"
+    ],
+    "alts": [
+      "たくさんの~"
+    ],
+    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。"
+  },
+  {
+    "id": "j1-WM-08-001",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "たくさんの～",
+    "answer": "a lot of ~",
+    "choices": [
+      "a lot of ~",
+      "a little ~",
+      "next to ~",
+      "because of ~"
+    ],
+    "alts": [
+      "a lot of ～",
+      "a lot of"
+    ],
+    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。"
+  },
+  {
+    "id": "j1-WM-09-001",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "たくさんの～",
+    "answer": "a lot of ~",
+    "choices": [],
+    "alts": [
+      "a lot of ～",
+      "a lot of"
+    ],
+    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。"
+  },
+  {
+    "id": "j1-WM-07-002",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "after school",
+    "answer": "放課後",
+    "choices": [
+      "放課後",
+      "毎日",
+      "一日中",
+      "週末に"
+    ],
+    "alts": [
+      "放課後に"
+    ],
+    "note": "学校が終わったあとの時間をあらわす重要熟語。"
+  },
+  {
+    "id": "j1-WM-08-002",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "放課後",
+    "answer": "after school",
+    "choices": [
+      "after school",
+      "every day",
+      "all day",
+      "on weekends"
+    ],
+    "alts": [],
+    "note": "学校が終わったあとの時間をあらわす重要熟語。"
+  },
+  {
+    "id": "j1-WM-09-002",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "放課後",
+    "answer": "after school",
+    "choices": [],
+    "alts": [],
+    "note": "学校が終わったあとの時間をあらわす重要熟語。"
+  },
+  {
+    "id": "j1-WM-07-003",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "all day",
+    "answer": "一日中",
+    "choices": [
+      "一日中",
+      "毎日",
+      "放課後",
+      "毎週"
+    ],
+    "alts": [],
+    "note": "朝から夜までずっと、という意味。"
+  },
+  {
+    "id": "j1-WM-08-003",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "一日中",
+    "answer": "all day",
+    "choices": [
+      "all day",
+      "every day",
+      "after school",
+      "every week"
+    ],
+    "alts": [],
+    "note": "朝から夜までずっと、という意味。"
+  },
+  {
+    "id": "j1-WM-09-003",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "一日中",
+    "answer": "all day",
+    "choices": [],
+    "alts": [],
+    "note": "朝から夜までずっと、という意味。"
+  },
+  {
+    "id": "j1-WM-07-004",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be famous for ~",
+    "answer": "～で有名である",
+    "choices": [
+      "～で有名である",
+      "～の出身である",
+      "～がじょうずである",
+      "～を誇りに思っている"
+    ],
+    "alts": [
+      "～で有名だ",
+      "～で有名"
+    ],
+    "note": "土地や人が何で知られているかを表すときに使う。"
+  },
+  {
+    "id": "j1-WM-08-004",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～で有名である",
+    "answer": "be famous for ~",
+    "choices": [
+      "be famous for ~",
+      "be from ~",
+      "be good at ~",
+      "be proud of ~"
+    ],
+    "alts": [
+      "be famous for ～",
+      "be famous for"
+    ],
+    "note": "土地や人が何で知られているかを表すときに使う。"
+  },
+  {
+    "id": "j1-WM-09-004",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～で有名である",
+    "answer": "be famous for ~",
+    "choices": [],
+    "alts": [
+      "be famous for ～",
+      "be famous for"
+    ],
+    "note": "土地や人が何で知られているかを表すときに使う。"
+  },
+  {
+    "id": "j1-WM-07-005",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be from ~",
+    "answer": "～の出身である",
+    "choices": [
+      "～の出身である",
+      "～で有名である",
+      "～に住んでいる",
+      "～へ行く"
+    ],
+    "alts": [
+      "～の出身だ",
+      "～出身である"
+    ],
+    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。"
+  },
+  {
+    "id": "j1-WM-08-005",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～の出身である",
+    "answer": "be from ~",
+    "choices": [
+      "be from ~",
+      "be famous for ~",
+      "live in ~",
+      "go to ~"
+    ],
+    "alts": [
+      "be from ～",
+      "be from"
+    ],
+    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。"
+  },
+  {
+    "id": "j1-WM-09-005",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～の出身である",
+    "answer": "be from ~",
+    "choices": [],
+    "alts": [
+      "be from ～",
+      "be from"
+    ],
+    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。"
+  },
+  {
+    "id": "j1-WM-07-006",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be good at ~",
+    "answer": "～がじょうずである、得意である",
+    "choices": [
+      "～がじょうずである、得意である",
+      "～が大好きである",
+      "～に気をつける",
+      "～の隣にある"
+    ],
+    "alts": [
+      "～がじょうずである",
+      "～が得意である",
+      "～が得意だ",
+      "～が上手である"
+    ],
+    "note": "at の後ろには名詞や動詞の -ing 形が来る。"
+  },
+  {
+    "id": "j1-WM-08-006",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～がじょうずである、得意である",
+    "answer": "be good at ~",
+    "choices": [
+      "be good at ~",
+      "be proud of ~",
+      "be careful of ~",
+      "be next to ~"
+    ],
+    "alts": [
+      "be good at ～",
+      "be good at"
+    ],
+    "note": "at の後ろには名詞や動詞の -ing 形が来る。"
+  },
+  {
+    "id": "j1-WM-09-006",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～がじょうずである、得意である",
+    "answer": "be good at ~",
+    "choices": [],
+    "alts": [
+      "be good at ～",
+      "be good at"
+    ],
+    "note": "at の後ろには名詞や動詞の -ing 形が来る。"
+  },
+  {
+    "id": "j1-WM-07-007",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "be proud of ~",
+    "answer": "～を誇りに思っている",
+    "choices": [
+      "～を誇りに思っている",
+      "～で有名である",
+      "～がじょうずである",
+      "～の準備ができている"
+    ],
+    "alts": [
+      "～を誇りに思う"
+    ],
+    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。"
+  },
+  {
+    "id": "j1-WM-08-007",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～を誇りに思っている",
+    "answer": "be proud of ~",
+    "choices": [
+      "be proud of ~",
+      "be famous for ~",
+      "be good at ~",
+      "be ready for ~"
+    ],
+    "alts": [
+      "be proud of ～",
+      "be proud of"
+    ],
+    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。"
+  },
+  {
+    "id": "j1-WM-09-007",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～を誇りに思っている",
+    "answer": "be proud of ~",
+    "choices": [],
+    "alts": [
+      "be proud of ～",
+      "be proud of"
+    ],
+    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。"
+  },
+  {
+    "id": "j1-WM-07-008",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "take a bath",
+    "answer": "ふろに入る",
+    "choices": [
+      "ふろに入る",
+      "写真をとる",
+      "散歩する",
+      "買い物に行く"
+    ],
+    "alts": [
+      "お風呂に入る",
+      "おふろに入る"
+    ],
+    "note": "take を使った毎日の生活表現。"
+  },
+  {
+    "id": "j1-WM-08-008",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "ふろに入る",
+    "answer": "take a bath",
+    "choices": [
+      "take a bath",
+      "take a picture",
+      "take a walk",
+      "go shopping"
+    ],
+    "alts": [],
+    "note": "take を使った毎日の生活表現。"
+  },
+  {
+    "id": "j1-WM-09-008",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "ふろに入る",
+    "answer": "take a bath",
+    "choices": [],
+    "alts": [],
+    "note": "take を使った毎日の生活表現。"
+  },
+  {
+    "id": "j1-WM-07-009",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "every day",
+    "answer": "毎日",
+    "choices": [
+      "毎日",
+      "一日中",
+      "放課後",
+      "いつも"
+    ],
+    "alts": [],
+    "note": "every day は2語に分けて書く副詞句。"
+  },
+  {
+    "id": "j1-WM-08-009",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "毎日",
+    "answer": "every day",
+    "choices": [
+      "every day",
+      "all day",
+      "after school",
+      "all the time"
+    ],
+    "alts": [],
+    "note": "every day は2語に分けて書く副詞句。"
+  },
+  {
+    "id": "j1-WM-09-009",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "毎日",
+    "answer": "every day",
+    "choices": [],
+    "alts": [],
+    "note": "every day は2語に分けて書く副詞句。"
+  },
+  {
+    "id": "j1-WM-07-010",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "for example",
+    "answer": "たとえば",
+    "choices": [
+      "たとえば",
+      "もちろん",
+      "じっさいに",
+      "さいごに"
+    ],
+    "alts": [
+      "例えば"
+    ],
+    "note": "具体的な例をあげるときに使う。"
+  },
+  {
+    "id": "j1-WM-08-010",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "たとえば",
+    "answer": "for example",
+    "choices": [
+      "for example",
+      "of course",
+      "in fact",
+      "at last"
+    ],
+    "alts": [],
+    "note": "具体的な例をあげるときに使う。"
+  },
+  {
+    "id": "j1-WM-09-010",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "たとえば",
+    "answer": "for example",
+    "choices": [],
+    "alts": [],
+    "note": "具体的な例をあげるときに使う。"
+  },
+  {
+    "id": "j1-WM-07-011",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "get up",
+    "answer": "起きる",
+    "choices": [
+      "起きる",
+      "ねる",
+      "走る",
+      "座る"
+    ],
+    "alts": [
+      "起床する"
+    ],
+    "note": "ベッドやふとんから起き上がることを表す。"
+  },
+  {
+    "id": "j1-WM-08-011",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "起きる",
+    "answer": "get up",
+    "choices": [
+      "get up",
+      "go to bed",
+      "run away",
+      "sit down"
+    ],
+    "alts": [],
+    "note": "ベッドやふとんから起き上がることを表す。"
+  },
+  {
+    "id": "j1-WM-09-011",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "起きる",
+    "answer": "get up",
+    "choices": [],
+    "alts": [],
+    "note": "ベッドやふとんから起き上がることを表す。"
+  },
+  {
+    "id": "j1-WM-07-012",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "go shopping",
+    "answer": "買い物に行く",
+    "choices": [
+      "買い物に行く",
+      "旅行へ行く",
+      "つりに行く",
+      "散歩する"
+    ],
+    "alts": [],
+    "note": "go + 動詞の -ing で「～しに行く」。"
+  },
+  {
+    "id": "j1-WM-08-012",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "買い物に行く",
+    "answer": "go shopping",
+    "choices": [
+      "go shopping",
+      "go on a trip",
+      "go fishing",
+      "go for a walk"
+    ],
+    "alts": [],
+    "note": "go + 動詞の -ing で「～しに行く」。"
+  },
+  {
+    "id": "j1-WM-09-012",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "買い物に行く",
+    "answer": "go shopping",
+    "choices": [],
+    "alts": [],
+    "note": "go + 動詞の -ing で「～しに行く」。"
+  },
+  {
+    "id": "j1-WM-07-013",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "go on a trip",
+    "answer": "旅行へ行く",
+    "choices": [
+      "旅行へ行く",
+      "買い物に行く",
+      "つりに行く",
+      "学校へ行く"
+    ],
+    "alts": [
+      "旅行に行く"
+    ],
+    "note": "前置詞は on を使うことに注意（go on a trip）。"
+  },
+  {
+    "id": "j1-WM-08-013",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "旅行へ行く",
+    "answer": "go on a trip",
+    "choices": [
+      "go on a trip",
+      "go shopping",
+      "go fishing",
+      "go to school"
+    ],
+    "alts": [],
+    "note": "前置詞は on を使うことに注意（go on a trip）。"
+  },
+  {
+    "id": "j1-WM-09-013",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "旅行へ行く",
+    "answer": "go on a trip",
+    "choices": [],
+    "alts": [],
+    "note": "前置詞は on を使うことに注意（go on a trip）。"
+  },
+  {
+    "id": "j1-WM-07-014",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "in front of ~",
+    "answer": "～の前で［に］",
+    "choices": [
+      "～の前で［に］",
+      "～の隣に",
+      "～の後ろに",
+      "～の中に"
+    ],
+    "alts": [
+      "～の前に",
+      "～の前で"
+    ],
+    "note": "位置をあらわす3語の前置詞句。"
+  },
+  {
+    "id": "j1-WM-08-014",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～の前で［に］",
+    "answer": "in front of ~",
+    "choices": [
+      "in front of ~",
+      "next to ~",
+      "behind ~",
+      "inside ~"
+    ],
+    "alts": [
+      "in front of ～",
+      "in front of"
+    ],
+    "note": "位置をあらわす3語の前置詞句。"
+  },
+  {
+    "id": "j1-WM-09-014",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～の前で［に］",
+    "answer": "in front of ~",
+    "choices": [],
+    "alts": [
+      "in front of ～",
+      "in front of"
+    ],
+    "note": "位置をあらわす3語の前置詞句。"
+  },
+  {
+    "id": "j1-WM-07-015",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "listen to ~",
+    "answer": "～を聞く、～に耳を傾ける",
+    "choices": [
+      "～を聞く、～に耳を傾ける",
+      "～を見る",
+      "～を探す",
+      "～を待つ"
+    ],
+    "alts": [
+      "～を聞く",
+      "～に耳を傾ける"
+    ],
+    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。"
+  },
+  {
+    "id": "j1-WM-08-015",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～を聞く、～に耳を傾ける",
+    "answer": "listen to ~",
+    "choices": [
+      "listen to ~",
+      "look at ~",
+      "look for ~",
+      "wait for ~"
+    ],
+    "alts": [
+      "listen to ～",
+      "listen to"
+    ],
+    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。"
+  },
+  {
+    "id": "j1-WM-09-015",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～を聞く、～に耳を傾ける",
+    "answer": "listen to ~",
+    "choices": [],
+    "alts": [
+      "listen to ～",
+      "listen to"
+    ],
+    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。"
+  },
+  {
+    "id": "j1-WM-07-016",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "look at ~",
+    "answer": "～を見る",
+    "choices": [
+      "～を見る",
+      "～を聞く",
+      "～のように見える",
+      "～の世話をする"
+    ],
+    "alts": [
+      "～のほうを見る"
+    ],
+    "note": "何かに視線を向けるときに使う基本熟語。"
+  },
+  {
+    "id": "j1-WM-08-016",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～を見る",
+    "answer": "look at ~",
+    "choices": [
+      "look at ~",
+      "listen to ~",
+      "look like ~",
+      "look after ~"
+    ],
+    "alts": [
+      "look at ～",
+      "look at"
+    ],
+    "note": "何かに視線を向けるときに使う基本熟語。"
+  },
+  {
+    "id": "j1-WM-09-016",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～を見る",
+    "answer": "look at ~",
+    "choices": [],
+    "alts": [
+      "look at ～",
+      "look at"
+    ],
+    "note": "何かに視線を向けるときに使う基本熟語。"
+  },
+  {
+    "id": "j1-WM-07-017",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "look like ~",
+    "answer": "～のように見える",
+    "choices": [
+      "～のように見える",
+      "～を見る",
+      "～を聞く",
+      "～が好きである"
+    ],
+    "alts": [
+      "～のようにみえる"
+    ],
+    "note": "like の後ろには名詞や代名詞を置く。"
+  },
+  {
+    "id": "j1-WM-08-017",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～のように見える",
+    "answer": "look like ~",
+    "choices": [
+      "look like ~",
+      "look at ~",
+      "listen to ~",
+      "be fond of ~"
+    ],
+    "alts": [
+      "look like ～",
+      "look like"
+    ],
+    "note": "like の後ろには名詞や代名詞を置く。"
+  },
+  {
+    "id": "j1-WM-09-017",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～のように見える",
+    "answer": "look like ~",
+    "choices": [],
+    "alts": [
+      "look like ～",
+      "look like"
+    ],
+    "note": "like の後ろには名詞や代名詞を置く。"
+  },
+  {
+    "id": "j1-WM-07-018",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "next to ~",
+    "answer": "～の隣に",
+    "choices": [
+      "～の隣に",
+      "～の前で［に］",
+      "～のあちこちに",
+      "～の上で"
+    ],
+    "alts": [
+      "～の隣で",
+      "～のとなりに"
+    ],
+    "note": "すぐ横の位置をあらわす熟語。"
+  },
+  {
+    "id": "j1-WM-08-018",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "～の隣に",
+    "answer": "next to ~",
+    "choices": [
+      "next to ~",
+      "in front of ~",
+      "around ~",
+      "on top of ~"
+    ],
+    "alts": [
+      "next to ～",
+      "next to"
+    ],
+    "note": "すぐ横の位置をあらわす熟語。"
+  },
+  {
+    "id": "j1-WM-09-018",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "～の隣に",
+    "answer": "next to ~",
+    "choices": [],
+    "alts": [
+      "next to ～",
+      "next to"
+    ],
+    "note": "すぐ横の位置をあらわす熟語。"
+  },
+  {
+    "id": "j1-WM-07-019",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "take a picture",
+    "answer": "写真をとる",
+    "choices": [
+      "写真をとる",
+      "ふろに入る",
+      "散歩する",
+      "バスに乗る"
+    ],
+    "alts": [
+      "写真を撮る"
+    ],
+    "note": "複数枚なら take pictures とする。"
+  },
+  {
+    "id": "j1-WM-08-019",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "写真をとる",
+    "answer": "take a picture",
+    "choices": [
+      "take a picture",
+      "take a bath",
+      "take a walk",
+      "take a bus"
+    ],
+    "alts": [],
+    "note": "複数枚なら take pictures とする。"
+  },
+  {
+    "id": "j1-WM-09-019",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "写真をとる",
+    "answer": "take a picture",
+    "choices": [],
+    "alts": [],
+    "note": "複数枚なら take pictures とする。"
+  },
+  {
+    "id": "j1-WM-07-020",
+    "unit": "WM",
+    "type": "idiom_en_to_ja_choice",
+    "question": "around the world",
+    "answer": "世界中で［に］",
+    "choices": [
+      "世界中で［に］",
+      "日本中で",
+      "学校中で",
+      "放課後に"
+    ],
+    "alts": [
+      "世界中で",
+      "世界中に",
+      "世界中を"
+    ],
+    "note": "世界全体にわたって、という意味のよく出る表現。"
+  },
+  {
+    "id": "j1-WM-08-020",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_choice",
+    "question": "世界中で［に］",
+    "answer": "around the world",
+    "choices": [
+      "around the world",
+      "all over Japan",
+      "in the school",
+      "after school"
+    ],
+    "alts": [],
+    "note": "世界全体にわたって、という意味のよく出る表現。"
+  },
+  {
+    "id": "j1-WM-09-020",
+    "unit": "WM",
+    "type": "idiom_ja_to_en_input",
+    "question": "世界中で［に］",
+    "answer": "around the world",
+    "choices": [],
+    "alts": [],
+    "note": "世界全体にわたって、という意味のよく出る表現。"
+  }
+]
