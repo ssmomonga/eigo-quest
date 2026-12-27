@@ -23,9 +23,10 @@ description: Eigo Quest の変更差分（git diff）または指定ファイル
    - `setTimeout` / `setInterval` / イベントリスナーの未解除・二重登録・メモリリークがないか
    - 音声（Web Audio API `resume()`・TTS 480ms 遅延競合回避）やオートセーブの復元整合が崩れていないか
 2. **セキュリティ・プライバシー（`.agent/rules/data-and-security-rules.md`）**
-   - `innerHTML` 使用箇所に `escapeHtml()` 漏れ（XSS）がないか（原則 `textContent`）
-   - `localStorage` / Cloud Firestore の読み書きが `try / catch` と型・範囲・許可値検証で保護されているか
-   - Google の本名・メール等の個人情報を保存・送信していないか、秘密情報・デバッグログ（`console.log` 等）が残っていないか
+   - **IPA 1.5 XSS**：`innerHTML` 使用箇所に `escapeHtml()` 漏れがないか（原則 `textContent`）、`javascript:` / `data:` スキームの動的リンク生成がないか
+   - **IPA 1.4 / 1.6 / 1.9 / 1.10 / 1.11**：認証トークンを `localStorage`・Firestore・ログへ複製していないか、Cookie 依存の状態変更や重要操作の確認ダイアログ漏れがないか、入力文字数・範囲上限検証があるか、`firestore.rules` で本人検証・`list` 禁止・`ownsRankingKey` 二重検証・UID 非露出が維持されているか
+   - **IPA 1.2 / 1.3（`test/`・`scripts/`）**：シェル文字列結合（未検証 `exec`）やルート外参照（`..`）がないか
+   - **個人情報・データ保護**：`localStorage` / Firestore 読み書きが `try / catch` と型・範囲・許可値検証で保護され、本名・メール等の個人情報を保存・送信していないか、秘密情報・デバッグログ（`console.log` 等）が残っていないか
 3. **規約・アーキテクチャ（`.agent/rules/coding-and-ui-rules.md`）**
    - ゼロビルド・IIFE＋`window.*`（ES Modules 不使用）・`./` 相対パス統一を守っているか
    - Firebase 公式 SDK（Auth / Firestore）以外のサードパーティ JS を読み込んでいないか
@@ -38,10 +39,10 @@ description: Eigo Quest の変更差分（git diff）または指定ファイル
 
 ## 出力フォーマット
 - 検出した指摘を重要度別に整理し、**ファイルパス・行番号・問題点・具体的な修正案** を簡潔に報告する：
-  - **`Must`（要修正）**：バグ・セキュリティ問題・規約違反・データ破損リスク（**0 件になるまで Step 4 へ進まない**）
-  - **`Should`（推奨）**：可読性・保守性・パフォーマンス・軽微なエッジケース改善
-  - **`Info`（参考）**：今後の拡張メモや軽微な気づき
-- 指摘が 0 件の場合は「`Must: 0件 / Should: 0件` — コードレビュー合格」と簡潔に報告する。
+  - **`Critical`（致命的・要修正）**：セキュリティ脆弱性・データ破損・個人情報漏えい・重大バグ（**0 件になるまで通過不可**）
+  - **`Major`（重要・要修正）**：明確なバグ・規約違反・認可/検証漏れ・エッジケース不具合（**0 件になるまで通過不可**）
+  - **`Minor`（軽微・推奨）**：可読性・保守性・パフォーマンス・今後の拡張メモ
+- 指摘が 0 件の場合は「`Critical: 0件 / Major: 0件 / Minor: 0件` — コードレビュー合格」と簡潔に報告する。
 
 ## 制約
 - **読み取り専用**：このスキル内ではソースコードの編集・コミットを行わない（修正・整理は実装側または `code-simplify` で行う）。

@@ -21,7 +21,7 @@ description: Eigo Quest の常時読み込み用ハブ（絶対安全ルール�
 | 0 | `rules-overview.md`（`always_on`） | 全体の地図・安全・編成 | 本ファイル（安全ルール・5体エージェント・必読ルール表） |
 | 1 | [eigo-quest-spec.md](./eigo-quest-spec.md)（`manual`） | **何を作るか**（仕様の正本） | 世界観・画風・構成・`localStorage`/Firebase・出題・EXP/HP/アイテム仕様 |
 | 2 | [coding-and-ui-rules.md](./coding-and-ui-rules.md)（`manual`） | **どう書くか**（実装規約） | ゼロビルド・IIFE＋`window.*`・`./` 相対パス・UI/レスポンシブ・音声・性能 |
-| 3 | [data-and-security-rules.md](./data-and-security-rules.md)（`manual`） | **何を守るか**（データ・安全） | プライバシー・Firebase制限・XSS/入力検証/SW・データ互換・著作権 |
+| 3 | [data-and-security-rules.md](./data-and-security-rules.md)（`manual`） | **何を守るか**（データ・安全） | プライバシー・Firebase制限・IPA 1.1〜1.11・XSS/入力検証/SW・データ互換・著作権 |
 | 4 | [development-workflow.md](./development-workflow.md)（`manual`） | **どう進めるか**（プロセス） | Step 1〜6・承認ゲート・5体エージェント運用・`/tasklist-auto`・`/swarm` |
 | 5 | [testing-rules.md](./testing-rules.md)（`manual`） | **どう確かめるか**（品質保証） | **コードレビュー（5観点）**＋静的/単体/ブラウザ/セキュリティ試験・PDCA |
 
