@@ -29,7 +29,7 @@ required_rules:
 
 ## 実施手順
 1. **コードレビュー（Step 4 入口・必須）**：
-   - `git diff` と変更ファイル全体を 5 観点（バグ・エッジケース／セキュリティ・プライバシー／規約準拠／UI・UX／Plan整合）でレビューし、**Critical / Major / Minor** に分類する。
+   - `git diff` と変更ファイル全体を 5 観点（バグ・エッジケース／セキュリティ・プライバシー［IPA 1.1〜1.11・`firestore.rules` 認可・個人情報保護］／規約準拠／UI・UX／Plan整合）でレビューし、**Critical / Major / Minor** に分類する。
    - Critical / Major が 1 件でもあれば、試験前に再現条件・根拠行を添えて進行役へ差し戻しを報告する。
 2. **全試験の実施**（`testing-rules.md` 準拠）：
    - **標準一括ランナー `node test/check-all.mjs` を必ず実行**（`check-static.mjs`・`test-unit.mjs`・`test-e2e.py` の静的・単体・Playwright E2E・レスポンシブ・画像実描画・XSS・外部通信を一括検証。個別再実行時は各スクリプトを直接実行可）。
