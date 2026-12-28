@@ -36,6 +36,7 @@
 
     return {
       selectedChapterIds: new Set(chapters.length > 0 ? chapters : CHAPTERS.map((c) => c.id)),
+      // 既存ユーザーの保存済み selectedPatternIds はそのまま維持し、新規ユーザーのみ全6種ON（Task #14 確定仕様）
       selectedPatternIds: new Set(patterns.length > 0 ? patterns : Grading.PATTERN_ORDER),
       studyMode: src.studyMode === 'weak' ? 'weak' : 'normal',
       selectedInputModes: new Set(inputModes.length > 0 ? inputModes : ['choice', 'typing']),

@@ -13,6 +13,8 @@
     ja_to_en_sentence: '次の日本語を英語で表しましょう',
     en_to_ja_word: '次の英単語の意味を答えましょう',
     ja_to_en_word: '次の日本語にあたる英単語を答えましょう',
+    en_to_ja_idiom: '次の熟語の意味を答えましょう',
+    ja_to_en_idiom: '次の日本語にあたる英語の熟語を答えましょう',
   };
 
   const hooks = {
@@ -244,12 +246,14 @@
     if (el.quizTypingInput) el.quizTypingInput.value = '';
     if (el.quizChoicesArea) el.quizChoicesArea.hidden = false;
 
-    const choices = grading.generateChoices(
-      q,
-      getChapters(),
-      Array.from(st.selectedChapterIds || [])
-    );
+    // 固定4択（fixedChoices / spell_rewrite 時の pairChoices）を優先し、無ければ動的生成へフォールバック
+    const preferred =
+      typeof grading.getPreferredChoices === 'function' ? grading.getPreferredChoices(q) : null;
+    const choices =
+      preferred ||
+      grading.generateChoices(q, getChapters(), Array.from(st.selectedChapterIds || []));
     sess.currentChoices = choices;
+    // 差分下線（Task #36 / #14確定仕様）は英文のみ対象（単語・熟語は対象外）
     const diffSegmentsList =
       q && q.kind === 'sentence' && typeof grading.computeChoiceDiffSegments === 'function'
         ? grading.computeChoiceDiffSegments(choices, q.pattern && q.pattern.answerLang)

@@ -1695,6 +1695,8 @@ def main() -> int:
                         )
 
                         # 回答済みフィードバック表示中に戦績→復帰しても状態維持＆タイマー再開しない
+                        # （HP 2 のままだとランダムダメージ 2〜3 で KO になり #quiz-records-btn が無効化されるため先に回復）
+                        page.evaluate("() => window.EigoStorage.healHp(8)")
                         page.fill("#quiz-typing-input", "wrong answer for records check")
                         page.click("#quiz-typing-submit")
                         page.wait_for_selector("#quiz-feedback-panel", state="visible", timeout=5000)
@@ -2705,6 +2707,105 @@ def main() -> int:
                 runner.check(
                     "Task #34: 同期設定モーダル(ON常時/手動保存読込/Esc)・オフライン→オンライン復帰・重複リネーム/XSS/再ロック/キャンセル・レスポンシブ",
                     test_task34_cloud_sync_settings_and_unique_name,
+                )
+
+                def test_task14_json_question_management_and_idioms():
+                    t14_context = browser.new_context(viewport={"width": 1280, "height": 900})
+                    t14_page = t14_context.new_page()
+                    t14_page.on("pageerror", lambda err: page_errors.append(f"[t14] {err}"))
+                    t14_page.route(
+                        "https://www.gstatic.com/firebasejs/**",
+                        lambda route: route.fulfill(
+                            status=200,
+                            content_type="application/javascript",
+                            body="/* mocked by E2E */",
+                        ),
+                    )
+                    try:
+                        t14_page.goto(base_url, wait_until="domcontentloaded", timeout=20000)
+                        t14_page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+
+                        # 1. バンドル・EigoQuestionBank・6パターンカードの初期描画確認
+                        init_info = t14_page.evaluate(
+                            """() => {
+                                const cards = Array.from(document.querySelectorAll('#pattern-list [data-pattern-id]'));
+                                return {
+                                    hasBundle: Boolean(window.EIGO_QUEST_QUESTIONS_BUNDLE),
+                                    bundleUnits: window.EIGO_QUEST_QUESTIONS_BUNDLE ? window.EIGO_QUEST_QUESTIONS_BUNDLE.units.length : 0,
+                                    bundleCount: window.EIGO_QUEST_QUESTIONS_BUNDLE ? window.EIGO_QUEST_QUESTIONS_BUNDLE.questions.length : 0,
+                                    hasBank: Boolean(window.EigoQuestionBank),
+                                    patternIds: cards.map((el) => el.dataset.patternId),
+                                    allSelected: cards.every((el) => el.classList.contains('is-selected')),
+                                };
+                            }"""
+                        )
+                        assert init_info["hasBundle"] is True, "EIGO_QUEST_QUESTIONS_BUNDLE が未ロード"
+                        assert init_info["bundleUnits"] == 12, f"単元数不一致: {init_info}"
+                        assert init_info["bundleCount"] == 1884, f"問題数不一致: {init_info}"
+                        assert init_info["hasBank"] is True, "EigoQuestionBank が未ロード"
+                        assert len(init_info["patternIds"]) == 6, f"パターンカード数不一致: {init_info['patternIds']}"
+                        assert "en_to_ja_idiom" in init_info["patternIds"] and "ja_to_en_idiom" in init_info["patternIds"]
+                        assert init_info["allSelected"] is True, "新規ユーザーで全6パターンが初期ONであること"
+
+                        # 2. パターン解除→すべて選択で全6種ON復帰
+                        t14_page.click('#pattern-list [data-pattern-id="en_to_ja_idiom"]')
+                        assert t14_page.get_attribute('#pattern-list [data-pattern-id="en_to_ja_idiom"]', "aria-pressed") == "false"
+                        t14_page.click("#patterns-select-all")
+                        assert t14_page.get_attribute('#pattern-list [data-pattern-id="en_to_ja_idiom"]', "aria-pressed") == "true"
+
+                        # 3. ヘルプモーダルの熟語制限時間表記確認
+                        t14_page.click("#help-open-btn")
+                        t14_page.wait_for_selector("#help-modal", state="visible", timeout=5000)
+                        help_text = t14_page.inner_text("#help-modal")
+                        assert "熟語選択 45秒" in help_text and "熟語入力 90秒" in help_text, "ヘルプに熟語制限時間がありません"
+                        t14_page.click("#help-close-btn")
+                        t14_page.wait_for_selector("#help-modal", state="hidden", timeout=5000)
+
+                        # 4. 375px / 768px / 1280px × ライト/ダーク両テーマで横スクロールなし
+                        for theme_mode in ("light", "dark"):
+                            t14_page.evaluate(
+                                "(m) => { if (window.EigoTheme) window.EigoTheme.setMode(m); }",
+                                theme_mode,
+                            )
+                            for w, h in ((375, 812), (768, 1024), (1280, 900)):
+                                t14_page.set_viewport_size({"width": w, "height": h})
+                                overflow = t14_page.evaluate(
+                                    "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
+                                )
+                                assert overflow <= 1, f"Task #14 6パターン画面で横スクロール発生 ({theme_mode} {w}px): +{overflow}px"
+
+                        # 5. 熟語の固定4択・差分下線対象外・制限時間 45秒/90秒 動作確認
+                        idiom_check = t14_page.evaluate(
+                            """() => {
+                                const bank = window.EigoQuestionBank;
+                                const g = window.EigoGrading;
+                                const qs = window.EigoQuizSession;
+                                const chs = bank.getBundleChapters();
+                                const p01 = chs.find((c) => c.code === 'P01');
+                                const idiomChoice = g.buildQuestionPool([p01], [p01.id], ['en_to_ja_idiom'], { inputModes: ['choice'] })[0];
+                                const idiomInput = g.buildQuestionPool([p01], [p01.id], ['ja_to_en_idiom'], { inputModes: ['typing'] })[0];
+                                return {
+                                    choiceKey: idiomChoice ? idiomChoice.key : null,
+                                    choiceTime: qs.getTimeLimitSeconds(idiomChoice, 'choice'),
+                                    inputTime: qs.getTimeLimitSeconds(idiomInput, 'typing'),
+                                    choiceExp: g.calculateQuestionExp(idiomChoice, 'choice', false).base,
+                                    inputExp: g.calculateQuestionExp(idiomInput, 'typing', false).base,
+                                    fixedLen: idiomChoice && idiomChoice.fixedChoices ? idiomChoice.fixedChoices.length : 0,
+                                    pairLen: idiomInput && idiomInput.pairChoices ? idiomInput.pairChoices.length : 0,
+                                    kindIsIdiom: idiomChoice && idiomChoice.kind === 'idiom',
+                                };
+                            }"""
+                        )
+                        assert idiom_check["choiceTime"] == 45 and idiom_check["inputTime"] == 90, f"熟語制限時間不一致: {idiom_check}"
+                        assert idiom_check["choiceExp"] == 1 and idiom_check["inputExp"] == 3, f"熟語EXP不一致: {idiom_check}"
+                        assert idiom_check["fixedLen"] == 4 and idiom_check["pairLen"] == 4, f"固定4択/ペア4択不一致: {idiom_check}"
+                        assert idiom_check["kindIsIdiom"] is True, f"kind不一致: {idiom_check}"
+                    finally:
+                        t14_context.close()
+
+                runner.check(
+                    "Task #14: バンドル読込・6パターンカード(375/768/1280px・ライト/ダーク)・ヘルプ表記・熟語45/90秒＆固定4択",
+                    test_task14_json_question_management_and_idioms,
                 )
 
                 # -----------------------------------------------------------

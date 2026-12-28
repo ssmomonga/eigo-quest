@@ -1,6 +1,6 @@
 # Task #14: JSONによる問題データの管理・番号付与・番号指定削除
 
-- **ステータス**: `【計画済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -201,10 +201,36 @@
 
 ---
 
-## 3. 試験結果（Test）— Step 4 (`tasklist-test`)
-（Step 4 で記入）
+## 3. 試験結果（Test）— Step 4 (`qa-agent` / `tasklist-test`)
+
+### コードレビュー結果（5観点）
+- **Critical**: 0 件 / **Major**: 0 件 / **Minor**: 2 件（いずれも不採用・記録のみ）
+  1. `scripts/questions-cli.mjs` L476（`buildBundle` の `--out` 出力先）：単体テストでの `os.tmpdir()` 出力検証のため意図的に任意パスを許可。入力側（JSON 読み込み・ID・学年）は `resolveSafeSubpath()` と正規表現で境界・シンボリックリンク検証済み。
+  2. `js/grading.js`（1,087 行）：目安（500〜1,000 行）をわずかに超過しているが、新規アダプタ層は `js/question-bank.js`（266 行）へ分離済み。既存大規模分割は機能追加と混ぜない原則に従い別タスク送り。
+- **重点確認項目**：
+  - セキュリティ（IPA 1.2 / 1.3 / 1.5）：`scripts/questions-cli.mjs` は Node 標準 `fs` / `path` のみ使用（シェル実行 API 0 件）、`resolveSafeSubpath()` で `..`・`\0`・絶対パス・シンボリックリンク外参照を拒否、XSS 危険パターン検知＆`</script>` エスケープ実施。
+  - 無変更・安全確認：`data/chapters.js` 無変更、`.agent/` 配下無変更、ファイル削除 0 件。
+  - Plan 整合：熟語制限時間 45/90 秒・基本 EXP 1/2/3・差分下線は英文のみ・既存ユーザー `selectedPatternIds` 維持・`sw.js` `v35` → `v36` バンプ＆ `PRECACHE_ASSETS` 登録すべて一致。
+
+### 全試験コマンドと合否結果
+| 項目 | コマンド | 結果 | 詳細 |
+|---|---|---|---|
+| 問題 JSON 検証 | `node scripts/questions-cli.mjs validate --grade j1` | **PASS** | 12 ファイル・1,884 問（enabled=1884, disabled=0）、エラー 0 件・XSS 警告 0 件 |
+| 問題統計確認 | `node scripts/questions-cli.mjs stats --grade j1` | **PASS** | 全 12 単元・9 パターン集計正常（`tilde=99`） |
+| リリース前点検 | `node scripts/check-release.mjs` | **PASS** | `4 PASS / 0 WARN / 0 FAIL`（秘密情報なし・不要ファイルなし・削除 0 件・`sw.js` バンプ確認） |
+| 静的・構文チェック | `node test/check-all.mjs` (`check-static.mjs`) | **PASS** | 全件 PASS（1.81s） |
+| ロジック単体・異常データ | `node test/check-all.mjs` (`test-unit.mjs`) | **PASS** | `70 PASS / 0 FAIL`（Task #14 新規 4 スイート含む、2.47s） |
+| ブラウザ E2E・レスポンシブ・XSS | `node test/check-all.mjs` (`test-e2e.py`) | **PASS** | `27 PASS / 0 FAIL`（375/768/1280px・ライト/ダーク・Task #14 E2E 含む、79.24s） |
+
+### 差し戻し・PDCA 記録（往復 1 回）
+- **事象**：初回 `node test/check-all.mjs` で既存 E2E テスト `Task #37`（`test_task37_records_during_dungeon`）が 1 件 FAIL。
+- **根本原因**：L1621 で低 HP ビネット確認のため `HP = 2` を設定したまま L1698-1699 で誤答送信しており、ランダムダメージ（1〜3）で 2〜3 を引くと KO になって Task #38 の KO ガードにより `#quiz-records-btn` が `disabled` になる既存テストの非決定性。
+- **対応**：`code-agent` が `test/test-e2e.py` L1697 の誤答送信直前に `window.EigoStorage.healHp(8)` を追加（アプリ本体コードへの変更なし）。再検証にて `node test/check-all.mjs` 全スイート **3 PASS / 0 FAIL**（単体 70/70・E2E 27/27）を確認。
 
 ---
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
-（Step 5 で記入）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/52
+- **新規作成**：`scripts/questions-cli.mjs`（問題データ管理 CLI）、`data/questions-bundle.js`（12単元・1,884問バンドル）、`js/question-bank.js`（JSON／レガシー統一アダプタ）
+- **変更**：`data/questions/j1/*.json`（全1,884問へ `"enabled": true` 付与）、`js/grading.js`・`js/quiz-session.js`・`js/quiz-ui.js`・`js/app.js`（熟語 6 パターン・制限時間 45/90秒・EXP 1/2/3・固定 4 択・`spell_rewrite` ペア参照・`enabled: false` 除外・新 ID キー互換・オートセーブ安全フォールバック）、`index.html`、`sw.js`（`eigo-quest-v36`）、`test/*`（Task #14 回帰テスト＋既存 E2E フレイキー修正）、`.agent/rules/eigo-quest-spec.md`、`TaskList.md`、`docs/tasks/14-json-question-management.md`
+- **無変更・削除**：`data/chapters.js` 無変更（`#10` まで共存）、ファイル削除 0 件。

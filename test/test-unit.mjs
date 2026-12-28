@@ -6,7 +6,9 @@
  * 実行方法: node test/test-unit.mjs
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -6466,6 +6468,302 @@ test('Task #45: 通知抑止・resetBattleRecord 1回通知・rankingKey 維持�
   assert.equal(suppressedRename.ok, true);
   assert.equal(stName.getPlayerName(), '新しい勇者');
   assert.equal(nameReasons.length, 0, 'suppressNotify: true で onChange 非発火');
+});
+
+// ---------------------------------------------------------------------------
+// 18. Task #14: JSON問題管理CLI・EigoQuestionBank・熟語6パターン・固定4択・enabled除外
+// ---------------------------------------------------------------------------
+console.log('\n[18] Task #14: JSON問題管理CLI・EigoQuestionBank・熟語6パターン・固定4択・enabled除外');
+
+function createTask14Sandbox(initialStorage = {}) {
+  const sb = createSandbox(initialStorage);
+  for (const rel of ['data/questions-bundle.js', 'js/question-bank.js', 'js/quiz-session.js']) {
+    const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    vm.runInContext(code, sb, { filename: rel });
+  }
+  return sb;
+}
+
+test('Task #14: questions-cli.mjs の validate / init-enabled / disable(--delete) / enable / build ＆ IPA 1.3 防御', () => {
+  const cliPath = path.join(ROOT, 'scripts/questions-cli.mjs');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eigo-quest-t14-'));
+  try {
+    const j1Dir = path.join(tmpDir, 'j1');
+    fs.mkdirSync(j1Dir, { recursive: true });
+    const sampleRecords = [
+      {
+        id: 'j1-P01-01-001',
+        unit: 'P01',
+        type: 'word_en_to_ja_choice',
+        question: 'shy',
+        answer: 'はずかしがり屋の',
+        choices: ['はずかしがり屋の', '元気な', 'やさしい', '静かな'],
+        alts: [],
+        note: '形容詞',
+      },
+      {
+        id: 'j1-P01-02-001',
+        unit: 'P01',
+        type: 'word_ja_to_en_choice',
+        question: 'はずかしがり屋の',
+        answer: 'shy',
+        choices: ['shy', 'active', 'kind', 'quiet'],
+        alts: [],
+        note: '形容詞',
+      },
+      {
+        id: 'j1-P01-03-001',
+        unit: 'P01',
+        type: 'word_ja_to_en_input',
+        question: 'はずかしがり屋の',
+        answer: 'shy',
+        choices: [],
+        alts: [],
+        note: '形容詞',
+      },
+    ];
+    const p01Path = path.join(j1Dir, 'P01.json');
+    fs.writeFileSync(p01Path, `${JSON.stringify(sampleRecords, null, 2)}\n`, 'utf8');
+
+    // enabled 未付与の状態では validate は失敗する
+    assert.throws(() => {
+      execFileSync(process.execPath, [cliPath, 'validate', '--grade', 'j1', '--base-dir', tmpDir], {
+        stdio: 'pipe',
+      });
+    }, 'enabled 欠落時は validate が非ゼロ終了すること');
+
+    // init-enabled 初回実行 → 3件更新、2回目は冪等（0件更新）
+    const init1 = execFileSync(
+      process.execPath,
+      [cliPath, 'init-enabled', '--grade', 'j1', '--base-dir', tmpDir],
+      { encoding: 'utf8' }
+    );
+    assert.match(init1, /updatedRecords=3/);
+    const init2 = execFileSync(
+      process.execPath,
+      [cliPath, 'init-enabled', '--grade', 'j1', '--base-dir', tmpDir],
+      { encoding: 'utf8' }
+    );
+    assert.match(init2, /updatedRecords=0/);
+
+    // validate 正常 PASS
+    const valOut = execFileSync(
+      process.execPath,
+      [cliPath, 'validate', '--grade', 'j1', '--base-dir', tmpDir],
+      { encoding: 'utf8' }
+    );
+    assert.match(valOut, /エラー 0 件/);
+
+    // --delete エイリアスで論理削除（enabled: false・レコード保持）
+    execFileSync(
+      process.execPath,
+      [cliPath, '--delete', 'j1-P01-01-001', '--base-dir', tmpDir],
+      { stdio: 'pipe' }
+    );
+    const afterDisable = JSON.parse(fs.readFileSync(p01Path, 'utf8'));
+    assert.equal(afterDisable.length, 3, '物理削除されず3件残ること');
+    assert.equal(afterDisable[0].enabled, false, '対象IDのみ enabled: false になること');
+    assert.equal(afterDisable[1].enabled, true);
+
+    // enable で再有効化
+    execFileSync(
+      process.execPath,
+      [cliPath, 'enable', '--id', 'j1-P01-01-001', '--base-dir', tmpDir],
+      { stdio: 'pipe' }
+    );
+    const afterEnable = JSON.parse(fs.readFileSync(p01Path, 'utf8'));
+    assert.equal(afterEnable[0].enabled, true);
+
+    // build の決定論性（2回出力が完全一致）
+    const out1 = path.join(tmpDir, 'bundle1.js');
+    const out2 = path.join(tmpDir, 'bundle2.js');
+    execFileSync(
+      process.execPath,
+      [cliPath, 'build', '--grade', 'j1', '--base-dir', tmpDir, '--out', out1],
+      { stdio: 'pipe' }
+    );
+    execFileSync(
+      process.execPath,
+      [cliPath, 'build', '--grade', 'j1', '--base-dir', tmpDir, '--out', out2],
+      { stdio: 'pipe' }
+    );
+    assert.equal(fs.readFileSync(out1, 'utf8'), fs.readFileSync(out2, 'utf8'), 'build 出力が決定論的であること');
+
+    // IPA 1.3 防御：不正 ID / パストラバーサル / 不正 grade 拒否
+    for (const badArgs of [
+      ['disable', '--id', '../P01-01-001', '--base-dir', tmpDir],
+      ['disable', '--id', 'j1-P01-01-99', '--base-dir', tmpDir],
+      ['validate', '--grade', '../j1', '--base-dir', tmpDir],
+      ['validate', '--grade', 'j9', '--base-dir', tmpDir],
+    ]) {
+      assert.throws(() => {
+        execFileSync(process.execPath, [cliPath, ...badArgs], { stdio: 'pipe' });
+      }, `不正引数が拒否されること: ${badArgs.join(' ')}`);
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Task #14: EigoQuestionBank ＆ 実バンドル（12単元・1,884問・WM英文0問・enabled除外・IDキー互換）', () => {
+  const sb = createTask14Sandbox();
+  const bundle = sb.EIGO_QUEST_QUESTIONS_BUNDLE;
+  const bank = sb.EigoQuestionBank;
+  const g = sb.EigoGrading;
+  const st = sb.EigoStorage;
+
+  assert.equal(bundle.version, 1);
+  assert.equal(bundle.grade, 'j1');
+  assert.equal(bundle.units.length, 12);
+  assert.equal(bundle.questions.length, 1884);
+
+  const bundleChapters = bank.getBundleChapters();
+  assert.equal(bundleChapters.length, 12);
+  const wm = bundleChapters.find((c) => c.code === 'WM');
+  assert.ok(wm, 'WM 単元が存在すること');
+  assert.equal(wm.sentences.length, 0, 'WM は英文 0 問でも安全に処理されること');
+  assert.ok(wm.words.length > 0 && wm.idioms.length > 0);
+
+  // 全有効プール（1,884問）が生成でき、すべて新形式 ID がそのまま key になる
+  const fullPool = g.buildQuestionPool(
+    bundleChapters,
+    bundleChapters.map((c) => c.id),
+    g.PATTERN_ORDER
+  );
+  assert.equal(fullPool.length, 1884);
+  assert.ok(fullPool.every((q) => bank.isJsonQuestionId(q.key) && q.key === q.itemId));
+
+  // レガシー chapters.js は従来通り makeQuestionKey 形式を維持
+  const legacyPool = g.buildQuestionPool(
+    sb.EIGO_QUEST_CHAPTERS,
+    ['unit1'],
+    ['en_to_ja_sentence']
+  );
+  assert.equal(legacyPool[0].key, st.makeQuestionKey(legacyPool[0].itemId, 'en_to_ja_sentence'));
+
+  // enabled: false の問題はプールから除外され、履歴・フラグは保持される
+  const disabledId = bundle.questions[0].id;
+  st.recordResult(disabledId, true);
+  st.setFlagLevel(disabledId, 2);
+  const modifiedBundle = {
+    ...bundle,
+    questions: bundle.questions.map((q) => (q.id === disabledId ? { ...q, enabled: false } : q)),
+  };
+  const modChapters = bank.normalizeBundleToChapters(modifiedBundle);
+  const modPool = g.buildQuestionPool(
+    modChapters,
+    modChapters.map((c) => c.id),
+    g.PATTERN_ORDER
+  );
+  assert.equal(modPool.length, 1883, 'enabled: false の 1 問が除外されること');
+  assert.equal(modPool.some((q) => q.key === disabledId), false);
+  assert.deepEqual(Array.from(st.getHistory(disabledId)), [true], '無効化後も履歴は保持されること');
+  assert.equal(st.getFlagLevel(disabledId), 2, '無効化後もフラグは保持されること');
+});
+
+test('Task #14: 熟語 6 パターン・制限時間（45/90秒）・EXP（1/2/3）・差分下線（英文のみ）・~ / ～ 採点', () => {
+  const sb = createTask14Sandbox();
+  const g = sb.EigoGrading;
+  const qs = sb.EigoQuizSession;
+  const bank = sb.EigoQuestionBank;
+
+  // 6 パターン定義
+  assert.equal(g.PATTERN_ORDER.length, 6);
+  assert.ok(g.PATTERN_ORDER.includes('en_to_ja_idiom'));
+  assert.ok(g.PATTERN_ORDER.includes('ja_to_en_idiom'));
+  assert.equal(g.PATTERNS.en_to_ja_idiom.kind, 'idiom');
+  assert.equal(g.PATTERNS.ja_to_en_idiom.kind, 'idiom');
+
+  // 制限時間：単語 30/60・熟語 45/90・英文 60/180
+  assert.equal(qs.getTimeLimitSeconds({ kind: 'word', patternId: 'ja_to_en_word' }, 'choice'), 30);
+  assert.equal(qs.getTimeLimitSeconds({ kind: 'word', patternId: 'ja_to_en_word' }, 'typing'), 60);
+  assert.equal(qs.getTimeLimitSeconds({ kind: 'idiom', patternId: 'en_to_ja_idiom' }, 'choice'), 45);
+  assert.equal(qs.getTimeLimitSeconds({ kind: 'idiom', patternId: 'ja_to_en_idiom' }, 'choice'), 45);
+  assert.equal(qs.getTimeLimitSeconds({ kind: 'idiom', patternId: 'ja_to_en_idiom' }, 'typing'), 90);
+  assert.equal(qs.getTimeLimitSeconds({ kind: 'sentence', patternId: 'ja_to_en_sentence' }, 'choice'), 60);
+  assert.equal(qs.getTimeLimitSeconds({ kind: 'sentence', patternId: 'ja_to_en_sentence' }, 'typing'), 180);
+
+  // EXP：熟語は単語と同じ（1 / 2 / 3）
+  assert.equal(g.calculateQuestionExp({ patternId: 'en_to_ja_idiom' }, 'choice', false).base, 1);
+  assert.equal(g.calculateQuestionExp({ patternId: 'ja_to_en_idiom' }, 'choice', false).base, 2);
+  assert.equal(g.calculateQuestionExp({ patternId: 'ja_to_en_idiom' }, 'typing', false).base, 3);
+  assert.equal(g.calculateQuestionExp({ patternId: 'ja_to_en_idiom' }, 'typing', true).total, 5);
+
+  // ~ / ～ を含む全熟語入力問題（実データ23件）で ~ あり・～ あり・~ なしすべて正解判定
+  const bundleChapters = bank.getBundleChapters();
+  const idiomInputs = g.buildQuestionPool(
+    bundleChapters,
+    bundleChapters.map((c) => c.id),
+    ['ja_to_en_idiom'],
+    { inputModes: ['typing'] }
+  );
+  const tildeQuestions = idiomInputs.filter((q) => /[~～〜]/.test(q.answer));
+  assert.ok(tildeQuestions.length >= 20, `~ を含む熟語入力問題が検出されること (${tildeQuestions.length})`);
+  for (const q of tildeQuestions) {
+    const withoutTilde = q.answer.replace(/[~～〜]/g, ' ').replace(/\s+/g, ' ').trim();
+    const fullWidthTilde = q.answer.replace(/~/g, '～');
+    assert.equal(g.checkTypedAnswer(q, q.answer), true, `元正解で一致: ${q.key}`);
+    assert.equal(g.checkTypedAnswer(q, withoutTilde), true, `~ なしで一致: ${q.key} (${withoutTilde})`);
+    assert.equal(g.checkTypedAnswer(q, fullWidthTilde), true, `全角～で一致: ${q.key}`);
+  }
+});
+
+test('Task #14: 固定4択優先・spell_rewrite ペア参照・ペア無効時フォールバック・オートセーブ安全破棄', () => {
+  const sb = createTask14Sandbox();
+  const g = sb.EigoGrading;
+  const qs = sb.EigoQuizSession;
+  const bank = sb.EigoQuestionBank;
+  const bundle = sb.EIGO_QUEST_QUESTIONS_BUNDLE;
+
+  const bundleChapters = bank.getBundleChapters();
+  const p01 = bundleChapters.find((c) => c.code === 'P01');
+
+  // 固定 4 択の優先使用
+  const wordChoicePool = g.buildQuestionPool([p01], [p01.id], ['en_to_ja_word'], {
+    inputModes: ['choice'],
+  });
+  const q01 = wordChoicePool.find((q) => q.key === 'j1-P01-01-001');
+  assert.ok(q01 && Array.isArray(q01.fixedChoices) && q01.fixedChoices.length === 4);
+  const generated = g.generateChoices(q01, bundleChapters, [p01.id]);
+  assert.deepEqual(generated.slice().sort(), q01.fixedChoices.slice().sort());
+
+  // 入力式レコード（03）がペア選択式レコード（02）の固定 4 択を pairChoices として参照（spell_rewrite用）
+  const wordInputPool = g.buildQuestionPool([p01], [p01.id], ['ja_to_en_word'], {
+    inputModes: ['typing'],
+  });
+  const q03 = wordInputPool.find((q) => q.key === 'j1-P01-03-001');
+  const pairRec = bundle.questions.find((r) => r.id === 'j1-P01-02-001');
+  assert.ok(q03 && Array.isArray(q03.pairChoices), '入力式がペア選択式の固定4択を保持すること');
+  assert.deepEqual(q03.pairChoices.slice().sort(), pairRec.choices.slice().sort());
+  const rewriteChoices = g.generateChoices(q03, bundleChapters, [p01.id]);
+  assert.deepEqual(rewriteChoices.slice().sort(), pairRec.choices.slice().sort());
+
+  // ペア選択式（02）が無効化されている場合は pairChoices === null で動的生成へフォールバック
+  const pairDisabledBundle = {
+    ...bundle,
+    questions: bundle.questions.map((r) => (r.id === 'j1-P01-02-001' ? { ...r, enabled: false } : r)),
+  };
+  const pdChapters = bank.normalizeBundleToChapters(pairDisabledBundle);
+  const pdP01 = pdChapters.find((c) => c.code === 'P01');
+  const pdQ03 = g
+    .buildQuestionPool([pdP01], [pdP01.id], ['ja_to_en_word'], { inputModes: ['typing'] })
+    .find((q) => q.key === 'j1-P01-03-001');
+  assert.equal(pdQ03.pairChoices, null, 'ペア無効時は pairChoices が null になること');
+  const fallbackChoices = g.generateChoices(pdQ03, pdChapters, [pdP01.id]);
+  assert.equal(fallbackChoices.length, 4, 'フォールバックでも4択が生成されること');
+  assert.ok(fallbackChoices.includes(pdQ03.answer));
+
+  // オートセーブ復元時に無効化済み・存在しない ID が含まれると mismatch で安全に破棄される
+  const restored = qs.restoreAutosaveSession({
+    v: 1,
+    questionKeys: ['j1-P01-01-999'],
+    currentIndex: 0,
+    answered: false,
+    questionInputModes: ['choice'],
+    studyMode: 'normal',
+  });
+  assert.equal(restored.ok, false);
+  assert.equal(restored.reason, 'mismatch');
 });
 
 // ---------------------------------------------------------------------------

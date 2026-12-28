@@ -15,7 +15,8 @@
       "リンゴ",
       "林檎"
     ],
-    "note": "「a」から始まる果物の名前です。"
+    "note": "「a」から始まる果物の名前です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-001",
@@ -30,7 +31,8 @@
       "orange"
     ],
     "alts": [],
-    "note": "「a」から始まる果物の名前です。"
+    "note": "「a」から始まる果物の名前です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-001",
@@ -40,7 +42,8 @@
     "answer": "apple",
     "choices": [],
     "alts": [],
-    "note": "「a」から始まる果物の名前です。"
+    "note": "「a」から始まる果物の名前です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-002",
@@ -58,7 +61,8 @@
       "クマ",
       "熊"
     ],
-    "note": "森にすむ大きな動物です。"
+    "note": "森にすむ大きな動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-002",
@@ -73,7 +77,8 @@
       "tiger"
     ],
     "alts": [],
-    "note": "森にすむ大きな動物です。"
+    "note": "森にすむ大きな動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-002",
@@ -83,7 +88,8 @@
     "answer": "bear",
     "choices": [],
     "alts": [],
-    "note": "森にすむ大きな動物です。"
+    "note": "森にすむ大きな動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-003",
@@ -101,7 +107,8 @@
       "いしゃ",
       "お医者さん"
     ],
-    "note": "病院で患者さんを診る職業です。"
+    "note": "病院で患者さんを診る職業です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-003",
@@ -116,7 +123,8 @@
       "cook"
     ],
     "alts": [],
-    "note": "病院で患者さんを診る職業です。"
+    "note": "病院で患者さんを診る職業です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-003",
@@ -126,7 +134,8 @@
     "answer": "doctor",
     "choices": [],
     "alts": [],
-    "note": "病院で患者さんを診る職業です。"
+    "note": "病院で患者さんを診る職業です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-004",
@@ -145,7 +154,8 @@
       "夜",
       "晩"
     ],
-    "note": "Good evening. は「こんばんは」のあいさつです。"
+    "note": "Good evening. は「こんばんは」のあいさつです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-004",
@@ -160,7 +170,8 @@
       "weekend"
     ],
     "alts": [],
-    "note": "Good evening. は「こんばんは」のあいさつです。"
+    "note": "Good evening. は「こんばんは」のあいさつです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-004",
@@ -170,7 +181,8 @@
     "answer": "evening",
     "choices": [],
     "alts": [],
-    "note": "Good evening. は「こんばんは」のあいさつです。"
+    "note": "Good evening. は「こんばんは」のあいさつです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-005",
@@ -188,7 +200,8 @@
       "キツネ",
       "狐"
     ],
-    "note": "しっぽがふさふさした動物です。"
+    "note": "しっぽがふさふさした動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-005",
@@ -203,7 +216,8 @@
       "monkey"
     ],
     "alts": [],
-    "note": "しっぽがふさふさした動物です。"
+    "note": "しっぽがふさふさした動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-005",
@@ -213,7 +227,8 @@
     "answer": "fox",
     "choices": [],
     "alts": [],
-    "note": "しっぽがふさふさした動物です。"
+    "note": "しっぽがふさふさした動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-006",
@@ -231,7 +246,8 @@
       "クラゲ",
       "海月"
     ],
-    "note": "海の中をふわふわ泳ぐ生き物です。"
+    "note": "海の中をふわふわ泳ぐ生き物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-006",
@@ -246,7 +262,8 @@
       "turtle"
     ],
     "alts": [],
-    "note": "海の中をふわふわ泳ぐ生き物です。"
+    "note": "海の中をふわふわ泳ぐ生き物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-006",
@@ -256,7 +273,8 @@
     "answer": "jellyfish",
     "choices": [],
     "alts": [],
-    "note": "海の中をふわふわ泳ぐ生き物です。"
+    "note": "海の中をふわふわ泳ぐ生き物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-007",
@@ -274,7 +292,8 @@
       "かんごし",
       "看護婦"
     ],
-    "note": "病院で医者といっしょに働く職業です。"
+    "note": "病院で医者といっしょに働く職業です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-007",
@@ -289,7 +308,8 @@
       "driver"
     ],
     "alts": [],
-    "note": "病院で医者といっしょに働く職業です。"
+    "note": "病院で医者といっしょに働く職業です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-007",
@@ -299,7 +319,8 @@
     "answer": "nurse",
     "choices": [],
     "alts": [],
-    "note": "病院で医者といっしょに働く職業です。"
+    "note": "病院で医者といっしょに働く職業です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-008",
@@ -317,7 +338,8 @@
       "タコ",
       "蛸"
     ],
-    "note": "8本のあしを持つ海の生き物です。"
+    "note": "8本のあしを持つ海の生き物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-008",
@@ -332,7 +354,8 @@
       "squid"
     ],
     "alts": [],
-    "note": "8本のあしを持つ海の生き物です。"
+    "note": "8本のあしを持つ海の生き物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-008",
@@ -342,7 +365,8 @@
     "answer": "octopus",
     "choices": [],
     "alts": [],
-    "note": "8本のあしを持つ海の生き物です。"
+    "note": "8本のあしを持つ海の生き物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-009",
@@ -359,7 +383,8 @@
     "alts": [
       "じょおう"
     ],
-    "note": "「q」の後ろにはほとんどの場合「u」が続きます。"
+    "note": "「q」の後ろにはほとんどの場合「u」が続きます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-009",
@@ -374,7 +399,8 @@
       "princess"
     ],
     "alts": [],
-    "note": "「q」の後ろにはほとんどの場合「u」が続きます。"
+    "note": "「q」の後ろにはほとんどの場合「u」が続きます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-009",
@@ -384,7 +410,8 @@
     "answer": "queen",
     "choices": [],
     "alts": [],
-    "note": "「q」の後ろにはほとんどの場合「u」が続きます。"
+    "note": "「q」の後ろにはほとんどの場合「u」が続きます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-010",
@@ -402,7 +429,8 @@
       "ウサギ",
       "兎"
     ],
-    "note": "b が2つ重なるのでつづりに注意しましょう。"
+    "note": "b が2つ重なるのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-010",
@@ -417,7 +445,8 @@
       "panda"
     ],
     "alts": [],
-    "note": "b が2つ重なるのでつづりに注意しましょう。"
+    "note": "b が2つ重なるのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-010",
@@ -427,7 +456,8 @@
     "answer": "rabbit",
     "choices": [],
     "alts": [],
-    "note": "b が2つ重なるのでつづりに注意しましょう。"
+    "note": "b が2つ重なるのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-011",
@@ -445,7 +475,8 @@
       "カサ",
       "傘"
     ],
-    "note": "雨の日に使うものです。l が2つ重なります。"
+    "note": "雨の日に使うものです。l が2つ重なります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-011",
@@ -460,7 +491,8 @@
       "bag"
     ],
     "alts": [],
-    "note": "雨の日に使うものです。l が2つ重なります。"
+    "note": "雨の日に使うものです。l が2つ重なります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-011",
@@ -470,7 +502,8 @@
     "answer": "umbrella",
     "choices": [],
     "alts": [],
-    "note": "雨の日に使うものです。l が2つ重なります。"
+    "note": "雨の日に使うものです。l が2つ重なります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-012",
@@ -488,7 +521,8 @@
       "せいふく",
       "ユニフォーム"
     ],
-    "note": "学校や部活で着るそろいの服です。"
+    "note": "学校や部活で着るそろいの服です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-012",
@@ -503,7 +537,8 @@
       "shoes"
     ],
     "alts": [],
-    "note": "学校や部活で着るそろいの服です。"
+    "note": "学校や部活で着るそろいの服です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-012",
@@ -513,7 +548,8 @@
     "answer": "uniform",
     "choices": [],
     "alts": [],
-    "note": "学校や部活で着るそろいの服です。"
+    "note": "学校や部活で着るそろいの服です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-013",
@@ -530,7 +566,8 @@
     "alts": [
       "ヴァイオリン"
     ],
-    "note": "v で始まる弦楽器です。"
+    "note": "v で始まる弦楽器です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-013",
@@ -545,7 +582,8 @@
       "piano"
     ],
     "alts": [],
-    "note": "v で始まる弦楽器です。"
+    "note": "v で始まる弦楽器です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-013",
@@ -555,7 +593,8 @@
     "answer": "violin",
     "choices": [],
     "alts": [],
-    "note": "v で始まる弦楽器です。"
+    "note": "v で始まる弦楽器です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-014",
@@ -573,7 +612,8 @@
       "オオカミ",
       "狼"
     ],
-    "note": "犬に似た野生の動物です。"
+    "note": "犬に似た野生の動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-014",
@@ -588,7 +628,8 @@
       "tiger"
     ],
     "alts": [],
-    "note": "犬に似た野生の動物です。"
+    "note": "犬に似た野生の動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-014",
@@ -598,7 +639,8 @@
     "answer": "wolf",
     "choices": [],
     "alts": [],
-    "note": "犬に似た野生の動物です。"
+    "note": "犬に似た野生の動物です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-015",
@@ -615,7 +657,8 @@
     "alts": [
       "しぜん"
     ],
-    "note": "Do you like nature? で「自然は好きですか」です。"
+    "note": "Do you like nature? で「自然は好きですか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-015",
@@ -630,7 +673,8 @@
       "time"
     ],
     "alts": [],
-    "note": "Do you like nature? で「自然は好きですか」です。"
+    "note": "Do you like nature? で「自然は好きですか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-015",
@@ -640,7 +684,8 @@
     "answer": "nature",
     "choices": [],
     "alts": [],
-    "note": "Do you like nature? で「自然は好きですか」です。"
+    "note": "Do you like nature? で「自然は好きですか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-016",
@@ -658,7 +703,8 @@
       "きょうか",
       "科目"
     ],
-    "note": "What subject do you like? で「何の教科が好きですか」です。"
+    "note": "What subject do you like? で「何の教科が好きですか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-016",
@@ -673,7 +719,8 @@
       "animal"
     ],
     "alts": [],
-    "note": "What subject do you like? で「何の教科が好きですか」です。"
+    "note": "What subject do you like? で「何の教科が好きですか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-016",
@@ -683,7 +730,8 @@
     "answer": "subject",
     "choices": [],
     "alts": [],
-    "note": "What subject do you like? で「何の教科が好きですか」です。"
+    "note": "What subject do you like? で「何の教科が好きですか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-017",
@@ -700,7 +748,8 @@
     "alts": [
       "たんじょうび"
     ],
-    "note": "birth（誕生）＋ day（日）の組み合わせです。"
+    "note": "birth（誕生）＋ day（日）の組み合わせです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-017",
@@ -715,7 +764,8 @@
       "vacation"
     ],
     "alts": [],
-    "note": "birth（誕生）＋ day（日）の組み合わせです。"
+    "note": "birth（誕生）＋ day（日）の組み合わせです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-017",
@@ -725,7 +775,8 @@
     "answer": "birthday",
     "choices": [],
     "alts": [],
-    "note": "birth（誕生）＋ day（日）の組み合わせです。"
+    "note": "birth（誕生）＋ day（日）の組み合わせです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-018",
@@ -742,7 +793,8 @@
     "alts": [
       "たいいくかん"
     ],
-    "note": "in the gym で「体育館で」という意味になります。"
+    "note": "in the gym で「体育館で」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-018",
@@ -757,7 +809,8 @@
       "library"
     ],
     "alts": [],
-    "note": "in the gym で「体育館で」という意味になります。"
+    "note": "in the gym で「体育館で」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-018",
@@ -767,7 +820,8 @@
     "answer": "gym",
     "choices": [],
     "alts": [],
-    "note": "in the gym で「体育館で」という意味になります。"
+    "note": "in the gym で「体育館で」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-019",
@@ -786,7 +840,8 @@
       "合唱部",
       "コーラス"
     ],
-    "note": "ch を「ク（コ）」と発音します。"
+    "note": "ch を「ク（コ）」と発音します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-019",
@@ -801,7 +856,8 @@
       "cooking club"
     ],
     "alts": [],
-    "note": "ch を「ク（コ）」と発音します。"
+    "note": "ch を「ク（コ）」と発音します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-019",
@@ -811,7 +867,8 @@
     "answer": "chorus",
     "choices": [],
     "alts": [],
-    "note": "ch を「ク（コ）」と発音します。"
+    "note": "ch を「ク（コ）」と発音します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-020",
@@ -830,7 +887,8 @@
       "おもしろい",
       "興奮する"
     ],
-    "note": "It's very exciting. で「とてもわくわくします」です。"
+    "note": "It's very exciting. で「とてもわくわくします」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-020",
@@ -845,7 +903,8 @@
       "cold"
     ],
     "alts": [],
-    "note": "It's very exciting. で「とてもわくわくします」です。"
+    "note": "It's very exciting. で「とてもわくわくします」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-020",
@@ -855,7 +914,8 @@
     "answer": "exciting",
     "choices": [],
     "alts": [],
-    "note": "It's very exciting. で「とてもわくわくします」です。"
+    "note": "It's very exciting. で「とてもわくわくします」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-021",
@@ -872,7 +932,8 @@
     "alts": [
       "れんしゅうする"
     ],
-    "note": "We practice in the music room. で「音楽室で練習します」です。"
+    "note": "We practice in the music room. で「音楽室で練習します」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-021",
@@ -887,7 +948,8 @@
       "run"
     ],
     "alts": [],
-    "note": "We practice in the music room. で「音楽室で練習します」です。"
+    "note": "We practice in the music room. で「音楽室で練習します」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-021",
@@ -897,7 +959,8 @@
     "answer": "practice",
     "choices": [],
     "alts": [],
-    "note": "We practice in the music room. で「音楽室で練習します」です。"
+    "note": "We practice in the music room. で「音楽室で練習します」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-01-022",
@@ -914,7 +977,8 @@
     "alts": [
       "たのしむ"
     ],
-    "note": "過去形は enjoyed（楽しんだ）になります。"
+    "note": "過去形は enjoyed（楽しんだ）になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-02-022",
@@ -929,7 +993,8 @@
       "have"
     ],
     "alts": [],
-    "note": "過去形は enjoyed（楽しんだ）になります。"
+    "note": "過去形は enjoyed（楽しんだ）になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-03-022",
@@ -939,7 +1004,8 @@
     "answer": "enjoy",
     "choices": [],
     "alts": [],
-    "note": "過去形は enjoyed（楽しんだ）になります。"
+    "note": "過去形は enjoyed（楽しんだ）になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-001",
@@ -957,7 +1023,8 @@
       "おきる",
       "起床する"
     ],
-    "note": "What time do you get up? で「何時に起きますか」です。"
+    "note": "What time do you get up? で「何時に起きますか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-001",
@@ -972,7 +1039,8 @@
       "sit down"
     ],
     "alts": [],
-    "note": "What time do you get up? で「何時に起きますか」です。"
+    "note": "What time do you get up? で「何時に起きますか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-001",
@@ -982,7 +1050,8 @@
     "answer": "get up",
     "choices": [],
     "alts": [],
-    "note": "What time do you get up? で「何時に起きますか」です。"
+    "note": "What time do you get up? で「何時に起きますか」です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-002",
@@ -999,7 +1068,8 @@
     "alts": [
       "まいにち"
     ],
-    "note": "every と day の間にはスペースを入れます。"
+    "note": "every と day の間にはスペースを入れます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-002",
@@ -1014,7 +1084,8 @@
       "every year"
     ],
     "alts": [],
-    "note": "every と day の間にはスペースを入れます。"
+    "note": "every と day の間にはスペースを入れます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-002",
@@ -1024,7 +1095,8 @@
     "answer": "every day",
     "choices": [],
     "alts": [],
-    "note": "every と day の間にはスペースを入れます。"
+    "note": "every と day の間にはスペースを入れます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-003",
@@ -1042,7 +1114,8 @@
       "まいしゅうどようび",
       "毎週土曜"
     ],
-    "note": "曜日の先頭は大文字で書きます。"
+    "note": "曜日の先頭は大文字で書きます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-003",
@@ -1057,7 +1130,8 @@
       "every day"
     ],
     "alts": [],
-    "note": "曜日の先頭は大文字で書きます。"
+    "note": "曜日の先頭は大文字で書きます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-003",
@@ -1067,7 +1141,8 @@
     "answer": "every Saturday",
     "choices": [],
     "alts": [],
-    "note": "曜日の先頭は大文字で書きます。"
+    "note": "曜日の先頭は大文字で書きます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-004",
@@ -1085,7 +1160,8 @@
       "まいしゅうすいようび",
       "毎週水曜"
     ],
-    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。"
+    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-004",
@@ -1100,7 +1176,8 @@
       "every Saturday"
     ],
     "alts": [],
-    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。"
+    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-004",
@@ -1110,7 +1187,8 @@
     "answer": "every Wednesday",
     "choices": [],
     "alts": [],
-    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。"
+    "note": "Wednesday は読まない d があるのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-005",
@@ -1128,7 +1206,8 @@
       "～したい",
       "したい"
     ],
-    "note": "後ろに動詞の原形を続けて「〜したい」を表します。"
+    "note": "後ろに動詞の原形を続けて「〜したい」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-005",
@@ -1143,7 +1222,8 @@
       "have to"
     ],
     "alts": [],
-    "note": "後ろに動詞の原形を続けて「〜したい」を表します。"
+    "note": "後ろに動詞の原形を続けて「〜したい」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-005",
@@ -1153,7 +1233,8 @@
     "answer": "want to",
     "choices": [],
     "alts": [],
-    "note": "後ろに動詞の原形を続けて「〜したい」を表します。"
+    "note": "後ろに動詞の原形を続けて「〜したい」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-006",
@@ -1172,7 +1253,8 @@
       "〜の出身である",
       "〜出身だ"
     ],
-    "note": "Where are you from? で出身地をたずねます。"
+    "note": "Where are you from? で出身地をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-006",
@@ -1187,7 +1269,8 @@
       "be good at"
     ],
     "alts": [],
-    "note": "Where are you from? で出身地をたずねます。"
+    "note": "Where are you from? で出身地をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-006",
@@ -1197,7 +1280,8 @@
     "answer": "be from",
     "choices": [],
     "alts": [],
-    "note": "Where are you from? で出身地をたずねます。"
+    "note": "Where are you from? で出身地をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-007",
@@ -1214,7 +1298,8 @@
     "alts": [
       "おんがくしつ"
     ],
-    "note": "in the music room で「音楽室で」という意味です。"
+    "note": "in the music room で「音楽室で」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-007",
@@ -1229,7 +1314,8 @@
       "science room"
     ],
     "alts": [],
-    "note": "in the music room で「音楽室で」という意味です。"
+    "note": "in the music room で「音楽室で」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-007",
@@ -1239,7 +1325,8 @@
     "answer": "music room",
     "choices": [],
     "alts": [],
-    "note": "in the music room で「音楽室で」という意味です。"
+    "note": "in the music room で「音楽室で」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-008",
@@ -1257,7 +1344,8 @@
       "すいそうがくぶ",
       "ブラスバンド"
     ],
-    "note": "トランペットやフルートなどを演奏する部活です。"
+    "note": "トランペットやフルートなどを演奏する部活です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-008",
@@ -1272,7 +1360,8 @@
       "drama club"
     ],
     "alts": [],
-    "note": "トランペットやフルートなどを演奏する部活です。"
+    "note": "トランペットやフルートなどを演奏する部活です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-008",
@@ -1282,7 +1371,8 @@
     "answer": "brass band",
     "choices": [],
     "alts": [],
-    "note": "トランペットやフルートなどを演奏する部活です。"
+    "note": "トランペットやフルートなどを演奏する部活です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-009",
@@ -1300,7 +1390,8 @@
       "たっきゅう",
       "ピンポン"
     ],
-    "note": "テーブルの上でするテニスなので table tennis です。"
+    "note": "テーブルの上でするテニスなので table tennis です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-009",
@@ -1315,7 +1406,8 @@
       "badminton"
     ],
     "alts": [],
-    "note": "テーブルの上でするテニスなので table tennis です。"
+    "note": "テーブルの上でするテニスなので table tennis です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-009",
@@ -1325,7 +1417,8 @@
     "answer": "table tennis",
     "choices": [],
     "alts": [],
-    "note": "テーブルの上でするテニスなので table tennis です。"
+    "note": "テーブルの上でするテニスなので table tennis です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-07-010",
@@ -1344,7 +1437,8 @@
       "わかりました。",
       "わかりました"
     ],
-    "note": "相手の話を聞いて理解したときのあいづちです。"
+    "note": "相手の話を聞いて理解したときのあいづちです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-08-010",
@@ -1361,7 +1455,8 @@
     "alts": [
       "I see"
     ],
-    "note": "相手の話を聞いて理解したときのあいづちです。"
+    "note": "相手の話を聞いて理解したときのあいづちです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-09-010",
@@ -1373,7 +1468,8 @@
     "alts": [
       "I see"
     ],
-    "note": "相手の話を聞いて理解したときのあいづちです。"
+    "note": "相手の話を聞いて理解したときのあいづちです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-001",
@@ -1391,7 +1487,8 @@
       "何ができますか。",
       "君は何ができますか。"
     ],
-    "note": "相手の特技やできることをたずねる表現です。"
+    "note": "相手の特技やできることをたずねる表現です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-001",
@@ -1406,7 +1503,8 @@
       "What do you have?"
     ],
     "alts": [],
-    "note": "相手の特技やできることをたずねる表現です。"
+    "note": "相手の特技やできることをたずねる表現です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-001",
@@ -1416,7 +1514,8 @@
     "answer": "What can you do?",
     "choices": [],
     "alts": [],
-    "note": "相手の特技やできることをたずねる表現です。"
+    "note": "相手の特技やできることをたずねる表現です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-002",
@@ -1434,7 +1533,8 @@
       "誕生日はいつですか。",
       "君の誕生日はいつですか。"
     ],
-    "note": "「いつ」をたずねるときは When を使います。"
+    "note": "「いつ」をたずねるときは When を使います。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-002",
@@ -1451,7 +1551,8 @@
     "alts": [
       "When's your birthday?"
     ],
-    "note": "「いつ」をたずねるときは When を使います。"
+    "note": "「いつ」をたずねるときは When を使います。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-002",
@@ -1463,7 +1564,8 @@
     "alts": [
       "When's your birthday?"
     ],
-    "note": "「いつ」をたずねるときは When を使います。"
+    "note": "「いつ」をたずねるときは When を使います。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-003",
@@ -1481,7 +1583,8 @@
       "あなたはどこの出身ですか。",
       "出身はどこですか。"
     ],
-    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。"
+    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-003",
@@ -1496,7 +1599,8 @@
       "What time do you get up?"
     ],
     "alts": [],
-    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。"
+    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-003",
@@ -1506,7 +1610,8 @@
     "answer": "Where are you from?",
     "choices": [],
     "alts": [],
-    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。"
+    "note": "Where（どこ）＋ be from（出身である）の組み合わせです。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-004",
@@ -1524,7 +1629,8 @@
       "あなたは何の教科が好きですか。",
       "好きな教科は何ですか。"
     ],
-    "note": "What の直後に subject（教科）を置いて種類をたずねます。"
+    "note": "What の直後に subject（教科）を置いて種類をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-004",
@@ -1539,7 +1645,8 @@
       "What sport do you like?"
     ],
     "alts": [],
-    "note": "What の直後に subject（教科）を置いて種類をたずねます。"
+    "note": "What の直後に subject（教科）を置いて種類をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-004",
@@ -1549,7 +1656,8 @@
     "answer": "What subject do you like?",
     "choices": [],
     "alts": [],
-    "note": "What の直後に subject（教科）を置いて種類をたずねます。"
+    "note": "What の直後に subject（教科）を置いて種類をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-005",
@@ -1567,7 +1675,8 @@
       "将来の夢は何ですか。",
       "何になりたいですか。"
     ],
-    "note": "want to be 〜 で「〜になりたい」を表します。"
+    "note": "want to be 〜 で「〜になりたい」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-005",
@@ -1582,7 +1691,8 @@
       "Where do you want to go?"
     ],
     "alts": [],
-    "note": "want to be 〜 で「〜になりたい」を表します。"
+    "note": "want to be 〜 で「〜になりたい」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-005",
@@ -1592,7 +1702,8 @@
     "answer": "What do you want to be?",
     "choices": [],
     "alts": [],
-    "note": "want to be 〜 で「〜になりたい」を表します。"
+    "note": "want to be 〜 で「〜になりたい」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-006",
@@ -1610,7 +1721,8 @@
       "あなたはどんな食べ物が好きですか。",
       "好きな食べ物は何ですか。"
     ],
-    "note": "What food 〜? で好きな食べ物をたずねます。"
+    "note": "What food 〜? で好きな食べ物をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-006",
@@ -1625,7 +1737,8 @@
       "Can you cook?"
     ],
     "alts": [],
-    "note": "What food 〜? で好きな食べ物をたずねます。"
+    "note": "What food 〜? で好きな食べ物をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-006",
@@ -1635,7 +1748,8 @@
     "answer": "What food do you like?",
     "choices": [],
     "alts": [],
-    "note": "What food 〜? で好きな食べ物をたずねます。"
+    "note": "What food 〜? で好きな食べ物をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-007",
@@ -1653,7 +1767,8 @@
       "何時に起きますか。",
       "ふだん何時に起きますか。"
     ],
-    "note": "What time で「何時に」という意味になります。"
+    "note": "What time で「何時に」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-007",
@@ -1668,7 +1783,8 @@
       "When is your birthday?"
     ],
     "alts": [],
-    "note": "What time で「何時に」という意味になります。"
+    "note": "What time で「何時に」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-007",
@@ -1678,7 +1794,8 @@
     "answer": "What time do you get up?",
     "choices": [],
     "alts": [],
-    "note": "What time で「何時に」という意味になります。"
+    "note": "What time で「何時に」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-008",
@@ -1696,7 +1813,8 @@
       "スポーツは好きですか。",
       "君はスポーツが好きですか。"
     ],
-    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。"
+    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-008",
@@ -1711,7 +1829,8 @@
       "Do you play sports?"
     ],
     "alts": [],
-    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。"
+    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-008",
@@ -1721,7 +1840,8 @@
     "answer": "Do you like sports?",
     "choices": [],
     "alts": [],
-    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。"
+    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-009",
@@ -1739,7 +1859,8 @@
       "わたしたちは毎日走ります。",
       "僕たちは毎日走ります。"
     ],
-    "note": "we は「私たち（は）」という意味です。"
+    "note": "we は「私たち（は）」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-009",
@@ -1754,7 +1875,8 @@
       "I run every day."
     ],
     "alts": [],
-    "note": "we は「私たち（は）」という意味です。"
+    "note": "we は「私たち（は）」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-009",
@@ -1764,7 +1886,8 @@
     "answer": "We run every day.",
     "choices": [],
     "alts": [],
-    "note": "we は「私たち（は）」という意味です。"
+    "note": "we は「私たち（は）」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-010",
@@ -1782,7 +1905,8 @@
       "体育館に集まりましょう。",
       "体育館で待ち合わせましょう。"
     ],
-    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。"
+    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-010",
@@ -1797,7 +1921,8 @@
       "Let's play music together."
     ],
     "alts": [],
-    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。"
+    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-010",
@@ -1807,7 +1932,8 @@
     "answer": "Let's meet in the gym.",
     "choices": [],
     "alts": [],
-    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。"
+    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-011",
@@ -1825,7 +1951,8 @@
       "料理はできますか。",
       "料理ができますか。"
     ],
-    "note": "Can you 〜? で「〜できますか」とたずねます。"
+    "note": "Can you 〜? で「〜できますか」とたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-011",
@@ -1840,7 +1967,8 @@
       "Do you cook every day?"
     ],
     "alts": [],
-    "note": "Can you 〜? で「〜できますか」とたずねます。"
+    "note": "Can you 〜? で「〜できますか」とたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-011",
@@ -1850,7 +1978,8 @@
     "answer": "Can you cook?",
     "choices": [],
     "alts": [],
-    "note": "Can you 〜? で「〜できますか」とたずねます。"
+    "note": "Can you 〜? で「〜できますか」とたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-012",
@@ -1868,7 +1997,8 @@
       "一緒に音楽を演奏しましょう。",
       "いっしょに音楽をしましょう。"
     ],
-    "note": "together は「いっしょに」という意味です。"
+    "note": "together は「いっしょに」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-012",
@@ -1883,7 +2013,8 @@
       "Let's eat lunch together."
     ],
     "alts": [],
-    "note": "together は「いっしょに」という意味です。"
+    "note": "together は「いっしょに」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-012",
@@ -1893,7 +2024,8 @@
     "answer": "Let's play music together.",
     "choices": [],
     "alts": [],
-    "note": "together は「いっしょに」という意味です。"
+    "note": "together は「いっしょに」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-013",
@@ -1911,7 +2043,8 @@
       "わたしはバスケットボール部に入りたいです。",
       "私はバスケ部に入りたいです。"
     ],
-    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。"
+    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-013",
@@ -1926,7 +2059,8 @@
       "I can play basketball."
     ],
     "alts": [],
-    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。"
+    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-013",
@@ -1936,7 +2070,8 @@
     "answer": "I want to join the basketball team.",
     "choices": [],
     "alts": [],
-    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。"
+    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-014",
@@ -1955,7 +2090,8 @@
       "私は高く跳べます。",
       "わたしは高く跳ぶことができます。"
     ],
-    "note": "can＋動詞の原形で「〜できる」を表します。"
+    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-014",
@@ -1970,7 +2106,8 @@
       "I jump every day."
     ],
     "alts": [],
-    "note": "can＋動詞の原形で「〜できる」を表します。"
+    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-014",
@@ -1980,7 +2117,8 @@
     "answer": "I can jump high.",
     "choices": [],
     "alts": [],
-    "note": "can＋動詞の原形で「〜できる」を表します。"
+    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-015",
@@ -1998,7 +2136,8 @@
       "わたしはきつねを見ました。",
       "私はキツネを見ました。"
     ],
-    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。"
+    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-015",
@@ -2013,7 +2152,8 @@
       "A fox saw me."
     ],
     "alts": [],
-    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。"
+    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-015",
@@ -2023,7 +2163,8 @@
     "answer": "I saw a fox.",
     "choices": [],
     "alts": [],
-    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。"
+    "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。",
+    "enabled": true
   },
   {
     "id": "j1-GR-04-016",
@@ -2041,7 +2182,8 @@
       "わたしは野球ファンです。",
       "僕は野球ファンです。"
     ],
-    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。"
+    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-05-016",
@@ -2058,7 +2200,8 @@
     "alts": [
       "I'm a baseball fan."
     ],
-    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。"
+    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。",
+    "enabled": true
   },
   {
     "id": "j1-GR-06-016",
@@ -2070,6 +2213,7 @@
     "alts": [
       "I'm a baseball fan."
     ],
-    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。"
+    "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。",
+    "enabled": true
   }
 ]

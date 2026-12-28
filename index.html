@@ -833,7 +833,7 @@
           <div>
             <h2 class="panel-title">学習記録・問題一覧</h2>
             <p class="page-lead">
-              各問題（単語・文章 × 出題パターン）ごとの過去10回分の正誤を確認できます。
+              各問題（単語・熟語・文章 × 出題パターン）ごとの過去10回分の正誤を確認できます。
             </p>
           </div>
           <div class="records-header-actions">
@@ -991,7 +991,7 @@
           <ul>
             <li>1セット <strong>10問〜（10問目からボス戦）</strong> でダンジョン（全100種）を探索します。攻略中はボス戦終了まで街に戻れません。クリア後は「次のダンジョンへ進む」または「街に戻る」を選べます。</li>
             <li>挑戦中の進行状況は <strong>オートセーブ</strong> され、次回起動時に「つづきから再開」できます。</li>
-            <li>すべての問題に制限時間があります：<strong>単語選択 30秒</strong> ／ <strong>英文選択 60秒</strong> ／ <strong>英単語入力 60秒</strong> ／ <strong>英文入力 180秒</strong>。</li>
+            <li>すべての問題に制限時間があります：<strong>単語選択 30秒</strong> ／ <strong>熟語選択 45秒</strong> ／ <strong>英文選択 60秒</strong> ／ <strong>英単語入力 60秒</strong> ／ <strong>熟語入力 90秒</strong> ／ <strong>英文入力 180秒</strong>。</li>
             <li>時間切れになると不正解扱い（HPダメージあり・記録あり）となり、正解が表示されます。</li>
           </ul>
         </details>
@@ -1166,6 +1166,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="./data/chapters.js"></script>
+  <script src="./data/questions-bundle.js"></script>
   <script src="./data/dungeons.js"></script>
   <script src="./data/monsters.js"></script>
   <script src="./js/storage-schema.js"></script>
@@ -1174,6 +1175,7 @@
   <script src="./js/firebase-config.js"></script>
   <script src="./js/cloud-sync.js"></script>
   <script src="./js/ranking.js"></script>
+  <script src="./js/question-bank.js"></script>
   <script src="./js/grading.js"></script>
   <script src="./js/audio.js"></script>
   <script src="./js/battle-record-ui.js"></script>

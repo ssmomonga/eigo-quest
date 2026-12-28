@@ -15,7 +15,7 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
 - **用語統一**：「呪文」ではなく **「スペル」** を使用する。
 
 ## 2. アーキテクチャ
-- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `css/screens.css`, `css/quiz.css`, `css/effects.css`, `css/modals.css`, `css/battle-record.css`, `css/theme-dark.css`, `data/chapters.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/theme-init.js`, `js/storage-schema.js`, `js/storage.js`, `js/battle-stats.js`, `js/firebase-config.js`, `js/cloud-sync.js`, `js/ranking.js`, `js/grading.js`, `js/audio.js`, `js/battle-record-ui.js`, `js/cloud-sync-ui.js`, `js/quiz-session.js`, `js/effects-ui.js`, `js/screens-ui.js`, `js/quiz-ui.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `firestore.rules`）
+- **ゼロビルド静的PWA**：Vanilla HTML / CSS / JS（`index.html`, `styles.css`, `css/screens.css`, `css/quiz.css`, `css/effects.css`, `css/modals.css`, `css/battle-record.css`, `css/theme-dark.css`, `data/chapters.js`, `data/questions-bundle.js`, `data/dungeons.js`, `data/monsters.js`, `images/bosses/*.webp`, `js/theme-init.js`, `js/storage-schema.js`, `js/storage.js`, `js/battle-stats.js`, `js/firebase-config.js`, `js/cloud-sync.js`, `js/ranking.js`, `js/question-bank.js`, `js/grading.js`, `js/audio.js`, `js/battle-record-ui.js`, `js/cloud-sync-ui.js`, `js/quiz-session.js`, `js/effects-ui.js`, `js/screens-ui.js`, `js/quiz-ui.js`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `firestore.rules`）
 - **デプロイ**：GitHub Pages（`main` ブランチ `/`、`./` 相対パス統一、`sw.js` の `CACHE_NAME` を更新ごとにバンプ）
 - **テーマ（ダークモード対応）**：`system`（OS設定連動・初期デフォルト）／`light`／`dark` の 3 択。街画面上部アクションバーの `#theme-toggle-btn`（`🌓 自動` → `🌙 ダーク` → `☀️ ライト`）で切替（クイズ画面は非設置）。`<head>` の外部同期 `./js/theme-init.js` で FOUC を防止し、`<meta name="theme-color">`（ライト `#1B62D6` / ダーク `#0F172A`）と `color-scheme` を動的更新、`@media not print` により印刷時はライト配色で出力する
 - **データ永続化・クラウド同期（#28, #33, #34）**：基本はブラウザの `localStorage` に保存（ゲストモード維持）。Google ログイン（Firebase Authentication）中は **自動クラウド同期（強制 ON）** かつ **全プレイヤーランキング強制参加（主人公名設定済み時）** とし、効果音 ON/OFF（`soundEnabled`）およびテーマ設定（`theme`）を除く全 8 種＋オートセーブ＋`rankingKey` を Cloud Firestore（`users/{uid}/save/profile`、本人 UID 限定アクセス・`profile` 削除不可・`rankingKey` 不変、Google の本名・メール等の個人情報は非保存）へ 300ms デバウンスで自動同期する。街画面の `⚙️ 同期設定`（`#cloud-sync-settings-modal`）から同期状態・対象の確認および手動保存／手動読込／ログアウトが可能。さらに `player_names/{sha256(trimmedName)}` で主人公名の一意性を担保（`allow list: if false`・他人 `ownerUid` 非露出、前後空白のみ除去し大小文字・全半角・途中スペースは区別、ログイン中オフライン時は初回設定無効化、既存ユーザーはログイン先着順でレイジー移行、重複検知時のみ `#player-name-rename-modal` で例外変更→再ロック［キャンセル時はログアウト］）、公開ランキングは `rankings/{rankingKey}` ＋本人所有権台帳 `ranking_owners/{rankingKey}` の二重検証により Auth UID を一切露出せず安全に公開する
@@ -30,15 +30,15 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
   - `eigo_quest_battle_stats_v1`: 戦績データ（累計戦績6項目・累計解答/正解数・解放済み称号・JST日別カレンダー［最大1,095日］・連続ダンジョンランキング［上位10件］・ダンジョン100種／ボス100体図鑑［初回日時JST＆初回Lv］・進行中ラン）
   - `eigo_quest_cloud_uid_v1`: 同一ブラウザ再同期判定用の最終同期 UID（個人情報なし）
   - `eigo_quest_ranking_key_v1`: 公開ランキング紐付け用のランダム生成 ID（`rankings/{rankingKey}` 照合用・`signOut()`／外部ログアウト時にローカル消去、同一アカウント再ログイン時は `users/{uid}/save/profile` から復元）
-- **データセット**：現在は仮の中1データ（Unit 1〜6、48文・60単語・計216問）。将来的に教科書画像から作成したデータへ差し替えやすい構造を維持する。
+- **データセット・JSON管理基盤（#14）**：問題データの正本は `data/questions/j{1,2,3}/*.json`（必須 9 キー・`enabled: boolean` 論理削除による ID 非再利用）。`scripts/questions-cli.mjs` で検証・無効化・再有効化・同期ロード用バンドル `data/questions-bundle.js` 生成を行い、`js/question-bank.js` 経由で統一モデルへ正規化する（本番切替 `#10` 完了までは既存仮データ `data/chapters.js` と安全共存）。
 
 ## 3. 出題・学習仕様
-- **4パターン**：英文の和訳（選択式のみ）、日本語の文章の英訳（選択式・文字入力式）、単語の和訳（選択式のみ）、日本語の単語の英訳（選択式・文字入力式）
-- **解答形式**：選択式・文字入力式を複数選択可能（両方ON時は英訳をランダム出題、和訳は選択式のみ）
-- **文章4択の差分下線（#36）**：英文→和訳・和文→英訳の両方（`spell_rewrite` 変換時含む、**単語問題は除外**）で常時自動表示（設定なし・保存データ変更なし）。`computeChoiceDiffSegments` による **4択対称比較**（英文＝単語／句読点単位、和文＝文字単位、共通率 `50%` 未満は下線なし）で答え漏れを防ぎ、下線 `2px` / offset `3px`（回答後は `currentColor`）、`delete_half` 発動中は固定維持、`sess.currentChoices` はプレーン文字列のまま維持（`escapeHtml()` 描画）
+- **6パターン（3区分：単語・熟語・英文）**：英文の和訳（選択式のみ）、日本語の文章の英訳（選択式・文字入力式）、単語の和訳（選択式のみ）、日本語の単語の英訳（選択式・文字入力式）、熟語の和訳（選択式のみ）、日本語の熟語の英訳（選択式・文字入力式）。既存ユーザーの保存済み `selectedPatternIds` はそのまま維持し、新規ユーザーは全 6 種 ON
+- **解答形式**：選択式・文字入力式を複数選択可能（両方ON時は英訳をランダム出題、和訳は選択式のみ）。JSON 由来の固定 4 択（`choices`）がある場合は優先利用（シャッフル表示・`spell_rewrite` 時はペア選択式レコードを優先参照）
+- **文章4択の差分下線（#36）**：英文→和訳・和文→英訳の両方（`spell_rewrite` 変換時含む、**単語・熟語問題は除外**）で常時自動表示（設定なし・保存データ変更なし）。`computeChoiceDiffSegments` による **4択対称比較**（英文＝単語／句読点単位、和文＝文字単位、共通率 `50%` 未満は下線なし）で答え漏れを防ぎ、下線 `2px` / offset `3px`（回答後は `currentColor`）、`delete_half` 発動中は固定維持、`sess.currentChoices` はプレーン文字列のまま維持（`escapeHtml()` 描画）
 - **3段階フラグ ＆ 絞り込み（#39）**：`0`（フラグなし）／`1`（フラグ1：青）／`2`（フラグ2：黄・アンバー）／`3`（フラグ3：赤）の排他4状態。クイズ・結果・戦績タブ④で同一 `⚑` の青・黄・赤3ボタンを横並び配置（再タップで `0` 解除、クイズ画面は文字ラベルなし）。街画面「フラグで絞り込み」は4カード（各 `該当：○問`、`すべてON`、デフォルト `[0,1,2,3]`、全OFF時は出発ボタン無効化＋案内文）
 - **1セット10問固定 ＆ ダンジョン進行**：100種類のダンジョン（5系統の階層進行）を探索。**攻略中（ボス戦終了まで）は街に戻れない**。攻略中もクイズ画面右上の `🏆` アイコンボタンから戦績画面を閲覧でき（KO解説閲覧中は無効）、タブ④「問題一覧」はロック＋案内表示、リセット・苦手復習は無効／非表示、戻るボタンは **`← クイズに戻る`** となる（遷移時はタイマー一時停止、復帰時は `renderCurrentQuestion()` を再実行せず未回答時のみ再開）（#37）。クリア後は「次のダンジョンへ進む」「街に戻る」の2択（間違えがある場合は「間違えた○問だけ復習する」も維持）
-- **制限時間（全問題）**：単語選択 **30秒**／英文選択 **60秒**／英単語入力 **60秒**／英文入力 **180秒**（アイテムプルダウン展開中・攻略中の戦績閲覧中は一時停止、時間切れ時は不正解扱い＋HPダメージあり＋履歴記録＋正解表示演出）
+- **制限時間（全問題）**：単語選択 **30秒**／熟語選択 **45秒**／英文選択 **60秒**／英単語入力 **60秒**／熟語入力 **90秒**／英文入力 **180秒**（アイテムプルダウン展開中・攻略中の戦績閲覧中は一時停止、時間切れ時は不正解扱い＋HPダメージあり＋履歴記録＋正解表示演出）
 - **苦手判定**：過去10回の正答率 70%未満、または直近が不正解
 - **「間違えた問題だけ復習」モード**：
   - 過去10回の学習記録（成績）は保存しない
@@ -66,9 +66,9 @@ description: Eigo Quest のコンセプト・世界観・アーキテクチャ�
 ## 5. Lv・経験値・称号
 - **Lv 1〜50**：1セット3分・約50時間プレイを基準に、累計必要経験値は段階的に増加（`0, 20, 50, 90, 140, ... , 42000`）
 - **基本獲得EXP**：
-  - 単語の和訳（選択）：1 EXP
-  - 英文の和訳（選択）／単語の英訳（選択）：2 EXP
-  - 単語の英訳（入力）／文章の英訳（選択）：3 EXP
+  - 単語・熟語の和訳（選択）：1 EXP
+  - 英文の和訳（選択）／単語・熟語の英訳（選択）：2 EXP
+  - 単語・熟語の英訳（入力）／文章の英訳（選択）：3 EXP
   - 文章の英訳（入力）：4 EXP
 - **苦手克服ボーナス**：苦手判定の問題に正解すると **+2 EXP**
 - **連続ダンジョン攻略ボーナス**：街に戻らず「次のダンジョンへ進む」で連戦すると、連戦ごとに 1問正解あたり **+1 EXP** ずつ加算（1つ目 `+0`、2つ目 `+1`、3つ目 `+2`、nつ目 `+(n-1)`）。オートセーブ対応、街帰還または HP 0 でリセット
