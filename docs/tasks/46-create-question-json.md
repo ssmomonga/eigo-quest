@@ -1,6 +1,6 @@
 # Task #46: 教科書画像から問題データ（JSON）を作成する
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -175,5 +175,5 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更ファイル**: `data/questions/j1/_units.json`（新規・12単元ラベル定義）、`data/questions/j1/*.json`（12ファイル・1,884問を3バッチ並列レビュー修正）、`data/questions-bundle.js`（最新ビルド）、`sw.js`（`eigo-quest-v36` → `eigo-quest-v37`）、`TaskList.md`、`docs/tasks/46-create-question-json.md`
-- **PR URL**: （PR 作成後に Step 6 で記録）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/53
 - **備考**: アプリ本体コード（`js/*.js`, `index.html`, `css/*`, `data/chapters.js`）無変更・ファイル削除 0 件・既存 1,884 ID／`enabled: true` 完全不変。
