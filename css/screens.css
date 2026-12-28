@@ -924,6 +924,33 @@
   flex-wrap: wrap;
 }
 
+.records-list-meta {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  padding: 6px 4px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.records-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.records-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 16px 4px 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.records-load-more-btn {
+  min-height: 44px;
+  min-width: 240px;
+  max-width: 100%;
+  touch-action: manipulation;
+}
+
 .empty-state {
   text-align: center;
   padding: 36px 16px;

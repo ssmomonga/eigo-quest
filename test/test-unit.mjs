@@ -18,12 +18,13 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const DATA_AND_CORE_FILES = [
-  'data/chapters.js',
+  'data/questions-bundle.js',
   'data/dungeons.js',
   'data/monsters.js',
   'js/storage-schema.js',
   'js/storage.js',
   'js/battle-stats.js',
+  'js/question-bank.js',
   'js/grading.js',
 ];
 
@@ -102,16 +103,18 @@ console.log('=== Eigo Quest 単体テスト ===');
 // ---------------------------------------------------------------------------
 // 1. データ整合性テスト
 // ---------------------------------------------------------------------------
-console.log('\n[1] データ整合性（chapters / dungeons / monsters）');
+console.log('\n[1] データ整合性（questions-bundle / dungeons / monsters）');
 
-test('chapters.js: 章構造・全問題 ID 一意性・必須項目', () => {
-  const { EIGO_QUEST_CHAPTERS: chapters } = createSandbox();
-  assert.ok(Array.isArray(chapters) && chapters.length >= 1, '章データが空です');
+test('questions-bundle.js: 全12単元・1,884問・ID一意性・必須項目・WM英文0問', () => {
+  const { EigoQuestionBank: bank } = createSandbox();
+  const chapters = bank.getChapters();
+  assert.equal(chapters.length, 12, '中1本番データは12単元であること');
 
   const chapterIds = new Set();
   const itemIds = new Set();
   let sentenceCount = 0;
   let wordCount = 0;
+  let idiomCount = 0;
 
   for (const ch of chapters) {
     assert.ok(typeof ch.id === 'string' && ch.id.trim().length > 0, '章 ID が不正');
@@ -120,11 +123,17 @@ test('chapters.js: 章構造・全問題 ID 一意性・必須項目', () => {
 
     assert.ok(typeof ch.code === 'string' && ch.code.length > 0, `章 code が空: ${ch.id}`);
     assert.ok(typeof ch.title === 'string' && ch.title.length > 0, `章 title が空: ${ch.id}`);
-    assert.ok(Array.isArray(ch.sentences) && ch.sentences.length > 0, `sentences が空: ${ch.id}`);
+    assert.ok(Array.isArray(ch.sentences), `sentences が配列でない: ${ch.id}`);
     assert.ok(Array.isArray(ch.words) && ch.words.length > 0, `words が空: ${ch.id}`);
+    assert.ok(Array.isArray(ch.idioms) && ch.idioms.length > 0, `idioms が空: ${ch.id}`);
+    if (ch.code === 'WM') {
+      assert.equal(ch.sentences.length, 0, 'WM は英文 0 問であること');
+    } else {
+      assert.ok(ch.sentences.length > 0, `sentences が空: ${ch.id}`);
+    }
 
     for (const s of ch.sentences) {
-      assert.ok(typeof s.id === 'string' && s.id.length > 0, 'sentence id が空');
+      assert.ok(bank.isJsonQuestionId(s.id), `sentence id 形式不正: ${s.id}`);
       assert.ok(!itemIds.has(s.id), `問題 ID 重複: ${s.id}`);
       itemIds.add(s.id);
       assert.ok(typeof s.en === 'string' && s.en.trim().length > 0, `en が空: ${s.id}`);
@@ -133,18 +142,28 @@ test('chapters.js: 章構造・全問題 ID 一意性・必須項目', () => {
     }
 
     for (const w of ch.words) {
-      assert.ok(typeof w.id === 'string' && w.id.length > 0, 'word id が空');
+      assert.ok(bank.isJsonQuestionId(w.id), `word id 形式不正: ${w.id}`);
       assert.ok(!itemIds.has(w.id), `問題 ID 重複: ${w.id}`);
       itemIds.add(w.id);
       assert.ok(typeof w.en === 'string' && w.en.trim().length > 0, `en が空: ${w.id}`);
       assert.ok(typeof w.ja === 'string' && w.ja.trim().length > 0, `ja が空: ${w.id}`);
-      assert.ok(typeof w.pos === 'string' && w.pos.trim().length > 0, `pos が空: ${w.id}`);
       wordCount += 1;
+    }
+
+    for (const idm of ch.idioms) {
+      assert.ok(bank.isJsonQuestionId(idm.id), `idiom id 形式不正: ${idm.id}`);
+      assert.ok(!itemIds.has(idm.id), `問題 ID 重複: ${idm.id}`);
+      itemIds.add(idm.id);
+      assert.ok(typeof idm.en === 'string' && idm.en.trim().length > 0, `en が空: ${idm.id}`);
+      assert.ok(typeof idm.ja === 'string' && idm.ja.trim().length > 0, `ja が空: ${idm.id}`);
+      idiomCount += 1;
     }
   }
 
-  assert.ok(sentenceCount >= 10, '文章問題が少なすぎます');
-  assert.ok(wordCount >= 10, '単語問題が少なすぎます');
+  assert.equal(sentenceCount + wordCount + idiomCount, 1884, '合計1,884問であること');
+  assert.ok(sentenceCount >= 500, '文章問題が十分にあること');
+  assert.ok(wordCount >= 800, '単語問題が十分にあること');
+  assert.ok(idiomCount >= 300, '熟語問題が十分にあること');
 });
 
 test('dungeons.js: 全100ダンジョン・ID 一意・bossId 紐付け・階層遷移', () => {
@@ -222,10 +241,10 @@ test('monsters.js: 7系統・雑魚100種・固定ボス100種・Lv 配分・Web
 console.log('\n[2] 採点・出題ロジック（EigoGrading）');
 
 test('EigoGrading: 英語採点（大文字小文字・句読点・短縮形表記ゆれ・誤答）', () => {
-  const { EIGO_QUEST_CHAPTERS: chapters, EigoGrading: g } = createSandbox();
-  const unit1 = chapters[0];
-  const s1 = unit1.sentences[0]; // I am Ken.
-  const qEn = g.buildQuestion(unit1, s1, 'ja_to_en_sentence');
+  const { EigoGrading: g } = createSandbox();
+  const sampleChapter = { id: 'j1-P01', code: 'P01', title: 'PROGRAM 1' };
+  const s1 = { id: 'j1-P01-06-001', en: 'I am Ken.', ja: '私はケンです。', alts: { en: [], ja: [] } };
+  const qEn = g.buildQuestion(sampleChapter, s1, 'ja_to_en_sentence');
 
   assert.equal(g.checkTypedAnswer(qEn, 'I am Ken.'), true);
   assert.equal(g.checkTypedAnswer(qEn, 'i am ken'), true);
@@ -237,18 +256,28 @@ test('EigoGrading: 英語採点（大文字小文字・句読点・短縮形表�
   assert.equal(g.checkTypedAnswer(qEn, '   '), false);
 
   // 否定文の短縮形表記ゆれ（She is not from Canada.）
-  const s6 = unit1.sentences.find((s) => s.id === 'u1_s6');
-  const qNeg = g.buildQuestion(unit1, s6, 'ja_to_en_sentence');
+  const s6 = {
+    id: 'j1-P01-06-002',
+    en: 'She is not from Canada.',
+    ja: '彼女はカナダ出身ではありません。',
+    alts: { en: [], ja: [] },
+  };
+  const qNeg = g.buildQuestion(sampleChapter, s6, 'ja_to_en_sentence');
   assert.equal(g.checkTypedAnswer(qNeg, "She isn't from Canada."), true);
   assert.equal(g.checkTypedAnswer(qNeg, "She's not from Canada"), true);
   assert.equal(g.checkTypedAnswer(qNeg, 'She is from Canada.'), false);
 });
 
 test('EigoGrading: 日本語採点（表記ゆれ・句読点・誤答判定）', () => {
-  const { EIGO_QUEST_CHAPTERS: chapters, EigoGrading: g } = createSandbox();
-  const unit1 = chapters[0];
-  const s1 = unit1.sentences[0]; // 私はケンです。
-  const qJa = g.buildQuestion(unit1, s1, 'en_to_ja_sentence');
+  const { EigoGrading: g } = createSandbox();
+  const sampleChapter = { id: 'j1-P01', code: 'P01', title: 'PROGRAM 1' };
+  const s1 = {
+    id: 'j1-P01-04-001',
+    en: 'I am Ken.',
+    ja: '私はケンです。',
+    alts: { en: [], ja: ['わたしはケンです', '僕はケンです'] },
+  };
+  const qJa = g.buildQuestion(sampleChapter, s1, 'en_to_ja_sentence');
 
   assert.equal(g.checkTypedAnswer(qJa, '私はケンです。'), true);
   assert.equal(g.checkTypedAnswer(qJa, 'わたしはケンです'), true);
@@ -257,15 +286,21 @@ test('EigoGrading: 日本語採点（表記ゆれ・句読点・誤答判定）'
   assert.equal(g.checkTypedAnswer(qJa, '私はケンではありません。'), false);
   assert.equal(g.checkTypedAnswer(qJa, ''), false);
 
-  const w1 = unit1.words[0]; // friend -> 友達
-  const qWordJa = g.buildQuestion(unit1, w1, 'en_to_ja_word');
+  const w1 = {
+    id: 'j1-P01-01-001',
+    en: 'friend',
+    ja: '友達',
+    alts: { en: [], ja: ['ともだち'] },
+  };
+  const qWordJa = g.buildQuestion(sampleChapter, w1, 'en_to_ja_word');
   assert.equal(g.checkTypedAnswer(qWordJa, '友達'), true);
   assert.equal(g.checkTypedAnswer(qWordJa, 'ともだち'), true);
   assert.equal(g.checkTypedAnswer(qWordJa, '先生'), false);
 });
 
 test('EigoGrading: 4択生成と EXP 計算（苦手ボーナス含む）', () => {
-  const { EIGO_QUEST_CHAPTERS: chapters, EigoGrading: g } = createSandbox();
+  const { EigoQuestionBank: bank, EigoGrading: g } = createSandbox();
+  const chapters = bank.getChapters();
   const pool = g.buildQuestionPool(chapters, [chapters[0].id], g.PATTERN_ORDER);
   assert.ok(pool.length >= 20);
 
@@ -1329,7 +1364,8 @@ test('computeChoiceDiffSegments: 4択全24順列で結果が完全一致（答�
 });
 
 test('computeChoiceDiffSegments: 共通率 0.5 境界・異常系・重複・250トークン超ガード・実データスモーク', () => {
-  const { EigoGrading: g, EIGO_QUEST_CHAPTERS: chapters } = createSandbox();
+  const { EigoGrading: g, EigoQuestionBank: bank } = createSandbox();
+  const chapters = bank.getChapters();
   const toPlain = (v) => JSON.parse(JSON.stringify(v));
 
   // 共通率ちょうど 0.5（長さ2のうち共通1）→ 下線あり
@@ -1367,7 +1403,7 @@ test('computeChoiceDiffSegments: 共通率 0.5 境界・異常系・重複・250
   assert.ok(Array.isArray(longRes));
   assert.ok(longRes[0].some((s) => s.isDiff));
 
-  // 実データ data/chapters.js の文章問題スモーク
+  // 本番データ data/questions-bundle.js の文章問題スモーク
   const pool = g.buildQuestionPool(
     chapters,
     chapters.map((c) => c.id),
@@ -4768,7 +4804,7 @@ function loadAppModulesSandbox(moduleFiles, options = {}) {
 function createDefaultAppState(sb) {
   return {
     view: 'setup',
-    selectedChapterIds: new Set(sb.EIGO_QUEST_CHAPTERS.map((c) => c.id)),
+    selectedChapterIds: new Set(sb.EigoQuestionBank.getChapters().map((c) => c.id)),
     selectedPatternIds: new Set(sb.EigoGrading.PATTERN_ORDER),
     studyMode: 'normal',
     selectedInputModes: new Set(['choice', 'typing']),
@@ -6633,9 +6669,9 @@ test('Task #14: EigoQuestionBank ＆ 実バンドル（12単元・1,884問・WM�
   assert.equal(fullPool.length, 1884);
   assert.ok(fullPool.every((q) => bank.isJsonQuestionId(q.key) && q.key === q.itemId));
 
-  // レガシー chapters.js は従来通り makeQuestionKey 形式を維持
+  // 非 JSON 形式のレガシー項目でも makeQuestionKey 形式の互換性を維持
   const legacyPool = g.buildQuestionPool(
-    sb.EIGO_QUEST_CHAPTERS,
+    [{ id: 'unit1', code: 'Unit 1', title: 'Legacy', sentences: [{ id: 'u1_s1', en: 'I am Ken.', ja: '私はケンです。' }], words: [] }],
     ['unit1'],
     ['en_to_ja_sentence']
   );
@@ -6764,6 +6800,160 @@ test('Task #14: 固定4択優先・spell_rewrite ペア参照・ペア無効時�
   });
   assert.equal(restored.ok, false);
   assert.equal(restored.reason, 'mismatch');
+});
+
+// ---------------------------------------------------------------------------
+// 19. Task #10 本番データセット差し替え・旧データ互換・段階描画テスト
+// ---------------------------------------------------------------------------
+console.log('\n[19] Task #10 本番データセット差し替え・旧データ互換・段階描画');
+
+test('Task #10: EigoQuestionBank.getChapters() キャッシュ整合・WM英文0問プール', () => {
+  const sb = createSandbox();
+  const bank = sb.EigoQuestionBank;
+  const g = sb.EigoGrading;
+
+  const ch1 = bank.getChapters();
+  const ch2 = bank.getChapters();
+  assert.equal(ch1, ch2, '同一バンドル参照時はキャッシュされた配列を返すこと');
+  assert.equal(ch1.length, 12);
+
+  // WM のみ＋英文パターンのみ選択時は 0 問
+  const wmSentencePool = g.buildQuestionPool(ch1, ['j1-WM'], ['en_to_ja_sentence', 'ja_to_en_sentence']);
+  assert.equal(wmSentencePool.length, 0, 'WM 単元の英文プールは 0 問であること');
+  const wmWordIdiomPool = g.buildQuestionPool(ch1, ['j1-WM'], ['en_to_ja_word', 'ja_to_en_idiom']);
+  assert.ok(wmWordIdiomPool.length > 0, 'WM 単元の単語・熟語プールは 1 問以上あること');
+});
+
+test('Task #10: 旧 autosave（u1_s1::...）を renderAutosaveBanner() が安全破棄しバナー非表示にする', () => {
+  const legacyAutosave = {
+    v: 1,
+    savedAt: Date.now(),
+    questionKeys: ['u1_s1::en_to_ja_sentence', 'u1_w1::en_to_ja_word'],
+    currentIndex: 0,
+    answered: false,
+    questionInputModes: ['choice', 'choice'],
+    studyMode: 'normal',
+  };
+  const env = loadAppModulesSandbox(['js/quiz-session.js'], {
+    initialStorage: {
+      eigo_quest_autosave_v1: JSON.stringify(legacyAutosave),
+    },
+    elementIds: [
+      'autosave-banner',
+      'autosave-banner-detail',
+      'autosave-resume-btn',
+      'autosave-discard-btn',
+    ],
+  });
+  const { sb, el } = env;
+  const qs = sb.EigoQuizSession;
+  const st = createDefaultAppState(sb);
+  qs.init({ getState: () => st });
+
+  assert.ok(sb.EigoStorage.loadAutosave() !== null, '初期状態で旧オートセーブが存在すること');
+  qs.renderAutosaveBanner();
+  assert.equal(el('autosave-banner').hidden, true, '旧キーを含むオートセーブではバナーが非表示になること');
+  assert.equal(sb.EigoStorage.loadAutosave(), null, '旧オートセーブが自動クリーンアップされること');
+});
+
+test('Task #10: 旧 history/flags 共存時の無エラー・Lv/EXP/HP/戦績/主人公名の完全保持', () => {
+  const sb = createSandbox({
+    eigo_quest_history_v1: JSON.stringify({
+      'u1_s1::en_to_ja_sentence': [true, false, true],
+      'j1-P01-01-001': [true, true, true],
+    }),
+    eigo_quest_flags_v1: JSON.stringify({
+      'u1_s1::en_to_ja_sentence': 2,
+      'j1-P01-01-001': 1,
+    }),
+    eigo_quest_xp_v1: '250',
+    eigo_quest_hp_v1: '8',
+    eigo_quest_player_name_v1: 'アキラ',
+    eigo_quest_settings_v1: JSON.stringify({
+      selectedChapterIds: ['unit1', 'unit2'],
+      selectedPatternIds: ['en_to_ja_sentence', 'ja_to_en_word'],
+      studyMode: 'normal',
+      selectedInputModes: ['choice', 'typing'],
+    }),
+  });
+
+  const st = sb.EigoStorage;
+  const bank = sb.EigoQuestionBank;
+  const g = sb.EigoGrading;
+
+  // Lv/EXP/HP/主人公名が保持されていること
+  assert.equal(st.getTotalExp(), 250);
+  assert.equal(st.getHp(), 8);
+  assert.equal(st.getDisplayPlayerName(), 'アキラ');
+  assert.equal(st.hasPlayerName(), true);
+
+  // 旧キーが残っていても新1,884問の集計がエラーなく動作すること
+  const chapters = bank.getChapters();
+  const all = g.buildQuestionPool(chapters, chapters.map((c) => c.id), g.PATTERN_ORDER);
+  assert.equal(all.length, 1884);
+  let attempted = 0;
+  for (const q of all) {
+    if (st.getStats(q.key).attempts > 0) attempted += 1;
+  }
+  assert.equal(attempted, 1, '新IDの履歴のみ集計対象となること');
+  assert.equal(st.getFlagLevel('j1-P01-01-001'), 1);
+  assert.deepEqual(Array.from(st.getHistory('u1_s1::en_to_ja_sentence')), [true, false, true], '旧履歴自体は破損せず保持されること');
+
+  // 旧 selectedChapterIds (unit1, unit2) は有効章集合に一致しないため全12単元へフォールバック可能
+  const saved = st.loadSettings();
+  const validIds = new Set(chapters.map((c) => c.id));
+  const filteredChapters = (saved.selectedChapterIds || []).filter((id) => validIds.has(id));
+  assert.equal(filteredChapters.length, 0);
+  const resolvedChapters = filteredChapters.length > 0 ? filteredChapters : chapters.map((c) => c.id);
+  assert.equal(resolvedChapters.length, 12, '旧章IDのみの場合は全12単元へフォールバックすること');
+});
+
+test('Task #10: 戦績タブ④「問題一覧」の50件段階描画・絞り込みリセット・全件統計維持', () => {
+  const env = loadAppModulesSandbox(['js/quiz-session.js', 'js/effects-ui.js', 'js/screens-ui.js'], {
+    initialStorage: {
+      eigo_quest_history_v1: JSON.stringify({
+        'j1-P01-01-001': [false, false],
+        'j1-WM-01-001': [false, false],
+      }),
+    },
+    elementIds: [
+      'stat-attempted',
+      'stat-accuracy',
+      'stat-weak',
+      'stat-mastered',
+      'filter-chapter',
+      'filter-pattern',
+      'filter-flag',
+      'filter-status-group',
+      'records-practice-weak-btn',
+      'records-list',
+    ],
+  });
+  const { sb, el } = env;
+  const st = createDefaultAppState(sb);
+  sb.EigoQuizSession.init({ getState: () => st });
+  sb.EigoScreensUI.init({ getState: () => st });
+
+  sb.EigoScreensUI.renderRecordsView();
+  const initialHtml = el('records-list').innerHTML;
+  const initialRowCount = (initialHtml.match(/class="record-row"/g) || []).length;
+  assert.equal(initialRowCount, 50, '初期描画は 50 件のみであること');
+  assert.ok(initialHtml.includes('表示中：50 / 1884問（全1884問）'), '件数サマリーが表示されること');
+  assert.ok(initialHtml.includes('さらに 50 件を表示（残り 1834 問）'), '残り件数付きボタンが表示されること');
+
+  // 統計サマリー・苦手復習ボタンは全1,884問対象（WMの問題も含む2件）
+  assert.equal(el('stat-attempted').textContent, '2 / 1884');
+  assert.equal(el('stat-weak').textContent, '2問');
+  assert.equal(el('records-practice-weak-btn').dataset.weakCount, '2');
+
+  // 絞り込み変更時は50件へリセットされ、対象単元の件数になる
+  st.recordsFilter.chapterId = 'j1-WM';
+  sb.EigoScreensUI.renderRecordsView();
+  const wmHtml = el('records-list').innerHTML;
+  const wmRowCount = (wmHtml.match(/class="record-row"/g) || []).length;
+  assert.equal(wmRowCount, 50, '絞り込み変更後も先頭 50 件表示であること');
+  assert.ok(wmHtml.includes('表示中：50 / 180問（全1884問中）'), '絞り込み件数と全体件数が表示されること');
+  assert.ok(wmHtml.includes('さらに 50 件を表示（残り 130 問）'));
 });
 
 // ---------------------------------------------------------------------------

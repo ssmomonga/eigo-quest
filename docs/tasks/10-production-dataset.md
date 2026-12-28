@@ -1,6 +1,6 @@
 # Task #10: 本番データセットへの差し替え
 
-- **ステータス**: `【計画済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -134,9 +134,43 @@
 ---
 
 ## 3. 試験結果（Test）— Step 4 (`tasklist-test`)
-（Step 4 で記入）
+- **判定**: **PASS**（Critical: 0 件 / Major: 0 件 / Minor: 1 件・全試験合格）
+
+### コードレビュー（5観点）
+- **バグ・エッジケース**:
+  - `js/app.js`: 旧章 ID（`unit1`〜`unit6`）のみの `selectedChapterIds` は `parseSyncedSettings()` で全 12 単元へ自動フォールバックされることを確認（Firebase 同期読込も同一経路）。
+  - `js/quiz-session.js`: `renderAutosaveBanner()` に全問題キー（`enabled !== false`）との整合チェックが追加され、旧キー（`u1_s1::...` 等）検知時に `clearAutosave()`・`finalizeAbandonedRun()`・バナー非表示まで安全に完了することを確認。`appendNextBossQuestion()` の `lockedInputMode` フィルタ整合も確認済み。
+  - `js/screens-ui.js`: 戦績タブ④「問題一覧」の初期 50 件＋「さらに 50 件を表示」段階描画、絞り込み変更時の 50 件リセット、統計サマリー・苦手復習ボタンの全件対象維持、`WM` 単元英文 0 問時の出発無効化・案内文切替を確認済み。
+- **セキュリティ・プライバシー**: `escapeHtml()` / `textContent` 徹底、プロトタイプ汚染防御、破損 JSON / 異常値 `localStorage` フォールバック、個人情報・意図しない外部通信 0 件を確認。
+- **規約・UI/UX**: ゼロビルド・IIFE＋`window.*`・`./` 相対パス・DOM null ガード・ボタン最小高さ 44px 以上・CSS 変数によるライト/ダーク両対応・`sw.js` `CACHE_NAME` バンプ（`eigo-quest-v37` → `eigo-quest-v38`）および `PRECACHE_ASSETS` 整合を確認。
+- **Plan・スコープ整合**: 削除ファイルはユーザー承認済みの `data/chapters.js` 1 件のみ。アプリ本体・HTML・SW への `chapters.js` / `EIGO_QUEST_CHAPTERS` 残留参照 0 件（`rg` 検証済み）。Plan の無変更対象ファイル群はすべて無変更。
+- **指摘一覧**:
+  - Critical: 0 件
+  - Major: 0 件
+  - Minor: 1 件（記録のみ・修正不要）: `js/screens-ui.js` の `recordsVisibleCount` は同一絞り込み条件のまま戦績画面を再オープンした際に前回の表示件数を維持する挙動（実用上自然で問題なし）。
+
+### 自動試験・セキュリティ検証・リリース前点検結果
+| 項目 | コマンド | 結果 |
+|---|---|---|
+| 問題 JSON バリデーション | `node scripts/questions-cli.mjs validate --grade j1` | **PASS**（12 単元・1,884 問・enabled=1884・エラー 0 件） |
+| 静的・構文チェック | `node test/check-static.mjs`（`check-all.mjs` 内） | **73 PASS / 0 FAIL**（1.74s） |
+| 単体・異常データテスト | `node test/test-unit.mjs`（`check-all.mjs` 内） | **74 PASS / 0 FAIL**（3.68s） |
+| ブラウザ E2E・レスポンシブ・XSS・外部通信 | `python3 test/test-e2e.py`（`check-all.mjs` 内） | **28 PASS / 0 FAIL**（84.01s） |
+| 一括検証ランナー | `node test/check-all.mjs` | **3 PASS / 0 FAIL**（総実行時間 89.43s） |
+| 残留参照スキャン | `rg -n "chapters\.js\|EIGO_QUEST_CHAPTERS"` | **PASS**（アプリ・HTML・SW 残留 0 件、テストの削除検証のみ） |
+| リリース前点検 | `node scripts/check-release.mjs` | **3 PASS / 1 WARN / 0 FAIL**（WARN は承認済み `data/chapters.js` 削除検知のみ） |
 
 ---
 
-## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
-（Step 5 で記入）
+## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
+- **変更ファイル**:
+  - `js/question-bank.js`: 本番バンドル（`EIGO_QUEST_QUESTIONS_BUNDLE`、12 単元・1,884 問）を返す `getChapters()` へ切替、旧 `EIGO_QUEST_CHAPTERS` 依存を削除
+  - `js/app.js`, `js/quiz-ui.js`, `js/battle-record-ui.js`: `EigoQuestionBank.getChapters()` 参照へ統一（旧章 ID `unit1`〜`unit6` からの全 12 単元自動フォールバック確認済み）
+  - `js/quiz-session.js`: `renderAutosaveBanner()` に不在/無効キー検知時の自動クリーンアップガード（`clearAutosave()`＋バナー非表示）追加、`appendNextBossQuestion()` の `lockedInputMode` フィルタ整合補強
+  - `js/screens-ui.js`, `css/screens.css`: 単元カードの熟語数表示・空プール案内文改善、戦績タブ④「問題一覧」の段階描画（初期 50 件＋下部「さらに 50 件を表示（残り X 問）」ボタン・最小高さ 44px・ライト/ダーク対応）実装
+  - `index.html`: `./data/chapters.js` の `<script>` 読み込みを削除
+  - `sw.js`: `PRECACHE_ASSETS` から `./data/chapters.js` を削除、`CACHE_NAME` を `eigo-quest-v37` → `eigo-quest-v38` にバンプ
+  - `test/check-static.mjs`, `test/test-unit.mjs`, `test/test-e2e.py`: 本番 12 単元・1,884 問・旧データ互換・問題一覧 50 件段階描画・`data/chapters.js` 削除向けの更新および回帰テスト追加
+  - `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/10-production-dataset.md`: 仕様同期およびステータス更新
+- **削除ファイル（ユーザー事前承認済み）**: `data/chapters.js`（旧仮データ 216 問）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/54

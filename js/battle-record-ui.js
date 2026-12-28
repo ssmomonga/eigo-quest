@@ -166,7 +166,11 @@
   function computeLearningSummaryFromHistory() {
     const Storage = global.EigoStorage;
     const Grading = global.EigoGrading;
-    const chapters = Array.isArray(global.EIGO_QUEST_CHAPTERS) ? global.EIGO_QUEST_CHAPTERS : [];
+    const QuestionBank = global.EigoQuestionBank;
+    const chapters =
+      QuestionBank && typeof QuestionBank.getChapters === 'function'
+        ? QuestionBank.getChapters()
+        : [];
     if (!Storage || !Grading || chapters.length === 0) {
       return { totalQuestions: 0, attempted: 0, recentAttempts: 0, recentCorrect: 0, mastered: 0, weak: 0 };
     }

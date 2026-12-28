@@ -8,7 +8,11 @@
 (function (global) {
   'use strict';
 
-  const CHAPTERS = Array.isArray(global.EIGO_QUEST_CHAPTERS) ? global.EIGO_QUEST_CHAPTERS : [];
+  const QuestionBank = global.EigoQuestionBank || null;
+  const CHAPTERS =
+    QuestionBank && typeof QuestionBank.getChapters === 'function'
+      ? QuestionBank.getChapters()
+      : [];
   const Storage = global.EigoStorage;
   const Grading = global.EigoGrading;
   const BattleStats = global.EigoBattleStats || null;

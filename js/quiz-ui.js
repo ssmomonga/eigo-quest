@@ -37,7 +37,10 @@
   // 依存参照・DOM 収集・共通ヘルパー
   // =========================================================================
 
-  const getChapters = () => (Array.isArray(global.EIGO_QUEST_CHAPTERS) ? global.EIGO_QUEST_CHAPTERS : []);
+  const getChapters = () => {
+    const bank = global.EigoQuestionBank;
+    return bank && typeof bank.getChapters === 'function' ? bank.getChapters() : [];
+  };
   const getStorage = () => global.EigoStorage || null;
   const getGrading = () => global.EigoGrading || null;
   const getBattleStats = () => global.EigoBattleStats || null;

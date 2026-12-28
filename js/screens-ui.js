@@ -21,14 +21,23 @@
     onCallAudio: null,
   };
 
+  const RECORDS_PAGE_SIZE = 50;
+
   let els = null;
   let listenersBound = false;
+  let recordsVisibleCount = RECORDS_PAGE_SIZE;
+  let lastRecordsFilterKey = '';
+  let lastFilteredRecords = [];
+  let lastTotalRecordsCount = 0;
 
   // =========================================================================
   // 依存参照・DOM 収集・共通ヘルパー
   // =========================================================================
 
-  const getChapters = () => (Array.isArray(global.EIGO_QUEST_CHAPTERS) ? global.EIGO_QUEST_CHAPTERS : []);
+  const getChapters = () => {
+    const bank = global.EigoQuestionBank;
+    return bank && typeof bank.getChapters === 'function' ? bank.getChapters() : [];
+  };
   const getStorage = () => global.EigoStorage || null;
   const getGrading = () => global.EigoGrading || null;
   const getBattleStats = () => global.EigoBattleStats || null;
@@ -292,7 +301,7 @@
             <h3 class="chapter-title">${escapeHtml(ch.title)}</h3>
             <p class="chapter-desc">${escapeHtml(ch.description || '')}</p>
             <div class="chapter-meta">
-              <span>文章 ${ch.sentences.length} / 単語 ${ch.words.length}</span>
+              <span>文章 ${ch.sentences.length} / 単語 ${ch.words.length} / 熟語 ${(ch.idioms || []).length}</span>
               ${weakCount > 0 ? `<span class="chapter-weak-tag">苦手 ${weakCount}</span>` : `<span>マスター ${masteryPct}%</span>`}
             </div>
             <div class="mini-bar" aria-hidden="true"><div class="mini-bar-fill" style="width: ${masteryPct}%"></div></div>
@@ -365,7 +374,9 @@
     } else if (st.selectedChapterIds.size === 0 || st.selectedPatternIds.size === 0) {
       hint = '章と出題パターンを1つ以上選択してください';
     } else if (rawPool.length === 0) {
-      hint = '和訳問題は選択式のみ対応しています。「選択式」をONにするか、英訳パターンを選択してください';
+      hint = st.selectedInputModes.has('choice')
+        ? '選択中の章とパターンの組み合わせに該当する問題がありません。別の章やパターンを選択してください'
+        : '和訳問題は選択式のみ対応しています。「選択式」をONにするか、英訳パターンを選択してください';
     } else if (st.includedFlagLevels.size === 0) {
       hint = '「フラグなし」「フラグ1」「フラグ2」「フラグ3」から1つ以上選択してください';
     } else if (activePool.length === 0) {
@@ -637,21 +648,88 @@
     return enriched;
   }
 
-  function renderRecordsListItems(el, filtered) {
+  function getRecordsFilterKey(st) {
+    const f = (st && st.recordsFilter) || {};
+    return `${f.chapterId || 'all'}|${f.patternId || 'all'}|${f.flag || 'all'}|${f.status || 'all'}`;
+  }
+
+  function formatRecordsRowHtml({ q, stats }) {
+    const accText =
+      stats.attempts > 0
+        ? `${Math.round(stats.accuracy * 100)}%（${stats.correctCount}/${stats.attempts}）`
+        : '未挑戦';
+    return renderRecordRowHtml({ q, stats, prefixHtml: '', showPos: true, answerLabel: '答え', accText });
+  }
+
+  function formatRecordsMetaText(shownCount, filteredCount, totalCount) {
+    if (filteredCount === totalCount) {
+      return `表示中：${shownCount} / ${filteredCount}問（全${totalCount}問）`;
+    }
+    return `表示中：${shownCount} / ${filteredCount}問（全${totalCount}問中）`;
+  }
+
+  function formatLoadMoreLabel(remaining) {
+    const nextBatch = Math.min(RECORDS_PAGE_SIZE, remaining);
+    return `さらに ${nextBatch} 件を表示（残り ${remaining} 問）`;
+  }
+
+  function renderRecordsListItems(el, filtered, totalCount) {
     if (!el.recordsList) return;
+    lastFilteredRecords = filtered;
+    lastTotalRecordsCount = totalCount;
+
     if (filtered.length === 0) {
-      el.recordsList.innerHTML = '<div class="empty-state">条件に一致する問題はありません。</div>';
+      el.recordsList.innerHTML =
+        `<div class="records-list-meta" id="records-list-meta">${escapeHtml(formatRecordsMetaText(0, 0, totalCount))}</div>` +
+        '<div class="empty-state">条件に一致する問題はありません。</div>';
       return;
     }
-    el.recordsList.innerHTML = filtered
-      .map(({ q, stats }) => {
-        const accText =
-          stats.attempts > 0
-            ? `${Math.round(stats.accuracy * 100)}%（${stats.correctCount}/${stats.attempts}）`
-            : '未挑戦';
-        return renderRecordRowHtml({ q, stats, prefixHtml: '', showPos: true, answerLabel: '答え', accText });
-      })
-      .join('');
+
+    const shownCount = Math.min(recordsVisibleCount, filtered.length);
+    const remaining = filtered.length - shownCount;
+    const rowsHtml = filtered.slice(0, shownCount).map(formatRecordsRowHtml).join('');
+    const loadMoreHtml =
+      remaining > 0
+        ? `<div class="records-load-more-wrap" id="records-load-more-wrap"><button type="button" class="btn btn-outline records-load-more-btn" id="records-load-more-btn" data-records-load-more="true">${escapeHtml(formatLoadMoreLabel(remaining))}</button></div>`
+        : '';
+
+    el.recordsList.innerHTML =
+      `<div class="records-list-meta" id="records-list-meta">${escapeHtml(formatRecordsMetaText(shownCount, filtered.length, totalCount))}</div>` +
+      `<div class="records-items" id="records-items">${rowsHtml}</div>` +
+      loadMoreHtml;
+  }
+
+  function loadMoreRecordsItems(el) {
+    if (!el.recordsList || lastFilteredRecords.length === 0) return;
+    const prevShown = Math.min(recordsVisibleCount, lastFilteredRecords.length);
+    if (prevShown >= lastFilteredRecords.length) return;
+
+    recordsVisibleCount = Math.min(prevShown + RECORDS_PAGE_SIZE, lastFilteredRecords.length);
+    const nextSlice = lastFilteredRecords.slice(prevShown, recordsVisibleCount);
+    const remaining = lastFilteredRecords.length - recordsVisibleCount;
+
+    const itemsContainer = el.recordsList.querySelector('#records-items');
+    if (itemsContainer && typeof itemsContainer.insertAdjacentHTML === 'function') {
+      itemsContainer.insertAdjacentHTML('beforeend', nextSlice.map(formatRecordsRowHtml).join(''));
+      const metaEl = el.recordsList.querySelector('#records-list-meta');
+      if (metaEl) {
+        metaEl.textContent = formatRecordsMetaText(
+          recordsVisibleCount,
+          lastFilteredRecords.length,
+          lastTotalRecordsCount
+        );
+      }
+      const loadMoreWrap = el.recordsList.querySelector('#records-load-more-wrap');
+      const loadMoreBtn = el.recordsList.querySelector('#records-load-more-btn');
+      if (remaining > 0 && loadMoreBtn) {
+        loadMoreBtn.textContent = formatLoadMoreLabel(remaining);
+      } else if (loadMoreWrap && typeof loadMoreWrap.remove === 'function') {
+        loadMoreWrap.remove();
+      }
+      return;
+    }
+
+    renderRecordsListItems(el, lastFilteredRecords, lastTotalRecordsCount);
   }
 
   function renderRecordsView() {
@@ -661,7 +739,14 @@
     if (!st || !storage) return;
 
     populateRecordsFilters();
-    const enriched = renderRecordsStats(el, getAllQuestions());
+    const allQuestions = getAllQuestions();
+    const enriched = renderRecordsStats(el, allQuestions);
+
+    const filterKey = getRecordsFilterKey(st);
+    if (filterKey !== lastRecordsFilterKey) {
+      lastRecordsFilterKey = filterKey;
+      recordsVisibleCount = RECORDS_PAGE_SIZE;
+    }
 
     if (el.filterStatusGroup) {
       el.filterStatusGroup.querySelectorAll('.chip').forEach((chip) => {
@@ -683,7 +768,7 @@
       }
     }
 
-    renderRecordsListItems(el, filtered);
+    renderRecordsListItems(el, filtered, allQuestions.length);
   }
 
   // =========================================================================
@@ -939,6 +1024,11 @@
     }
     if (el.recordsList) {
       el.recordsList.addEventListener('click', (e) => {
+        const loadMoreBtn = closestTarget(e, '[data-records-load-more]');
+        if (loadMoreBtn) {
+          loadMoreRecordsItems(el);
+          return;
+        }
         const btn = closestTarget(e, '[data-flag-key][data-flag-level]');
         const storage = getStorage();
         if (!btn || !storage) return;

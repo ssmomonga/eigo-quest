@@ -331,9 +331,10 @@ def main() -> int:
                             localStorage.setItem('eigo_quest_xp_v1', String(initialExp));
                             localStorage.setItem('eigo_quest_hp_v1', String(initialHp));
                             localStorage.setItem('eigo_quest_items_v1', JSON.stringify({}));
+                            const chapters = window.EigoQuestionBank.getChapters();
                             const allQ = window.EigoGrading.buildQuestionPool(
-                                window.EIGO_QUEST_CHAPTERS,
-                                window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                chapters,
+                                chapters.map((c) => c.id),
                                 window.EigoGrading.PATTERN_ORDER
                             );
                             const picked = allQ.slice(0, 10);
@@ -387,9 +388,10 @@ def main() -> int:
                         """(wantCorrect) => {
                             const saved = window.EigoStorage.loadAutosave();
                             const key = saved.questionKeys[saved.currentIndex];
+                            const chapters = window.EigoQuestionBank.getChapters();
                             const allQ = window.EigoGrading.buildQuestionPool(
-                                window.EIGO_QUEST_CHAPTERS,
-                                window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                chapters,
+                                chapters.map((c) => c.id),
                                 window.EigoGrading.PATTERN_ORDER
                             );
                             const q = allQ.find((item) => item.key === key);
@@ -670,9 +672,10 @@ def main() -> int:
                                 localStorage.setItem('eigo_quest_player_name_v1', '戦績勇者');
                                 localStorage.setItem('eigo_quest_xp_v1', '200');
                                 localStorage.setItem('eigo_quest_hp_v1', '10');
+                                const chapters = window.EigoQuestionBank.getChapters();
                                 const allQ = window.EigoGrading.buildQuestionPool(
-                                    window.EIGO_QUEST_CHAPTERS,
-                                    window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                    chapters,
+                                    chapters.map((c) => c.id),
                                     window.EigoGrading.PATTERN_ORDER
                                 );
                                 const picked = allQ.slice(0, 10);
@@ -1424,17 +1427,18 @@ def main() -> int:
                                     window.__xss = undefined;
                                     localStorage.setItem('eigo_quest_hp_v1', '10');
                                     if (items) localStorage.setItem('eigo_quest_items_v1', JSON.stringify(items));
+                                    const chapters = window.EigoQuestionBank.getChapters();
                                     const allQ = window.EigoGrading.buildQuestionPool(
-                                        window.EIGO_QUEST_CHAPTERS,
-                                        window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                        chapters,
+                                        chapters.map((c) => c.id),
                                         [patternId]
                                     );
                                     const q = allQ.find((cand) => {
                                         if (inputMode === 'typing') return true;
                                         const ch = window.EigoGrading.generateChoices(
                                             cand,
-                                            window.EIGO_QUEST_CHAPTERS,
-                                            window.EIGO_QUEST_CHAPTERS.map((c) => c.id)
+                                            chapters,
+                                            chapters.map((c) => c.id)
                                         );
                                         return window.EigoGrading.computeChoiceDiffSegments(ch, cand.pattern.answerLang) !== null;
                                     }) || allQ[0];
@@ -1570,6 +1574,8 @@ def main() -> int:
                             """(payload) => {
                                 window.__xss = undefined;
                                 window.__origGenerateChoices = window.EigoGrading.generateChoices;
+                                window.__origGetPreferredChoices = window.EigoGrading.getPreferredChoices;
+                                window.EigoGrading.getPreferredChoices = () => null;
                                 window.EigoGrading.generateChoices = () => [
                                     'I like ' + payload + '.',
                                     'I hate ' + payload + '.',
@@ -1601,6 +1607,10 @@ def main() -> int:
                                     if (window.__origGenerateChoices) {
                                         window.EigoGrading.generateChoices = window.__origGenerateChoices;
                                         delete window.__origGenerateChoices;
+                                    }
+                                    if (window.__origGetPreferredChoices) {
+                                        window.EigoGrading.getPreferredChoices = window.__origGetPreferredChoices;
+                                        delete window.__origGetPreferredChoices;
                                     }
                                 }"""
                             )
@@ -1721,11 +1731,12 @@ def main() -> int:
                         page.evaluate(
                             """() => {
                                 localStorage.clear();
-                                localStorage.setItem('eigo_quest_hp_v1', '2');
+                                localStorage.setItem('eigo_quest_hp_v1', '10');
                                 localStorage.setItem('eigo_quest_items_v1', JSON.stringify({ delete_half: 1 }));
+                                const chapters = window.EigoQuestionBank.getChapters();
                                 const allQ = window.EigoGrading.buildQuestionPool(
-                                    window.EIGO_QUEST_CHAPTERS,
-                                    window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                    chapters,
+                                    chapters.map((c) => c.id),
                                     ['ja_to_en_sentence']
                                 );
                                 const q = allQ[0];
@@ -1815,9 +1826,10 @@ def main() -> int:
                                     localStorage.setItem('eigo_quest_xp_v1', '500');
                                     localStorage.setItem('eigo_quest_hp_v1', '1');
                                     localStorage.setItem('eigo_quest_items_v1', JSON.stringify({ heal_drop: 1, genesis_elixir: 1 }));
+                                    const chapters = window.EigoQuestionBank.getChapters();
                                     const allQ = window.EigoGrading.buildQuestionPool(
-                                        window.EIGO_QUEST_CHAPTERS,
-                                        window.EIGO_QUEST_CHAPTERS.map((c) => c.id),
+                                        chapters,
+                                        chapters.map((c) => c.id),
                                         [patternId]
                                     );
                                     const q = allQ.find((cand) => (requireNote ? Boolean(cand.note) : !cand.note)) || allQ[0];
@@ -1913,8 +1925,17 @@ def main() -> int:
                         assert page.evaluate("(k) => window.EigoStorage.getFlagLevel(k)", q_key) == 1, "街帰還後にフラグ 1 が保持されていません"
 
                         # 2. 時間切れによる HP 0 も同一フロー（Date.now ジャンプで実 setInterval 発火）
-                        seed_hp1_question("en_to_ja_word", "choice", False)
+                        word_key = seed_hp1_question("en_to_ja_word", "choice", False)
                         page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                        word_has_note = page.evaluate(
+                            """(key) => {
+                                const chs = window.EigoQuestionBank.getChapters();
+                                const allQ = window.EigoGrading.buildQuestionPool(chs, chs.map(c => c.id), ['en_to_ja_word']);
+                                const target = allQ.find((q) => q.key === key);
+                                return Boolean(target && target.note);
+                            }""",
+                            word_key,
+                        )
                         page.evaluate(
                             """() => {
                                 window.__origNow = Date.now;
@@ -1928,7 +1949,10 @@ def main() -> int:
                             page.evaluate("() => { if (window.__origNow) { Date.now = window.__origNow; delete window.__origNow; } }")
                         assert not page.locator("#revive-overlay").is_visible()
                         assert "タイムアップ" in page.locator("#feedback-badge").inner_text()
-                        assert not page.locator("#feedback-note").is_visible(), "note なし単語問題で #feedback-note が表示されています"
+                        if word_has_note:
+                            assert page.locator("#feedback-note").is_visible(), "note あり単語問題で #feedback-note が非表示です"
+                        else:
+                            assert not page.locator("#feedback-note").is_visible(), "note なし単語問題で #feedback-note が表示されています"
                         assert page.locator("#quiz-next-btn").inner_text().strip() == "復活して街へ戻る →"
                         page.click("#quiz-next-btn")
                         page.wait_for_selector("#revive-overlay", state="visible", timeout=5000)
@@ -1994,7 +2018,7 @@ def main() -> int:
                         assert not page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
 
                         q_key = page.evaluate(
-                            "() => window.EigoGrading.buildQuestionPool(window.EIGO_QUEST_CHAPTERS, window.EIGO_QUEST_CHAPTERS.map(c => c.id), window.EigoGrading.PATTERN_ORDER).map(q => q.key)"
+                            "() => { const chs = window.EigoQuestionBank.getChapters(); return window.EigoGrading.buildQuestionPool(chs, chs.map(c => c.id), window.EigoGrading.PATTERN_ORDER).map(q => q.key); }"
                         )
                         page.click("#quiz-flag-btn-1")
                         assert page.get_attribute("#quiz-flag-btn-1", "aria-pressed") == "true"
@@ -2806,6 +2830,157 @@ def main() -> int:
                 runner.check(
                     "Task #14: バンドル読込・6パターンカード(375/768/1280px・ライト/ダーク)・ヘルプ表記・熟語45/90秒＆固定4択",
                     test_task14_json_question_management_and_idioms,
+                )
+
+                def test_task10_production_dataset_migration_and_pagination():
+                    t10_context = browser.new_context(viewport={"width": 1280, "height": 900})
+                    t10_page = t10_context.new_page()
+                    t10_errors = []
+                    t10_page.on("pageerror", lambda err: t10_errors.append(str(err)))
+                    try:
+                        # 1. 旧データ互換（旧章ID・旧オートセーブ・旧履歴/フラグ共存・EXP/HP/主人公名保持）
+                        t10_page.goto(base_url, wait_until="domcontentloaded", timeout=15000)
+                        t10_page.evaluate(
+                            """() => {
+                                localStorage.clear();
+                                localStorage.setItem('eigo_quest_settings_v1', JSON.stringify({
+                                    selectedChapterIds: ['unit1', 'unit2'],
+                                    selectedPatternIds: ['en_to_ja_sentence', 'ja_to_en_sentence', 'en_to_ja_word', 'ja_to_en_word', 'en_to_ja_idiom', 'ja_to_en_idiom'],
+                                    studyMode: 'normal',
+                                    selectedInputModes: ['choice', 'typing'],
+                                }));
+                                localStorage.setItem('eigo_quest_autosave_v1', JSON.stringify({
+                                    v: 1,
+                                    savedAt: Date.now(),
+                                    questionKeys: ['u1_s1::en_to_ja_sentence', 'u1_w1::en_to_ja_word'],
+                                    currentIndex: 0,
+                                    answered: false,
+                                    questionInputModes: ['choice', 'choice'],
+                                    studyMode: 'normal',
+                                }));
+                                localStorage.setItem('eigo_quest_history_v1', JSON.stringify({
+                                    'u1_s1::en_to_ja_sentence': [true, false],
+                                    'j1-P01-01-001': [false, false],
+                                    'j1-WM-01-001': [false, false],
+                                }));
+                                localStorage.setItem('eigo_quest_flags_v1', JSON.stringify({
+                                    'u1_s1::en_to_ja_sentence': 2,
+                                    'j1-P01-01-001': 1,
+                                }));
+                                localStorage.setItem('eigo_quest_xp_v1', '250');
+                                localStorage.setItem('eigo_quest_hp_v1', '8');
+                                localStorage.setItem('eigo_quest_player_name_v1', 'アキラ');
+                            }"""
+                        )
+                        t10_page.reload(wait_until="domcontentloaded", timeout=15000)
+                        t10_page.wait_for_selector("#chapter-list .select-card", timeout=5000)
+
+                        compat = t10_page.evaluate(
+                            """() => ({
+                                hasLegacyGlobal: typeof window.EIGO_QUEST_CHAPTERS !== 'undefined',
+                                chapterCount: document.querySelectorAll('#chapter-list [data-chapter-id]').length,
+                                selectedChapterCount: document.querySelectorAll('#chapter-list [data-chapter-id].is-selected').length,
+                                autosaveHidden: document.getElementById('autosave-banner').hidden,
+                                autosaveStored: localStorage.getItem('eigo_quest_autosave_v1'),
+                                playerName: document.getElementById('setup-player-name').textContent,
+                                exp: window.EigoStorage.getTotalExp(),
+                                hp: window.EigoStorage.getHp(),
+                                summary: document.getElementById('setup-match-summary').textContent,
+                            })"""
+                        )
+                        assert compat["hasLegacyGlobal"] is False, "旧 EIGO_QUEST_CHAPTERS が残存しています"
+                        assert compat["chapterCount"] == 12, f"単元数不一致: {compat}"
+                        assert compat["selectedChapterCount"] == 12, f"旧章IDフォールバック未動作: {compat}"
+                        assert compat["autosaveHidden"] is True and compat["autosaveStored"] is None, f"旧オートセーブ未破棄: {compat}"
+                        assert compat["playerName"] == "アキラ" and compat["exp"] == 250 and compat["hp"] == 8, f"ステータス保持失敗: {compat}"
+                        assert "1884問" in compat["summary"], f"全1,884問サマリー不一致: {compat['summary']}"
+
+                        # 2. WM 単元のみ＋英文パターンのみ選択で 0問・出発ボタン無効化
+                        t10_page.click("#chapters-clear-all")
+                        t10_page.click('#chapter-list [data-chapter-id="j1-WM"]')
+                        for pid in ("en_to_ja_word", "ja_to_en_word", "en_to_ja_idiom", "ja_to_en_idiom"):
+                            t10_page.click(f'#pattern-list [data-pattern-id="{pid}"]')
+                        wm_state = t10_page.evaluate(
+                            """() => ({
+                                disabled: document.getElementById('start-quiz-btn').disabled,
+                                summary: document.getElementById('setup-match-summary').textContent,
+                                hint: document.getElementById('setup-match-hint').textContent,
+                            })"""
+                        )
+                        assert wm_state["disabled"] is True, f"WM英文0問で出発ボタンが無効化されていません: {wm_state}"
+                        assert "0問" in wm_state["summary"], f"WM英文0問サマリー不一致: {wm_state}"
+
+                        # 3. 戦績タブ④「問題一覧」の50件段階描画・さらに50件ボタン・絞り込みリセット
+                        t10_page.click("#records-open-btn")
+                        t10_page.wait_for_selector("#view-records:not([hidden])", timeout=5000)
+                        t10_page.click("#br-tab-questions")
+                        t10_page.wait_for_selector("#records-list .record-row", timeout=5000)
+
+                        rec_init = t10_page.evaluate(
+                            """() => {
+                                const btn = document.getElementById('records-load-more-btn');
+                                return {
+                                    rowCount: document.querySelectorAll('#records-list .record-row').length,
+                                    metaText: document.getElementById('records-list-meta')?.textContent || '',
+                                    btnText: btn ? btn.textContent : '',
+                                    btnHeight: btn ? btn.getBoundingClientRect().height : 0,
+                                    statAttempted: document.getElementById('stat-attempted')?.textContent || '',
+                                    statWeak: document.getElementById('stat-weak')?.textContent || '',
+                                };
+                            }"""
+                        )
+                        assert rec_init["rowCount"] == 50, f"初期描画件数不一致: {rec_init}"
+                        assert "50 / 1884問" in rec_init["metaText"], f"件数メタ不一致: {rec_init}"
+                        assert "さらに 50 件を表示（残り 1834 問）" in rec_init["btnText"], f"さらに表示ボタン文言不一致: {rec_init}"
+                        assert rec_init["btnHeight"] >= 44, f"さらに表示ボタンの高さ不足: {rec_init['btnHeight']}"
+                        assert rec_init["statAttempted"] == "2 / 1884" and rec_init["statWeak"] == "2問", f"全件統計不一致: {rec_init}"
+
+                        # さらに50件を表示 -> 100件
+                        t10_page.click("#records-load-more-btn")
+                        rec_more = t10_page.evaluate(
+                            """() => ({
+                                rowCount: document.querySelectorAll('#records-list .record-row').length,
+                                metaText: document.getElementById('records-list-meta')?.textContent || '',
+                                btnText: document.getElementById('records-load-more-btn')?.textContent || '',
+                            })"""
+                        )
+                        assert rec_more["rowCount"] == 100, f"追加描画後件数不一致: {rec_more}"
+                        assert "100 / 1884問" in rec_more["metaText"], f"追加後メタ不一致: {rec_more}"
+                        assert "残り 1784 問" in rec_more["btnText"], f"追加後残り件数不一致: {rec_more}"
+
+                        # 章フィルタを j1-WM に変更 -> 50件へリセット（全180問）
+                        t10_page.select_option("#filter-chapter", "j1-WM")
+                        rec_wm = t10_page.evaluate(
+                            """() => ({
+                                rowCount: document.querySelectorAll('#records-list .record-row').length,
+                                metaText: document.getElementById('records-list-meta')?.textContent || '',
+                                btnText: document.getElementById('records-load-more-btn')?.textContent || '',
+                            })"""
+                        )
+                        assert rec_wm["rowCount"] == 50, f"フィルタ変更後50件リセット失敗: {rec_wm}"
+                        assert "50 / 180問（全1884問中）" in rec_wm["metaText"], f"WMフィルタメタ不一致: {rec_wm}"
+                        assert "残り 130 問" in rec_wm["btnText"], f"WM残り件数不一致: {rec_wm}"
+
+                        # 4. 375px / 768px / 1280px × ライト/ダークで横スクロールなし（問題一覧＆街画面）
+                        for theme_mode in ("light", "dark"):
+                            t10_page.evaluate(
+                                "(m) => { if (window.EigoTheme) window.EigoTheme.setMode(m); }",
+                                theme_mode,
+                            )
+                            for w, h in ((375, 812), (768, 1024), (1280, 900)):
+                                t10_page.set_viewport_size({"width": w, "height": h})
+                                overflow = t10_page.evaluate(
+                                    "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
+                                )
+                                assert overflow <= 1, f"Task #10 問題一覧で横スクロール発生 ({theme_mode} {w}px): +{overflow}px"
+
+                        assert len(t10_errors) == 0, f"Task #10 E2E 中に pageerror 発生: {t10_errors}"
+                    finally:
+                        t10_context.close()
+
+                runner.check(
+                    "Task #10: 本番12単元1,884問・旧データ互換・WM英文0問・問題一覧50件段階描画(375/768/1280px・ライト/ダーク)",
+                    test_task10_production_dataset_migration_and_pagination,
                 )
 
                 # -----------------------------------------------------------
