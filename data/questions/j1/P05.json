@@ -95,15 +95,15 @@
     "unit": "P05",
     "type": "word_en_to_ja_choice",
     "question": "doesn't",
-    "answer": "〜しない（三人称単数）",
+    "answer": "～しない（三人称単数）",
     "choices": [
-      "〜しない（三人称単数）",
-      "〜できない",
-      "〜ではない",
-      "〜する"
+      "～しない（三人称単数）",
+      "～できない",
+      "～ではない",
+      "～する"
     ],
     "alts": [
-      "〜しない"
+      "～しない"
     ],
     "note": "does not の短縮形です。",
     "enabled": true
@@ -112,7 +112,7 @@
     "id": "j1-P05-02-003",
     "unit": "P05",
     "type": "word_ja_to_en_choice",
-    "question": "〜しない（三人称単数）",
+    "question": "～しない（三人称単数）",
     "answer": "doesn't",
     "choices": [
       "doesn't",
@@ -130,7 +130,7 @@
     "id": "j1-P05-03-003",
     "unit": "P05",
     "type": "word_ja_to_en_input",
-    "question": "〜しない（三人称単数）",
+    "question": "～しない（三人称単数）",
     "answer": "doesn't",
     "choices": [],
     "alts": [
@@ -376,9 +376,9 @@
     "unit": "P05",
     "type": "word_en_to_ja_choice",
     "question": "only",
-    "answer": "〜だけの・ただ",
+    "answer": "～だけの・ただ",
     "choices": [
-      "〜だけの・ただ",
+      "～だけの・ただ",
       "すべての",
       "よく",
       "とても"
@@ -395,7 +395,7 @@
     "id": "j1-P05-02-009",
     "unit": "P05",
     "type": "word_ja_to_en_choice",
-    "question": "〜だけの・ただ",
+    "question": "～だけの・ただ",
     "answer": "only",
     "choices": [
       "only",
@@ -411,7 +411,7 @@
     "id": "j1-P05-03-009",
     "unit": "P05",
     "type": "word_ja_to_en_input",
-    "question": "〜だけの・ただ",
+    "question": "～だけの・ただ",
     "answer": "only",
     "choices": [],
     "alts": [],
@@ -573,7 +573,7 @@
       "誇りに思う",
       "自慢に思う"
     ],
-    "note": "be proud of 〜 で「〜を誇りに思っている」です。",
+    "note": "be proud of ~ で「～を誇りに思っている」です。",
     "enabled": true
   },
   {
@@ -589,7 +589,7 @@
       "friendly"
     ],
     "alts": [],
-    "note": "be proud of 〜 で「〜を誇りに思っている」です。",
+    "note": "be proud of ~ で「～を誇りに思っている」です。",
     "enabled": true
   },
   {
@@ -600,7 +600,7 @@
     "answer": "proud",
     "choices": [],
     "alts": [],
-    "note": "be proud of 〜 で「〜を誇りに思っている」です。",
+    "note": "be proud of ~ で「～を誇りに思っている」です。",
     "enabled": true
   },
   {
@@ -1343,16 +1343,16 @@
     "unit": "P05",
     "type": "idiom_en_to_ja_choice",
     "question": "be proud of",
-    "answer": "〜を誇りに思っている",
+    "answer": "～を誇りに思っている",
     "choices": [
-      "〜を誇りに思っている",
-      "〜が得意である",
-      "〜の出身である",
-      "〜のファンである"
+      "～を誇りに思っている",
+      "～が得意である",
+      "～の出身である",
+      "～のファンである"
     ],
     "alts": [
-      "〜を誇りに思う",
-      "〜を自慢に思う"
+      "～を誇りに思う",
+      "～を自慢に思う"
     ],
     "note": "He's proud of that. で「彼はそれを誇りに思っています」です。",
     "enabled": true
@@ -1361,7 +1361,7 @@
     "id": "j1-P05-08-006",
     "unit": "P05",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜を誇りに思っている",
+    "question": "～を誇りに思っている",
     "answer": "be proud of",
     "choices": [
       "be proud of",
@@ -1377,7 +1377,7 @@
     "id": "j1-P05-09-006",
     "unit": "P05",
     "type": "idiom_ja_to_en_input",
-    "question": "〜を誇りに思っている",
+    "question": "～を誇りに思っている",
     "answer": "be proud of",
     "choices": [],
     "alts": [],
@@ -1435,25 +1435,25 @@
     "unit": "P05",
     "type": "idiom_en_to_ja_choice",
     "question": "would like to",
-    "answer": "〜したい（ていねい）",
+    "answer": "～したい（ていねい）",
     "choices": [
-      "〜したい（ていねい）",
-      "〜ができる",
-      "〜が得意である",
-      "〜を誇りに思う"
+      "～したい（ていねい）",
+      "～ができる",
+      "～が得意である",
+      "～を誇りに思う"
     ],
     "alts": [
-      "〜したいです",
-      "〜したいと思います"
+      "～したいです",
+      "～したいと思います"
     ],
-    "note": "I'd like to talk about 〜 で「〜について話したいです」です。",
+    "note": "I'd like to talk about ~ で「～について話したいです」です。",
     "enabled": true
   },
   {
     "id": "j1-P05-08-008",
     "unit": "P05",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜したい（ていねい）",
+    "question": "～したい（ていねい）",
     "answer": "would like to",
     "choices": [
       "would like to",
@@ -1462,18 +1462,18 @@
       "be proud of"
     ],
     "alts": [],
-    "note": "I'd like to talk about 〜 で「〜について話したいです」です。",
+    "note": "I'd like to talk about ~ で「～について話したいです」です。",
     "enabled": true
   },
   {
     "id": "j1-P05-09-008",
     "unit": "P05",
     "type": "idiom_ja_to_en_input",
-    "question": "〜したい（ていねい）",
+    "question": "～したい（ていねい）",
     "answer": "would like to",
     "choices": [],
     "alts": [],
-    "note": "I'd like to talk about 〜 で「〜について話したいです」です。",
+    "note": "I'd like to talk about ~ で「～について話したいです」です。",
     "enabled": true
   },
   {
@@ -1531,7 +1531,7 @@
       "はい、どうぞ。",
       "ありがとう。",
       "冗談だよ。",
-      "どういう意味ですか。"
+      "どういう意味ですか？"
     ],
     "alts": [
       "どうぞ。",
@@ -1621,7 +1621,7 @@
     "answer": "彼はとても上手にぬいます。",
     "choices": [
       "彼はとても上手にぬいます。",
-      "彼女はがとても上手にぬいます。",
+      "彼女はとても上手にぬいます。",
       "彼はとても上手に料理します。",
       "彼はぬうのが得意ではありません。"
     ],
@@ -1712,16 +1712,16 @@
     "unit": "P05",
     "type": "sentence_en_to_ja_choice",
     "question": "Does your brother make clothes?",
-    "answer": "あなたのお兄さん（弟さん）は服を作りますか。",
+    "answer": "あなたのお兄さん（弟さん）は服を作りますか？",
     "choices": [
-      "あなたのお兄さん（弟さん）は服を作りますか。",
-      "あなたは服を作りますか。",
-      "あなたのお兄さん（弟さん）は料理をしますか。",
-      "彼は何を作りますか。"
+      "あなたのお兄さん（弟さん）は服を作りますか？",
+      "あなたは服を作りますか？",
+      "あなたのお兄さん（弟さん）は料理をしますか？",
+      "彼は何を作りますか？"
     ],
     "alts": [
-      "あなたの兄は服を作りますか。",
-      "あなたの弟は服を作りますか。"
+      "あなたの兄は服を作りますか？",
+      "あなたの弟は服を作りますか？"
     ],
     "note": "三人称単数の疑問文は文頭に Does を置き、動詞は原形にします。",
     "enabled": true
@@ -1730,7 +1730,7 @@
     "id": "j1-P05-05-004",
     "unit": "P05",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたのお兄さん（弟さん）は服を作りますか。",
+    "question": "あなたのお兄さん（弟さん）は服を作りますか？",
     "answer": "Does your brother make clothes?",
     "choices": [
       "Does your brother make clothes?",
@@ -1746,7 +1746,7 @@
     "id": "j1-P05-06-004",
     "unit": "P05",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたのお兄さん（弟さん）は服を作りますか。",
+    "question": "あなたのお兄さん（弟さん）は服を作りますか？",
     "answer": "Does your brother make clothes?",
     "choices": [],
     "alts": [],
@@ -1769,7 +1769,7 @@
       "はい、そうです。",
       "はい、します。"
     ],
-    "note": "Does he 〜? には does / doesn't で答えます。",
+    "note": "Does he ~? には does / doesn't で答えます。",
     "enabled": true
   },
   {
@@ -1785,7 +1785,7 @@
       "Yes, he is."
     ],
     "alts": [],
-    "note": "Does he 〜? には does / doesn't で答えます。",
+    "note": "Does he ~? には does / doesn't で答えます。",
     "enabled": true
   },
   {
@@ -1796,7 +1796,7 @@
     "answer": "Yes, he does.",
     "choices": [],
     "alts": [],
-    "note": "Does he 〜? には does / doesn't で答えます。",
+    "note": "Does he ~? には does / doesn't で答えます。",
     "enabled": true
   },
   {
@@ -1943,15 +1943,15 @@
     "unit": "P05",
     "type": "sentence_en_to_ja_choice",
     "question": "Is that common in the U.S.?",
-    "answer": "それはアメリカではよくあることですか。",
+    "answer": "それはアメリカではよくあることですか？",
     "choices": [
-      "それはアメリカではよくあることですか。",
-      "それは日本ではよくあることですか。",
-      "それはアメリカで有名ですか。",
-      "それは学校だけのことですか。"
+      "それはアメリカではよくあることですか？",
+      "それは日本ではよくあることですか？",
+      "それはアメリカで有名ですか？",
+      "それは学校だけのことですか？"
     ],
     "alts": [
-      "それはアメリカでは一般的ですか。"
+      "それはアメリカでは一般的ですか？"
     ],
     "note": "common は「よくある・一般的な」という意味です。",
     "enabled": true
@@ -1960,7 +1960,7 @@
     "id": "j1-P05-05-009",
     "unit": "P05",
     "type": "sentence_ja_to_en_choice",
-    "question": "それはアメリカではよくあることですか。",
+    "question": "それはアメリカではよくあることですか？",
     "answer": "Is that common in the U.S.?",
     "choices": [
       "Is that common in the U.S.?",
@@ -1978,7 +1978,7 @@
     "id": "j1-P05-06-009",
     "unit": "P05",
     "type": "sentence_ja_to_en_input",
-    "question": "それはアメリカではよくあることですか。",
+    "question": "それはアメリカではよくあることですか？",
     "answer": "Is that common in the U.S.?",
     "choices": [],
     "alts": [
@@ -1996,7 +1996,7 @@
     "choices": [
       "生徒と先生はその日をパジャマで過ごします。",
       "生徒と先生は毎日パジャマで過ごします。",
-      "生徒だけはその日をパジャマで過ごします。",
+      "生徒だけがその日をパジャマで過ごします。",
       "生徒と先生はその日を制服で過ごします。"
     ],
     "alts": [
@@ -2037,15 +2037,15 @@
     "unit": "P05",
     "type": "sentence_en_to_ja_choice",
     "question": "Does he work in pajamas all day?",
-    "answer": "彼は一日中パジャマで働きますか。",
+    "answer": "彼は一日中パジャマで働きますか？",
     "choices": [
-      "彼は一日中パジャマで働きますか。",
-      "彼は一日中パジャマで寝ますか。",
-      "彼は週末にパジャマで働きますか。",
-      "彼女は一日中パジャマで働きますか。"
+      "彼は一日中パジャマで働きますか？",
+      "彼は一日中パジャマで寝ますか？",
+      "彼は週末にパジャマで働きますか？",
+      "彼女は一日中パジャマで働きますか？"
     ],
     "alts": [
-      "彼は一日中パジャマ姿で働くのですか。"
+      "彼は一日中パジャマ姿で働くのですか？"
     ],
     "note": "Does が前にあるので work は原形です。",
     "enabled": true
@@ -2054,7 +2054,7 @@
     "id": "j1-P05-05-011",
     "unit": "P05",
     "type": "sentence_ja_to_en_choice",
-    "question": "彼は一日中パジャマで働きますか。",
+    "question": "彼は一日中パジャマで働きますか？",
     "answer": "Does he work in pajamas all day?",
     "choices": [
       "Does he work in pajamas all day?",
@@ -2070,7 +2070,7 @@
     "id": "j1-P05-06-011",
     "unit": "P05",
     "type": "sentence_ja_to_en_input",
-    "question": "彼は一日中パジャマで働きますか。",
+    "question": "彼は一日中パジャマで働きますか？",
     "answer": "Does he work in pajamas all day?",
     "choices": [],
     "alts": [],
@@ -2092,7 +2092,7 @@
     "alts": [
       "彼はそれを自慢に思っています。"
     ],
-    "note": "be proud of 〜 で「〜を誇りに思う」です。",
+    "note": "be proud of ~ で「～を誇りに思う」です。",
     "enabled": true
   },
   {
@@ -2110,7 +2110,7 @@
     "alts": [
       "He is proud of that."
     ],
-    "note": "be proud of 〜 で「〜を誇りに思う」です。",
+    "note": "be proud of ~ で「～を誇りに思う」です。",
     "enabled": true
   },
   {
@@ -2123,7 +2123,7 @@
     "alts": [
       "He is proud of that."
     ],
-    "note": "be proud of 〜 で「〜を誇りに思う」です。",
+    "note": "be proud of ~ で「～を誇りに思う」です。",
     "enabled": true
   },
   {
@@ -2131,16 +2131,16 @@
     "unit": "P05",
     "type": "sentence_en_to_ja_choice",
     "question": "What do you mean?",
-    "answer": "どういう意味ですか。",
+    "answer": "どういう意味ですか？",
     "choices": [
-      "どういう意味ですか。",
-      "あなたは何ができますか。",
-      "あなたは何が好きですか。",
-      "いつ行きますか。"
+      "どういう意味ですか？",
+      "あなたは何ができますか？",
+      "あなたは何が好きですか？",
+      "いつ行きますか？"
     ],
     "alts": [
-      "それはどういう意味ですか。",
-      "何を意味していますか。"
+      "それはどういう意味ですか？",
+      "何を意味していますか？"
     ],
     "note": "相手の発言の意図をたずねるときに使います。",
     "enabled": true
@@ -2149,7 +2149,7 @@
     "id": "j1-P05-05-013",
     "unit": "P05",
     "type": "sentence_ja_to_en_choice",
-    "question": "どういう意味ですか。",
+    "question": "どういう意味ですか？",
     "answer": "What do you mean?",
     "choices": [
       "What do you mean?",
@@ -2165,7 +2165,7 @@
     "id": "j1-P05-06-013",
     "unit": "P05",
     "type": "sentence_ja_to_en_input",
-    "question": "どういう意味ですか。",
+    "question": "どういう意味ですか？",
     "answer": "What do you mean?",
     "choices": [],
     "alts": [],
@@ -2232,7 +2232,7 @@
     "alts": [
       "いとこのジェニーについてお話ししたいです。"
     ],
-    "note": "I'd like to 〜 は I want to 〜 よりていねいな表現です。",
+    "note": "I'd like to ~ は I want to ~ よりていねいな表現です。",
     "enabled": true
   },
   {
@@ -2250,7 +2250,7 @@
     "alts": [
       "I would like to talk about my cousin Jenny."
     ],
-    "note": "I'd like to 〜 は I want to 〜 よりていねいな表現です。",
+    "note": "I'd like to ~ は I want to ~ よりていねいな表現です。",
     "enabled": true
   },
   {
@@ -2263,7 +2263,7 @@
     "alts": [
       "I would like to talk about my cousin Jenny."
     ],
-    "note": "I'd like to 〜 は I want to 〜 よりていねいな表現です。",
+    "note": "I'd like to ~ は I want to ~ よりていねいな表現です。",
     "enabled": true
   },
   {
@@ -2271,24 +2271,24 @@
     "unit": "P05",
     "type": "sentence_en_to_ja_choice",
     "question": "Which umbrella is yours?",
-    "answer": "どちらのかさがあなたのものですか。",
+    "answer": "どちらのかさがあなたのものですか？",
     "choices": [
-      "どちらのかさがあなたのものですか。",
-      "だれのかさがあなたのものですか。",
-      "どちらのかさが私のものですか。",
-      "これはあなたのかさですか。"
+      "どちらのかさがあなたのものですか？",
+      "だれのかさがあなたのものですか？",
+      "どちらのかさが私のものですか？",
+      "これはあなたのかさですか？"
     ],
     "alts": [
-      "どのかさがあなたのものですか。"
+      "どのかさがあなたのものですか？"
     ],
-    "note": "Which ＋名詞 で「どちらの〜」をたずねます。",
+    "note": "Which ＋名詞 で「どちらの～」をたずねます。",
     "enabled": true
   },
   {
     "id": "j1-P05-05-016",
     "unit": "P05",
     "type": "sentence_ja_to_en_choice",
-    "question": "どちらのかさがあなたのものですか。",
+    "question": "どちらのかさがあなたのものですか？",
     "answer": "Which umbrella is yours?",
     "choices": [
       "Which umbrella is yours?",
@@ -2297,18 +2297,18 @@
       "Is this your umbrella?"
     ],
     "alts": [],
-    "note": "Which ＋名詞 で「どちらの〜」をたずねます。",
+    "note": "Which ＋名詞 で「どちらの～」をたずねます。",
     "enabled": true
   },
   {
     "id": "j1-P05-06-016",
     "unit": "P05",
     "type": "sentence_ja_to_en_input",
-    "question": "どちらのかさがあなたのものですか。",
+    "question": "どちらのかさがあなたのものですか？",
     "answer": "Which umbrella is yours?",
     "choices": [],
     "alts": [],
-    "note": "Which ＋名詞 で「どちらの〜」をたずねます。",
+    "note": "Which ＋名詞 で「どちらの～」をたずねます。",
     "enabled": true
   },
   {
@@ -2362,15 +2362,15 @@
     "unit": "P05",
     "type": "sentence_en_to_ja_choice",
     "question": "Whose pen is this?",
-    "answer": "これはだれのペンですか。",
+    "answer": "これはだれのペンですか？",
     "choices": [
-      "これはだれのペンですか。",
-      "あれはだれのペンですか。",
-      "どちらがあなたのペンですか。",
+      "これはだれのペンですか？",
+      "あれはだれのペンですか？",
+      "どちらがあなたのペンですか？",
       "これは私のペンです。"
     ],
     "alts": [
-      "このペンはだれのものですか。"
+      "このペンはだれのものですか？"
     ],
     "note": "Whose ＋名詞 の語順で持ち主をたずねます。",
     "enabled": true
@@ -2379,7 +2379,7 @@
     "id": "j1-P05-05-018",
     "unit": "P05",
     "type": "sentence_ja_to_en_choice",
-    "question": "これはだれのペンですか。",
+    "question": "これはだれのペンですか？",
     "answer": "Whose pen is this?",
     "choices": [
       "Whose pen is this?",
@@ -2395,7 +2395,7 @@
     "id": "j1-P05-06-018",
     "unit": "P05",
     "type": "sentence_ja_to_en_input",
-    "question": "これはだれのペンですか。",
+    "question": "これはだれのペンですか？",
     "answer": "Whose pen is this?",
     "choices": [],
     "alts": [],

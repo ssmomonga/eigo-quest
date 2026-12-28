@@ -4,22 +4,22 @@
     "unit": "P08",
     "type": "word_en_to_ja_choice",
     "question": "need",
-    "answer": "〜を必要とする",
+    "answer": "～を必要とする",
     "choices": [
-      "〜を必要とする",
-      "〜を準備する",
-      "〜を楽しむ",
-      "〜を買う"
+      "～を必要とする",
+      "～を準備する",
+      "～を楽しむ",
+      "～を買う"
     ],
     "alts": [],
-    "note": "「〜が必要である」という意味の動詞。I need some help.（少し助けが必要です）。",
+    "note": "「～が必要である」という意味の動詞。I need some help.（少し助けが必要です）。",
     "enabled": true
   },
   {
     "id": "j1-P08-02-001",
     "unit": "P08",
     "type": "word_ja_to_en_choice",
-    "question": "〜を必要とする",
+    "question": "～を必要とする",
     "answer": "need",
     "choices": [
       "need",
@@ -28,18 +28,18 @@
       "buy"
     ],
     "alts": [],
-    "note": "「〜が必要である」という意味の動詞。I need some help.（少し助けが必要です）。",
+    "note": "「～が必要である」という意味の動詞。I need some help.（少し助けが必要です）。",
     "enabled": true
   },
   {
     "id": "j1-P08-03-001",
     "unit": "P08",
     "type": "word_ja_to_en_input",
-    "question": "〜を必要とする",
+    "question": "～を必要とする",
     "answer": "need",
     "choices": [],
     "alts": [],
-    "note": "「〜が必要である」という意味の動詞。I need some help.（少し助けが必要です）。",
+    "note": "「～が必要である」という意味の動詞。I need some help.（少し助けが必要です）。",
     "enabled": true
   },
   {
@@ -240,7 +240,7 @@
       "いつも"
     ],
     "alts": [],
-    "note": "「まだ（〜している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。",
+    "note": "「まだ（～している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。",
     "enabled": true
   },
   {
@@ -256,7 +256,7 @@
       "always"
     ],
     "alts": [],
-    "note": "「まだ（〜している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。",
+    "note": "「まだ（～している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。",
     "enabled": true
   },
   {
@@ -267,7 +267,7 @@
     "answer": "still",
     "choices": [],
     "alts": [],
-    "note": "「まだ（〜している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。",
+    "note": "「まだ（～している）」と状態の継続を表す副詞。Are you still studying?（まだ勉強しているの？）。",
     "enabled": true
   },
   {
@@ -285,7 +285,7 @@
     "alts": [
       "用意する"
     ],
-    "note": "現在分詞は e を取って preparing。prepare for ~ で「〜の準備をする」。",
+    "note": "現在分詞は e を取って preparing。prepare for ~ で「～の準備をする」。",
     "enabled": true
   },
   {
@@ -301,7 +301,7 @@
       "leave"
     ],
     "alts": [],
-    "note": "現在分詞は e を取って preparing。prepare for ~ で「〜の準備をする」。",
+    "note": "現在分詞は e を取って preparing。prepare for ~ で「～の準備をする」。",
     "enabled": true
   },
   {
@@ -312,7 +312,7 @@
     "answer": "prepare",
     "choices": [],
     "alts": [],
-    "note": "現在分詞は e を取って preparing。prepare for ~ で「〜の準備をする」。",
+    "note": "現在分詞は e を取って preparing。prepare for ~ で「～の準備をする」。",
     "enabled": true
   },
   {
@@ -363,16 +363,16 @@
     "unit": "P08",
     "type": "word_en_to_ja_choice",
     "question": "feel",
-    "answer": "感じる、〜の気分がする",
+    "answer": "感じる、～の気分がする",
     "choices": [
-      "感じる、〜の気分がする",
+      "感じる、～の気分がする",
       "見る",
       "聞く",
       "知る"
     ],
     "alts": [
       "感じる",
-      "〜の気分がする"
+      "～の気分がする"
     ],
     "note": "「感じる」という意味の動詞。-ing 形は feeling。",
     "enabled": true
@@ -381,7 +381,7 @@
     "id": "j1-P08-02-009",
     "unit": "P08",
     "type": "word_ja_to_en_choice",
-    "question": "感じる、〜の気分がする",
+    "question": "感じる、～の気分がする",
     "answer": "feel",
     "choices": [
       "feel",
@@ -397,7 +397,7 @@
     "id": "j1-P08-03-009",
     "unit": "P08",
     "type": "word_ja_to_en_input",
-    "question": "感じる、〜の気分がする",
+    "question": "感じる、～の気分がする",
     "answer": "feel",
     "choices": [],
     "alts": [],
@@ -420,7 +420,7 @@
       "前",
       "正面"
     ],
-    "note": "「前・正面」を表す名詞。in front of ~ で「〜の前に」。",
+    "note": "「前・正面」を表す名詞。in front of ~ で「～の前に」。",
     "enabled": true
   },
   {
@@ -436,7 +436,7 @@
       "inside"
     ],
     "alts": [],
-    "note": "「前・正面」を表す名詞。in front of ~ で「〜の前に」。",
+    "note": "「前・正面」を表す名詞。in front of ~ で「～の前に」。",
     "enabled": true
   },
   {
@@ -447,7 +447,7 @@
     "answer": "front",
     "choices": [],
     "alts": [],
-    "note": "「前・正面」を表す名詞。in front of ~ で「〜の前に」。",
+    "note": "「前・正面」を表す名詞。in front of ~ で「～の前に」。",
     "enabled": true
   },
   {
@@ -560,7 +560,7 @@
       "器用な",
       "腕のよい"
     ],
-    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）。",
+    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）",
     "enabled": true
   },
   {
@@ -576,7 +576,7 @@
       "expensive"
     ],
     "alts": [],
-    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）。",
+    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）",
     "enabled": true
   },
   {
@@ -587,7 +587,7 @@
     "answer": "skillful",
     "choices": [],
     "alts": [],
-    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）。",
+    "note": "技術や腕前が優れていることを表す形容詞。She's so skillful.（彼女はとてもじょうずですね。）",
     "enabled": true
   },
   {
@@ -653,7 +653,7 @@
       "フィギュア",
       "像"
     ],
-    "note": "本文ではケーキの中に入れる「小さな人形（フェーヴ）」を指す名詞。",
+    "note": "ケーキの中に入れる「小さな人形（フェーヴ）」などを指す名詞。",
     "enabled": true
   },
   {
@@ -669,7 +669,7 @@
       "letter"
     ],
     "alts": [],
-    "note": "本文ではケーキの中に入れる「小さな人形（フェーヴ）」を指す名詞。",
+    "note": "ケーキの中に入れる「小さな人形（フェーヴ）」などを指す名詞。",
     "enabled": true
   },
   {
@@ -680,7 +680,7 @@
     "answer": "figure",
     "choices": [],
     "alts": [],
-    "note": "本文ではケーキの中に入れる「小さな人形（フェーヴ）」を指す名詞。",
+    "note": "ケーキの中に入れる「小さな人形（フェーヴ）」などを指す名詞。",
     "enabled": true
   },
   {
@@ -699,7 +699,7 @@
       "大切な",
       "重要な"
     ],
-    "note": "強く発音するのは po の部分。be important for ~（〜にとって大切である）。",
+    "note": "強く発音するのは po の部分。be important for ~（～にとって大切である）。",
     "enabled": true
   },
   {
@@ -715,7 +715,7 @@
       "kind"
     ],
     "alts": [],
-    "note": "強く発音するのは po の部分。be important for ~（〜にとって大切である）。",
+    "note": "強く発音するのは po の部分。be important for ~（～にとって大切である）。",
     "enabled": true
   },
   {
@@ -726,7 +726,7 @@
     "answer": "important",
     "choices": [],
     "alts": [],
-    "note": "強く発音するのは po の部分。be important for ~（〜にとって大切である）。",
+    "note": "強く発音するのは po の部分。be important for ~（～にとって大切である）。",
     "enabled": true
   },
   {
@@ -745,7 +745,7 @@
       "高価な",
       "高い"
     ],
-    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）。",
+    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）",
     "enabled": true
   },
   {
@@ -761,7 +761,7 @@
       "famous"
     ],
     "alts": [],
-    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）。",
+    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）",
     "enabled": true
   },
   {
@@ -772,7 +772,7 @@
     "answer": "expensive",
     "choices": [],
     "alts": [],
-    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）。",
+    "note": "強く発音するのは pen の部分。It's a little expensive.（少し値段が高いです。）",
     "enabled": true
   },
   {
@@ -1016,7 +1016,7 @@
       "記者"
     ],
     "alts": [],
-    "note": "お店で働く「店員」。Power-Up 4 のショッピングの会話に出てくる。",
+    "note": "お店で働く「店員」。ショッピングの会話でよく出てくる。",
     "enabled": true
   },
   {
@@ -1034,7 +1034,7 @@
     "alts": [
       "store clerk"
     ],
-    "note": "お店で働く「店員」。Power-Up 4 のショッピングの会話に出てくる。",
+    "note": "お店で働く「店員」。ショッピングの会話でよく出てくる。",
     "enabled": true
   },
   {
@@ -1047,7 +1047,7 @@
     "alts": [
       "store clerk"
     ],
-    "note": "お店で働く「店員」。Power-Up 4 のショッピングの会話に出てくる。",
+    "note": "お店で働く「店員」。ショッピングの会話でよく出てくる。",
     "enabled": true
   },
   {
@@ -1098,12 +1098,12 @@
     "unit": "P08",
     "type": "idiom_en_to_ja_choice",
     "question": "in front of",
-    "answer": "〜の前に",
+    "answer": "～の前に",
     "choices": [
-      "〜の前に",
-      "〜の後ろに",
-      "〜の近くに",
-      "〜の中に"
+      "～の前に",
+      "～の後ろに",
+      "～の近くに",
+      "～の中に"
     ],
     "alts": [],
     "note": "場所を表す重要熟語。in front of the stand（屋台の前に）。",
@@ -1113,7 +1113,7 @@
     "id": "j1-P08-08-001",
     "unit": "P08",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜の前に",
+    "question": "～の前に",
     "answer": "in front of",
     "choices": [
       "in front of",
@@ -1129,7 +1129,7 @@
     "id": "j1-P08-09-001",
     "unit": "P08",
     "type": "idiom_ja_to_en_input",
-    "question": "〜の前に",
+    "question": "～の前に",
     "answer": "in front of",
     "choices": [],
     "alts": [],
@@ -1141,15 +1141,15 @@
     "unit": "P08",
     "type": "idiom_en_to_ja_choice",
     "question": "listen to",
-    "answer": "〜を聞く",
+    "answer": "～を聞く",
     "choices": [
-      "〜を聞く",
-      "〜を見る",
-      "〜を読む",
-      "〜を話す"
+      "～を聞く",
+      "～を見る",
+      "～を読む",
+      "～を話す"
     ],
     "alts": [
-      "〜に耳を傾ける"
+      "～に耳を傾ける"
     ],
     "note": "音楽などを意識して聞くときは listen の後ろに to をつける。",
     "enabled": true
@@ -1158,7 +1158,7 @@
     "id": "j1-P08-08-002",
     "unit": "P08",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜を聞く",
+    "question": "～を聞く",
     "answer": "listen to",
     "choices": [
       "listen to",
@@ -1174,7 +1174,7 @@
     "id": "j1-P08-09-002",
     "unit": "P08",
     "type": "idiom_ja_to_en_input",
-    "question": "〜を聞く",
+    "question": "～を聞く",
     "answer": "listen to",
     "choices": [],
     "alts": [],
@@ -1186,16 +1186,16 @@
     "unit": "P08",
     "type": "idiom_en_to_ja_choice",
     "question": "Why don't we ~?",
-    "answer": "〜しませんか。",
+    "answer": "～しませんか？",
     "choices": [
-      "〜しませんか。",
-      "〜していますか。",
-      "〜はできますか。",
-      "〜が好きですか。"
+      "～しませんか？",
+      "～していますか？",
+      "～はできますか？",
+      "～が好きですか？"
     ],
     "alts": [
-      "〜しようよ",
-      "〜しませんか"
+      "～しようよ",
+      "～しませんか"
     ],
     "note": "相手をさそうときの表現。Let's ~. と似た意味で使う。",
     "enabled": true
@@ -1204,7 +1204,7 @@
     "id": "j1-P08-08-003",
     "unit": "P08",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜しませんか。",
+    "question": "～しませんか？",
     "answer": "Why don't we ~?",
     "choices": [
       "Why don't we ~?",
@@ -1224,13 +1224,15 @@
     "id": "j1-P08-09-003",
     "unit": "P08",
     "type": "idiom_ja_to_en_input",
-    "question": "〜しませんか。",
+    "question": "～しませんか？",
     "answer": "Why don't we ~?",
     "choices": [],
     "alts": [
       "Why don't we",
       "why don't we ~?",
-      "why don't we"
+      "why don't we",
+      "Why do not we ~?",
+      "Why do not we"
     ],
     "note": "相手をさそうときの表現。Let's ~. と似た意味で使う。",
     "enabled": true
@@ -1240,24 +1242,24 @@
     "unit": "P08",
     "type": "idiom_en_to_ja_choice",
     "question": "prepare for",
-    "answer": "〜の準備をする",
+    "answer": "～の準備をする",
     "choices": [
-      "〜の準備をする",
-      "〜を楽しむ",
-      "〜を買う",
-      "〜を探す"
+      "～の準備をする",
+      "～を楽しむ",
+      "～を買う",
+      "～を探す"
     ],
     "alts": [
-      "〜の用意をする"
+      "～の用意をする"
     ],
-    "note": "prepare の後ろに for を置いて「〜のために準備する」。",
+    "note": "prepare の後ろに for を置いて「～のために準備する」。",
     "enabled": true
   },
   {
     "id": "j1-P08-08-004",
     "unit": "P08",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜の準備をする",
+    "question": "～の準備をする",
     "answer": "prepare for",
     "choices": [
       "prepare for",
@@ -1266,18 +1268,18 @@
       "look for"
     ],
     "alts": [],
-    "note": "prepare の後ろに for を置いて「〜のために準備する」。",
+    "note": "prepare の後ろに for を置いて「～のために準備する」。",
     "enabled": true
   },
   {
     "id": "j1-P08-09-004",
     "unit": "P08",
     "type": "idiom_ja_to_en_input",
-    "question": "〜の準備をする",
+    "question": "～の準備をする",
     "answer": "prepare for",
     "choices": [],
     "alts": [],
-    "note": "prepare の後ろに for を置いて「〜のために準備する」。",
+    "note": "prepare の後ろに for を置いて「～のために準備する」。",
     "enabled": true
   },
   {
@@ -1285,22 +1287,22 @@
     "unit": "P08",
     "type": "idiom_en_to_ja_choice",
     "question": "look at",
-    "answer": "〜を見る",
+    "answer": "～を見る",
     "choices": [
-      "〜を見る",
-      "〜を聞く",
-      "〜を切る",
-      "〜を食べる"
+      "～を見る",
+      "～を聞く",
+      "～を切る",
+      "～を食べる"
     ],
     "alts": [],
-    "note": "視線を向けて「〜を見る」ときの基本熟語。I'm looking at the pastry chef.",
+    "note": "視線を向けて「～を見る」ときの基本熟語。I'm looking at the pastry chef.",
     "enabled": true
   },
   {
     "id": "j1-P08-08-005",
     "unit": "P08",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜を見る",
+    "question": "～を見る",
     "answer": "look at",
     "choices": [
       "look at",
@@ -1309,18 +1311,18 @@
       "eat"
     ],
     "alts": [],
-    "note": "視線を向けて「〜を見る」ときの基本熟語。I'm looking at the pastry chef.",
+    "note": "視線を向けて「～を見る」ときの基本熟語。I'm looking at the pastry chef.",
     "enabled": true
   },
   {
     "id": "j1-P08-09-005",
     "unit": "P08",
     "type": "idiom_ja_to_en_input",
-    "question": "〜を見る",
+    "question": "～を見る",
     "answer": "look at",
     "choices": [],
     "alts": [],
-    "note": "視線を向けて「〜を見る」ときの基本熟語。I'm looking at the pastry chef.",
+    "note": "視線を向けて「～を見る」ときの基本熟語。I'm looking at the pastry chef.",
     "enabled": true
   },
   {
@@ -1339,7 +1341,7 @@
       "パティシエ",
       "菓子職人"
     ],
-    "note": "ケーキやお菓子を作る職人。Part 2 の本文に登場する。",
+    "note": "ケーキやお菓子を作る職人。",
     "enabled": true
   },
   {
@@ -1355,7 +1357,7 @@
       "driver"
     ],
     "alts": [],
-    "note": "ケーキやお菓子を作る職人。Part 2 の本文に登場する。",
+    "note": "ケーキやお菓子を作る職人。",
     "enabled": true
   },
   {
@@ -1366,7 +1368,7 @@
     "answer": "pastry chef",
     "choices": [],
     "alts": [],
-    "note": "ケーキやお菓子を作る職人。Part 2 の本文に登場する。",
+    "note": "ケーキやお菓子を作る職人。",
     "enabled": true
   },
   {
@@ -1424,7 +1426,7 @@
     "choices": [
       "少し、ちょっと",
       "とても",
-      "まったく〜ない",
+      "まったく～ない",
       "いつも"
     ],
     "alts": [
@@ -1578,7 +1580,7 @@
       "ごめんなさい、今寝ています。"
     ],
     "alts": [],
-    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）〜しているところです」。",
+    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）～しているところです」。",
     "enabled": true
   },
   {
@@ -1596,7 +1598,7 @@
     "alts": [
       "Sorry, I am studying now."
     ],
-    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）〜しているところです」。",
+    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）～しているところです」。",
     "enabled": true
   },
   {
@@ -1609,7 +1611,7 @@
     "alts": [
       "Sorry, I am studying now."
     ],
-    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）〜しているところです」。",
+    "note": "現在進行形〈be 動詞＋動詞の -ing 形〉で「（今）～しているところです」。",
     "enabled": true
   },
   {
@@ -1625,7 +1627,7 @@
       "私は今本を読んでいます。"
     ],
     "alts": [],
-    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も〜ない」。",
+    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も～ない」。",
     "enabled": true
   },
   {
@@ -1643,7 +1645,7 @@
     "alts": [
       "I am not doing anything now."
     ],
-    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も〜ない」。",
+    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も～ない」。",
     "enabled": true
   },
   {
@@ -1656,7 +1658,7 @@
     "alts": [
       "I am not doing anything now."
     ],
-    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も〜ない」。",
+    "note": "現在進行形の否定文は be 動詞の後ろに not を置く。not ~ anything で「何も～ない」。",
     "enabled": true
   },
   {
@@ -1664,15 +1666,16 @@
     "unit": "P08",
     "type": "sentence_en_to_ja_choice",
     "question": "Are you still studying?",
-    "answer": "まだ勉強しているの？",
+    "answer": "あなたはまだ勉強していますか？",
     "choices": [
-      "まだ勉強しているの？",
-      "もうすぐ寝るの？",
-      "今食べているの？",
-      "もう終わったの？"
+      "あなたはまだ勉強していますか？",
+      "あなたはもうすぐ寝ますか？",
+      "あなたは今食べていますか？",
+      "あなたはもう終わりましたか？"
     ],
     "alts": [
-      "あなたはまだ勉強していますか。"
+      "まだ勉強していますか？",
+      "まだ勉強しているの？"
     ],
     "note": "現在進行形の疑問文は be 動詞を主語の前に出す。",
     "enabled": true
@@ -1681,7 +1684,7 @@
     "id": "j1-P08-05-003",
     "unit": "P08",
     "type": "sentence_ja_to_en_choice",
-    "question": "まだ勉強しているの？",
+    "question": "あなたはまだ勉強していますか？",
     "answer": "Are you still studying?",
     "choices": [
       "Are you still studying?",
@@ -1699,7 +1702,7 @@
     "id": "j1-P08-06-003",
     "unit": "P08",
     "type": "sentence_ja_to_en_input",
-    "question": "まだ勉強しているの？",
+    "question": "あなたはまだ勉強していますか？",
     "answer": "Are you still studying?",
     "choices": [],
     "alts": [
@@ -1713,16 +1716,16 @@
     "unit": "P08",
     "type": "sentence_en_to_ja_choice",
     "question": "Then what are you doing?",
-    "answer": "じゃあ、何をしているの？",
+    "answer": "では、あなたは何をしていますか？",
     "choices": [
-      "じゃあ、何をしているの？",
-      "じゃあ、どこへ行くの？",
-      "じゃあ、何時に寝るの？",
-      "じゃあ、だれと話しているの？"
+      "では、あなたは何をしていますか？",
+      "では、あなたはどこへ行きますか？",
+      "では、あなたは何時に寝ますか？",
+      "では、あなたはだれと話していますか？"
     ],
     "alts": [
-      "それなら何をしているの？",
-      "では、あなたは何をしていますか。"
+      "じゃあ、何をしているの？",
+      "それでは、あなたは何をしていますか？"
     ],
     "note": "then は「じゃあ・それでは」。What are you doing? は「何をしていますか」。",
     "enabled": true
@@ -1731,7 +1734,7 @@
     "id": "j1-P08-05-004",
     "unit": "P08",
     "type": "sentence_ja_to_en_choice",
-    "question": "じゃあ、何をしているの？",
+    "question": "では、あなたは何をしていますか？",
     "answer": "Then what are you doing?",
     "choices": [
       "Then what are you doing?",
@@ -1747,7 +1750,7 @@
     "id": "j1-P08-06-004",
     "unit": "P08",
     "type": "sentence_ja_to_en_input",
-    "question": "じゃあ、何をしているの？",
+    "question": "では、あなたは何をしていますか？",
     "answer": "Then what are you doing?",
     "choices": [],
     "alts": [],
@@ -1814,7 +1817,7 @@
       "私たちは家でテレビを見ています。"
     ],
     "alts": [],
-    "note": "Part 1 の Today's Expression。we're は we are の短縮形。",
+    "note": "現在進行形の基本表現。we're は we are の短縮形。",
     "enabled": true
   },
   {
@@ -1832,7 +1835,7 @@
     "alts": [
       "We are enjoying the New Year countdown event."
     ],
-    "note": "Part 1 の Today's Expression。we're は we are の短縮形。",
+    "note": "現在進行形の基本表現。we're は we are の短縮形。",
     "enabled": true
   },
   {
@@ -1845,7 +1848,7 @@
     "alts": [
       "We are enjoying the New Year countdown event."
     ],
-    "note": "Part 1 の Today's Expression。we're は we are の短縮形。",
+    "note": "現在進行形の基本表現。we're は we are の短縮形。",
     "enabled": true
   },
   {
@@ -1864,7 +1867,7 @@
       "お母さんは真央とお母さんと話しています。",
       "ママは真央と真央のお母さんと話しています。"
     ],
-    "note": "talk with ~ で「〜と話す」。her mother は「真央のお母さん」のこと。",
+    "note": "talk with ~ で「～と話す」。her mother は「真央のお母さん」のこと。",
     "enabled": true
   },
   {
@@ -1880,7 +1883,7 @@
       "Mao is talking with my mother."
     ],
     "alts": [],
-    "note": "talk with ~ で「〜と話す」。her mother は「真央のお母さん」のこと。",
+    "note": "talk with ~ で「～と話す」。her mother は「真央のお母さん」のこと。",
     "enabled": true
   },
   {
@@ -1891,7 +1894,7 @@
     "answer": "Mom is talking with Mao and her mother.",
     "choices": [],
     "alts": [],
-    "note": "talk with ~ で「〜と話す」。her mother は「真央のお母さん」のこと。",
+    "note": "talk with ~ で「～と話す」。her mother は「真央のお母さん」のこと。",
     "enabled": true
   },
   {
@@ -1910,7 +1913,7 @@
       "お父さんはたこ焼きの屋台の前にいます。",
       "パパはたこ焼き屋台の前にいます。"
     ],
-    "note": "in front of ~（〜の前に）を使って人や物の場所を説明している。",
+    "note": "in front of ~（～の前に）を使って人や物の場所を説明している。",
     "enabled": true
   },
   {
@@ -1926,7 +1929,7 @@
       "Dad is in front of the fish market."
     ],
     "alts": [],
-    "note": "in front of ~（〜の前に）を使って人や物の場所を説明している。",
+    "note": "in front of ~（～の前に）を使って人や物の場所を説明している。",
     "enabled": true
   },
   {
@@ -1937,7 +1940,7 @@
     "answer": "Dad is in front of the takoyaki stand.",
     "choices": [],
     "alts": [],
-    "note": "in front of ~（〜の前に）を使って人や物の場所を説明している。",
+    "note": "in front of ~（～の前に）を使って人や物の場所を説明している。",
     "enabled": true
   },
   {
@@ -1953,7 +1956,7 @@
       "彼はたこ焼きを買っています。"
     ],
     "alts": [],
-    "note": "Part 1 の Today's Expression。is not を短縮して isn't にもできる。",
+    "note": "現在進行形の否定文。is not を短縮して isn't にもできる。",
     "enabled": true
   },
   {
@@ -1972,7 +1975,7 @@
       "He is not buying takoyaki.",
       "He isn't buying takoyaki."
     ],
-    "note": "Part 1 の Today's Expression。is not を短縮して isn't にもできる。",
+    "note": "現在進行形の否定文。is not を短縮して isn't にもできる。",
     "enabled": true
   },
   {
@@ -1986,7 +1989,7 @@
       "He is not buying takoyaki.",
       "He isn't buying takoyaki."
     ],
-    "note": "Part 1 の Today's Expression。is not を短縮して isn't にもできる。",
+    "note": "現在進行形の否定文。is not を短縮して isn't にもできる。",
     "enabled": true
   },
   {
@@ -1994,24 +1997,25 @@
     "unit": "P08",
     "type": "sentence_en_to_ja_choice",
     "question": "He's just shooting a video!",
-    "answer": "彼はただ動画を撮っているだけだよ！",
+    "answer": "彼はただ動画を撮っているだけです！",
     "choices": [
-      "彼はただ動画を撮っているだけだよ！",
-      "彼はただ音楽を聴いているだけだよ！",
-      "彼はただ電話をかけているだけだよ！",
-      "彼はただケーキを見ているだけだよ！"
+      "彼はただ動画を撮っているだけです！",
+      "彼はただ音楽を聴いているだけです！",
+      "彼はただ電話をかけているだけです！",
+      "彼はただケーキを見ているだけです！"
     ],
     "alts": [
-      "彼はただビデオを撮っているだけです。"
+      "彼はただビデオを撮っているだけです。",
+      "彼はただ動画を撮っているだけだよ！"
     ],
-    "note": "just は「ただ〜だけ」。shoot a video で「動画を撮影する」。",
+    "note": "just は「ただ～だけ」。shoot a video で「動画を撮影する」。",
     "enabled": true
   },
   {
     "id": "j1-P08-05-010",
     "unit": "P08",
     "type": "sentence_ja_to_en_choice",
-    "question": "彼はただ動画を撮っているだけだよ！",
+    "question": "彼はただ動画を撮っているだけです！",
     "answer": "He's just shooting a video!",
     "choices": [
       "He's just shooting a video!",
@@ -2023,21 +2027,22 @@
       "He is just shooting a video!",
       "He's just shooting a video."
     ],
-    "note": "just は「ただ〜だけ」。shoot a video で「動画を撮影する」。",
+    "note": "just は「ただ～だけ」。shoot a video で「動画を撮影する」。",
     "enabled": true
   },
   {
     "id": "j1-P08-06-010",
     "unit": "P08",
     "type": "sentence_ja_to_en_input",
-    "question": "彼はただ動画を撮っているだけだよ！",
+    "question": "彼はただ動画を撮っているだけです！",
     "answer": "He's just shooting a video!",
     "choices": [],
     "alts": [
       "He is just shooting a video!",
-      "He's just shooting a video."
+      "He's just shooting a video.",
+      "He is just shooting a video."
     ],
-    "note": "just は「ただ〜だけ」。shoot a video で「動画を撮影する」。",
+    "note": "just は「ただ～だけ」。shoot a video で「動画を撮影する」。",
     "enabled": true
   },
   {
@@ -2094,24 +2099,24 @@
     "unit": "P08",
     "type": "sentence_en_to_ja_choice",
     "question": "What are you doing?",
-    "answer": "あなたは何をしていますか。",
+    "answer": "あなたは何をしていますか？",
     "choices": [
-      "あなたは何をしていますか。",
-      "あなたはどこに行きますか。",
-      "あなたは何が好きですか。",
-      "あなたはだれの友だちですか。"
+      "あなたは何をしていますか？",
+      "あなたはどこに行きますか？",
+      "あなたは何が好きですか？",
+      "あなたはだれの友だちですか？"
     ],
     "alts": [
       "何をしているの？"
     ],
-    "note": "Part 2 の Today's Expression。相手の今の動作をたずねる基本の疑問文。",
+    "note": "相手の今の動作をたずねる基本の疑問文。",
     "enabled": true
   },
   {
     "id": "j1-P08-05-012",
     "unit": "P08",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは何をしていますか。",
+    "question": "あなたは何をしていますか？",
     "answer": "What are you doing?",
     "choices": [
       "What are you doing?",
@@ -2120,18 +2125,18 @@
       "Who is she?"
     ],
     "alts": [],
-    "note": "Part 2 の Today's Expression。相手の今の動作をたずねる基本の疑問文。",
+    "note": "相手の今の動作をたずねる基本の疑問文。",
     "enabled": true
   },
   {
     "id": "j1-P08-06-012",
     "unit": "P08",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは何をしていますか。",
+    "question": "あなたは何をしていますか？",
     "answer": "What are you doing?",
     "choices": [],
     "alts": [],
-    "note": "Part 2 の Today's Expression。相手の今の動作をたずねる基本の疑問文。",
+    "note": "相手の今の動作をたずねる基本の疑問文。",
     "enabled": true
   },
   {
@@ -2149,7 +2154,7 @@
     "alts": [
       "私は菓子職人を見ています。"
     ],
-    "note": "look at ~（〜を見る）の現在進行形。look はそのまま -ing をつける。",
+    "note": "look at ~（～を見る）の現在進行形。look はそのまま -ing をつける。",
     "enabled": true
   },
   {
@@ -2167,7 +2172,7 @@
     "alts": [
       "I am looking at the pastry chef."
     ],
-    "note": "look at ~（〜を見る）の現在進行形。look はそのまま -ing をつける。",
+    "note": "look at ~（～を見る）の現在進行形。look はそのまま -ing をつける。",
     "enabled": true
   },
   {
@@ -2180,7 +2185,7 @@
     "alts": [
       "I am looking at the pastry chef."
     ],
-    "note": "look at ~（〜を見る）の現在進行形。look はそのまま -ing をつける。",
+    "note": "look at ~（～を見る）の現在進行形。look はそのまま -ing をつける。",
     "enabled": true
   },
   {
@@ -2245,7 +2250,7 @@
     "alts": [
       "その人形はケーキにとって大切なものです。"
     ],
-    "note": "be important for ~ で「〜にとって大切である／重要である」。",
+    "note": "be important for ~ で「～にとって大切である／重要である」。",
     "enabled": true
   },
   {
@@ -2261,7 +2266,7 @@
       "The figure is tiny in the cake."
     ],
     "alts": [],
-    "note": "be important for ~ で「〜にとって大切である／重要である」。",
+    "note": "be important for ~ で「～にとって大切である／重要である」。",
     "enabled": true
   },
   {
@@ -2272,7 +2277,7 @@
     "answer": "The figure is important for the cake.",
     "choices": [],
     "alts": [],
-    "note": "be important for ~ で「〜にとって大切である／重要である」。",
+    "note": "be important for ~ で「～にとって大切である／重要である」。",
     "enabled": true
   },
   {
@@ -2336,7 +2341,7 @@
     "alts": [
       "あの男の人は大きなマグロを切っています。"
     ],
-    "note": "cut は最後の t を重ねて cutting にする（Action Step 1 の本文）。",
+    "note": "cut は最後の t を重ねて cutting にする。",
     "enabled": true
   },
   {
@@ -2352,7 +2357,7 @@
       "That man is eating a big tuna."
     ],
     "alts": [],
-    "note": "cut は最後の t を重ねて cutting にする（Action Step 1 の本文）。",
+    "note": "cut は最後の t を重ねて cutting にする。",
     "enabled": true
   },
   {
@@ -2363,7 +2368,7 @@
     "answer": "That man is cutting a big tuna.",
     "choices": [],
     "alts": [],
-    "note": "cut は最後の t を重ねて cutting にする（Action Step 1 の本文）。",
+    "note": "cut は最後の t を重ねて cutting にする。",
     "enabled": true
   },
   {
@@ -2371,24 +2376,24 @@
     "unit": "P08",
     "type": "sentence_en_to_ja_choice",
     "question": "Is Yumi studying math now?",
-    "answer": "ユミは今、数学を勉強していますか。",
+    "answer": "ユミは今、数学を勉強していますか？",
     "choices": [
-      "ユミは今、数学を勉強していますか。",
-      "ユミは今、英語を勉強していますか。",
-      "ユミは毎日、数学を勉強していますか。",
-      "ユミは今、数学を教えていますか。"
+      "ユミは今、数学を勉強していますか？",
+      "ユミは今、英語を勉強していますか？",
+      "ユミは毎日、数学を勉強していますか？",
+      "ユミは今、数学を教えていますか？"
     ],
     "alts": [
-      "ユミは今数学を勉強していますか。"
+      "ユミは今数学を勉強していますか？"
     ],
-    "note": "答え方は Yes, she is. / No, she isn't.（英語早わかり p.107）。",
+    "note": "答え方は Yes, she is. / No, she isn't.",
     "enabled": true
   },
   {
     "id": "j1-P08-05-018",
     "unit": "P08",
     "type": "sentence_ja_to_en_choice",
-    "question": "ユミは今、数学を勉強していますか。",
+    "question": "ユミは今、数学を勉強していますか？",
     "answer": "Is Yumi studying math now?",
     "choices": [
       "Is Yumi studying math now?",
@@ -2397,18 +2402,18 @@
       "Is Yumi teaching math now?"
     ],
     "alts": [],
-    "note": "答え方は Yes, she is. / No, she isn't.（英語早わかり p.107）。",
+    "note": "答え方は Yes, she is. / No, she isn't.",
     "enabled": true
   },
   {
     "id": "j1-P08-06-018",
     "unit": "P08",
     "type": "sentence_ja_to_en_input",
-    "question": "ユミは今、数学を勉強していますか。",
+    "question": "ユミは今、数学を勉強していますか？",
     "answer": "Is Yumi studying math now?",
     "choices": [],
     "alts": [],
-    "note": "答え方は Yes, she is. / No, she isn't.（英語早わかり p.107）。",
+    "note": "答え方は Yes, she is. / No, she isn't.",
     "enabled": true
   }
 ]

@@ -50,25 +50,25 @@
     "unit": "P06",
     "type": "word_en_to_ja_choice",
     "question": "because",
-    "answer": "なぜなら・〜だから",
+    "answer": "なぜなら・～だから",
     "choices": [
-      "なぜなら・〜だから",
+      "なぜなら・～だから",
       "しかし",
       "または",
       "毎日"
     ],
     "alts": [
-      "〜だから",
+      "～だから",
       "なぜなら"
     ],
-    "note": "Why 〜? と理由を聞かれたときの答えに使います。",
+    "note": "Why ~? と理由を聞かれたときの答えに使います。",
     "enabled": true
   },
   {
     "id": "j1-P06-02-002",
     "unit": "P06",
     "type": "word_ja_to_en_choice",
-    "question": "なぜなら・〜だから",
+    "question": "なぜなら・～だから",
     "answer": "because",
     "choices": [
       "because",
@@ -77,18 +77,18 @@
       "every day"
     ],
     "alts": [],
-    "note": "Why 〜? と理由を聞かれたときの答えに使います。",
+    "note": "Why ~? と理由を聞かれたときの答えに使います。",
     "enabled": true
   },
   {
     "id": "j1-P06-03-002",
     "unit": "P06",
     "type": "word_ja_to_en_input",
-    "question": "なぜなら・〜だから",
+    "question": "なぜなら・～だから",
     "answer": "because",
     "choices": [],
     "alts": [],
-    "note": "Why 〜? と理由を聞かれたときの答えに使います。",
+    "note": "Why ~? と理由を聞かれたときの答えに使います。",
     "enabled": true
   },
   {
@@ -372,16 +372,16 @@
     "unit": "P06",
     "type": "word_en_to_ja_choice",
     "question": "across",
-    "answer": "〜を横切って",
+    "answer": "～を横切って",
     "choices": [
-      "〜を横切って",
-      "〜の前に",
-      "〜の後に",
-      "〜の間に"
+      "～を横切って",
+      "～の前に",
+      "～の後に",
+      "～の間に"
     ],
     "alts": [
       "横切って",
-      "〜を渡って"
+      "～を渡って"
     ],
     "note": "walks across the savanna で「サバンナを横切って歩く」です。",
     "enabled": true
@@ -390,7 +390,7 @@
     "id": "j1-P06-02-009",
     "unit": "P06",
     "type": "word_ja_to_en_choice",
-    "question": "〜を横切って",
+    "question": "～を横切って",
     "answer": "across",
     "choices": [
       "across",
@@ -406,7 +406,7 @@
     "id": "j1-P06-03-009",
     "unit": "P06",
     "type": "word_ja_to_en_input",
-    "question": "〜を横切って",
+    "question": "～を横切って",
     "answer": "across",
     "choices": [],
     "alts": [],
@@ -1109,16 +1109,16 @@
     "unit": "P06",
     "type": "idiom_en_to_ja_choice",
     "question": "How about",
-    "answer": "〜はどうですか",
+    "answer": "～はどうですか",
     "choices": [
-      "〜はどうですか",
+      "～はどうですか",
       "いくつ",
       "何時",
       "どこ"
     ],
     "alts": [
-      "〜はどう",
-      "〜についてはどうですか"
+      "～はどう",
+      "～についてはどうですか"
     ],
     "note": "話題を変えたり相手をさそったりするときに使います。",
     "enabled": true
@@ -1127,7 +1127,7 @@
     "id": "j1-P06-08-001",
     "unit": "P06",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜はどうですか",
+    "question": "～はどうですか",
     "answer": "How about",
     "choices": [
       "How about",
@@ -1143,7 +1143,7 @@
     "id": "j1-P06-09-001",
     "unit": "P06",
     "type": "idiom_ja_to_en_input",
-    "question": "〜はどうですか",
+    "question": "～はどうですか",
     "answer": "How about",
     "choices": [],
     "alts": [],
@@ -1249,12 +1249,12 @@
     "unit": "P06",
     "type": "idiom_en_to_ja_choice",
     "question": "Anything else?",
-    "answer": "ほかに何かありますか。",
+    "answer": "ほかに何かありますか？",
     "choices": [
-      "ほかに何かありますか。",
-      "どういう意味ですか。",
+      "ほかに何かありますか？",
+      "どういう意味ですか？",
       "もう一度言ってください。",
-      "大丈夫ですか。"
+      "大丈夫ですか？"
     ],
     "alts": [
       "ほかに何か？",
@@ -1267,7 +1267,7 @@
     "id": "j1-P06-08-004",
     "unit": "P06",
     "type": "idiom_ja_to_en_choice",
-    "question": "ほかに何かありますか。",
+    "question": "ほかに何かありますか？",
     "answer": "Anything else?",
     "choices": [
       "Anything else?",
@@ -1283,7 +1283,7 @@
     "id": "j1-P06-09-004",
     "unit": "P06",
     "type": "idiom_ja_to_en_input",
-    "question": "ほかに何かありますか。",
+    "question": "ほかに何かありますか？",
     "answer": "Anything else?",
     "choices": [],
     "alts": [],
@@ -1341,16 +1341,16 @@
     "unit": "P06",
     "type": "idiom_en_to_ja_choice",
     "question": "be nice to",
-    "answer": "〜に親切にする",
+    "answer": "～に親切にする",
     "choices": [
-      "〜に親切にする",
-      "〜が得意である",
-      "〜を誇りに思う",
-      "〜の出身である"
+      "～に親切にする",
+      "～が得意である",
+      "～を誇りに思う",
+      "～の出身である"
     ],
     "alts": [
-      "〜にやさしい",
-      "〜に親切である"
+      "～にやさしい",
+      "～に親切である"
     ],
     "note": "She is always nice to me. で「彼女はいつも私に親切です」です。",
     "enabled": true
@@ -1359,7 +1359,7 @@
     "id": "j1-P06-08-006",
     "unit": "P06",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜に親切にする",
+    "question": "～に親切にする",
     "answer": "be nice to",
     "choices": [
       "be nice to",
@@ -1375,7 +1375,7 @@
     "id": "j1-P06-09-006",
     "unit": "P06",
     "type": "idiom_ja_to_en_input",
-    "question": "〜に親切にする",
+    "question": "～に親切にする",
     "answer": "be nice to",
     "choices": [],
     "alts": [],
@@ -1387,15 +1387,15 @@
     "unit": "P06",
     "type": "idiom_en_to_ja_choice",
     "question": "think about",
-    "answer": "〜について考える",
+    "answer": "～について考える",
     "choices": [
-      "〜について考える",
-      "〜を見る",
-      "〜の世話をする",
-      "〜について話す"
+      "～について考える",
+      "～を見る",
+      "～の世話をする",
+      "～について話す"
     ],
     "alts": [
-      "〜を考える"
+      "～を考える"
     ],
     "note": "Think about it. で「考えてみてください」です。",
     "enabled": true
@@ -1404,7 +1404,7 @@
     "id": "j1-P06-08-007",
     "unit": "P06",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜について考える",
+    "question": "～について考える",
     "answer": "think about",
     "choices": [
       "think about",
@@ -1420,7 +1420,7 @@
     "id": "j1-P06-09-007",
     "unit": "P06",
     "type": "idiom_ja_to_en_input",
-    "question": "〜について考える",
+    "question": "～について考える",
     "answer": "think about",
     "choices": [],
     "alts": [],
@@ -1432,15 +1432,15 @@
     "unit": "P06",
     "type": "idiom_en_to_ja_choice",
     "question": "pray for",
-    "answer": "〜を祈る",
+    "answer": "～を祈る",
     "choices": [
-      "〜を祈る",
-      "〜を見る",
-      "〜を助ける",
-      "〜が好きである"
+      "～を祈る",
+      "～を見る",
+      "～を助ける",
+      "～が好きである"
     ],
     "alts": [
-      "〜のために祈る"
+      "～のために祈る"
     ],
     "note": "pray for their safety で「彼らの安全を祈る」です。",
     "enabled": true
@@ -1449,7 +1449,7 @@
     "id": "j1-P06-08-008",
     "unit": "P06",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜を祈る",
+    "question": "～を祈る",
     "answer": "pray for",
     "choices": [
       "pray for",
@@ -1465,7 +1465,7 @@
     "id": "j1-P06-09-008",
     "unit": "P06",
     "type": "idiom_ja_to_en_input",
-    "question": "〜を祈る",
+    "question": "～を祈る",
     "answer": "pray for",
     "choices": [],
     "alts": [],
@@ -1568,15 +1568,15 @@
     "unit": "P06",
     "type": "sentence_en_to_ja_choice",
     "question": "Do you know that girl?",
-    "answer": "あなたはあの女の子を知っていますか。",
+    "answer": "あなたはあの女の子を知っていますか？",
     "choices": [
-      "あなたはあの女の子を知っていますか。",
-      "あなたはあの男の子を知っていますか。",
-      "あなたはこの女の子を知っていますか。",
-      "あなたはあの女の子が好きですか。"
+      "あなたはあの女の子を知っていますか？",
+      "あなたはあの男の子を知っていますか？",
+      "あなたはこの女の子を知っていますか？",
+      "あなたはあの女の子が好きですか？"
     ],
     "alts": [
-      "あの女の子を知っていますか。"
+      "あの女の子を知っていますか？"
     ],
     "note": "that girl で「あの女の子」です。",
     "enabled": true
@@ -1585,7 +1585,7 @@
     "id": "j1-P06-05-001",
     "unit": "P06",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたはあの女の子を知っていますか。",
+    "question": "あなたはあの女の子を知っていますか？",
     "answer": "Do you know that girl?",
     "choices": [
       "Do you know that girl?",
@@ -1601,7 +1601,7 @@
     "id": "j1-P06-06-001",
     "unit": "P06",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたはあの女の子を知っていますか。",
+    "question": "あなたはあの女の子を知っていますか？",
     "answer": "Do you know that girl?",
     "choices": [],
     "alts": [],
@@ -1662,15 +1662,15 @@
     "unit": "P06",
     "type": "sentence_en_to_ja_choice",
     "question": "Do you know him?",
-    "answer": "あなたは彼を知っていますか。",
+    "answer": "あなたは彼を知っていますか？",
     "choices": [
-      "あなたは彼を知っていますか。",
-      "あなたは彼女を知っていますか。",
-      "あなたは彼が好きですか。",
-      "あなたは彼を尊敬していますか。"
+      "あなたは彼を知っていますか？",
+      "あなたは彼女を知っていますか？",
+      "あなたは彼が好きですか？",
+      "あなたは彼を尊敬していますか？"
     ],
     "alts": [
-      "彼を知っていますか。"
+      "彼を知っていますか？"
     ],
     "note": "「彼を」は目的格の him を使います。",
     "enabled": true
@@ -1679,7 +1679,7 @@
     "id": "j1-P06-05-003",
     "unit": "P06",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは彼を知っていますか。",
+    "question": "あなたは彼を知っていますか？",
     "answer": "Do you know him?",
     "choices": [
       "Do you know him?",
@@ -1695,7 +1695,7 @@
     "id": "j1-P06-06-003",
     "unit": "P06",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは彼を知っていますか。",
+    "question": "あなたは彼を知っていますか？",
     "answer": "Do you know him?",
     "choices": [],
     "alts": [],
@@ -1707,15 +1707,15 @@
     "unit": "P06",
     "type": "sentence_en_to_ja_choice",
     "question": "Why do you like her?",
-    "answer": "あなたはなぜ彼女が好きなのですか。",
+    "answer": "あなたはなぜ彼女が好きなのですか？",
     "choices": [
-      "あなたはなぜ彼女が好きなのですか。",
-      "あなたはなぜ彼が好きなのですか。",
-      "あなたはなぜそれが好きなのですか。",
-      "あなたは彼女が好きですか。"
+      "あなたはなぜ彼女が好きなのですか？",
+      "あなたはなぜ彼が好きなのですか？",
+      "あなたはなぜそれが好きなのですか？",
+      "あなたは彼女が好きですか？"
     ],
     "alts": [
-      "なぜ彼女が好きですか。"
+      "なぜ彼女が好きですか？"
     ],
     "note": "理由をたずねるときは文頭に Why を置きます。",
     "enabled": true
@@ -1724,7 +1724,7 @@
     "id": "j1-P06-05-004",
     "unit": "P06",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたはなぜ彼女が好きなのですか。",
+    "question": "あなたはなぜ彼女が好きなのですか？",
     "answer": "Why do you like her?",
     "choices": [
       "Why do you like her?",
@@ -1740,7 +1740,7 @@
     "id": "j1-P06-06-004",
     "unit": "P06",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたはなぜ彼女が好きなのですか。",
+    "question": "あなたはなぜ彼女が好きなのですか？",
     "answer": "Why do you like her?",
     "choices": [],
     "alts": [],
@@ -1852,14 +1852,14 @@
     "choices": [
       "彼について私に教えてください。",
       "彼女について私に教えてください。",
-      "彼について私に考えてください。",
+      "彼について考えてください。",
       "彼について話しましょう。"
     ],
     "alts": [
       "彼について教えてください。",
       "彼のことを教えてください。"
     ],
-    "note": "tell 人 about 〜 で「人に〜について教える」です。",
+    "note": "tell 人 about ~ で「人に～について教える」です。",
     "enabled": true
   },
   {
@@ -1875,7 +1875,7 @@
       "Let's talk about him."
     ],
     "alts": [],
-    "note": "tell 人 about 〜 で「人に〜について教える」です。",
+    "note": "tell 人 about ~ で「人に～について教える」です。",
     "enabled": true
   },
   {
@@ -1886,7 +1886,7 @@
     "answer": "Tell me about him.",
     "choices": [],
     "alts": [],
-    "note": "tell 人 about 〜 で「人に〜について教える」です。",
+    "note": "tell 人 about ~ で「人に～について教える」です。",
     "enabled": true
   },
   {
@@ -1904,7 +1904,7 @@
     "alts": [
       "2時間かかります。"
     ],
-    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。",
+    "note": "It takes ＋時間 で「～の時間がかかる」を表します。",
     "enabled": true
   },
   {
@@ -1920,7 +1920,7 @@
       "It starts at two o'clock."
     ],
     "alts": [],
-    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。",
+    "note": "It takes ＋時間 で「～の時間がかかる」を表します。",
     "enabled": true
   },
   {
@@ -1931,7 +1931,7 @@
     "answer": "It takes two hours.",
     "choices": [],
     "alts": [],
-    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。",
+    "note": "It takes ＋時間 で「～の時間がかかる」を表します。",
     "enabled": true
   },
   {
@@ -2029,24 +2029,24 @@
     "unit": "P06",
     "type": "sentence_en_to_ja_choice",
     "question": "Why is it dangerous?",
-    "answer": "なぜそれは危険なのですか。",
+    "answer": "なぜそれは危険なのですか？",
     "choices": [
-      "なぜそれは危険なのですか。",
-      "なぜそれは安全なのですか。",
-      "なぜそれは有名なのですか。",
-      "それは危険ですか。"
+      "なぜそれは危険なのですか？",
+      "なぜそれは安全なのですか？",
+      "なぜそれは有名なのですか？",
+      "それは危険ですか？"
     ],
     "alts": [
-      "どうしてそれは危険ですか。"
+      "どうしてそれは危険ですか？"
     ],
-    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。",
+    "note": "be動詞の文を Why でたずねるときは Why is ~? にします。",
     "enabled": true
   },
   {
     "id": "j1-P06-05-011",
     "unit": "P06",
     "type": "sentence_ja_to_en_choice",
-    "question": "なぜそれは危険なのですか。",
+    "question": "なぜそれは危険なのですか？",
     "answer": "Why is it dangerous?",
     "choices": [
       "Why is it dangerous?",
@@ -2055,18 +2055,18 @@
       "Is it dangerous?"
     ],
     "alts": [],
-    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。",
+    "note": "be動詞の文を Why でたずねるときは Why is ~? にします。",
     "enabled": true
   },
   {
     "id": "j1-P06-06-011",
     "unit": "P06",
     "type": "sentence_ja_to_en_input",
-    "question": "なぜそれは危険なのですか。",
+    "question": "なぜそれは危険なのですか？",
     "answer": "Why is it dangerous?",
     "choices": [],
     "alts": [],
-    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。",
+    "note": "be動詞の文を Why でたずねるときは Why is ~? にします。",
     "enabled": true
   },
   {
@@ -2164,15 +2164,15 @@
     "unit": "P06",
     "type": "sentence_en_to_ja_choice",
     "question": "Who is your favorite character?",
-    "answer": "あなたの一番好きなキャラクターはだれですか。",
+    "answer": "あなたの一番好きなキャラクターはだれですか？",
     "choices": [
-      "あなたの一番好きなキャラクターはだれですか。",
-      "あなたの一番好きな教科は何ですか。",
-      "あなたの一番好きな映画は何ですか。",
-      "彼はだれですか。"
+      "あなたの一番好きなキャラクターはだれですか？",
+      "あなたの一番好きな教科は何ですか？",
+      "あなたの一番好きな映画は何ですか？",
+      "彼はだれですか？"
     ],
     "alts": [
-      "あなたの好きなキャラクターはだれですか。"
+      "あなたの好きなキャラクターはだれですか？"
     ],
     "note": "人・キャラクターを聞くときは Who を使います。",
     "enabled": true
@@ -2181,7 +2181,7 @@
     "id": "j1-P06-05-014",
     "unit": "P06",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたの一番好きなキャラクターはだれですか。",
+    "question": "あなたの一番好きなキャラクターはだれですか？",
     "answer": "Who is your favorite character?",
     "choices": [
       "Who is your favorite character?",
@@ -2199,7 +2199,7 @@
     "id": "j1-P06-06-014",
     "unit": "P06",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたの一番好きなキャラクターはだれですか。",
+    "question": "あなたの一番好きなキャラクターはだれですか？",
     "answer": "Who is your favorite character?",
     "choices": [],
     "alts": [
@@ -2388,7 +2388,9 @@
     "question": "彼女も私たちのことが好きです。",
     "answer": "She likes us too.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "She likes us, too."
+    ],
     "note": "we の目的格 us を使っています。",
     "enabled": true
   }

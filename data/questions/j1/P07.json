@@ -4,12 +4,12 @@
     "unit": "P07",
     "type": "word_en_to_ja_choice",
     "question": "near",
-    "answer": "〜の近くに",
+    "answer": "～の近くに",
     "choices": [
-      "〜の近くに",
-      "〜の後ろに",
-      "〜の下に",
-      "〜の遠くに"
+      "～の近くに",
+      "～の後ろに",
+      "～の下に",
+      "～の遠くに"
     ],
     "alts": [],
     "note": "場所を表す前置詞。near my house（私の家の近くに）。",
@@ -19,7 +19,7 @@
     "id": "j1-P07-02-001",
     "unit": "P07",
     "type": "word_ja_to_en_choice",
-    "question": "〜の近くに",
+    "question": "～の近くに",
     "answer": "near",
     "choices": [
       "near",
@@ -35,7 +35,7 @@
     "id": "j1-P07-03-001",
     "unit": "P07",
     "type": "word_ja_to_en_input",
-    "question": "〜の近くに",
+    "question": "～の近くに",
     "answer": "near",
     "choices": [],
     "alts": [],
@@ -144,7 +144,7 @@
       "満腹の",
       "いっぱいの"
     ],
-    "note": "I'm full. で「おなかがいっぱいです」。「〜でいっぱいの」の意味もある。",
+    "note": "I'm full. で「おなかがいっぱいです」。「～でいっぱいの」の意味もある。",
     "enabled": true
   },
   {
@@ -160,7 +160,7 @@
       "busy"
     ],
     "alts": [],
-    "note": "I'm full. で「おなかがいっぱいです」。「〜でいっぱいの」の意味もある。",
+    "note": "I'm full. で「おなかがいっぱいです」。「～でいっぱいの」の意味もある。",
     "enabled": true
   },
   {
@@ -171,7 +171,7 @@
     "answer": "full",
     "choices": [],
     "alts": [],
-    "note": "I'm full. で「おなかがいっぱいです」。「〜でいっぱいの」の意味もある。",
+    "note": "I'm full. で「おなかがいっぱいです」。「～でいっぱいの」の意味もある。",
     "enabled": true
   },
   {
@@ -182,7 +182,7 @@
     "answer": "何か",
     "choices": [
       "何か",
-      "何も〜ない",
+      "何も～ない",
       "すべて",
       "だれか"
     ],
@@ -681,7 +681,7 @@
       "今"
     ],
     "alts": [],
-    "note": "未来のある日を表す副詞。let's go there someday（いつかそこへ行こう）。",
+    "note": "未来のある日を表す副詞。Let's go there someday（いつかそこへ行こう）。",
     "enabled": true
   },
   {
@@ -697,7 +697,7 @@
       "usually"
     ],
     "alts": [],
-    "note": "未来のある日を表す副詞。let's go there someday（いつかそこへ行こう）。",
+    "note": "未来のある日を表す副詞。Let's go there someday（いつかそこへ行こう）。",
     "enabled": true
   },
   {
@@ -708,7 +708,7 @@
     "answer": "someday",
     "choices": [],
     "alts": [],
-    "note": "未来のある日を表す副詞。let's go there someday（いつかそこへ行こう）。",
+    "note": "未来のある日を表す副詞。Let's go there someday（いつかそこへ行こう）。",
     "enabled": true
   },
   {
@@ -1129,7 +1129,7 @@
     "choices": [
       "少し",
       "たくさんの",
-      "全く〜ない",
+      "全く～ない",
       "いつも"
     ],
     "alts": [
@@ -1170,12 +1170,12 @@
     "unit": "P07",
     "type": "idiom_en_to_ja_choice",
     "question": "a lot of ~",
-    "answer": "たくさんの〜",
+    "answer": "たくさんの～",
     "choices": [
-      "たくさんの〜",
-      "少しの〜",
-      "〜の隣に",
-      "〜で有名である"
+      "たくさんの～",
+      "少しの～",
+      "～の隣に",
+      "～で有名である"
     ],
     "alts": [],
     "note": "数えられる名詞にも数えられない名詞にも使える。",
@@ -1185,7 +1185,7 @@
     "id": "j1-P07-08-003",
     "unit": "P07",
     "type": "idiom_ja_to_en_choice",
-    "question": "たくさんの〜",
+    "question": "たくさんの～",
     "answer": "a lot of ~",
     "choices": [
       "a lot of ~",
@@ -1203,7 +1203,7 @@
     "id": "j1-P07-09-003",
     "unit": "P07",
     "type": "idiom_ja_to_en_input",
-    "question": "たくさんの〜",
+    "question": "たくさんの～",
     "answer": "a lot of ~",
     "choices": [],
     "alts": [
@@ -1217,12 +1217,12 @@
     "unit": "P07",
     "type": "idiom_en_to_ja_choice",
     "question": "be famous for ~",
-    "answer": "〜で有名である",
+    "answer": "～で有名である",
     "choices": [
-      "〜で有名である",
-      "〜のように見える",
-      "〜に案内する",
-      "〜の隣にある"
+      "～で有名である",
+      "～のように見える",
+      "～に案内する",
+      "～の隣にある"
     ],
     "alts": [],
     "note": "主語の特徴や名物を紹介するときに使う。",
@@ -1232,7 +1232,7 @@
     "id": "j1-P07-08-004",
     "unit": "P07",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜で有名である",
+    "question": "～で有名である",
     "answer": "be famous for ~",
     "choices": [
       "be famous for ~",
@@ -1250,7 +1250,7 @@
     "id": "j1-P07-09-004",
     "unit": "P07",
     "type": "idiom_ja_to_en_input",
-    "question": "〜で有名である",
+    "question": "～で有名である",
     "answer": "be famous for ~",
     "choices": [],
     "alts": [
@@ -1264,22 +1264,22 @@
     "unit": "P07",
     "type": "idiom_en_to_ja_choice",
     "question": "look like ~",
-    "answer": "〜のように見える",
+    "answer": "～のように見える",
     "choices": [
-      "〜のように見える",
-      "〜で有名である",
-      "〜を案内する",
-      "〜に気をつける"
+      "～のように見える",
+      "～で有名である",
+      "～を案内する",
+      "～に気をつける"
     ],
     "alts": [],
-    "note": "like は「〜のような」という前置詞。後ろに名詞を置く。",
+    "note": "like は「～のような」という前置詞。後ろに名詞を置く。",
     "enabled": true
   },
   {
     "id": "j1-P07-08-005",
     "unit": "P07",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜のように見える",
+    "question": "～のように見える",
     "answer": "look like ~",
     "choices": [
       "look like ~",
@@ -1290,20 +1290,20 @@
     "alts": [
       "look like"
     ],
-    "note": "like は「〜のような」という前置詞。後ろに名詞を置く。",
+    "note": "like は「～のような」という前置詞。後ろに名詞を置く。",
     "enabled": true
   },
   {
     "id": "j1-P07-09-005",
     "unit": "P07",
     "type": "idiom_ja_to_en_input",
-    "question": "〜のように見える",
+    "question": "～のように見える",
     "answer": "look like ~",
     "choices": [],
     "alts": [
       "look like"
     ],
-    "note": "like は「〜のような」という前置詞。後ろに名詞を置く。",
+    "note": "like は「～のような」という前置詞。後ろに名詞を置く。",
     "enabled": true
   },
   {
@@ -1311,15 +1311,15 @@
     "unit": "P07",
     "type": "idiom_en_to_ja_choice",
     "question": "show ~ around",
-    "answer": "〜に（あたりを）案内する",
+    "answer": "～に（あたりを）案内する",
     "choices": [
-      "〜に（あたりを）案内する",
-      "〜のように見える",
-      "〜で有名である",
-      "〜の隣に立つ"
+      "～に（あたりを）案内する",
+      "～のように見える",
+      "～で有名である",
+      "～の隣に立つ"
     ],
     "alts": [
-      "〜を案内する"
+      "～を案内する"
     ],
     "note": "I can show you around.（私が案内してあげられます）のように使う。",
     "enabled": true
@@ -1328,7 +1328,7 @@
     "id": "j1-P07-08-006",
     "unit": "P07",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜に（あたりを）案内する",
+    "question": "～に（あたりを）案内する",
     "answer": "show ~ around",
     "choices": [
       "show ~ around",
@@ -1346,7 +1346,7 @@
     "id": "j1-P07-09-006",
     "unit": "P07",
     "type": "idiom_ja_to_en_input",
-    "question": "〜に（あたりを）案内する",
+    "question": "～に（あたりを）案内する",
     "answer": "show ~ around",
     "choices": [],
     "alts": [
@@ -1360,12 +1360,12 @@
     "unit": "P07",
     "type": "idiom_en_to_ja_choice",
     "question": "next to ~",
-    "answer": "〜の隣に",
+    "answer": "～の隣に",
     "choices": [
-      "〜の隣に",
-      "〜の遠くに",
-      "〜の向こうに",
-      "〜の中に"
+      "～の隣に",
+      "～の遠くに",
+      "～の向こうに",
+      "～の中に"
     ],
     "alts": [],
     "note": "すぐ横の位置を表す。next to the gate（門の隣に）。",
@@ -1375,7 +1375,7 @@
     "id": "j1-P07-08-007",
     "unit": "P07",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜の隣に",
+    "question": "～の隣に",
     "answer": "next to ~",
     "choices": [
       "next to ~",
@@ -1393,7 +1393,7 @@
     "id": "j1-P07-09-007",
     "unit": "P07",
     "type": "idiom_ja_to_en_input",
-    "question": "〜の隣に",
+    "question": "～の隣に",
     "answer": "next to ~",
     "choices": [],
     "alts": [
@@ -1407,15 +1407,15 @@
     "unit": "P07",
     "type": "idiom_en_to_ja_choice",
     "question": "Excuse me, but ~.",
-    "answer": "すみませんが、〜。",
+    "answer": "すみませんが、～。",
     "choices": [
-      "すみませんが、〜。",
+      "すみませんが、～。",
       "どういたしまして。",
       "ありがとうございます。",
       "こちらこそ。"
     ],
     "alts": [
-      "すみませんが、〜"
+      "すみませんが、～"
     ],
     "note": "人に話しかけて場所などをたずねるときのていねいな表現。",
     "enabled": true
@@ -1424,7 +1424,7 @@
     "id": "j1-P07-08-008",
     "unit": "P07",
     "type": "idiom_ja_to_en_choice",
-    "question": "すみませんが、〜。",
+    "question": "すみませんが、～。",
     "answer": "Excuse me, but ~.",
     "choices": [
       "Excuse me, but ~.",
@@ -1443,7 +1443,7 @@
     "id": "j1-P07-09-008",
     "unit": "P07",
     "type": "idiom_ja_to_en_input",
-    "question": "すみませんが、〜。",
+    "question": "すみませんが、～。",
     "answer": "Excuse me, but ~.",
     "choices": [],
     "alts": [
@@ -1463,7 +1463,7 @@
       "どういたしまして。",
       "すみません。",
       "こんにちは。",
-      "お元気ですか。"
+      "お元気ですか？"
     ],
     "alts": [
       "どういたしまして"
@@ -1512,13 +1512,13 @@
     "answer": "そのうえ",
     "choices": [
       "そのうえ",
-      "〜の下に",
-      "〜の隣に",
-      "〜の代わりに"
+      "～の下に",
+      "～の隣に",
+      "～の代わりに"
     ],
     "alts": [
       "さらに",
-      "〜に加えて"
+      "～に加えて"
     ],
     "note": "On top of that, ...（さらに、そのうえ…）で情報を付け加える。",
     "enabled": true
@@ -1796,7 +1796,7 @@
       "オーストラリアに行ったことがありますか？"
     ],
     "alts": [],
-    "note": "Can you ~? は「〜してくれますか？」という依頼の表現。",
+    "note": "Can you ~? は「～してくれますか？」という依頼の表現。",
     "enabled": true
   },
   {
@@ -1812,7 +1812,7 @@
       "Can you talk me about Australia?"
     ],
     "alts": [],
-    "note": "Can you ~? は「〜してくれますか？」という依頼の表現。",
+    "note": "Can you ~? は「～してくれますか？」という依頼の表現。",
     "enabled": true
   },
   {
@@ -1823,7 +1823,7 @@
     "answer": "Can you tell me about Australia?",
     "choices": [],
     "alts": [],
-    "note": "Can you ~? は「〜してくれますか？」という依頼の表現。",
+    "note": "Can you ~? は「～してくれますか？」という依頼の表現。",
     "enabled": true
   },
   {
@@ -1839,7 +1839,7 @@
       "シドニーの景色はとてもすてきです。"
     ],
     "alts": [],
-    "note": "初めて話題に出す「〜がある」は There is ~. で表す。",
+    "note": "初めて話題に出す「～がある」は There is ~. で表す。",
     "enabled": true
   },
   {
@@ -1857,7 +1857,7 @@
     "alts": [
       "There's a famous place in Sydney."
     ],
-    "note": "初めて話題に出す「〜がある」は There is ~. で表す。",
+    "note": "初めて話題に出す「～がある」は There is ~. で表す。",
     "enabled": true
   },
   {
@@ -1870,7 +1870,7 @@
     "alts": [
       "There's a famous place in Sydney."
     ],
-    "note": "初めて話題に出す「〜がある」は There is ~. で表す。",
+    "note": "初めて話題に出す「～がある」は There is ~. で表す。",
     "enabled": true
   },
   {
@@ -1888,7 +1888,7 @@
     "alts": [
       "オーストラリアにはユニークな動物もたくさんいます。"
     ],
-    "note": "unique animals が複数なので There are。文末の too は「〜も」。",
+    "note": "unique animals が複数なので There are。文末の too は「～も」。",
     "enabled": true
   },
   {
@@ -1906,7 +1906,7 @@
     "alts": [
       "There are a lot of unique animals in Australia, too."
     ],
-    "note": "unique animals が複数なので There are。文末の too は「〜も」。",
+    "note": "unique animals が複数なので There are。文末の too は「～も」。",
     "enabled": true
   },
   {
@@ -1919,7 +1919,7 @@
     "alts": [
       "There are a lot of unique animals in Australia, too."
     ],
-    "note": "unique animals が複数なので There are。文末の too は「〜も」。",
+    "note": "unique animals が複数なので There are。文末の too は「～も」。",
     "enabled": true
   },
   {
@@ -1935,7 +1935,7 @@
       "私はクオッカの写真を持っています。"
     ],
     "alts": [],
-    "note": "be like ~ で「〜のようである」。動詞 like（好き）との違いに注意。",
+    "note": "be like ~ で「～のようである」。動詞 like（好き）との違いに注意。",
     "enabled": true
   },
   {
@@ -1953,7 +1953,7 @@
     "alts": [
       "They're like small kangaroos."
     ],
-    "note": "be like ~ で「〜のようである」。動詞 like（好き）との違いに注意。",
+    "note": "be like ~ で「～のようである」。動詞 like（好き）との違いに注意。",
     "enabled": true
   },
   {
@@ -1966,7 +1966,7 @@
     "alts": [
       "They're like small kangaroos."
     ],
-    "note": "be like ~ で「〜のようである」。動詞 like（好き）との違いに注意。",
+    "note": "be like ~ で「～のようである」。動詞 like（好き）との違いに注意。",
     "enabled": true
   },
   {
@@ -1982,7 +1982,7 @@
       "私はオーストラリアの自然を見たいです。"
     ],
     "alts": [],
-    "note": "be famous for ~（〜で有名である）。its は「その」。",
+    "note": "be famous for ~（～で有名である）。its は「その」。",
     "enabled": true
   },
   {
@@ -2000,7 +2000,7 @@
     "alts": [
       "Australia is famous for its rich nature, too."
     ],
-    "note": "be famous for ~（〜で有名である）。its は「その」。",
+    "note": "be famous for ~（～で有名である）。its は「その」。",
     "enabled": true
   },
   {
@@ -2013,7 +2013,7 @@
     "alts": [
       "Australia is famous for its rich nature, too."
     ],
-    "note": "be famous for ~（〜で有名である）。its は「その」。",
+    "note": "be famous for ~（～で有名である）。its は「その」。",
     "enabled": true
   },
   {
@@ -2121,7 +2121,7 @@
     "alts": [
       "私はその島に上陸できますか？"
     ],
-    "note": "Can I ~? は「〜してもいいですか／できますか？」という許可や質問。",
+    "note": "Can I ~? は「～してもいいですか／できますか？」という許可や質問。",
     "enabled": true
   },
   {
@@ -2137,7 +2137,7 @@
       "Can I swim on the island?"
     ],
     "alts": [],
-    "note": "Can I ~? は「〜してもいいですか／できますか？」という許可や質問。",
+    "note": "Can I ~? は「～してもいいですか／できますか？」という許可や質問。",
     "enabled": true
   },
   {
@@ -2148,7 +2148,7 @@
     "answer": "Can I land on the island?",
     "choices": [],
     "alts": [],
-    "note": "Can I ~? は「〜してもいいですか／できますか？」という許可や質問。",
+    "note": "Can I ~? は「～してもいいですか／できますか？」という許可や質問。",
     "enabled": true
   },
   {
@@ -2209,7 +2209,7 @@
       "クオッカは動物園でとても人気があります。"
     ],
     "alts": [],
-    "note": "next to ~ は「〜の隣に」。three quokkas は複数なので are。",
+    "note": "next to ~ は「～の隣に」。three quokkas は複数なので are。",
     "enabled": true
   },
   {
@@ -2225,7 +2225,7 @@
       "There are three quokkas near the gate."
     ],
     "alts": [],
-    "note": "next to ~ は「〜の隣に」。three quokkas は複数なので are。",
+    "note": "next to ~ は「～の隣に」。three quokkas は複数なので are。",
     "enabled": true
   },
   {
@@ -2236,7 +2236,7 @@
     "answer": "There are three quokkas next to the gate.",
     "choices": [],
     "alts": [],
-    "note": "next to ~ は「〜の隣に」。three quokkas は複数なので are。",
+    "note": "next to ~ は「～の隣に」。three quokkas は複数なので are。",
     "enabled": true
   },
   {
@@ -2366,7 +2366,9 @@
     "question": "階段を3階まで上がって、左に曲がってください。",
     "answer": "Go up the stairs to the third floor, and turn left.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Go up the stairs to the third floor and turn left."
+    ],
     "note": "go up the stairs（階段を上がる）、turn left（左に曲がる）。",
     "enabled": true
   }
