@@ -1,6 +1,6 @@
 # Task #10: 本番データセットへの差し替え
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -173,4 +173,4 @@
   - `test/check-static.mjs`, `test/test-unit.mjs`, `test/test-e2e.py`: 本番 12 単元・1,884 問・旧データ互換・問題一覧 50 件段階描画・`data/chapters.js` 削除向けの更新および回帰テスト追加
   - `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/10-production-dataset.md`: 仕様同期およびステータス更新
 - **削除ファイル（ユーザー事前承認済み）**: `data/chapters.js`（旧仮データ 216 問）
-- **PR URL**: （PR 作成後に Step 6 で記録）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/54
