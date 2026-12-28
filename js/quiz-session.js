@@ -38,7 +38,8 @@
   // =========================================================================
 
   function getChapters() {
-    return Array.isArray(global.EIGO_QUEST_CHAPTERS) ? global.EIGO_QUEST_CHAPTERS : [];
+    const bank = global.EigoQuestionBank;
+    return bank && typeof bank.getChapters === 'function' ? bank.getChapters() : [];
   }
 
   function getDungeonsApi() {
@@ -322,8 +323,9 @@
     if (fixedMode) {
       const modeCompatible = fresh.filter(
         (q) =>
-          !Array.isArray(q.pattern.allowedInputModes) ||
-          q.pattern.allowedInputModes.includes(fixedMode)
+          (!q.lockedInputMode || q.lockedInputMode === fixedMode) &&
+          (!Array.isArray(q.pattern.allowedInputModes) ||
+            q.pattern.allowedInputModes.includes(fixedMode))
       );
       if (modeCompatible.length > 0) {
         fresh = modeCompatible;
@@ -663,6 +665,20 @@
     const baseIdx = sanitizeNonNegativeInt(savedRun.currentIndex);
     const nextIdx = savedRun.answered ? baseIdx + 1 : baseIdx;
     if (nextIdx >= savedRun.questionKeys.length) {
+      storage.clearAutosave();
+      finalizeAbandonedRun();
+      el.autosaveBanner.hidden = true;
+      return;
+    }
+    const validKeySet = new Set(
+      getAllQuestions()
+        .filter((q) => q && q.enabled !== false)
+        .map((q) => q.key)
+    );
+    const hasAllValidKeys = savedRun.questionKeys.every(
+      (k) => typeof k === 'string' && validKeySet.has(k)
+    );
+    if (!hasAllValidKeys) {
       storage.clearAutosave();
       finalizeAbandonedRun();
       el.autosaveBanner.hidden = true;

@@ -1,5 +1,5 @@
 /**
- * Eigo Quest — 問題データ統合アダプタ（JSON バンドル / レガシー chapters 統一層）
+ * Eigo Quest — 問題データ統合アダプタ（本番 JSON バンドル層）
  *
  * - ゼロビルド（IIFE + window.EigoQuestionBank）
  * - 単方向依存: data/* -> EigoQuestionBank -> EigoGrading / 上位モジュール
@@ -231,14 +231,29 @@
     return chapters;
   }
 
-  function getBundleChapters(bundleOverride) {
-    const bundle = bundleOverride !== undefined ? bundleOverride : global.EIGO_QUEST_QUESTIONS_BUNDLE;
-    return normalizeBundleToChapters(bundle);
+  let cachedBundleRef = null;
+  let cachedBundleChapters = null;
+
+  function getChapters() {
+    const bundle = global.EIGO_QUEST_QUESTIONS_BUNDLE;
+    if (!bundle) {
+      cachedBundleRef = null;
+      cachedBundleChapters = null;
+      return [];
+    }
+    if (bundle === cachedBundleRef && Array.isArray(cachedBundleChapters)) {
+      return cachedBundleChapters;
+    }
+    cachedBundleRef = bundle;
+    cachedBundleChapters = normalizeBundleToChapters(bundle);
+    return cachedBundleChapters;
   }
 
-  function getLegacyChapters(chaptersOverride) {
-    const list = chaptersOverride !== undefined ? chaptersOverride : global.EIGO_QUEST_CHAPTERS;
-    return Array.isArray(list) ? list : [];
+  function getBundleChapters(bundleOverride) {
+    if (bundleOverride === undefined) {
+      return getChapters();
+    }
+    return normalizeBundleToChapters(bundleOverride);
   }
 
   function resolvePairChoices(bundle, inputId, expectedAnswer) {
@@ -258,8 +273,8 @@
     getPairChoiceId,
     isValidFixedChoices,
     normalizeBundleToChapters,
+    getChapters,
     getBundleChapters,
-    getLegacyChapters,
     resolvePairChoices,
   };
 })(window);

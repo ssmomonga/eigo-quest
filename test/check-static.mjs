@@ -446,16 +446,19 @@ const chaptersScriptIdx = scriptSrcs.indexOf('./data/chapters.js');
 const questionsBundleScriptIdx = scriptSrcs.indexOf('./data/questions-bundle.js');
 const questionBankScriptIdx = scriptSrcs.indexOf('./js/question-bank.js');
 const gradingScriptIdx = scriptSrcs.indexOf('./js/grading.js');
+if (chaptersScriptIdx === -1 && !fs.existsSync(path.join(ROOT, 'data/chapters.js'))) {
+  pass('旧仮データ data/chapters.js は削除済みかつ index.html から参照除去済み');
+} else {
+  fail('旧仮データ data/chapters.js のファイルまたは index.html 参照が残っています');
+}
 if (
-  chaptersScriptIdx !== -1 &&
   questionsBundleScriptIdx !== -1 &&
   questionBankScriptIdx !== -1 &&
   gradingScriptIdx !== -1 &&
-  chaptersScriptIdx < questionsBundleScriptIdx &&
   questionsBundleScriptIdx < questionBankScriptIdx &&
   questionBankScriptIdx < gradingScriptIdx
 ) {
-  pass('index.html 読み込み順 OK: ./data/chapters.js -> ./data/questions-bundle.js -> ./js/question-bank.js -> ./js/grading.js');
+  pass('index.html 読み込み順 OK: ./data/questions-bundle.js -> ./js/question-bank.js -> ./js/grading.js');
 } else {
   fail('index.html 読み込み順 NG: questions-bundle.js / question-bank.js の読み込み順が不正です');
 }
