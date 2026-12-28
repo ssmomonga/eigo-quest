@@ -45,6 +45,26 @@
       allowedInputModes: ['choice', 'typing'],
       description: '日本語にあたる英単語を答えます（選択式・文字入力式）',
     },
+    en_to_ja_idiom: {
+      id: 'en_to_ja_idiom',
+      label: '熟語の和訳',
+      shortLabel: '熟語→和訳',
+      kind: 'idiom',
+      promptLang: 'en',
+      answerLang: 'ja',
+      allowedInputModes: ['choice'],
+      description: '英語の熟語の意味を答えます（選択式のみ）',
+    },
+    ja_to_en_idiom: {
+      id: 'ja_to_en_idiom',
+      label: '日本語の熟語の英訳',
+      shortLabel: '日本語→熟語',
+      kind: 'idiom',
+      promptLang: 'ja',
+      answerLang: 'en',
+      allowedInputModes: ['choice', 'typing'],
+      description: '日本語にあたる英語の熟語を答えます（選択式・文字入力式）',
+    },
   };
 
   const PATTERN_ORDER = [
@@ -52,7 +72,34 @@
     'ja_to_en_sentence',
     'en_to_ja_word',
     'ja_to_en_word',
+    'en_to_ja_idiom',
+    'ja_to_en_idiom',
   ];
+
+  const FALLBACK_JSON_ID_REGEX = /^j[1-3]-(GR|P(0[1-9]|1[0-9])|WM)-0[1-9]-[0-9]{3}$/;
+
+  function isJsonQuestionId(id) {
+    const bank = global.EigoQuestionBank;
+    if (bank && typeof bank.isJsonQuestionId === 'function') {
+      return bank.isJsonQuestionId(id);
+    }
+    return typeof id === 'string' && FALLBACK_JSON_ID_REGEX.test(id);
+  }
+
+  function isValidFixedChoiceList(choices, answer) {
+    const bank = global.EigoQuestionBank;
+    if (bank && typeof bank.isValidFixedChoices === 'function') {
+      return bank.isValidFixedChoices(choices, answer);
+    }
+    if (!Array.isArray(choices) || choices.length !== 4) return false;
+    if (typeof answer !== 'string' || !answer) return false;
+    const seen = new Set();
+    for (const c of choices) {
+      if (typeof c !== 'string' || !c || seen.has(c)) return false;
+      seen.add(c);
+    }
+    return seen.has(answer);
+  }
 
   // 英語の短縮形を標準形に正規化して、短縮形・非短縮形のどちらも正解扱いにする
   const CONTRACTION_REPLACEMENTS = [
@@ -94,8 +141,9 @@
       s = s.replace(regex, replacement);
     }
 
-    // 句読点・記号を柔軟に吸収（単語間のスペースは1つに統一）
+    // 句読点・記号・熟語プレースホルダ（~ / ～ / 〜）を柔軟に吸収（単語間のスペースは1つに統一）
     s = s
+      .replace(/[~～〜]/g, ' ')
       .replace(/[.,!?;:]+$/g, '')
       .replace(/,/g, ' ')
       .replace(/\s+/g, ' ')
@@ -115,12 +163,36 @@
 
   function buildQuestion(chapter, item, patternId) {
     const pattern = PATTERNS[patternId];
-    const prompt = pattern.promptLang === 'en' ? item.en : item.ja;
-    const answer = pattern.answerLang === 'en' ? item.en : item.ja;
+    const prompt =
+      item.source === 'bundle' && typeof item.prompt === 'string'
+        ? item.prompt
+        : pattern.promptLang === 'en'
+          ? item.en
+          : item.ja;
+    const answer =
+      item.source === 'bundle' && typeof item.answer === 'string'
+        ? item.answer
+        : pattern.answerLang === 'en'
+          ? item.en
+          : item.ja;
     const altAnswers = (item.alts && item.alts[pattern.answerLang]) || [];
+    const key = isJsonQuestionId(item.id)
+      ? item.id
+      : global.EigoStorage.makeQuestionKey(item.id, patternId);
+
+    const fixedChoices = isValidFixedChoiceList(item.fixedChoices, answer)
+      ? item.fixedChoices.slice()
+      : isValidFixedChoiceList(item.choices, answer)
+        ? item.choices.slice()
+        : null;
+    const pairChoices = isValidFixedChoiceList(item.pairChoices, answer)
+      ? item.pairChoices.slice()
+      : null;
+    const lockedInputMode =
+      item.inputMode === 'choice' || item.inputMode === 'typing' ? item.inputMode : null;
 
     return {
-      key: global.EigoStorage.makeQuestionKey(item.id, patternId),
+      key,
       itemId: item.id,
       chapterId: chapter.id,
       chapterCode: chapter.code,
@@ -135,11 +207,28 @@
       ja: item.ja,
       pos: item.pos || null,
       note: item.note || null,
+      enabled: item.enabled !== false,
+      fixedChoices,
+      pairChoices,
+      lockedInputMode,
     };
   }
 
-  function buildQuestionPool(chapters, selectedChapterIds, selectedPatternIds) {
+  function getChapterItemsByKind(chapter, kind) {
+    if (!chapter || typeof chapter !== 'object') return [];
+    if (kind === 'sentence') return Array.isArray(chapter.sentences) ? chapter.sentences : [];
+    if (kind === 'idiom') return Array.isArray(chapter.idioms) ? chapter.idioms : [];
+    return Array.isArray(chapter.words) ? chapter.words : [];
+  }
+
+  function buildQuestionPool(chapters, selectedChapterIds, selectedPatternIds, options) {
     const chapterSet = new Set(selectedChapterIds);
+    const inputModeFilter =
+      options && options.inputModes
+        ? options.inputModes instanceof Set
+          ? options.inputModes
+          : new Set(Array.isArray(options.inputModes) ? options.inputModes : [])
+        : null;
     const pool = [];
 
     for (const chapter of chapters) {
@@ -148,8 +237,11 @@
       for (const patternId of selectedPatternIds) {
         const pattern = PATTERNS[patternId];
         if (!pattern) continue;
-        const sourceList = pattern.kind === 'sentence' ? chapter.sentences : chapter.words;
+        const sourceList = getChapterItemsByKind(chapter, pattern.kind);
         for (const item of sourceList) {
+          if (!item || item.enabled === false) continue;
+          if (item.patternId && item.patternId !== patternId) continue;
+          if (inputModeFilter && item.inputMode && !inputModeFilter.has(item.inputMode)) continue;
           pool.push(buildQuestion(chapter, item, patternId));
         }
       }
@@ -637,7 +729,23 @@
     return score;
   }
 
+  function getPreferredChoices(question) {
+    if (!question || typeof question !== 'object') return null;
+    if (isValidFixedChoiceList(question.fixedChoices, question.answer)) {
+      return shuffleArray(question.fixedChoices);
+    }
+    if (isValidFixedChoiceList(question.pairChoices, question.answer)) {
+      return shuffleArray(question.pairChoices);
+    }
+    return null;
+  }
+
   function generateChoices(question, allChapters, selectedChapterIds) {
+    const preferred = getPreferredChoices(question);
+    if (preferred) {
+      return preferred;
+    }
+
     const targetField = question.pattern.answerLang;
     const correctAnswer = question.answer;
     const normalize = targetField === 'en' ? normalizeEnglish : normalizeJapanese;
@@ -668,7 +776,8 @@
       if (uniqueDistractors.length < 3) {
         const ranked = [];
         for (const ch of allChapters) {
-          for (const item of ch.sentences) {
+          for (const item of getChapterItemsByKind(ch, 'sentence')) {
+            if (!item || item.enabled === false) continue;
             const val = item[targetField];
             if (!val) continue;
             const sim = scoreSentenceSimilarity(correctAnswer, val, ch.id === question.chapterId);
@@ -679,7 +788,7 @@
         for (const r of ranked) tryAdd(r.val);
       }
     } else {
-      // 単語問題：紛らわしい候補＋同品詞・似た長さ/綴りの教科書単語を優先
+      // 単語・熟語問題：紛らわしい候補＋同品詞・似た長さ/綴りの教科書項目を優先
       const confusableMap = targetField === 'en' ? WORD_CONFUSABLES_EN : WORD_CONFUSABLES_JA;
       const curated = confusableMap[correctAnswer] || [];
       for (const cand of shuffleArray(curated)) {
@@ -689,8 +798,12 @@
       if (uniqueDistractors.length < 3) {
         const selectedSet = new Set(selectedChapterIds);
         const ranked = [];
+        const sourceKind = question.kind === 'idiom' ? 'idiom' : 'word';
         for (const ch of allChapters) {
-          for (const item of ch.words) {
+          const primaryList = getChapterItemsByKind(ch, sourceKind);
+          const list = primaryList.length > 0 ? primaryList : getChapterItemsByKind(ch, 'word');
+          for (const item of list) {
+            if (!item || item.enabled === false) continue;
             const val = item[targetField];
             if (!val) continue;
             const sim = scoreWordSimilarity(question, item, targetField, selectedSet.has(ch.id));
@@ -750,9 +863,12 @@
     const mode = inputMode === 'typing' ? 'typing' : 'choice';
     const baseTable = {
       'en_to_ja_word:choice': 1,
+      'en_to_ja_idiom:choice': 1,
       'en_to_ja_sentence:choice': 2,
       'ja_to_en_word:choice': 2,
+      'ja_to_en_idiom:choice': 2,
       'ja_to_en_word:typing': 3,
+      'ja_to_en_idiom:typing': 3,
       'ja_to_en_sentence:choice': 3,
       'ja_to_en_sentence:typing': 4,
     };
@@ -957,6 +1073,7 @@
     buildQuestionPool,
     checkTypedAnswer,
     shuffleArray,
+    getPreferredChoices,
     generateChoices,
     buildHint,
     speakEnglish,

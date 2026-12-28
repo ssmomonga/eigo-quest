@@ -5,7 +5,7 @@
  * これにより、GitHub Pages 上で教科書データを更新した際に最新の内容が自動で反映されつつ、
  * オフライン環境でもインストール済みPWAとして問題なく動作します。
  */
-const CACHE_NAME = 'eigo-quest-v35';
+const CACHE_NAME = 'eigo-quest-v36';
 
 // コア資産のみプリキャッシュ（./images/bosses/*.webp は初回起動を重くしないため fetch ランタイムキャッシュでオンデマンド保存）
 const PRECACHE_ASSETS = [
@@ -20,6 +20,7 @@ const PRECACHE_ASSETS = [
   './css/theme-dark.css',
   './manifest.webmanifest',
   './data/chapters.js',
+  './data/questions-bundle.js',
   './data/dungeons.js',
   './data/monsters.js',
   './js/theme-init.js',
@@ -29,6 +30,7 @@ const PRECACHE_ASSETS = [
   './js/firebase-config.js',
   './js/cloud-sync.js',
   './js/ranking.js',
+  './js/question-bank.js',
   './js/grading.js',
   './js/audio.js',
   './js/battle-record-ui.js',

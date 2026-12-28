@@ -15,7 +15,8 @@
       "〜のあとで",
       "〜のあとに"
     ],
-    "note": "after school で「放課後に」という意味です。"
+    "note": "after school で「放課後に」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-001",
@@ -30,7 +31,8 @@
       "at"
     ],
     "alts": [],
-    "note": "after school で「放課後に」という意味です。"
+    "note": "after school で「放課後に」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-001",
@@ -40,7 +42,8 @@
     "answer": "after",
     "choices": [],
     "alts": [],
-    "note": "after school で「放課後に」という意味です。"
+    "note": "after school で「放課後に」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-002",
@@ -57,7 +60,8 @@
     "alts": [
       "〜のまえに"
     ],
-    "note": "before dinner で「夕食前に」です。"
+    "note": "before dinner で「夕食前に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-002",
@@ -72,7 +76,8 @@
       "for"
     ],
     "alts": [],
-    "note": "before dinner で「夕食前に」です。"
+    "note": "before dinner で「夕食前に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-002",
@@ -82,7 +87,8 @@
     "answer": "before",
     "choices": [],
     "alts": [],
-    "note": "before dinner で「夕食前に」です。"
+    "note": "before dinner で「夕食前に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-003",
@@ -101,7 +107,8 @@
       "成長する",
       "そだてる"
     ],
-    "note": "grow flowers で「花を育てる」です。"
+    "note": "grow flowers で「花を育てる」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-003",
@@ -116,7 +123,8 @@
       "clean"
     ],
     "alts": [],
-    "note": "grow flowers で「花を育てる」です。"
+    "note": "grow flowers で「花を育てる」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-003",
@@ -126,7 +134,8 @@
     "answer": "grow",
     "choices": [],
     "alts": [],
-    "note": "grow flowers で「花を育てる」です。"
+    "note": "grow flowers で「花を育てる」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-004",
@@ -144,7 +153,8 @@
       "つかう",
       "使用する"
     ],
-    "note": "use a computer で「コンピューターを使う」です。"
+    "note": "use a computer で「コンピューターを使う」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-004",
@@ -159,7 +169,8 @@
       "walk"
     ],
     "alts": [],
-    "note": "use a computer で「コンピューターを使う」です。"
+    "note": "use a computer で「コンピューターを使う」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-004",
@@ -169,7 +180,8 @@
     "answer": "use",
     "choices": [],
     "alts": [],
-    "note": "use a computer で「コンピューターを使う」です。"
+    "note": "use a computer で「コンピューターを使う」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-005",
@@ -187,7 +199,8 @@
       "しゅうまつ",
       "土日"
     ],
-    "note": "on weekends で「週末に」という意味になります。"
+    "note": "on weekends で「週末に」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-005",
@@ -202,7 +215,8 @@
       "dinner"
     ],
     "alts": [],
-    "note": "on weekends で「週末に」という意味になります。"
+    "note": "on weekends で「週末に」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-005",
@@ -212,7 +226,8 @@
     "answer": "weekend",
     "choices": [],
     "alts": [],
-    "note": "on weekends で「週末に」という意味になります。"
+    "note": "on weekends で「週末に」という意味になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-006",
@@ -231,7 +246,8 @@
       "でも",
       "けれども"
     ],
-    "note": "反対の内容をつなぐときに使います。"
+    "note": "反対の内容をつなぐときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-006",
@@ -246,7 +262,8 @@
       "together"
     ],
     "alts": [],
-    "note": "反対の内容をつなぐときに使います。"
+    "note": "反対の内容をつなぐときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-006",
@@ -256,7 +273,8 @@
     "answer": "but",
     "choices": [],
     "alts": [],
-    "note": "反対の内容をつなぐときに使います。"
+    "note": "反対の内容をつなぐときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-007",
@@ -274,7 +292,8 @@
       "しつもん",
       "問い"
     ],
-    "note": "I have a question for you. で「あなたに質問があります」です。"
+    "note": "I have a question for you. で「あなたに質問があります」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-007",
@@ -289,7 +308,8 @@
       "notebook"
     ],
     "alts": [],
-    "note": "I have a question for you. で「あなたに質問があります」です。"
+    "note": "I have a question for you. で「あなたに質問があります」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-007",
@@ -299,7 +319,8 @@
     "answer": "question",
     "choices": [],
     "alts": [],
-    "note": "I have a question for you. で「あなたに質問があります」です。"
+    "note": "I have a question for you. で「あなたに質問があります」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-008",
@@ -318,7 +339,8 @@
       "いいですよ",
       "たしかに"
     ],
-    "note": "相手にたずねられて快く引き受けるときに使います。"
+    "note": "相手にたずねられて快く引き受けるときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-008",
@@ -333,7 +355,8 @@
       "goodbye"
     ],
     "alts": [],
-    "note": "相手にたずねられて快く引き受けるときに使います。"
+    "note": "相手にたずねられて快く引き受けるときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-008",
@@ -343,7 +366,8 @@
     "answer": "sure",
     "choices": [],
     "alts": [],
-    "note": "相手にたずねられて快く引き受けるときに使います。"
+    "note": "相手にたずねられて快く引き受けるときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-009",
@@ -361,7 +385,8 @@
       "〜のあいだに",
       "〜の間"
     ],
-    "note": "during lunch break で「昼休みの間に」です。"
+    "note": "during lunch break で「昼休みの間に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-009",
@@ -376,7 +401,8 @@
       "from"
     ],
     "alts": [],
-    "note": "during lunch break で「昼休みの間に」です。"
+    "note": "during lunch break で「昼休みの間に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-009",
@@ -386,7 +412,8 @@
     "answer": "during",
     "choices": [],
     "alts": [],
-    "note": "during lunch break で「昼休みの間に」です。"
+    "note": "during lunch break で「昼休みの間に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-010",
@@ -405,7 +432,8 @@
       "休み",
       "きゅうけい"
     ],
-    "note": "lunch break で「昼休み」です。"
+    "note": "lunch break で「昼休み」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-010",
@@ -420,7 +448,8 @@
       "dinner"
     ],
     "alts": [],
-    "note": "lunch break で「昼休み」です。"
+    "note": "lunch break で「昼休み」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-010",
@@ -430,7 +459,8 @@
     "answer": "break",
     "choices": [],
     "alts": [],
-    "note": "lunch break で「昼休み」です。"
+    "note": "lunch break で「昼休み」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-011",
@@ -448,7 +478,8 @@
       "あした",
       "あす"
     ],
-    "note": "m が1つ、r が2つなのでつづりに注意しましょう。"
+    "note": "m が1つ、r が2つなのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-011",
@@ -463,7 +494,8 @@
       "weekend"
     ],
     "alts": [],
-    "note": "m が1つ、r が2つなのでつづりに注意しましょう。"
+    "note": "m が1つ、r が2つなのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-011",
@@ -473,7 +505,8 @@
     "answer": "tomorrow",
     "choices": [],
     "alts": [],
-    "note": "m が1つ、r が2つなのでつづりに注意しましょう。"
+    "note": "m が1つ、r が2つなのでつづりに注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-012",
@@ -492,7 +525,8 @@
       "何か",
       "どんな"
     ],
-    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。"
+    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-012",
@@ -507,7 +541,8 @@
       "some"
     ],
     "alts": [],
-    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。"
+    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-012",
@@ -517,7 +552,8 @@
     "answer": "any",
     "choices": [],
     "alts": [],
-    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。"
+    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-013",
@@ -535,7 +571,8 @@
       "いくつかの",
       "少しの"
     ],
-    "note": "drink some tea で「お茶を少し飲む」です。"
+    "note": "drink some tea で「お茶を少し飲む」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-013",
@@ -550,7 +587,8 @@
       "where"
     ],
     "alts": [],
-    "note": "drink some tea で「お茶を少し飲む」です。"
+    "note": "drink some tea で「お茶を少し飲む」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-013",
@@ -560,7 +598,8 @@
     "answer": "some",
     "choices": [],
     "alts": [],
-    "note": "drink some tea で「お茶を少し飲む」です。"
+    "note": "drink some tea で「お茶を少し飲む」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-014",
@@ -579,7 +618,8 @@
       "閉める",
       "しめる"
     ],
-    "note": "close your book で「本を閉じなさい」です。"
+    "note": "close your book で「本を閉じなさい」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-014",
@@ -594,7 +634,8 @@
       "wash"
     ],
     "alts": [],
-    "note": "close your book で「本を閉じなさい」です。"
+    "note": "close your book で「本を閉じなさい」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-014",
@@ -604,7 +645,8 @@
     "answer": "close",
     "choices": [],
     "alts": [],
-    "note": "close your book で「本を閉じなさい」です。"
+    "note": "close your book で「本を閉じなさい」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-015",
@@ -621,7 +663,8 @@
     "alts": [
       "うた"
     ],
-    "note": "sing a song で「歌をうたう」です。"
+    "note": "sing a song で「歌をうたう」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-015",
@@ -636,7 +679,8 @@
       "flower"
     ],
     "alts": [],
-    "note": "sing a song で「歌をうたう」です。"
+    "note": "sing a song で「歌をうたう」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-015",
@@ -646,7 +690,8 @@
     "answer": "song",
     "choices": [],
     "alts": [],
-    "note": "sing a song で「歌をうたう」です。"
+    "note": "sing a song で「歌をうたう」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-016",
@@ -665,7 +710,8 @@
       "かく",
       "絵を描く"
     ],
-    "note": "draw pictures で「絵を描く」です。文字は write を使います。"
+    "note": "draw pictures で「絵を描く」です。文字は write を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-016",
@@ -680,7 +726,8 @@
       "watch"
     ],
     "alts": [],
-    "note": "draw pictures で「絵を描く」です。文字は write を使います。"
+    "note": "draw pictures で「絵を描く」です。文字は write を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-016",
@@ -690,7 +737,8 @@
     "answer": "draw",
     "choices": [],
     "alts": [],
-    "note": "draw pictures で「絵を描く」です。文字は write を使います。"
+    "note": "draw pictures で「絵を描く」です。文字は write を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-017",
@@ -709,7 +757,8 @@
       "写真",
       "え"
     ],
-    "note": "複数形は pictures です。"
+    "note": "複数形は pictures です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-017",
@@ -724,7 +773,8 @@
       "song"
     ],
     "alts": [],
-    "note": "複数形は pictures です。"
+    "note": "複数形は pictures です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-017",
@@ -734,7 +784,8 @@
     "answer": "picture",
     "choices": [],
     "alts": [],
-    "note": "複数形は pictures です。"
+    "note": "複数形は pictures です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-018",
@@ -753,7 +804,8 @@
       "散歩させる",
       "あるく"
     ],
-    "note": "walk your dog で「犬の散歩をする」です。"
+    "note": "walk your dog で「犬の散歩をする」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-018",
@@ -768,7 +820,8 @@
       "clean"
     ],
     "alts": [],
-    "note": "walk your dog で「犬の散歩をする」です。"
+    "note": "walk your dog で「犬の散歩をする」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-018",
@@ -778,7 +831,8 @@
     "answer": "walk",
     "choices": [],
     "alts": [],
-    "note": "walk your dog で「犬の散歩をする」です。"
+    "note": "walk your dog で「犬の散歩をする」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-019",
@@ -797,7 +851,8 @@
       "観る",
       "みる"
     ],
-    "note": "watch TV / watch movies のように使います。"
+    "note": "watch TV / watch movies のように使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-019",
@@ -812,7 +867,8 @@
       "make"
     ],
     "alts": [],
-    "note": "watch TV / watch movies のように使います。"
+    "note": "watch TV / watch movies のように使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-019",
@@ -822,7 +878,8 @@
     "answer": "watch",
     "choices": [],
     "alts": [],
-    "note": "watch TV / watch movies のように使います。"
+    "note": "watch TV / watch movies のように使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-020",
@@ -840,7 +897,8 @@
       "掃除する",
       "きれいにする"
     ],
-    "note": "clean your room で「部屋を掃除する」です。"
+    "note": "clean your room で「部屋を掃除する」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-020",
@@ -855,7 +913,8 @@
       "close"
     ],
     "alts": [],
-    "note": "clean your room で「部屋を掃除する」です。"
+    "note": "clean your room で「部屋を掃除する」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-020",
@@ -865,7 +924,8 @@
     "answer": "clean",
     "choices": [],
     "alts": [],
-    "note": "clean your room で「部屋を掃除する」です。"
+    "note": "clean your room で「部屋を掃除する」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-021",
@@ -884,7 +944,8 @@
       "少女",
       "おんなのこ"
     ],
-    "note": "複数形は s をつけて girls です。"
+    "note": "複数形は s をつけて girls です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-021",
@@ -899,7 +960,8 @@
       "student"
     ],
     "alts": [],
-    "note": "複数形は s をつけて girls です。"
+    "note": "複数形は s をつけて girls です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-021",
@@ -909,7 +971,8 @@
     "answer": "girl",
     "choices": [],
     "alts": [],
-    "note": "複数形は s をつけて girls です。"
+    "note": "複数形は s をつけて girls です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-022",
@@ -928,7 +991,8 @@
       "画家",
       "アーティスト"
     ],
-    "note": "art（美術・芸術）＋ ist（人）です。"
+    "note": "art（美術・芸術）＋ ist（人）です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-022",
@@ -943,7 +1007,8 @@
       "doctor"
     ],
     "alts": [],
-    "note": "art（美術・芸術）＋ ist（人）です。"
+    "note": "art（美術・芸術）＋ ist（人）です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-022",
@@ -953,7 +1018,8 @@
     "answer": "artist",
     "choices": [],
     "alts": [],
-    "note": "art（美術・芸術）＋ ist（人）です。"
+    "note": "art（美術・芸術）＋ ist（人）です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-023",
@@ -971,7 +1037,8 @@
       "カエル",
       "蛙"
     ],
-    "note": "複数形は frogs です。"
+    "note": "複数形は frogs です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-023",
@@ -986,7 +1053,8 @@
       "rabbit"
     ],
     "alts": [],
-    "note": "複数形は frogs です。"
+    "note": "複数形は frogs です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-023",
@@ -996,7 +1064,8 @@
     "answer": "frog",
     "choices": [],
     "alts": [],
-    "note": "複数形は frogs です。"
+    "note": "複数形は frogs です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-01-024",
@@ -1014,7 +1083,8 @@
       "鉛筆",
       "ペンシル"
     ],
-    "note": "複数形は pencils です。"
+    "note": "複数形は pencils です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-02-024",
@@ -1029,7 +1099,8 @@
       "desk"
     ],
     "alts": [],
-    "note": "複数形は pencils です。"
+    "note": "複数形は pencils です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-03-024",
@@ -1039,7 +1110,8 @@
     "answer": "pencil",
     "choices": [],
     "alts": [],
-    "note": "複数形は pencils です。"
+    "note": "複数形は pencils です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-001",
@@ -1057,7 +1129,8 @@
       "いえで",
       "自宅で"
     ],
-    "note": "I have a dog at home. で「家で犬を飼っています」です。"
+    "note": "I have a dog at home. で「家で犬を飼っています」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-001",
@@ -1072,7 +1145,8 @@
       "in the music room"
     ],
     "alts": [],
-    "note": "I have a dog at home. で「家で犬を飼っています」です。"
+    "note": "I have a dog at home. で「家で犬を飼っています」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-001",
@@ -1082,7 +1156,8 @@
     "answer": "at home",
     "choices": [],
     "alts": [],
-    "note": "I have a dog at home. で「家で犬を飼っています」です。"
+    "note": "I have a dog at home. で「家で犬を飼っています」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-002",
@@ -1101,7 +1176,8 @@
       "すごく",
       "たいへん"
     ],
-    "note": "I like baseball very much. のように文の終わりに置きます。"
+    "note": "I like baseball very much. のように文の終わりに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-002",
@@ -1116,7 +1192,8 @@
       "just now"
     ],
     "alts": [],
-    "note": "I like baseball very much. のように文の終わりに置きます。"
+    "note": "I like baseball very much. のように文の終わりに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-002",
@@ -1126,7 +1203,8 @@
     "answer": "very much",
     "choices": [],
     "alts": [],
-    "note": "I like baseball very much. のように文の終わりに置きます。"
+    "note": "I like baseball very much. のように文の終わりに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-003",
@@ -1144,7 +1222,8 @@
       "ほうかごに",
       "放課後"
     ],
-    "note": "after（〜の後）＋ school（学校）で「放課後」です。"
+    "note": "after（〜の後）＋ school（学校）で「放課後」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-003",
@@ -1159,7 +1238,8 @@
       "before dinner"
     ],
     "alts": [],
-    "note": "after（〜の後）＋ school（学校）で「放課後」です。"
+    "note": "after（〜の後）＋ school（学校）で「放課後」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-003",
@@ -1169,7 +1249,8 @@
     "answer": "after school",
     "choices": [],
     "alts": [],
-    "note": "after（〜の後）＋ school（学校）で「放課後」です。"
+    "note": "after（〜の後）＋ school（学校）で「放課後」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-004",
@@ -1187,7 +1268,8 @@
       "しゅうまつに",
       "土日に"
     ],
-    "note": "前置詞は on を使います。"
+    "note": "前置詞は on を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-004",
@@ -1202,7 +1284,8 @@
       "on Sundays"
     ],
     "alts": [],
-    "note": "前置詞は on を使います。"
+    "note": "前置詞は on を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-004",
@@ -1212,7 +1295,8 @@
     "answer": "on weekends",
     "choices": [],
     "alts": [],
-    "note": "前置詞は on を使います。"
+    "note": "前置詞は on を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-005",
@@ -1230,7 +1314,8 @@
       "〜をみる",
       "〜に目を向ける"
     ],
-    "note": "Look at my notebooks! で「私のノートを見て！」です。"
+    "note": "Look at my notebooks! で「私のノートを見て！」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-005",
@@ -1245,7 +1330,8 @@
       "use"
     ],
     "alts": [],
-    "note": "Look at my notebooks! で「私のノートを見て！」です。"
+    "note": "Look at my notebooks! で「私のノートを見て！」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-005",
@@ -1255,7 +1341,8 @@
     "answer": "look at",
     "choices": [],
     "alts": [],
-    "note": "Look at my notebooks! で「私のノートを見て！」です。"
+    "note": "Look at my notebooks! で「私のノートを見て！」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-006",
@@ -1273,7 +1360,8 @@
       "ひるやすみ",
       "昼休憩"
     ],
-    "note": "during lunch break で「昼休みの間に」です。"
+    "note": "during lunch break で「昼休みの間に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-006",
@@ -1288,7 +1376,8 @@
       "breakfast"
     ],
     "alts": [],
-    "note": "during lunch break で「昼休みの間に」です。"
+    "note": "during lunch break で「昼休みの間に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-006",
@@ -1298,7 +1387,8 @@
     "answer": "lunch break",
     "choices": [],
     "alts": [],
-    "note": "during lunch break で「昼休みの間に」です。"
+    "note": "during lunch break で「昼休みの間に」です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-007",
@@ -1317,7 +1407,8 @@
       "何個",
       "何人"
     ],
-    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。"
+    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-007",
@@ -1332,7 +1423,8 @@
       "When"
     ],
     "alts": [],
-    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。"
+    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-007",
@@ -1342,7 +1434,8 @@
     "answer": "How many",
     "choices": [],
     "alts": [],
-    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。"
+    "note": "後ろには必ず複数形の名詞を置きます（例：How many pencils）。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-008",
@@ -1360,7 +1453,8 @@
       "おふろに入る",
       "入浴する"
     ],
-    "note": "bath はお風呂という意味です。"
+    "note": "bath はお風呂という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-008",
@@ -1375,7 +1469,8 @@
       "clean your room"
     ],
     "alts": [],
-    "note": "bath はお風呂という意味です。"
+    "note": "bath はお風呂という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-008",
@@ -1385,7 +1480,8 @@
     "answer": "take a bath",
     "choices": [],
     "alts": [],
-    "note": "bath はお風呂という意味です。"
+    "note": "bath はお風呂という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-009",
@@ -1403,7 +1499,8 @@
       "かおをあらう",
       "洗顔する"
     ],
-    "note": "命令文で「顔を洗いなさい」の意味にもなります。"
+    "note": "命令文で「顔を洗いなさい」の意味にもなります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-009",
@@ -1418,7 +1515,8 @@
       "write your name"
     ],
     "alts": [],
-    "note": "命令文で「顔を洗いなさい」の意味にもなります。"
+    "note": "命令文で「顔を洗いなさい」の意味にもなります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-009",
@@ -1428,7 +1526,8 @@
     "answer": "wash your face",
     "choices": [],
     "alts": [],
-    "note": "命令文で「顔を洗いなさい」の意味にもなります。"
+    "note": "命令文で「顔を洗いなさい」の意味にもなります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-07-010",
@@ -1446,7 +1545,8 @@
       "へやをそうじする",
       "自分の部屋を掃除する"
     ],
-    "note": "動作を表す動詞で始めると命令文になります。"
+    "note": "動作を表す動詞で始めると命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-08-010",
@@ -1461,7 +1561,8 @@
       "cook dinner"
     ],
     "alts": [],
-    "note": "動作を表す動詞で始めると命令文になります。"
+    "note": "動作を表す動詞で始めると命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-09-010",
@@ -1471,7 +1572,8 @@
     "answer": "clean your room",
     "choices": [],
     "alts": [],
-    "note": "動作を表す動詞で始めると命令文になります。"
+    "note": "動作を表す動詞で始めると命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-001",
@@ -1489,7 +1591,8 @@
       "家で犬を飼っています。",
       "わたしは家で犬を飼っています。"
     ],
-    "note": "ペットを「飼っている」ときも have を使います。"
+    "note": "ペットを「飼っている」ときも have を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-001",
@@ -1504,7 +1607,8 @@
       "I have a frog at home."
     ],
     "alts": [],
-    "note": "ペットを「飼っている」ときも have を使います。"
+    "note": "ペットを「飼っている」ときも have を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-001",
@@ -1514,7 +1618,8 @@
     "answer": "I have a dog at home.",
     "choices": [],
     "alts": [],
-    "note": "ペットを「飼っている」ときも have を使います。"
+    "note": "ペットを「飼っている」ときも have を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-002",
@@ -1532,7 +1637,8 @@
       "かえるを5匹飼っています。",
       "私は5匹のかえるを飼っています。"
     ],
-    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。"
+    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-002",
@@ -1547,7 +1653,8 @@
       "I have five dogs."
     ],
     "alts": [],
-    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。"
+    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-002",
@@ -1557,7 +1664,8 @@
     "answer": "I have five frogs.",
     "choices": [],
     "alts": [],
-    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。"
+    "note": "数が2つ以上のときは名詞の最後に s をつけて複数形にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-003",
@@ -1575,7 +1683,8 @@
       "わたしはかえるが好きではありません。",
       "かえるは好きではありません。"
     ],
-    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。"
+    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-003",
@@ -1592,7 +1701,8 @@
     "alts": [
       "I do not like frogs."
     ],
-    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。"
+    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-003",
@@ -1604,7 +1714,8 @@
     "alts": [
       "I do not like frogs."
     ],
-    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。"
+    "note": "一般動詞の否定文は動詞の前に don't (do not) を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-004",
@@ -1622,7 +1733,8 @@
       "毎日犬の散歩をしますか。",
       "あなたは毎日犬を散歩させますか。"
     ],
-    "note": "一般動詞の疑問文は文の最初に Do を置きます。"
+    "note": "一般動詞の疑問文は文の最初に Do を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-004",
@@ -1637,7 +1749,8 @@
       "Do you walk your dog on weekends?"
     ],
     "alts": [],
-    "note": "一般動詞の疑問文は文の最初に Do を置きます。"
+    "note": "一般動詞の疑問文は文の最初に Do を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-004",
@@ -1647,7 +1760,8 @@
     "answer": "Do you walk your dog every day?",
     "choices": [],
     "alts": [],
-    "note": "一般動詞の疑問文は文の最初に Do を置きます。"
+    "note": "一般動詞の疑問文は文の最初に Do を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-005",
@@ -1665,7 +1779,8 @@
       "いいえ、ちがいます。",
       "いいえ、しません"
     ],
-    "note": "Do you 〜? の疑問文には do / don't を使って答えます。"
+    "note": "Do you 〜? の疑問文には do / don't を使って答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-005",
@@ -1682,7 +1797,8 @@
     "alts": [
       "No, I do not."
     ],
-    "note": "Do you 〜? の疑問文には do / don't を使って答えます。"
+    "note": "Do you 〜? の疑問文には do / don't を使って答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-005",
@@ -1694,7 +1810,8 @@
     "alts": [
       "No, I do not."
     ],
-    "note": "Do you 〜? の疑問文には do / don't を使って答えます。"
+    "note": "Do you 〜? の疑問文には do / don't を使って答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-006",
@@ -1711,7 +1828,8 @@
     "alts": [
       "いつ犬の散歩をしますか。"
     ],
-    "note": "When の後ろは Do you 〜? の疑問文の語順にします。"
+    "note": "When の後ろは Do you 〜? の疑問文の語順にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-006",
@@ -1726,7 +1844,8 @@
       "When do you play baseball?"
     ],
     "alts": [],
-    "note": "When の後ろは Do you 〜? の疑問文の語順にします。"
+    "note": "When の後ろは Do you 〜? の疑問文の語順にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-006",
@@ -1736,7 +1855,8 @@
     "answer": "When do you walk your dog?",
     "choices": [],
     "alts": [],
-    "note": "When の後ろは Do you 〜? の疑問文の語順にします。"
+    "note": "When の後ろは Do you 〜? の疑問文の語順にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-007",
@@ -1754,7 +1874,8 @@
       "毎日テニスをします。",
       "わたしは毎日テニスをします。"
     ],
-    "note": "スポーツのときは play の後ろに the はつけません。"
+    "note": "スポーツのときは play の後ろに the はつけません。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-007",
@@ -1769,7 +1890,8 @@
       "I don't play tennis every day."
     ],
     "alts": [],
-    "note": "スポーツのときは play の後ろに the はつけません。"
+    "note": "スポーツのときは play の後ろに the はつけません。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-007",
@@ -1779,7 +1901,8 @@
     "answer": "I play tennis every day.",
     "choices": [],
     "alts": [],
-    "note": "スポーツのときは play の後ろに the はつけません。"
+    "note": "スポーツのときは play の後ろに the はつけません。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-008",
@@ -1797,7 +1920,8 @@
       "ときどきピアノを弾きます。",
       "私は時々ピアノをひきます。"
     ],
-    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-008",
@@ -1812,7 +1936,8 @@
       "I can't play the piano."
     ],
     "alts": [],
-    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-008",
@@ -1822,7 +1947,8 @@
     "answer": "I sometimes play the piano.",
     "choices": [],
     "alts": [],
-    "note": "楽器を演奏するときは play the ＋楽器名 にします。"
+    "note": "楽器を演奏するときは play the ＋楽器名 にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-009",
@@ -1840,7 +1966,8 @@
       "毎日絵を描きます。",
       "わたしは毎日絵を描きます。"
     ],
-    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。"
+    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-009",
@@ -1855,7 +1982,8 @@
       "I listen to music every day."
     ],
     "alts": [],
-    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。"
+    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-009",
@@ -1865,7 +1993,8 @@
     "answer": "I draw pictures every day.",
     "choices": [],
     "alts": [],
-    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。"
+    "note": "ふだんの習慣を表すときも一般動詞の現在形を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-010",
@@ -1883,7 +2012,8 @@
       "わたしは絵を描きません。",
       "絵は描きません。"
     ],
-    "note": "don't の後ろは動詞の原形を置きます。"
+    "note": "don't の後ろは動詞の原形を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-010",
@@ -1900,7 +2030,8 @@
     "alts": [
       "I do not draw pictures."
     ],
-    "note": "don't の後ろは動詞の原形を置きます。"
+    "note": "don't の後ろは動詞の原形を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-010",
@@ -1912,7 +2043,8 @@
     "alts": [
       "I do not draw pictures."
     ],
-    "note": "don't の後ろは動詞の原形を置きます。"
+    "note": "don't の後ろは動詞の原形を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-011",
@@ -1930,7 +2062,8 @@
       "私のノートを見て！",
       "ぼくのノートを見てください。"
     ],
-    "note": "Look at 〜 で「〜を見る」の命令文になります。"
+    "note": "Look at 〜 で「〜を見る」の命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-011",
@@ -1947,7 +2080,8 @@
     "alts": [
       "Look at my notebooks."
     ],
-    "note": "Look at 〜 で「〜を見る」の命令文になります。"
+    "note": "Look at 〜 で「〜を見る」の命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-011",
@@ -1959,7 +2093,8 @@
     "alts": [
       "Look at my notebooks."
     ],
-    "note": "Look at 〜 で「〜を見る」の命令文になります。"
+    "note": "Look at 〜 で「〜を見る」の命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-012",
@@ -1977,7 +2112,8 @@
       "あなたに質問があるのですが。",
       "君に質問があります。"
     ],
-    "note": "相手に質問を切り出すときの定番フレーズです。"
+    "note": "相手に質問を切り出すときの定番フレーズです。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-012",
@@ -1992,7 +2128,8 @@
       "What question do you have?"
     ],
     "alts": [],
-    "note": "相手に質問を切り出すときの定番フレーズです。"
+    "note": "相手に質問を切り出すときの定番フレーズです。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-012",
@@ -2002,7 +2139,8 @@
     "answer": "I have a question for you.",
     "choices": [],
     "alts": [],
-    "note": "相手に質問を切り出すときの定番フレーズです。"
+    "note": "相手に質問を切り出すときの定番フレーズです。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-013",
@@ -2020,7 +2158,8 @@
       "野球は好きですか。",
       "君は野球が好きですか。"
     ],
-    "note": "Yes, I do. / No, I don't. で答えます。"
+    "note": "Yes, I do. / No, I don't. で答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-013",
@@ -2035,7 +2174,8 @@
       "I like baseball."
     ],
     "alts": [],
-    "note": "Yes, I do. / No, I don't. で答えます。"
+    "note": "Yes, I do. / No, I don't. で答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-013",
@@ -2045,7 +2185,8 @@
     "answer": "Do you like baseball?",
     "choices": [],
     "alts": [],
-    "note": "Yes, I do. / No, I don't. で答えます。"
+    "note": "Yes, I do. / No, I don't. で答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-014",
@@ -2062,7 +2203,8 @@
     "alts": [
       "いつバドミントンをしますか。"
     ],
-    "note": "During lunch break.（昼休み中です）のように答えます。"
+    "note": "During lunch break.（昼休み中です）のように答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-014",
@@ -2077,7 +2219,8 @@
       "Do you play badminton?"
     ],
     "alts": [],
-    "note": "During lunch break.（昼休み中です）のように答えます。"
+    "note": "During lunch break.（昼休み中です）のように答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-014",
@@ -2087,7 +2230,8 @@
     "answer": "When do you play badminton?",
     "choices": [],
     "alts": [],
-    "note": "During lunch break.（昼休み中です）のように答えます。"
+    "note": "During lunch break.（昼休み中です）のように答えます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-015",
@@ -2105,7 +2249,8 @@
       "あしたいっしょに遊びましょう。",
       "明日一緒にしましょう。"
     ],
-    "note": "Yes, let's.（はい、そうしましょう）で返事できます。"
+    "note": "Yes, let's.（はい、そうしましょう）で返事できます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-015",
@@ -2120,7 +2265,8 @@
       "Let's study together tomorrow."
     ],
     "alts": [],
-    "note": "Yes, let's.（はい、そうしましょう）で返事できます。"
+    "note": "Yes, let's.（はい、そうしましょう）で返事できます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-015",
@@ -2130,7 +2276,8 @@
     "answer": "Let's play together tomorrow.",
     "choices": [],
     "alts": [],
-    "note": "Yes, let's.（はい、そうしましょう）で返事できます。"
+    "note": "Yes, let's.（はい、そうしましょう）で返事できます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-016",
@@ -2148,7 +2295,8 @@
       "何本のえんぴつが見えますか。",
       "えんぴつがいくつ見えますか。"
     ],
-    "note": "How many ＋複数名詞＋do you see? で数をたずねます。"
+    "note": "How many ＋複数名詞＋do you see? で数をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-016",
@@ -2163,7 +2311,8 @@
       "Do you like pencils?"
     ],
     "alts": [],
-    "note": "How many ＋複数名詞＋do you see? で数をたずねます。"
+    "note": "How many ＋複数名詞＋do you see? で数をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-016",
@@ -2173,7 +2322,8 @@
     "answer": "How many pencils do you see?",
     "choices": [],
     "alts": [],
-    "note": "How many ＋複数名詞＋do you see? で数をたずねます。"
+    "note": "How many ＋複数名詞＋do you see? で数をたずねます。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-017",
@@ -2191,7 +2341,8 @@
       "えんぴつが2本見えます。",
       "2本のえんぴつが見えます。"
     ],
-    "note": "2本以上なので pencil に s をつけて pencils にします。"
+    "note": "2本以上なので pencil に s をつけて pencils にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-017",
@@ -2206,7 +2357,8 @@
       "I see two flowers."
     ],
     "alts": [],
-    "note": "2本以上なので pencil に s をつけて pencils にします。"
+    "note": "2本以上なので pencil に s をつけて pencils にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-017",
@@ -2216,7 +2368,8 @@
     "answer": "I see two pencils.",
     "choices": [],
     "alts": [],
-    "note": "2本以上なので pencil に s をつけて pencils にします。"
+    "note": "2本以上なので pencil に s をつけて pencils にします。",
+    "enabled": true
   },
   {
     "id": "j1-P02-04-018",
@@ -2234,7 +2387,8 @@
       "野球をするな。",
       "野球をしないでください。"
     ],
-    "note": "動詞の前に Don't を置くと禁止の命令文になります。"
+    "note": "動詞の前に Don't を置くと禁止の命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-05-018",
@@ -2251,7 +2405,8 @@
     "alts": [
       "Do not play baseball."
     ],
-    "note": "動詞の前に Don't を置くと禁止の命令文になります。"
+    "note": "動詞の前に Don't を置くと禁止の命令文になります。",
+    "enabled": true
   },
   {
     "id": "j1-P02-06-018",
@@ -2263,6 +2418,7 @@
     "alts": [
       "Do not play baseball."
     ],
-    "note": "動詞の前に Don't を置くと禁止の命令文になります。"
+    "note": "動詞の前に Don't を置くと禁止の命令文になります。",
+    "enabled": true
   }
 ]

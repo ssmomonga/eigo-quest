@@ -12,7 +12,8 @@
       "まったく"
     ],
     "alts": [],
-    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。"
+    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-001",
@@ -27,7 +28,8 @@
       "never"
     ],
     "alts": [],
-    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。"
+    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-001",
@@ -37,7 +39,8 @@
     "answer": "always",
     "choices": [],
     "alts": [],
-    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。"
+    "note": "頻度をあらわす副詞。be動詞の後ろ、一般動詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-002",
@@ -55,7 +58,8 @@
       "を横切って",
       "横切って"
     ],
-    "note": "前置詞。道や川などの向こう側へ渡るイメージ。"
+    "note": "前置詞。道や川などの向こう側へ渡るイメージ。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-002",
@@ -70,7 +74,8 @@
       "during"
     ],
     "alts": [],
-    "note": "前置詞。道や川などの向こう側へ渡るイメージ。"
+    "note": "前置詞。道や川などの向こう側へ渡るイメージ。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-002",
@@ -80,7 +85,8 @@
     "answer": "across",
     "choices": [],
     "alts": [],
-    "note": "前置詞。道や川などの向こう側へ渡るイメージ。"
+    "note": "前置詞。道や川などの向こう側へ渡るイメージ。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-003",
@@ -99,7 +105,8 @@
       "～のあちこちに",
       "あちこちに"
     ],
-    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。"
+    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-003",
@@ -114,7 +121,8 @@
       "near"
     ],
     "alts": [],
-    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。"
+    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-003",
@@ -124,7 +132,8 @@
     "answer": "around",
     "choices": [],
     "alts": [],
-    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。"
+    "note": "前置詞・副詞。around the world（世界中を）のようにも使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-004",
@@ -139,7 +148,8 @@
       "冬"
     ],
     "alts": [],
-    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。"
+    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-004",
@@ -154,7 +164,8 @@
       "winter"
     ],
     "alts": [],
-    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。"
+    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-004",
@@ -164,7 +175,8 @@
     "answer": "autumn",
     "choices": [],
     "alts": [],
-    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。"
+    "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-005",
@@ -183,7 +195,8 @@
       "なぜなら～だから",
       "～なので"
     ],
-    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。"
+    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-005",
@@ -198,7 +211,8 @@
       "until"
     ],
     "alts": [],
-    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。"
+    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-005",
@@ -208,7 +222,8 @@
     "answer": "because",
     "choices": [],
     "alts": [],
-    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。"
+    "note": "理由を説明する接続詞。Why ...? の質問に答えるときによく使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-006",
@@ -225,7 +240,8 @@
     "alts": [
       "の前に"
     ],
-    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。"
+    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-006",
@@ -240,7 +256,8 @@
       "until"
     ],
     "alts": [],
-    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。"
+    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-006",
@@ -250,7 +267,8 @@
     "answer": "before",
     "choices": [],
     "alts": [],
-    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。"
+    "note": "時間や順序の前後をあらわす前置詞。反対語は after（～のあとに）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-007",
@@ -265,7 +283,8 @@
       "ねむい"
     ],
     "alts": [],
-    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。"
+    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-007",
@@ -280,7 +299,8 @@
       "early"
     ],
     "alts": [],
-    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。"
+    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-007",
@@ -290,7 +310,8 @@
     "answer": "busy",
     "choices": [],
     "alts": [],
-    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。"
+    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-008",
@@ -305,7 +326,8 @@
       "親切な"
     ],
     "alts": [],
-    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。"
+    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-008",
@@ -320,7 +342,8 @@
       "kind"
     ],
     "alts": [],
-    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。"
+    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-008",
@@ -330,7 +353,8 @@
     "answer": "careful",
     "choices": [],
     "alts": [],
-    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。"
+    "note": "形容詞。Be careful!（気をつけて！）はよく使う表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-009",
@@ -345,7 +369,8 @@
       "参加する"
     ],
     "alts": [],
-    "note": "動詞。いくつかの中から1つを決めるときに使う。"
+    "note": "動詞。いくつかの中から1つを決めるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-009",
@@ -360,7 +385,8 @@
       "join"
     ],
     "alts": [],
-    "note": "動詞。いくつかの中から1つを決めるときに使う。"
+    "note": "動詞。いくつかの中から1つを決めるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-009",
@@ -370,7 +396,8 @@
     "answer": "choose",
     "choices": [],
     "alts": [],
-    "note": "動詞。いくつかの中から1つを決めるときに使う。"
+    "note": "動詞。いくつかの中から1つを決めるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-010",
@@ -385,7 +412,8 @@
       "閉じる"
     ],
     "alts": [],
-    "note": "動詞。clean my room（部屋を掃除する）のように使う。"
+    "note": "動詞。clean my room（部屋を掃除する）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-010",
@@ -400,7 +428,8 @@
       "close"
     ],
     "alts": [],
-    "note": "動詞。clean my room（部屋を掃除する）のように使う。"
+    "note": "動詞。clean my room（部屋を掃除する）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-010",
@@ -410,7 +439,8 @@
     "answer": "clean",
     "choices": [],
     "alts": [],
-    "note": "動詞。clean my room（部屋を掃除する）のように使う。"
+    "note": "動詞。clean my room（部屋を掃除する）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-011",
@@ -425,7 +455,8 @@
       "歩く"
     ],
     "alts": [],
-    "note": "動詞。最後の b は発音しない（サイレント b）。"
+    "note": "動詞。最後の b は発音しない（サイレント b）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-011",
@@ -440,7 +471,8 @@
       "walk"
     ],
     "alts": [],
-    "note": "動詞。最後の b は発音しない（サイレント b）。"
+    "note": "動詞。最後の b は発音しない（サイレント b）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-011",
@@ -450,7 +482,8 @@
     "answer": "climb",
     "choices": [],
     "alts": [],
-    "note": "動詞。最後の b は発音しない（サイレント b）。"
+    "note": "動詞。最後の b は発音しない（サイレント b）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-012",
@@ -467,7 +500,8 @@
     "alts": [
       "閉める"
     ],
-    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。"
+    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-012",
@@ -482,7 +516,8 @@
       "carry"
     ],
     "alts": [],
-    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。"
+    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-012",
@@ -492,7 +527,8 @@
     "answer": "close",
     "choices": [],
     "alts": [],
-    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。"
+    "note": "動詞。ドアや本などを閉めるときに使う。反対語は open。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-013",
@@ -507,7 +543,8 @@
       "世界"
     ],
     "alts": [],
-    "note": "名詞。複数形は y を i に変えて countries になる。"
+    "note": "名詞。複数形は y を i に変えて countries になる。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-013",
@@ -522,7 +559,8 @@
       "world"
     ],
     "alts": [],
-    "note": "名詞。複数形は y を i に変えて countries になる。"
+    "note": "名詞。複数形は y を i に変えて countries になる。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-013",
@@ -532,7 +570,8 @@
     "answer": "country",
     "choices": [],
     "alts": [],
-    "note": "名詞。複数形は y を i に変えて countries になる。"
+    "note": "名詞。複数形は y を i に変えて countries になる。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-014",
@@ -547,7 +586,8 @@
       "重要な"
     ],
     "alts": [],
-    "note": "形容詞。反対語は safe（安全な）。"
+    "note": "形容詞。反対語は safe（安全な）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-014",
@@ -562,7 +602,8 @@
       "important"
     ],
     "alts": [],
-    "note": "形容詞。反対語は safe（安全な）。"
+    "note": "形容詞。反対語は safe（安全な）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-014",
@@ -572,7 +613,8 @@
     "answer": "dangerous",
     "choices": [],
     "alts": [],
-    "note": "形容詞。反対語は safe（安全な）。"
+    "note": "形容詞。反対語は safe（安全な）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-015",
@@ -589,7 +631,8 @@
     "alts": [
       "おいしい"
     ],
-    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。"
+    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-015",
@@ -604,7 +647,8 @@
       "fast"
     ],
     "alts": [],
-    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。"
+    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-015",
@@ -614,7 +658,8 @@
     "answer": "delicious",
     "choices": [],
     "alts": [],
-    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。"
+    "note": "形容詞。食べ物や飲み物の味をほめるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-016",
@@ -632,7 +677,8 @@
       "～の間の（いつしか）に",
       "の間に"
     ],
-    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。"
+    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-016",
@@ -647,7 +693,8 @@
       "about"
     ],
     "alts": [],
-    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。"
+    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-016",
@@ -657,7 +704,8 @@
     "answer": "during",
     "choices": [],
     "alts": [],
-    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。"
+    "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-017",
@@ -674,7 +722,8 @@
     "alts": [
       "（時間が）早く"
     ],
-    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。"
+    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-017",
@@ -689,7 +738,8 @@
       "straight"
     ],
     "alts": [],
-    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。"
+    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-017",
@@ -699,7 +749,8 @@
     "answer": "early",
     "choices": [],
     "alts": [],
-    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。"
+    "note": "副詞・形容詞。get up early（早起きする）のように時間について使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-018",
@@ -714,7 +765,8 @@
       "探す"
     ],
     "alts": [],
-    "note": "動詞。enjoy ～ing で「～することを楽しむ」。"
+    "note": "動詞。enjoy ～ing で「～することを楽しむ」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-018",
@@ -729,7 +781,8 @@
       "find"
     ],
     "alts": [],
-    "note": "動詞。enjoy ～ing で「～することを楽しむ」。"
+    "note": "動詞。enjoy ～ing で「～することを楽しむ」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-018",
@@ -739,7 +792,8 @@
     "answer": "enjoy",
     "choices": [],
     "alts": [],
-    "note": "動詞。enjoy ～ing で「～することを楽しむ」。"
+    "note": "動詞。enjoy ～ing で「～することを楽しむ」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-019",
@@ -757,7 +811,8 @@
       "みんな",
       "だれでも"
     ],
-    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。"
+    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-019",
@@ -772,7 +827,8 @@
       "nothing"
     ],
     "alts": [],
-    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。"
+    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-019",
@@ -782,7 +838,8 @@
     "answer": "everyone",
     "choices": [],
     "alts": [],
-    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。"
+    "note": "代名詞。主語になるときは単数あつかい（Everyone likes ...）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-020",
@@ -797,7 +854,8 @@
       "若い"
     ],
     "alts": [],
-    "note": "形容詞。be famous for ～ で「～で有名である」。"
+    "note": "形容詞。be famous for ～ で「～で有名である」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-020",
@@ -812,7 +870,8 @@
       "young"
     ],
     "alts": [],
-    "note": "形容詞。be famous for ～ で「～で有名である」。"
+    "note": "形容詞。be famous for ～ で「～で有名である」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-020",
@@ -822,7 +881,8 @@
     "answer": "famous",
     "choices": [],
     "alts": [],
-    "note": "形容詞。be famous for ～ で「～で有名である」。"
+    "note": "形容詞。be famous for ～ で「～で有名である」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-021",
@@ -840,7 +900,8 @@
       "お気に入りの",
       "大好きな"
     ],
-    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。"
+    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-021",
@@ -855,7 +916,8 @@
       "new"
     ],
     "alts": [],
-    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。"
+    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-021",
@@ -865,7 +927,8 @@
     "answer": "favorite",
     "choices": [],
     "alts": [],
-    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。"
+    "note": "形容詞・名詞。my favorite food（私の大好きな食べ物）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-022",
@@ -882,7 +945,8 @@
     "alts": [
       "終わる"
     ],
-    "note": "動詞。finish my homework（宿題を終える）のように使う。"
+    "note": "動詞。finish my homework（宿題を終える）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-022",
@@ -897,7 +961,8 @@
       "teach"
     ],
     "alts": [],
-    "note": "動詞。finish my homework（宿題を終える）のように使う。"
+    "note": "動詞。finish my homework（宿題を終える）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-022",
@@ -907,7 +972,8 @@
     "answer": "finish",
     "choices": [],
     "alts": [],
-    "note": "動詞。finish my homework（宿題を終える）のように使う。"
+    "note": "動詞。finish my homework（宿題を終える）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-023",
@@ -925,7 +991,8 @@
       "親しみやすい",
       "フレンドリーな"
     ],
-    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。"
+    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-023",
@@ -940,7 +1007,8 @@
       "scary"
     ],
     "alts": [],
-    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。"
+    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-023",
@@ -950,7 +1018,8 @@
     "answer": "friendly",
     "choices": [],
     "alts": [],
-    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。"
+    "note": "形容詞。語尾に -ly がつくが、副詞ではなく形容詞。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-024",
@@ -968,7 +1037,8 @@
       "重要な",
       "大切な"
     ],
-    "note": "形容詞。試験や会話でよく使う基本語。"
+    "note": "形容詞。試験や会話でよく使う基本語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-024",
@@ -983,7 +1053,8 @@
       "expensive"
     ],
     "alts": [],
-    "note": "形容詞。試験や会話でよく使う基本語。"
+    "note": "形容詞。試験や会話でよく使う基本語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-024",
@@ -993,7 +1064,8 @@
     "answer": "important",
     "choices": [],
     "alts": [],
-    "note": "形容詞。試験や会話でよく使う基本語。"
+    "note": "形容詞。試験や会話でよく使う基本語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-025",
@@ -1011,7 +1083,8 @@
       "興味深い",
       "おもしろい"
     ],
-    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。"
+    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-025",
@@ -1026,7 +1099,8 @@
       "tired"
     ],
     "alts": [],
-    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。"
+    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-025",
@@ -1036,7 +1110,8 @@
     "answer": "interesting",
     "choices": [],
     "alts": [],
-    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。"
+    "note": "形容詞。本や話、授業などについて「興味深い」と言うときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-026",
@@ -1054,7 +1129,8 @@
       "参加する",
       "加わる"
     ],
-    "note": "動詞。部活動やイベントなどに加わるときに使う。"
+    "note": "動詞。部活動やイベントなどに加わるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-026",
@@ -1069,7 +1145,8 @@
       "start"
     ],
     "alts": [],
-    "note": "動詞。部活動やイベントなどに加わるときに使う。"
+    "note": "動詞。部活動やイベントなどに加わるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-026",
@@ -1079,7 +1156,8 @@
     "answer": "join",
     "choices": [],
     "alts": [],
-    "note": "動詞。部活動やイベントなどに加わるときに使う。"
+    "note": "動詞。部活動やイベントなどに加わるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-027",
@@ -1096,7 +1174,8 @@
     "alts": [
       "図書室"
     ],
-    "note": "名詞。本を借りたり読んだりする場所。"
+    "note": "名詞。本を借りたり読んだりする場所。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-027",
@@ -1111,7 +1190,8 @@
       "zoo"
     ],
     "alts": [],
-    "note": "名詞。本を借りたり読んだりする場所。"
+    "note": "名詞。本を借りたり読んだりする場所。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-027",
@@ -1121,7 +1201,8 @@
     "answer": "library",
     "choices": [],
     "alts": [],
-    "note": "名詞。本を借りたり読んだりする場所。"
+    "note": "名詞。本を借りたり読んだりする場所。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-028",
@@ -1139,7 +1220,8 @@
       "聞く",
       "耳を傾ける"
     ],
-    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。"
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-028",
@@ -1154,7 +1236,8 @@
       "write"
     ],
     "alts": [],
-    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。"
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-028",
@@ -1164,7 +1247,8 @@
     "answer": "listen",
     "choices": [],
     "alts": [],
-    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。"
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-029",
@@ -1183,7 +1267,8 @@
       "緊張して",
       "緊張した"
     ],
-    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。"
+    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-029",
@@ -1198,7 +1283,8 @@
       "happy"
     ],
     "alts": [],
-    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。"
+    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-029",
@@ -1208,7 +1294,8 @@
     "answer": "nervous",
     "choices": [],
     "alts": [],
-    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。"
+    "note": "形容詞。発表や試合の前などにドキドキする気持ちを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-030",
@@ -1226,7 +1313,8 @@
       "しばしば",
       "よく"
     ],
-    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。"
+    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-030",
@@ -1241,7 +1329,8 @@
       "never"
     ],
     "alts": [],
-    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。"
+    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-030",
@@ -1251,7 +1340,8 @@
     "answer": "often",
     "choices": [],
     "alts": [],
-    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。"
+    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-031",
@@ -1268,7 +1358,8 @@
     "alts": [
       "人気の"
     ],
-    "note": "形容詞。be popular with ～ で「～に人気がある」。"
+    "note": "形容詞。be popular with ～ で「～に人気がある」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-031",
@@ -1283,7 +1374,8 @@
       "quiet"
     ],
     "alts": [],
-    "note": "形容詞。be popular with ～ で「～に人気がある」。"
+    "note": "形容詞。be popular with ～ で「～に人気がある」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-031",
@@ -1293,7 +1385,8 @@
     "answer": "popular",
     "choices": [],
     "alts": [],
-    "note": "形容詞。be popular with ～ で「～に人気がある」。"
+    "note": "形容詞。be popular with ～ で「～に人気がある」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-032",
@@ -1310,7 +1403,8 @@
     "alts": [
       "用意する"
     ],
-    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。"
+    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-032",
@@ -1325,7 +1419,8 @@
       "support"
     ],
     "alts": [],
-    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。"
+    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-032",
@@ -1335,7 +1430,8 @@
     "answer": "prepare",
     "choices": [],
     "alts": [],
-    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。"
+    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-033",
@@ -1353,7 +1449,8 @@
       "おとなしい",
       "静かな"
     ],
-    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。"
+    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-033",
@@ -1368,7 +1465,8 @@
       "loud"
     ],
     "alts": [],
-    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。"
+    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-033",
@@ -1378,7 +1476,8 @@
     "answer": "quiet",
     "choices": [],
     "alts": [],
-    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。"
+    "note": "形容詞。quite（かなり）とつづりを間違えやすいので注意。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-034",
@@ -1396,7 +1495,8 @@
       "準備ができた",
       "用意ができて"
     ],
-    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。"
+    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-034",
@@ -1411,7 +1511,8 @@
       "sleepy"
     ],
     "alts": [],
-    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。"
+    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-034",
@@ -1421,7 +1522,8 @@
     "answer": "ready",
     "choices": [],
     "alts": [],
-    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。"
+    "note": "形容詞。Are you ready?（準備はいいですか？）は定番表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-035",
@@ -1436,7 +1538,8 @@
       "休日"
     ],
     "alts": [],
-    "note": "名詞。spring, summer, autumn, winter の4つがある。"
+    "note": "名詞。spring, summer, autumn, winter の4つがある。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-035",
@@ -1451,7 +1554,8 @@
       "holiday"
     ],
     "alts": [],
-    "note": "名詞。spring, summer, autumn, winter の4つがある。"
+    "note": "名詞。spring, summer, autumn, winter の4つがある。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-035",
@@ -1461,7 +1565,8 @@
     "answer": "season",
     "choices": [],
     "alts": [],
-    "note": "名詞。spring, summer, autumn, winter の4つがある。"
+    "note": "名詞。spring, summer, autumn, winter の4つがある。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-036",
@@ -1476,7 +1581,8 @@
       "ふつう、たいてい"
     ],
     "alts": [],
-    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。"
+    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-036",
@@ -1491,7 +1597,8 @@
       "usually"
     ],
     "alts": [],
-    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。"
+    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-036",
@@ -1501,7 +1608,8 @@
     "answer": "sometimes",
     "choices": [],
     "alts": [],
-    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。"
+    "note": "頻度をあらわす副詞。文頭・文末・一般動詞の前に置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-037",
@@ -1518,7 +1626,8 @@
     "alts": [
       "一緒に"
     ],
-    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。"
+    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-037",
@@ -1533,7 +1642,8 @@
       "finally"
     ],
     "alts": [],
-    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。"
+    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-037",
@@ -1543,7 +1653,8 @@
     "answer": "together",
     "choices": [],
     "alts": [],
-    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。"
+    "note": "副詞。Let's play together.（いっしょに遊ぼう）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-038",
@@ -1561,7 +1672,8 @@
       "ふつう",
       "たいてい"
     ],
-    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。"
+    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-038",
@@ -1576,7 +1688,8 @@
       "never"
     ],
     "alts": [],
-    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。"
+    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-038",
@@ -1586,7 +1699,8 @@
     "answer": "usually",
     "choices": [],
     "alts": [],
-    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。"
+    "note": "頻度をあらわす副詞。always ほどではないが、ほとんどの日に行うことを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-039",
@@ -1601,7 +1715,8 @@
       "風"
     ],
     "alts": [],
-    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。"
+    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-039",
@@ -1616,7 +1731,8 @@
       "wind"
     ],
     "alts": [],
-    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。"
+    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-039",
@@ -1626,7 +1742,8 @@
     "answer": "weather",
     "choices": [],
     "alts": [],
-    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。"
+    "note": "名詞。How is the weather?（天気はどうですか？）のように使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-01-040",
@@ -1641,7 +1758,8 @@
       "小さな"
     ],
     "alts": [],
-    "note": "形容詞。体験や景色、人などをほめるときに使う。"
+    "note": "形容詞。体験や景色、人などをほめるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-02-040",
@@ -1656,7 +1774,8 @@
       "small"
     ],
     "alts": [],
-    "note": "形容詞。体験や景色、人などをほめるときに使う。"
+    "note": "形容詞。体験や景色、人などをほめるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-03-040",
@@ -1666,7 +1785,8 @@
     "answer": "wonderful",
     "choices": [],
     "alts": [],
-    "note": "形容詞。体験や景色、人などをほめるときに使う。"
+    "note": "形容詞。体験や景色、人などをほめるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-001",
@@ -1683,7 +1803,8 @@
     "alts": [
       "たくさんの~"
     ],
-    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。"
+    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-001",
@@ -1701,7 +1822,8 @@
       "a lot of ～",
       "a lot of"
     ],
-    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。"
+    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-001",
@@ -1714,7 +1836,8 @@
       "a lot of ～",
       "a lot of"
     ],
-    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。"
+    "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-002",
@@ -1731,7 +1854,8 @@
     "alts": [
       "放課後に"
     ],
-    "note": "学校が終わったあとの時間をあらわす重要熟語。"
+    "note": "学校が終わったあとの時間をあらわす重要熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-002",
@@ -1746,7 +1870,8 @@
       "on weekends"
     ],
     "alts": [],
-    "note": "学校が終わったあとの時間をあらわす重要熟語。"
+    "note": "学校が終わったあとの時間をあらわす重要熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-002",
@@ -1756,7 +1881,8 @@
     "answer": "after school",
     "choices": [],
     "alts": [],
-    "note": "学校が終わったあとの時間をあらわす重要熟語。"
+    "note": "学校が終わったあとの時間をあらわす重要熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-003",
@@ -1771,7 +1897,8 @@
       "毎週"
     ],
     "alts": [],
-    "note": "朝から夜までずっと、という意味。"
+    "note": "朝から夜までずっと、という意味。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-003",
@@ -1786,7 +1913,8 @@
       "every week"
     ],
     "alts": [],
-    "note": "朝から夜までずっと、という意味。"
+    "note": "朝から夜までずっと、という意味。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-003",
@@ -1796,7 +1924,8 @@
     "answer": "all day",
     "choices": [],
     "alts": [],
-    "note": "朝から夜までずっと、という意味。"
+    "note": "朝から夜までずっと、という意味。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-004",
@@ -1814,7 +1943,8 @@
       "～で有名だ",
       "～で有名"
     ],
-    "note": "土地や人が何で知られているかを表すときに使う。"
+    "note": "土地や人が何で知られているかを表すときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-004",
@@ -1832,7 +1962,8 @@
       "be famous for ～",
       "be famous for"
     ],
-    "note": "土地や人が何で知られているかを表すときに使う。"
+    "note": "土地や人が何で知られているかを表すときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-004",
@@ -1845,7 +1976,8 @@
       "be famous for ～",
       "be famous for"
     ],
-    "note": "土地や人が何で知られているかを表すときに使う。"
+    "note": "土地や人が何で知られているかを表すときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-005",
@@ -1863,7 +1995,8 @@
       "～の出身だ",
       "～出身である"
     ],
-    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。"
+    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-005",
@@ -1881,7 +2014,8 @@
       "be from ～",
       "be from"
     ],
-    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。"
+    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-005",
@@ -1894,7 +2028,8 @@
       "be from ～",
       "be from"
     ],
-    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。"
+    "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-006",
@@ -1914,7 +2049,8 @@
       "～が得意だ",
       "～が上手である"
     ],
-    "note": "at の後ろには名詞や動詞の -ing 形が来る。"
+    "note": "at の後ろには名詞や動詞の -ing 形が来る。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-006",
@@ -1932,7 +2068,8 @@
       "be good at ～",
       "be good at"
     ],
-    "note": "at の後ろには名詞や動詞の -ing 形が来る。"
+    "note": "at の後ろには名詞や動詞の -ing 形が来る。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-006",
@@ -1945,7 +2082,8 @@
       "be good at ～",
       "be good at"
     ],
-    "note": "at の後ろには名詞や動詞の -ing 形が来る。"
+    "note": "at の後ろには名詞や動詞の -ing 形が来る。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-007",
@@ -1962,7 +2100,8 @@
     "alts": [
       "～を誇りに思う"
     ],
-    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。"
+    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-007",
@@ -1980,7 +2119,8 @@
       "be proud of ～",
       "be proud of"
     ],
-    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。"
+    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-007",
@@ -1993,7 +2133,8 @@
       "be proud of ～",
       "be proud of"
     ],
-    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。"
+    "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-008",
@@ -2011,7 +2152,8 @@
       "お風呂に入る",
       "おふろに入る"
     ],
-    "note": "take を使った毎日の生活表現。"
+    "note": "take を使った毎日の生活表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-008",
@@ -2026,7 +2168,8 @@
       "go shopping"
     ],
     "alts": [],
-    "note": "take を使った毎日の生活表現。"
+    "note": "take を使った毎日の生活表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-008",
@@ -2036,7 +2179,8 @@
     "answer": "take a bath",
     "choices": [],
     "alts": [],
-    "note": "take を使った毎日の生活表現。"
+    "note": "take を使った毎日の生活表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-009",
@@ -2051,7 +2195,8 @@
       "いつも"
     ],
     "alts": [],
-    "note": "every day は2語に分けて書く副詞句。"
+    "note": "every day は2語に分けて書く副詞句。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-009",
@@ -2066,7 +2211,8 @@
       "all the time"
     ],
     "alts": [],
-    "note": "every day は2語に分けて書く副詞句。"
+    "note": "every day は2語に分けて書く副詞句。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-009",
@@ -2076,7 +2222,8 @@
     "answer": "every day",
     "choices": [],
     "alts": [],
-    "note": "every day は2語に分けて書く副詞句。"
+    "note": "every day は2語に分けて書く副詞句。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-010",
@@ -2093,7 +2240,8 @@
     "alts": [
       "例えば"
     ],
-    "note": "具体的な例をあげるときに使う。"
+    "note": "具体的な例をあげるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-010",
@@ -2108,7 +2256,8 @@
       "at last"
     ],
     "alts": [],
-    "note": "具体的な例をあげるときに使う。"
+    "note": "具体的な例をあげるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-010",
@@ -2118,7 +2267,8 @@
     "answer": "for example",
     "choices": [],
     "alts": [],
-    "note": "具体的な例をあげるときに使う。"
+    "note": "具体的な例をあげるときに使う。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-011",
@@ -2135,7 +2285,8 @@
     "alts": [
       "起床する"
     ],
-    "note": "ベッドやふとんから起き上がることを表す。"
+    "note": "ベッドやふとんから起き上がることを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-011",
@@ -2150,7 +2301,8 @@
       "sit down"
     ],
     "alts": [],
-    "note": "ベッドやふとんから起き上がることを表す。"
+    "note": "ベッドやふとんから起き上がることを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-011",
@@ -2160,7 +2312,8 @@
     "answer": "get up",
     "choices": [],
     "alts": [],
-    "note": "ベッドやふとんから起き上がることを表す。"
+    "note": "ベッドやふとんから起き上がることを表す。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-012",
@@ -2175,7 +2328,8 @@
       "散歩する"
     ],
     "alts": [],
-    "note": "go + 動詞の -ing で「～しに行く」。"
+    "note": "go + 動詞の -ing で「～しに行く」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-012",
@@ -2190,7 +2344,8 @@
       "go for a walk"
     ],
     "alts": [],
-    "note": "go + 動詞の -ing で「～しに行く」。"
+    "note": "go + 動詞の -ing で「～しに行く」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-012",
@@ -2200,7 +2355,8 @@
     "answer": "go shopping",
     "choices": [],
     "alts": [],
-    "note": "go + 動詞の -ing で「～しに行く」。"
+    "note": "go + 動詞の -ing で「～しに行く」。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-013",
@@ -2217,7 +2373,8 @@
     "alts": [
       "旅行に行く"
     ],
-    "note": "前置詞は on を使うことに注意（go on a trip）。"
+    "note": "前置詞は on を使うことに注意（go on a trip）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-013",
@@ -2232,7 +2389,8 @@
       "go to school"
     ],
     "alts": [],
-    "note": "前置詞は on を使うことに注意（go on a trip）。"
+    "note": "前置詞は on を使うことに注意（go on a trip）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-013",
@@ -2242,7 +2400,8 @@
     "answer": "go on a trip",
     "choices": [],
     "alts": [],
-    "note": "前置詞は on を使うことに注意（go on a trip）。"
+    "note": "前置詞は on を使うことに注意（go on a trip）。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-014",
@@ -2260,7 +2419,8 @@
       "～の前に",
       "～の前で"
     ],
-    "note": "位置をあらわす3語の前置詞句。"
+    "note": "位置をあらわす3語の前置詞句。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-014",
@@ -2278,7 +2438,8 @@
       "in front of ～",
       "in front of"
     ],
-    "note": "位置をあらわす3語の前置詞句。"
+    "note": "位置をあらわす3語の前置詞句。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-014",
@@ -2291,7 +2452,8 @@
       "in front of ～",
       "in front of"
     ],
-    "note": "位置をあらわす3語の前置詞句。"
+    "note": "位置をあらわす3語の前置詞句。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-015",
@@ -2309,7 +2471,8 @@
       "～を聞く",
       "～に耳を傾ける"
     ],
-    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。"
+    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-015",
@@ -2327,7 +2490,8 @@
       "listen to ～",
       "listen to"
     ],
-    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。"
+    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-015",
@@ -2340,7 +2504,8 @@
       "listen to ～",
       "listen to"
     ],
-    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。"
+    "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-016",
@@ -2357,7 +2522,8 @@
     "alts": [
       "～のほうを見る"
     ],
-    "note": "何かに視線を向けるときに使う基本熟語。"
+    "note": "何かに視線を向けるときに使う基本熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-016",
@@ -2375,7 +2541,8 @@
       "look at ～",
       "look at"
     ],
-    "note": "何かに視線を向けるときに使う基本熟語。"
+    "note": "何かに視線を向けるときに使う基本熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-016",
@@ -2388,7 +2555,8 @@
       "look at ～",
       "look at"
     ],
-    "note": "何かに視線を向けるときに使う基本熟語。"
+    "note": "何かに視線を向けるときに使う基本熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-017",
@@ -2405,7 +2573,8 @@
     "alts": [
       "～のようにみえる"
     ],
-    "note": "like の後ろには名詞や代名詞を置く。"
+    "note": "like の後ろには名詞や代名詞を置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-017",
@@ -2423,7 +2592,8 @@
       "look like ～",
       "look like"
     ],
-    "note": "like の後ろには名詞や代名詞を置く。"
+    "note": "like の後ろには名詞や代名詞を置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-017",
@@ -2436,7 +2606,8 @@
       "look like ～",
       "look like"
     ],
-    "note": "like の後ろには名詞や代名詞を置く。"
+    "note": "like の後ろには名詞や代名詞を置く。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-018",
@@ -2454,7 +2625,8 @@
       "～の隣で",
       "～のとなりに"
     ],
-    "note": "すぐ横の位置をあらわす熟語。"
+    "note": "すぐ横の位置をあらわす熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-018",
@@ -2472,7 +2644,8 @@
       "next to ～",
       "next to"
     ],
-    "note": "すぐ横の位置をあらわす熟語。"
+    "note": "すぐ横の位置をあらわす熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-018",
@@ -2485,7 +2658,8 @@
       "next to ～",
       "next to"
     ],
-    "note": "すぐ横の位置をあらわす熟語。"
+    "note": "すぐ横の位置をあらわす熟語。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-019",
@@ -2502,7 +2676,8 @@
     "alts": [
       "写真を撮る"
     ],
-    "note": "複数枚なら take pictures とする。"
+    "note": "複数枚なら take pictures とする。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-019",
@@ -2517,7 +2692,8 @@
       "take a bus"
     ],
     "alts": [],
-    "note": "複数枚なら take pictures とする。"
+    "note": "複数枚なら take pictures とする。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-019",
@@ -2527,7 +2703,8 @@
     "answer": "take a picture",
     "choices": [],
     "alts": [],
-    "note": "複数枚なら take pictures とする。"
+    "note": "複数枚なら take pictures とする。",
+    "enabled": true
   },
   {
     "id": "j1-WM-07-020",
@@ -2546,7 +2723,8 @@
       "世界中に",
       "世界中を"
     ],
-    "note": "世界全体にわたって、という意味のよく出る表現。"
+    "note": "世界全体にわたって、という意味のよく出る表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-08-020",
@@ -2561,7 +2739,8 @@
       "after school"
     ],
     "alts": [],
-    "note": "世界全体にわたって、という意味のよく出る表現。"
+    "note": "世界全体にわたって、という意味のよく出る表現。",
+    "enabled": true
   },
   {
     "id": "j1-WM-09-020",
@@ -2571,6 +2750,7 @@
     "answer": "around the world",
     "choices": [],
     "alts": [],
-    "note": "世界全体にわたって、という意味のよく出る表現。"
+    "note": "世界全体にわたって、という意味のよく出る表現。",
+    "enabled": true
   }
 ]

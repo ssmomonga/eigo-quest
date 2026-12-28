@@ -15,7 +15,8 @@
       "彼に",
       "彼を"
     ],
-    "note": "he の目的格です。動詞や前置詞の後ろに置きます。"
+    "note": "he の目的格です。動詞や前置詞の後ろに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-001",
@@ -30,7 +31,8 @@
       "them"
     ],
     "alts": [],
-    "note": "he の目的格です。動詞や前置詞の後ろに置きます。"
+    "note": "he の目的格です。動詞や前置詞の後ろに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-001",
@@ -40,7 +42,8 @@
     "answer": "him",
     "choices": [],
     "alts": [],
-    "note": "he の目的格です。動詞や前置詞の後ろに置きます。"
+    "note": "he の目的格です。動詞や前置詞の後ろに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-002",
@@ -58,7 +61,8 @@
       "〜だから",
       "なぜなら"
     ],
-    "note": "Why 〜? と理由を聞かれたときの答えに使います。"
+    "note": "Why 〜? と理由を聞かれたときの答えに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-002",
@@ -73,7 +77,8 @@
       "every day"
     ],
     "alts": [],
-    "note": "Why 〜? と理由を聞かれたときの答えに使います。"
+    "note": "Why 〜? と理由を聞かれたときの答えに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-002",
@@ -83,7 +88,8 @@
     "answer": "because",
     "choices": [],
     "alts": [],
-    "note": "Why 〜? と理由を聞かれたときの答えに使います。"
+    "note": "Why 〜? と理由を聞かれたときの答えに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-003",
@@ -101,7 +107,8 @@
       "早い",
       "早く"
     ],
-    "note": "get up early で「早起きする」です。"
+    "note": "get up early で「早起きする」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-003",
@@ -116,7 +123,8 @@
       "safe"
     ],
     "alts": [],
-    "note": "get up early で「早起きする」です。"
+    "note": "get up early で「早起きする」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-003",
@@ -126,7 +134,8 @@
     "answer": "early",
     "choices": [],
     "alts": [],
-    "note": "get up early で「早起きする」です。"
+    "note": "get up early で「早起きする」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-004",
@@ -145,7 +154,8 @@
       "あそこに",
       "そこで"
     ],
-    "note": "方向や場所を表す副詞です。"
+    "note": "方向や場所を表す副詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-004",
@@ -160,7 +170,8 @@
       "often"
     ],
     "alts": [],
-    "note": "方向や場所を表す副詞です。"
+    "note": "方向や場所を表す副詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-004",
@@ -170,7 +181,8 @@
     "answer": "there",
     "choices": [],
     "alts": [],
-    "note": "方向や場所を表す副詞です。"
+    "note": "方向や場所を表す副詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-005",
@@ -187,7 +199,8 @@
     "alts": [
       "ろまんちっくな"
     ],
-    "note": "映画や物語などの感想を表す形容詞です。"
+    "note": "映画や物語などの感想を表す形容詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-005",
@@ -202,7 +215,8 @@
       "brave"
     ],
     "alts": [],
-    "note": "映画や物語などの感想を表す形容詞です。"
+    "note": "映画や物語などの感想を表す形容詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-005",
@@ -212,7 +226,8 @@
     "answer": "romantic",
     "choices": [],
     "alts": [],
-    "note": "映画や物語などの感想を表す形容詞です。"
+    "note": "映画や物語などの感想を表す形容詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-006",
@@ -229,7 +244,8 @@
     "alts": [
       "そんけいする"
     ],
-    "note": "I respect him. で「私は彼を尊敬しています」です。"
+    "note": "I respect him. で「私は彼を尊敬しています」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-006",
@@ -244,7 +260,8 @@
       "think"
     ],
     "alts": [],
-    "note": "I respect him. で「私は彼を尊敬しています」です。"
+    "note": "I respect him. で「私は彼を尊敬しています」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-006",
@@ -254,7 +271,8 @@
     "answer": "respect",
     "choices": [],
     "alts": [],
-    "note": "I respect him. で「私は彼を尊敬しています」です。"
+    "note": "I respect him. で「私は彼を尊敬しています」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-007",
@@ -273,7 +291,8 @@
       "教える",
       "話す"
     ],
-    "note": "Tell me about him. で「彼について教えてください」です。"
+    "note": "Tell me about him. で「彼について教えてください」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-007",
@@ -288,7 +307,8 @@
       "support"
     ],
     "alts": [],
-    "note": "Tell me about him. で「彼について教えてください」です。"
+    "note": "Tell me about him. で「彼について教えてください」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-007",
@@ -298,7 +318,8 @@
     "answer": "tell",
     "choices": [],
     "alts": [],
-    "note": "Tell me about him. で「彼について教えてください」です。"
+    "note": "Tell me about him. で「彼について教えてください」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-008",
@@ -316,7 +337,8 @@
       "時間",
       "じかん"
     ],
-    "note": "最初の h は発音しません（アワー）。"
+    "note": "最初の h は発音しません（アワー）。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-008",
@@ -331,7 +353,8 @@
       "dream"
     ],
     "alts": [],
-    "note": "最初の h は発音しません（アワー）。"
+    "note": "最初の h は発音しません（アワー）。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-008",
@@ -341,7 +364,8 @@
     "answer": "hour",
     "choices": [],
     "alts": [],
-    "note": "最初の h は発音しません（アワー）。"
+    "note": "最初の h は発音しません（アワー）。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-009",
@@ -359,7 +383,8 @@
       "横切って",
       "〜を渡って"
     ],
-    "note": "walks across the savanna で「サバンナを横切って歩く」です。"
+    "note": "walks across the savanna で「サバンナを横切って歩く」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-009",
@@ -374,7 +399,8 @@
       "during"
     ],
     "alts": [],
-    "note": "walks across the savanna で「サバンナを横切って歩く」です。"
+    "note": "walks across the savanna で「サバンナを横切って歩く」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-009",
@@ -384,7 +410,8 @@
     "answer": "across",
     "choices": [],
     "alts": [],
-    "note": "walks across the savanna で「サバンナを横切って歩く」です。"
+    "note": "walks across the savanna で「サバンナを横切って歩く」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-010",
@@ -403,7 +430,8 @@
       "厳しい",
       "きつい"
     ],
-    "note": "That's tough. で「それは大変ですね」です。"
+    "note": "That's tough. で「それは大変ですね」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-010",
@@ -418,7 +446,8 @@
       "romantic"
     ],
     "alts": [],
-    "note": "That's tough. で「それは大変ですね」です。"
+    "note": "That's tough. で「それは大変ですね」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-010",
@@ -428,7 +457,8 @@
     "answer": "tough",
     "choices": [],
     "alts": [],
-    "note": "That's tough. で「それは大変ですね」です。"
+    "note": "That's tough. で「それは大変ですね」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-011",
@@ -447,7 +477,8 @@
       "すごい",
       "驚くべき"
     ],
-    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。"
+    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-011",
@@ -462,7 +493,8 @@
       "quiet"
     ],
     "alts": [],
-    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。"
+    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-011",
@@ -472,7 +504,8 @@
     "answer": "amazing",
     "choices": [],
     "alts": [],
-    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。"
+    "note": "The savanna is amazing. で「サバンナは素晴らしい」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-012",
@@ -490,7 +523,8 @@
       "きけんな",
       "危ない"
     ],
-    "note": "反対語は safe（安全な）です。"
+    "note": "反対語は safe（安全な）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-012",
@@ -505,7 +539,8 @@
       "kind"
     ],
     "alts": [],
-    "note": "反対語は safe（安全な）です。"
+    "note": "反対語は safe（安全な）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-012",
@@ -515,7 +550,8 @@
     "answer": "dangerous",
     "choices": [],
     "alts": [],
-    "note": "反対語は safe（安全な）です。"
+    "note": "反対語は safe（安全な）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-013",
@@ -533,7 +569,8 @@
       "攻撃する",
       "おそう"
     ],
-    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。"
+    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-013",
@@ -548,7 +585,8 @@
       "help"
     ],
     "alts": [],
-    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。"
+    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-013",
@@ -558,7 +596,8 @@
     "answer": "attack",
     "choices": [],
     "alts": [],
-    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。"
+    "note": "elephants sometimes attack schoolchildren で「ゾウがときどき小学生をおそいます」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-014",
@@ -576,7 +615,8 @@
       "あんぜんな",
       "無事な"
     ],
-    "note": "名詞形は safety（安全・無事）です。"
+    "note": "名詞形は safety（安全・無事）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-014",
@@ -591,7 +631,8 @@
       "brave"
     ],
     "alts": [],
-    "note": "名詞形は safety（安全・無事）です。"
+    "note": "名詞形は safety（安全・無事）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-014",
@@ -601,7 +642,8 @@
     "answer": "safe",
     "choices": [],
     "alts": [],
-    "note": "名詞形は safety（安全・無事）です。"
+    "note": "名詞形は safety（安全・無事）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-015",
@@ -619,7 +661,8 @@
       "おや",
       "両親"
     ],
-    "note": "parents（複数形）で「両親」を意味します。"
+    "note": "parents（複数形）で「両親」を意味します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-015",
@@ -634,7 +677,8 @@
       "cousin"
     ],
     "alts": [],
-    "note": "parents（複数形）で「両親」を意味します。"
+    "note": "parents（複数形）で「両親」を意味します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-015",
@@ -644,7 +688,8 @@
     "answer": "parent",
     "choices": [],
     "alts": [],
-    "note": "parents（複数形）で「両親」を意味します。"
+    "note": "parents（複数形）で「両親」を意味します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-016",
@@ -661,7 +706,8 @@
     "alts": [
       "いのる"
     ],
-    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。"
+    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-016",
@@ -676,7 +722,8 @@
       "attack"
     ],
     "alts": [],
-    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。"
+    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-016",
@@ -686,7 +733,8 @@
     "answer": "pray",
     "choices": [],
     "alts": [],
-    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。"
+    "note": "r と l の発音（pray＝祈る / play＝遊ぶ）に注意しましょう。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-017",
@@ -705,7 +753,8 @@
       "無事",
       "あんぜん"
     ],
-    "note": "safe（安全な）の名詞形です。"
+    "note": "safe（安全な）の名詞形です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-017",
@@ -720,7 +769,8 @@
       "hint"
     ],
     "alts": [],
-    "note": "safe（安全な）の名詞形です。"
+    "note": "safe（安全な）の名詞形です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-017",
@@ -730,7 +780,8 @@
     "answer": "safety",
     "choices": [],
     "alts": [],
-    "note": "safe（安全な）の名詞形です。"
+    "note": "safe（安全な）の名詞形です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-018",
@@ -748,7 +799,8 @@
       "持っている",
       "ある"
     ],
-    "note": "have の三人称単数現在形です。"
+    "note": "have の三人称単数現在形です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-018",
@@ -763,7 +815,8 @@
       "sees"
     ],
     "alts": [],
-    "note": "have の三人称単数現在形です。"
+    "note": "have の三人称単数現在形です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-018",
@@ -773,7 +826,8 @@
     "answer": "has",
     "choices": [],
     "alts": [],
-    "note": "have の三人称単数現在形です。"
+    "note": "have の三人称単数現在形です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-019",
@@ -790,7 +844,8 @@
     "alts": [
       "ひこうき"
     ],
-    "note": "air（空）＋ plane（飛行機）です。"
+    "note": "air（空）＋ plane（飛行機）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-019",
@@ -805,7 +860,8 @@
       "bag"
     ],
     "alts": [],
-    "note": "air（空）＋ plane（飛行機）です。"
+    "note": "air（空）＋ plane（飛行機）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-019",
@@ -815,7 +871,8 @@
     "answer": "airplane",
     "choices": [],
     "alts": [],
-    "note": "air（空）＋ plane（飛行機）です。"
+    "note": "air（空）＋ plane（飛行機）です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-020",
@@ -833,7 +890,8 @@
       "何か",
       "なにか"
     ],
-    "note": "Anything else? で「ほかに何かありますか」です。"
+    "note": "Anything else? で「ほかに何かありますか」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-020",
@@ -848,7 +906,8 @@
       "early"
     ],
     "alts": [],
-    "note": "Anything else? で「ほかに何かありますか」です。"
+    "note": "Anything else? で「ほかに何かありますか」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-020",
@@ -858,7 +917,8 @@
     "answer": "anything",
     "choices": [],
     "alts": [],
-    "note": "Anything else? で「ほかに何かありますか」です。"
+    "note": "Anything else? で「ほかに何かありますか」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-021",
@@ -877,7 +937,8 @@
       "彼らを",
       "それらを"
     ],
-    "note": "they の目的格です。"
+    "note": "they の目的格です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-021",
@@ -892,7 +953,8 @@
       "her"
     ],
     "alts": [],
-    "note": "they の目的格です。"
+    "note": "they の目的格です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-021",
@@ -902,7 +964,8 @@
     "answer": "them",
     "choices": [],
     "alts": [],
-    "note": "they の目的格です。"
+    "note": "they の目的格です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-022",
@@ -920,7 +983,8 @@
       "私たちに",
       "私たちを"
     ],
-    "note": "we の目的格です。"
+    "note": "we の目的格です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-022",
@@ -935,7 +999,8 @@
       "me"
     ],
     "alts": [],
-    "note": "we の目的格です。"
+    "note": "we の目的格です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-022",
@@ -945,7 +1010,8 @@
     "answer": "us",
     "choices": [],
     "alts": [],
-    "note": "we の目的格です。"
+    "note": "we の目的格です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-023",
@@ -963,7 +1029,8 @@
       "彼らのもの",
       "彼女たちのもの"
     ],
-    "note": "their＋名詞 を1語で表します。"
+    "note": "their＋名詞 を1語で表します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-023",
@@ -978,7 +1045,8 @@
       "yours"
     ],
     "alts": [],
-    "note": "their＋名詞 を1語で表します。"
+    "note": "their＋名詞 を1語で表します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-023",
@@ -988,7 +1056,8 @@
     "answer": "theirs",
     "choices": [],
     "alts": [],
-    "note": "their＋名詞 を1語で表します。"
+    "note": "their＋名詞 を1語で表します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-01-024",
@@ -1005,7 +1074,8 @@
     "alts": [
       "つよい"
     ],
-    "note": "He is brave and strong. で「彼は勇敢で強いです」です。"
+    "note": "He is brave and strong. で「彼は勇敢で強いです」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-02-024",
@@ -1020,7 +1090,8 @@
       "cute"
     ],
     "alts": [],
-    "note": "He is brave and strong. で「彼は勇敢で強いです」です。"
+    "note": "He is brave and strong. で「彼は勇敢で強いです」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-03-024",
@@ -1030,7 +1101,8 @@
     "answer": "strong",
     "choices": [],
     "alts": [],
-    "note": "He is brave and strong. で「彼は勇敢で強いです」です。"
+    "note": "He is brave and strong. で「彼は勇敢で強いです」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-001",
@@ -1048,7 +1120,8 @@
       "〜はどう",
       "〜についてはどうですか"
     ],
-    "note": "話題を変えたり相手をさそったりするときに使います。"
+    "note": "話題を変えたり相手をさそったりするときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-001",
@@ -1063,7 +1136,8 @@
       "Where"
     ],
     "alts": [],
-    "note": "話題を変えたり相手をさそったりするときに使います。"
+    "note": "話題を変えたり相手をさそったりするときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-001",
@@ -1073,7 +1147,8 @@
     "answer": "How about",
     "choices": [],
     "alts": [],
-    "note": "話題を変えたり相手をさそったりするときに使います。"
+    "note": "話題を変えたり相手をさそったりするときに使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-002",
@@ -1092,7 +1167,8 @@
       "うそでしょ",
       "信じられない"
     ],
-    "note": "強いおどろきを表す口語表現です。"
+    "note": "強いおどろきを表す口語表現です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-002",
@@ -1107,7 +1183,8 @@
       "Good luck!"
     ],
     "alts": [],
-    "note": "強いおどろきを表す口語表現です。"
+    "note": "強いおどろきを表す口語表現です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-002",
@@ -1117,7 +1194,8 @@
     "answer": "No way!",
     "choices": [],
     "alts": [],
-    "note": "強いおどろきを表す口語表現です。"
+    "note": "強いおどろきを表す口語表現です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-003",
@@ -1136,7 +1214,8 @@
       "あのね",
       "ほら"
     ],
-    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。"
+    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-003",
@@ -1151,7 +1230,8 @@
       "I see"
     ],
     "alts": [],
-    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。"
+    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-003",
@@ -1161,7 +1241,8 @@
     "answer": "you know",
     "choices": [],
     "alts": [],
-    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。"
+    "note": "相手に同意を求めたり確認したりするときに文末などにつけます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-004",
@@ -1179,7 +1260,8 @@
       "ほかに何か？",
       "他には？"
     ],
-    "note": "会話で追加の情報をたずねるときの便利な表現です。"
+    "note": "会話で追加の情報をたずねるときの便利な表現です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-004",
@@ -1194,7 +1276,8 @@
       "Are you OK?"
     ],
     "alts": [],
-    "note": "会話で追加の情報をたずねるときの便利な表現です。"
+    "note": "会話で追加の情報をたずねるときの便利な表現です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-004",
@@ -1204,7 +1287,8 @@
     "answer": "Anything else?",
     "choices": [],
     "alts": [],
-    "note": "会話で追加の情報をたずねるときの便利な表現です。"
+    "note": "会話で追加の情報をたずねるときの便利な表現です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-005",
@@ -1222,7 +1306,8 @@
       "例えば",
       "例をあげると"
     ],
-    "note": "具体例を挙げるときに文頭などに置きます。"
+    "note": "具体例を挙げるときに文頭などに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-005",
@@ -1237,7 +1322,8 @@
       "every day"
     ],
     "alts": [],
-    "note": "具体例を挙げるときに文頭などに置きます。"
+    "note": "具体例を挙げるときに文頭などに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-005",
@@ -1247,7 +1333,8 @@
     "answer": "for example",
     "choices": [],
     "alts": [],
-    "note": "具体例を挙げるときに文頭などに置きます。"
+    "note": "具体例を挙げるときに文頭などに置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-006",
@@ -1265,7 +1352,8 @@
       "〜にやさしい",
       "〜に親切である"
     ],
-    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。"
+    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-006",
@@ -1280,7 +1368,8 @@
       "be from"
     ],
     "alts": [],
-    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。"
+    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-006",
@@ -1290,7 +1379,8 @@
     "answer": "be nice to",
     "choices": [],
     "alts": [],
-    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。"
+    "note": "She is always nice to me. で「彼女はいつも私に親切です」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-007",
@@ -1307,7 +1397,8 @@
     "alts": [
       "〜を考える"
     ],
-    "note": "Think about it. で「考えてみてください」です。"
+    "note": "Think about it. で「考えてみてください」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-007",
@@ -1322,7 +1413,8 @@
       "talk about"
     ],
     "alts": [],
-    "note": "Think about it. で「考えてみてください」です。"
+    "note": "Think about it. で「考えてみてください」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-007",
@@ -1332,7 +1424,8 @@
     "answer": "think about",
     "choices": [],
     "alts": [],
-    "note": "Think about it. で「考えてみてください」です。"
+    "note": "Think about it. で「考えてみてください」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-008",
@@ -1349,7 +1442,8 @@
     "alts": [
       "〜のために祈る"
     ],
-    "note": "pray for their safety で「彼らの安全を祈る」です。"
+    "note": "pray for their safety で「彼らの安全を祈る」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-008",
@@ -1364,7 +1458,8 @@
       "like"
     ],
     "alts": [],
-    "note": "pray for their safety で「彼らの安全を祈る」です。"
+    "note": "pray for their safety で「彼らの安全を祈る」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-008",
@@ -1374,7 +1469,8 @@
     "answer": "pray for",
     "choices": [],
     "alts": [],
-    "note": "pray for their safety で「彼らの安全を祈る」です。"
+    "note": "pray for their safety で「彼らの安全を祈る」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-009",
@@ -1392,7 +1488,8 @@
       "さまざまな方法で",
       "多くの方法で"
     ],
-    "note": "way は「方法・道」という意味です。"
+    "note": "way は「方法・道」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-009",
@@ -1407,7 +1504,8 @@
       "after school"
     ],
     "alts": [],
-    "note": "way は「方法・道」という意味です。"
+    "note": "way は「方法・道」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-009",
@@ -1417,7 +1515,8 @@
     "answer": "in many ways",
     "choices": [],
     "alts": [],
-    "note": "way は「方法・道」という意味です。"
+    "note": "way は「方法・道」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-07-010",
@@ -1434,7 +1533,8 @@
     "alts": [
       "まいあさ"
     ],
-    "note": "習慣を表すときによく使います。"
+    "note": "習慣を表すときによく使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-08-010",
@@ -1449,7 +1549,8 @@
       "after school"
     ],
     "alts": [],
-    "note": "習慣を表すときによく使います。"
+    "note": "習慣を表すときによく使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-09-010",
@@ -1459,7 +1560,8 @@
     "answer": "every morning",
     "choices": [],
     "alts": [],
-    "note": "習慣を表すときによく使います。"
+    "note": "習慣を表すときによく使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-001",
@@ -1476,7 +1578,8 @@
     "alts": [
       "あの女の子を知っていますか。"
     ],
-    "note": "that girl で「あの女の子」です。"
+    "note": "that girl で「あの女の子」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-001",
@@ -1491,7 +1594,8 @@
       "Do you like that girl?"
     ],
     "alts": [],
-    "note": "that girl で「あの女の子」です。"
+    "note": "that girl で「あの女の子」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-001",
@@ -1501,7 +1605,8 @@
     "answer": "Do you know that girl?",
     "choices": [],
     "alts": [],
-    "note": "that girl で「あの女の子」です。"
+    "note": "that girl で「あの女の子」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-002",
@@ -1518,7 +1623,8 @@
     "alts": [
       "いいえ、彼女を知りません。"
     ],
-    "note": "know の後ろなので「彼女を」は her を使います。"
+    "note": "know の後ろなので「彼女を」は her を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-002",
@@ -1535,7 +1641,8 @@
     "alts": [
       "No, I do not know her."
     ],
-    "note": "know の後ろなので「彼女を」は her を使います。"
+    "note": "know の後ろなので「彼女を」は her を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-002",
@@ -1547,7 +1654,8 @@
     "alts": [
       "No, I do not know her."
     ],
-    "note": "know の後ろなので「彼女を」は her を使います。"
+    "note": "know の後ろなので「彼女を」は her を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-003",
@@ -1564,7 +1672,8 @@
     "alts": [
       "彼を知っていますか。"
     ],
-    "note": "「彼を」は目的格の him を使います。"
+    "note": "「彼を」は目的格の him を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-003",
@@ -1579,7 +1688,8 @@
       "Do you respect him?"
     ],
     "alts": [],
-    "note": "「彼を」は目的格の him を使います。"
+    "note": "「彼を」は目的格の him を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-003",
@@ -1589,7 +1699,8 @@
     "answer": "Do you know him?",
     "choices": [],
     "alts": [],
-    "note": "「彼を」は目的格の him を使います。"
+    "note": "「彼を」は目的格の him を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-004",
@@ -1606,7 +1717,8 @@
     "alts": [
       "なぜ彼女が好きですか。"
     ],
-    "note": "理由をたずねるときは文頭に Why を置きます。"
+    "note": "理由をたずねるときは文頭に Why を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-004",
@@ -1621,7 +1733,8 @@
       "Do you like her?"
     ],
     "alts": [],
-    "note": "理由をたずねるときは文頭に Why を置きます。"
+    "note": "理由をたずねるときは文頭に Why を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-004",
@@ -1631,7 +1744,8 @@
     "answer": "Why do you like her?",
     "choices": [],
     "alts": [],
-    "note": "理由をたずねるときは文頭に Why を置きます。"
+    "note": "理由をたずねるときは文頭に Why を置きます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-005",
@@ -1649,7 +1763,8 @@
       "いつも私に親切だからです。",
       "彼女はいつも私にやさしいからです。"
     ],
-    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。"
+    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-005",
@@ -1666,7 +1781,8 @@
     "alts": [
       "Because she's always nice to me."
     ],
-    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。"
+    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-005",
@@ -1678,7 +1794,8 @@
     "alts": [
       "Because she's always nice to me."
     ],
-    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。"
+    "note": "Because の後ろは主語＋動詞のふつうの文の語順にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-006",
@@ -1696,7 +1813,8 @@
       "わたしは彼を尊敬しています。",
       "彼を尊敬しています。"
     ],
-    "note": "respect は「尊敬する」という一般動詞です。"
+    "note": "respect は「尊敬する」という一般動詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-006",
@@ -1711,7 +1829,8 @@
       "I support him."
     ],
     "alts": [],
-    "note": "respect は「尊敬する」という一般動詞です。"
+    "note": "respect は「尊敬する」という一般動詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-006",
@@ -1721,7 +1840,8 @@
     "answer": "I respect him.",
     "choices": [],
     "alts": [],
-    "note": "respect は「尊敬する」という一般動詞です。"
+    "note": "respect は「尊敬する」という一般動詞です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-007",
@@ -1739,7 +1859,8 @@
       "彼について教えてください。",
       "彼のことを教えてください。"
     ],
-    "note": "tell 人 about 〜 で「人に〜について教える」です。"
+    "note": "tell 人 about 〜 で「人に〜について教える」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-007",
@@ -1754,7 +1875,8 @@
       "Let's talk about him."
     ],
     "alts": [],
-    "note": "tell 人 about 〜 で「人に〜について教える」です。"
+    "note": "tell 人 about 〜 で「人に〜について教える」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-007",
@@ -1764,7 +1886,8 @@
     "answer": "Tell me about him.",
     "choices": [],
     "alts": [],
-    "note": "tell 人 about 〜 で「人に〜について教える」です。"
+    "note": "tell 人 about 〜 で「人に〜について教える」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-008",
@@ -1781,7 +1904,8 @@
     "alts": [
       "2時間かかります。"
     ],
-    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。"
+    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-008",
@@ -1796,7 +1920,8 @@
       "It starts at two o'clock."
     ],
     "alts": [],
-    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。"
+    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-008",
@@ -1806,7 +1931,8 @@
     "answer": "It takes two hours.",
     "choices": [],
     "alts": [],
-    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。"
+    "note": "It takes ＋時間 で「〜の時間がかかる」を表します。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-009",
@@ -1823,7 +1949,8 @@
     "alts": [
       "彼は彼女とサバンナを横切って歩きます。"
     ],
-    "note": "with her で「彼女といっしょに」です。"
+    "note": "with her で「彼女といっしょに」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-009",
@@ -1838,7 +1965,8 @@
       "He walks across the savanna alone."
     ],
     "alts": [],
-    "note": "with her で「彼女といっしょに」です。"
+    "note": "with her で「彼女といっしょに」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-009",
@@ -1848,7 +1976,8 @@
     "answer": "He walks across the savanna with her.",
     "choices": [],
     "alts": [],
-    "note": "with her で「彼女といっしょに」です。"
+    "note": "with her で「彼女といっしょに」です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-010",
@@ -1865,7 +1994,8 @@
     "alts": [
       "サバンナはすごいですね。"
     ],
-    "note": "amazing は「驚くほど素晴らしい」という意味です。"
+    "note": "amazing は「驚くほど素晴らしい」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-010",
@@ -1880,7 +2010,8 @@
       "The savanna is quiet."
     ],
     "alts": [],
-    "note": "amazing は「驚くほど素晴らしい」という意味です。"
+    "note": "amazing は「驚くほど素晴らしい」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-010",
@@ -1890,7 +2021,8 @@
     "answer": "The savanna is amazing.",
     "choices": [],
     "alts": [],
-    "note": "amazing は「驚くほど素晴らしい」という意味です。"
+    "note": "amazing は「驚くほど素晴らしい」という意味です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-011",
@@ -1907,7 +2039,8 @@
     "alts": [
       "どうしてそれは危険ですか。"
     ],
-    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。"
+    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-011",
@@ -1922,7 +2055,8 @@
       "Is it dangerous?"
     ],
     "alts": [],
-    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。"
+    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-011",
@@ -1932,7 +2066,8 @@
     "answer": "Why is it dangerous?",
     "choices": [],
     "alts": [],
-    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。"
+    "note": "be動詞の文を Why でたずねるときは Why is 〜? にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-012",
@@ -1949,7 +2084,8 @@
     "alts": [
       "彼らの両親は彼らの無事を祈っています。"
     ],
-    "note": "主語が parents（複数）なので pray に s はつきません。"
+    "note": "主語が parents（複数）なので pray に s はつきません。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-012",
@@ -1964,7 +2100,8 @@
       "His parents pray for his safety."
     ],
     "alts": [],
-    "note": "主語が parents（複数）なので pray に s はつきません。"
+    "note": "主語が parents（複数）なので pray に s はつきません。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-012",
@@ -1974,7 +2111,8 @@
     "answer": "Their parents pray for their safety.",
     "choices": [],
     "alts": [],
-    "note": "主語が parents（複数）なので pray に s はつきません。"
+    "note": "主語が parents（複数）なので pray に s はつきません。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-013",
@@ -1991,7 +2129,8 @@
     "alts": [
       "彼に夢があるからです。"
     ],
-    "note": "主語が he なので have ではなく has を使います。"
+    "note": "主語が he なので have ではなく has を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-013",
@@ -2006,7 +2145,8 @@
       "He has a dream."
     ],
     "alts": [],
-    "note": "主語が he なので have ではなく has を使います。"
+    "note": "主語が he なので have ではなく has を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-013",
@@ -2016,7 +2156,8 @@
     "answer": "Because he has a dream.",
     "choices": [],
     "alts": [],
-    "note": "主語が he なので have ではなく has を使います。"
+    "note": "主語が he なので have ではなく has を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-014",
@@ -2033,7 +2174,8 @@
     "alts": [
       "あなたの好きなキャラクターはだれですか。"
     ],
-    "note": "人・キャラクターを聞くときは Who を使います。"
+    "note": "人・キャラクターを聞くときは Who を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-014",
@@ -2050,7 +2192,8 @@
     "alts": [
       "Who's your favorite character?"
     ],
-    "note": "人・キャラクターを聞くときは Who を使います。"
+    "note": "人・キャラクターを聞くときは Who を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-014",
@@ -2062,7 +2205,8 @@
     "alts": [
       "Who's your favorite character?"
     ],
-    "note": "人・キャラクターを聞くときは Who を使います。"
+    "note": "人・キャラクターを聞くときは Who を使います。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-015",
@@ -2079,7 +2223,8 @@
     "alts": [
       "彼は勇敢で強いからです。"
     ],
-    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。"
+    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-015",
@@ -2096,7 +2241,8 @@
     "alts": [
       "Because he's brave and strong."
     ],
-    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。"
+    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-015",
@@ -2108,7 +2254,8 @@
     "alts": [
       "Because he's brave and strong."
     ],
-    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。"
+    "note": "brave（勇敢な）と strong（強い）を and でつないでいます。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-016",
@@ -2125,7 +2272,8 @@
     "alts": [
       "彼はたくさんのよい友だちを持っています。"
     ],
-    "note": "many の後ろは複数形 friends にします。"
+    "note": "many の後ろは複数形 friends にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-016",
@@ -2140,7 +2288,8 @@
       "I have many good friends."
     ],
     "alts": [],
-    "note": "many の後ろは複数形 friends にします。"
+    "note": "many の後ろは複数形 friends にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-016",
@@ -2150,7 +2299,8 @@
     "answer": "He has many good friends.",
     "choices": [],
     "alts": [],
-    "note": "many の後ろは複数形 friends にします。"
+    "note": "many の後ろは複数形 friends にします。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-017",
@@ -2167,7 +2317,8 @@
     "alts": [
       "彼はしばしば彼らを助けます。"
     ],
-    "note": "help の後ろの「彼らを」は them です。"
+    "note": "help の後ろの「彼らを」は them です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-017",
@@ -2182,7 +2333,8 @@
       "He often plays with them."
     ],
     "alts": [],
-    "note": "help の後ろの「彼らを」は them です。"
+    "note": "help の後ろの「彼らを」は them です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-017",
@@ -2192,7 +2344,8 @@
     "answer": "He often helps them.",
     "choices": [],
     "alts": [],
-    "note": "help の後ろの「彼らを」は them です。"
+    "note": "help の後ろの「彼らを」は them です。",
+    "enabled": true
   },
   {
     "id": "j1-P06-04-018",
@@ -2209,7 +2362,8 @@
     "alts": [
       "彼女も私たちを好きです。"
     ],
-    "note": "we の目的格 us を使っています。"
+    "note": "we の目的格 us を使っています。",
+    "enabled": true
   },
   {
     "id": "j1-P06-05-018",
@@ -2224,7 +2378,8 @@
       "We like her too."
     ],
     "alts": [],
-    "note": "we の目的格 us を使っています。"
+    "note": "we の目的格 us を使っています。",
+    "enabled": true
   },
   {
     "id": "j1-P06-06-018",
@@ -2234,6 +2389,7 @@
     "answer": "She likes us too.",
     "choices": [],
     "alts": [],
-    "note": "we の目的格 us を使っています。"
+    "note": "we の目的格 us を使っています。",
+    "enabled": true
   }
 ]

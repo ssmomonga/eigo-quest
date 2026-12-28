@@ -174,7 +174,8 @@
     return grading.buildQuestionPool(
       getChapters(),
       Array.from(st.selectedChapterIds || []),
-      compatiblePatterns
+      compatiblePatterns,
+      { inputModes: st.selectedInputModes }
     );
   }
 
@@ -253,6 +254,9 @@
           : 1;
 
     const questionInputModes = questions.map((q) => {
+      if (q && (q.lockedInputMode === 'choice' || q.lockedInputMode === 'typing')) {
+        return q.lockedInputMode;
+      }
       const eligible = getEligibleInputModesForPattern(q.pattern, appState.selectedInputModes);
       const modesForQ = eligible.length > 0 ? eligible : q.pattern.allowedInputModes || ['choice'];
       return modesForQ[Math.floor(Math.random() * modesForQ.length)];
@@ -331,7 +335,9 @@
       ? nextQ.pattern.allowedInputModes
       : ['choice', 'typing'];
     let nextMode;
-    if (fixedMode && allowedModes.includes(fixedMode)) {
+    if (nextQ && (nextQ.lockedInputMode === 'choice' || nextQ.lockedInputMode === 'typing')) {
+      nextMode = nextQ.lockedInputMode;
+    } else if (fixedMode && allowedModes.includes(fixedMode)) {
       nextMode = fixedMode;
     } else {
       const eligible = getEligibleInputModesForPattern(nextQ.pattern);
@@ -349,11 +355,23 @@
   // =========================================================================
 
   function getTimeLimitSeconds(q, inputMode) {
-    const isWord = Boolean(q && q.patternId && q.patternId.includes('word'));
+    const kind =
+      (q && (q.kind || (q.pattern && q.pattern.kind))) ||
+      (q && typeof q.patternId === 'string'
+        ? q.patternId.includes('word')
+          ? 'word'
+          : q.patternId.includes('idiom')
+            ? 'idiom'
+            : 'sentence'
+        : 'sentence');
     if (inputMode === 'typing') {
-      return isWord ? 60 : 180;
+      if (kind === 'word') return 60;
+      if (kind === 'idiom') return 90;
+      return 180;
     }
-    return isWord ? 30 : 60;
+    if (kind === 'word') return 30;
+    if (kind === 'idiom') return 45;
+    return 60;
   }
 
   function formatTimerSeconds(sec) {
@@ -563,7 +581,11 @@
     if (!savedRun || !Array.isArray(savedRun.questionKeys) || savedRun.questionKeys.length === 0) {
       return { ok: false, reason: 'empty' };
     }
-    const qMap = new Map(getAllQuestions().map((q) => [q.key, q]));
+    const qMap = new Map(
+      getAllQuestions()
+        .filter((q) => q && q.enabled !== false)
+        .map((q) => [q.key, q])
+    );
     const restoredQuestions = savedRun.questionKeys.map((k) => qMap.get(k)).filter(Boolean);
     if (restoredQuestions.length !== savedRun.questionKeys.length) {
       return { ok: false, reason: 'mismatch' };

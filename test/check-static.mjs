@@ -150,6 +150,31 @@ for (const rel of jsFiles) {
   }
 }
 
+const cliPath = path.join(ROOT, 'scripts/questions-cli.mjs');
+if (!fs.existsSync(cliPath)) {
+  fail('scripts/questions-cli.mjs が見つかりません');
+} else {
+  try {
+    execFileSync(process.execPath, ['--check', cliPath], { stdio: 'pipe' });
+    pass('構文 OK: scripts/questions-cli.mjs');
+  } catch (err) {
+    fail('構文エラー: scripts/questions-cli.mjs', String(err.stderr || err.message).trim());
+  }
+  const cliCode = stripJsComments(fs.readFileSync(cliPath, 'utf8'));
+  const shellHits = cliCode.match(/\b(?:child_process|execSync|execFileSync|execFile|spawnSync|spawn)\b/g);
+  if (!shellHits) {
+    pass('scripts/questions-cli.mjs にシェル実行 API の使用なし（IPA 1.2 準拠）');
+  } else {
+    fail('scripts/questions-cli.mjs に禁止されたシェル実行 API を検出', [...new Set(shellHits)].join(', '));
+  }
+  try {
+    execFileSync(process.execPath, [cliPath, 'validate', '--grade', 'j1'], { stdio: 'pipe' });
+    pass('scripts/questions-cli.mjs validate --grade j1 エラー 0 件');
+  } catch (err) {
+    fail('scripts/questions-cli.mjs validate --grade j1 失敗', String(err.stderr || err.stdout || err.message).trim());
+  }
+}
+
 // ---------------------------------------------------------------------------
 // 2. CSS ファイル（styles.css / css/*.css）の { と } の対応数・バランスチェック
 // ---------------------------------------------------------------------------
@@ -417,7 +442,23 @@ if (
 } else {
   fail('index.html 読み込み順 NG: ./js/storage-schema.js が ./js/storage.js より前になっていません');
 }
+const chaptersScriptIdx = scriptSrcs.indexOf('./data/chapters.js');
+const questionsBundleScriptIdx = scriptSrcs.indexOf('./data/questions-bundle.js');
+const questionBankScriptIdx = scriptSrcs.indexOf('./js/question-bank.js');
 const gradingScriptIdx = scriptSrcs.indexOf('./js/grading.js');
+if (
+  chaptersScriptIdx !== -1 &&
+  questionsBundleScriptIdx !== -1 &&
+  questionBankScriptIdx !== -1 &&
+  gradingScriptIdx !== -1 &&
+  chaptersScriptIdx < questionsBundleScriptIdx &&
+  questionsBundleScriptIdx < questionBankScriptIdx &&
+  questionBankScriptIdx < gradingScriptIdx
+) {
+  pass('index.html 読み込み順 OK: ./data/chapters.js -> ./data/questions-bundle.js -> ./js/question-bank.js -> ./js/grading.js');
+} else {
+  fail('index.html 読み込み順 NG: questions-bundle.js / question-bank.js の読み込み順が不正です');
+}
 const dungeonsScriptIdx = scriptSrcs.indexOf('./data/dungeons.js');
 const monstersScriptIdx = scriptSrcs.indexOf('./data/monsters.js');
 const quizSessionScriptIdx = scriptSrcs.indexOf('./js/quiz-session.js');
@@ -562,6 +603,21 @@ if (!fs.existsSync(storageSchemaPath)) {
     );
   } else {
     fail('js/storage-schema.js に純粋層違反の参照を検出', [...new Set(impureMatches)].join(', '));
+  }
+}
+
+const questionBankPath = path.join(ROOT, 'js/question-bank.js');
+if (!fs.existsSync(questionBankPath)) {
+  fail('js/question-bank.js が見つかりません');
+} else {
+  const questionBankCode = stripJsComments(fs.readFileSync(questionBankPath, 'utf8'));
+  const impureBankMatches = questionBankCode.match(
+    /\b(?:localStorage|document|innerHTML|outerHTML|insertAdjacentHTML)\b/g
+  );
+  if (!impureBankMatches) {
+    pass('js/question-bank.js は純粋データ層（localStorage / document / HTML シンク非参照）');
+  } else {
+    fail('js/question-bank.js に純粋層違反の参照を検出', [...new Set(impureBankMatches)].join(', '));
   }
 }
 
@@ -723,6 +779,13 @@ if (!precacheMatch) {
     pass('sw.js の PRECACHE_ASSETS に ./js/storage-schema.js が登録済み');
   } else {
     fail('sw.js の PRECACHE_ASSETS に ./js/storage-schema.js が未登録');
+  }
+  const requiredTask14Assets = ['./data/questions-bundle.js', './js/question-bank.js'];
+  const missingTask14Assets = requiredTask14Assets.filter((a) => !assets.includes(a));
+  if (missingTask14Assets.length === 0) {
+    pass('sw.js の PRECACHE_ASSETS に Task #14 資産（questions-bundle.js / question-bank.js）が登録済み');
+  } else {
+    fail('sw.js の PRECACHE_ASSETS に Task #14 資産が未登録', missingTask14Assets.join(', '));
   }
   const missingCssPrecache = REQUIRED_CSS_REL_PATHS.filter((a) => !assets.includes(a));
   if (missingCssPrecache.length === 0) {
