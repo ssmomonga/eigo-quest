@@ -1,6 +1,6 @@
 # Task #14: JSONによる問題データの管理・番号付与・番号指定削除
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -230,6 +230,7 @@
 ---
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (`tasklist-pr`)
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/52
 - **新規作成**：`scripts/questions-cli.mjs`（問題データ管理 CLI）、`data/questions-bundle.js`（12単元・1,884問バンドル）、`js/question-bank.js`（JSON／レガシー統一アダプタ）
 - **変更**：`data/questions/j1/*.json`（全1,884問へ `"enabled": true` 付与）、`js/grading.js`・`js/quiz-session.js`・`js/quiz-ui.js`・`js/app.js`（熟語 6 パターン・制限時間 45/90秒・EXP 1/2/3・固定 4 択・`spell_rewrite` ペア参照・`enabled: false` 除外・新 ID キー互換・オートセーブ安全フォールバック）、`index.html`、`sw.js`（`eigo-quest-v36`）、`test/*`（Task #14 回帰テスト＋既存 E2E フレイキー修正）、`.agent/rules/eigo-quest-spec.md`、`TaskList.md`、`docs/tasks/14-json-question-management.md`
 - **無変更・削除**：`data/chapters.js` 無変更（`#10` まで共存）、ファイル削除 0 件。
