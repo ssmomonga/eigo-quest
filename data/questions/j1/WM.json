@@ -174,7 +174,9 @@
     "question": "秋",
     "answer": "autumn",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "fall"
+    ],
     "note": "季節をあらわす名詞。fall も同じ「秋」の意味で使う。",
     "enabled": true
   },
@@ -283,7 +285,7 @@
       "ねむい"
     ],
     "alts": [],
-    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。",
+    "note": "形容詞。be busy with ~（～で忙しい）のようにも使う。",
     "enabled": true
   },
   {
@@ -299,7 +301,7 @@
       "early"
     ],
     "alts": [],
-    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。",
+    "note": "形容詞。be busy with ~（～で忙しい）のようにも使う。",
     "enabled": true
   },
   {
@@ -310,7 +312,7 @@
     "answer": "busy",
     "choices": [],
     "alts": [],
-    "note": "形容詞。be busy with ～（～で忙しい）のようにも使う。",
+    "note": "形容詞。be busy with ~（～で忙しい）のようにも使う。",
     "enabled": true
   },
   {
@@ -674,7 +676,7 @@
       "～について"
     ],
     "alts": [
-      "～の間の（いつしか）に",
+      "～の間",
       "の間に"
     ],
     "note": "前置詞。during summer vacation（夏休みの間に）のように期間を表す名詞の前に置く。",
@@ -765,7 +767,7 @@
       "探す"
     ],
     "alts": [],
-    "note": "動詞。enjoy ～ing で「～することを楽しむ」。",
+    "note": "動詞。enjoy ~ing で「～することを楽しむ」。",
     "enabled": true
   },
   {
@@ -781,7 +783,7 @@
       "find"
     ],
     "alts": [],
-    "note": "動詞。enjoy ～ing で「～することを楽しむ」。",
+    "note": "動詞。enjoy ~ing で「～することを楽しむ」。",
     "enabled": true
   },
   {
@@ -792,7 +794,7 @@
     "answer": "enjoy",
     "choices": [],
     "alts": [],
-    "note": "動詞。enjoy ～ing で「～することを楽しむ」。",
+    "note": "動詞。enjoy ~ing で「～することを楽しむ」。",
     "enabled": true
   },
   {
@@ -854,7 +856,7 @@
       "若い"
     ],
     "alts": [],
-    "note": "形容詞。be famous for ～ で「～で有名である」。",
+    "note": "形容詞。be famous for ~ で「～で有名である」。",
     "enabled": true
   },
   {
@@ -870,7 +872,7 @@
       "young"
     ],
     "alts": [],
-    "note": "形容詞。be famous for ～ で「～で有名である」。",
+    "note": "形容詞。be famous for ~ で「～で有名である」。",
     "enabled": true
   },
   {
@@ -881,7 +883,7 @@
     "answer": "famous",
     "choices": [],
     "alts": [],
-    "note": "形容詞。be famous for ～ で「～で有名である」。",
+    "note": "形容詞。be famous for ~ で「～で有名である」。",
     "enabled": true
   },
   {
@@ -1220,7 +1222,7 @@
       "聞く",
       "耳を傾ける"
     ],
-    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。",
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ~ で使う。",
     "enabled": true
   },
   {
@@ -1236,7 +1238,7 @@
       "write"
     ],
     "alts": [],
-    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。",
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ~ で使う。",
     "enabled": true
   },
   {
@@ -1247,7 +1249,7 @@
     "answer": "listen",
     "choices": [],
     "alts": [],
-    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ～ で使う。",
+    "note": "動詞。listen の t は発音しない（サイレント t）。listen to ~ で使う。",
     "enabled": true
   },
   {
@@ -1313,7 +1315,7 @@
       "しばしば",
       "よく"
     ],
-    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。",
+    "note": "頻度をあらわす副詞。How often ~? で「どのくらいの頻度で～？」とたずねる。",
     "enabled": true
   },
   {
@@ -1329,7 +1331,7 @@
       "never"
     ],
     "alts": [],
-    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。",
+    "note": "頻度をあらわす副詞。How often ~? で「どのくらいの頻度で～？」とたずねる。",
     "enabled": true
   },
   {
@@ -1340,7 +1342,7 @@
     "answer": "often",
     "choices": [],
     "alts": [],
-    "note": "頻度をあらわす副詞。How often ～? で「どのくらいの頻度で～？」とたずねる。",
+    "note": "頻度をあらわす副詞。How often ~? で「どのくらいの頻度で～？」とたずねる。",
     "enabled": true
   },
   {
@@ -1358,7 +1360,7 @@
     "alts": [
       "人気の"
     ],
-    "note": "形容詞。be popular with ～ で「～に人気がある」。",
+    "note": "形容詞。be popular with ~ で「～に人気がある」。",
     "enabled": true
   },
   {
@@ -1374,7 +1376,7 @@
       "quiet"
     ],
     "alts": [],
-    "note": "形容詞。be popular with ～ で「～に人気がある」。",
+    "note": "形容詞。be popular with ~ で「～に人気がある」。",
     "enabled": true
   },
   {
@@ -1385,7 +1387,7 @@
     "answer": "popular",
     "choices": [],
     "alts": [],
-    "note": "形容詞。be popular with ～ で「～に人気がある」。",
+    "note": "形容詞。be popular with ~ で「～に人気がある」。",
     "enabled": true
   },
   {
@@ -1403,7 +1405,7 @@
     "alts": [
       "用意する"
     ],
-    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。",
+    "note": "動詞。prepare for ~（～の準備をする）の形でよく使う。",
     "enabled": true
   },
   {
@@ -1419,7 +1421,7 @@
       "support"
     ],
     "alts": [],
-    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。",
+    "note": "動詞。prepare for ~（～の準備をする）の形でよく使う。",
     "enabled": true
   },
   {
@@ -1430,7 +1432,7 @@
     "answer": "prepare",
     "choices": [],
     "alts": [],
-    "note": "動詞。prepare for ～（～の準備をする）の形でよく使う。",
+    "note": "動詞。prepare for ~（～の準備をする）の形でよく使う。",
     "enabled": true
   },
   {
@@ -1800,9 +1802,7 @@
       "～の隣に",
       "～のために"
     ],
-    "alts": [
-      "たくさんの~"
-    ],
+    "alts": [],
     "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。",
     "enabled": true
   },
@@ -1819,7 +1819,6 @@
       "because of ~"
     ],
     "alts": [
-      "a lot of ～",
       "a lot of"
     ],
     "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。",
@@ -1833,7 +1832,6 @@
     "answer": "a lot of ~",
     "choices": [],
     "alts": [
-      "a lot of ～",
       "a lot of"
     ],
     "note": "数えられる名詞の複数形にも、数えられない名詞にも使える。",
@@ -1959,7 +1957,6 @@
       "be proud of ~"
     ],
     "alts": [
-      "be famous for ～",
       "be famous for"
     ],
     "note": "土地や人が何で知られているかを表すときに使う。",
@@ -1973,7 +1970,6 @@
     "answer": "be famous for ~",
     "choices": [],
     "alts": [
-      "be famous for ～",
       "be famous for"
     ],
     "note": "土地や人が何で知られているかを表すときに使う。",
@@ -2011,7 +2007,6 @@
       "go to ~"
     ],
     "alts": [
-      "be from ～",
       "be from"
     ],
     "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。",
@@ -2025,7 +2020,6 @@
     "answer": "be from ~",
     "choices": [],
     "alts": [
-      "be from ～",
       "be from"
     ],
     "note": "自己紹介でよく使う表現。I'm from Japan.（私は日本出身です）。",
@@ -2065,7 +2059,6 @@
       "be next to ~"
     ],
     "alts": [
-      "be good at ～",
       "be good at"
     ],
     "note": "at の後ろには名詞や動詞の -ing 形が来る。",
@@ -2079,7 +2072,6 @@
     "answer": "be good at ~",
     "choices": [],
     "alts": [
-      "be good at ～",
       "be good at"
     ],
     "note": "at の後ろには名詞や動詞の -ing 形が来る。",
@@ -2116,7 +2108,6 @@
       "be ready for ~"
     ],
     "alts": [
-      "be proud of ～",
       "be proud of"
     ],
     "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。",
@@ -2130,7 +2121,6 @@
     "answer": "be proud of ~",
     "choices": [],
     "alts": [
-      "be proud of ～",
       "be proud of"
     ],
     "note": "自分や家族、チームなどを誇りに思う気持ちを伝える表現。",
@@ -2435,7 +2425,6 @@
       "inside ~"
     ],
     "alts": [
-      "in front of ～",
       "in front of"
     ],
     "note": "位置をあらわす3語の前置詞句。",
@@ -2449,7 +2438,6 @@
     "answer": "in front of ~",
     "choices": [],
     "alts": [
-      "in front of ～",
       "in front of"
     ],
     "note": "位置をあらわす3語の前置詞句。",
@@ -2487,7 +2475,6 @@
       "wait for ~"
     ],
     "alts": [
-      "listen to ～",
       "listen to"
     ],
     "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。",
@@ -2501,7 +2488,6 @@
     "answer": "listen to ~",
     "choices": [],
     "alts": [
-      "listen to ～",
       "listen to"
     ],
     "note": "音楽や人の話などを意識して聞くときは前置詞 to が必要。",
@@ -2538,7 +2524,6 @@
       "look after ~"
     ],
     "alts": [
-      "look at ～",
       "look at"
     ],
     "note": "何かに視線を向けるときに使う基本熟語。",
@@ -2552,7 +2537,6 @@
     "answer": "look at ~",
     "choices": [],
     "alts": [
-      "look at ～",
       "look at"
     ],
     "note": "何かに視線を向けるときに使う基本熟語。",
@@ -2589,7 +2573,6 @@
       "be fond of ~"
     ],
     "alts": [
-      "look like ～",
       "look like"
     ],
     "note": "like の後ろには名詞や代名詞を置く。",
@@ -2603,7 +2586,6 @@
     "answer": "look like ~",
     "choices": [],
     "alts": [
-      "look like ～",
       "look like"
     ],
     "note": "like の後ろには名詞や代名詞を置く。",
@@ -2641,7 +2623,6 @@
       "on top of ~"
     ],
     "alts": [
-      "next to ～",
       "next to"
     ],
     "note": "すぐ横の位置をあらわす熟語。",
@@ -2655,7 +2636,6 @@
     "answer": "next to ~",
     "choices": [],
     "alts": [
-      "next to ～",
       "next to"
     ],
     "note": "すぐ横の位置をあらわす熟語。",
@@ -2702,7 +2682,9 @@
     "question": "写真をとる",
     "answer": "take a picture",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "take pictures"
+    ],
     "note": "複数枚なら take pictures とする。",
     "enabled": true
   },

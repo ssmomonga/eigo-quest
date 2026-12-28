@@ -4,16 +4,16 @@
     "unit": "P02",
     "type": "word_en_to_ja_choice",
     "question": "after",
-    "answer": "〜の後に",
+    "answer": "～の後に",
     "choices": [
-      "〜の後に",
-      "〜の前に",
-      "〜の間に",
-      "〜の家で"
+      "～の後に",
+      "～の前に",
+      "～の間に",
+      "～の家で"
     ],
     "alts": [
-      "〜のあとで",
-      "〜のあとに"
+      "～のあとで",
+      "～のあとに"
     ],
     "note": "after school で「放課後に」という意味です。",
     "enabled": true
@@ -22,7 +22,7 @@
     "id": "j1-P02-02-001",
     "unit": "P02",
     "type": "word_ja_to_en_choice",
-    "question": "〜の後に",
+    "question": "～の後に",
     "answer": "after",
     "choices": [
       "after",
@@ -38,7 +38,7 @@
     "id": "j1-P02-03-001",
     "unit": "P02",
     "type": "word_ja_to_en_input",
-    "question": "〜の後に",
+    "question": "～の後に",
     "answer": "after",
     "choices": [],
     "alts": [],
@@ -50,15 +50,15 @@
     "unit": "P02",
     "type": "word_en_to_ja_choice",
     "question": "before",
-    "answer": "〜の前に",
+    "answer": "～の前に",
     "choices": [
-      "〜の前に",
-      "〜の後に",
-      "〜の間に",
-      "〜のために"
+      "～の前に",
+      "～の後に",
+      "～の間に",
+      "～のために"
     ],
     "alts": [
-      "〜のまえに"
+      "～のまえに"
     ],
     "note": "before dinner で「夕食前に」です。",
     "enabled": true
@@ -67,7 +67,7 @@
     "id": "j1-P02-02-002",
     "unit": "P02",
     "type": "word_ja_to_en_choice",
-    "question": "〜の前に",
+    "question": "～の前に",
     "answer": "before",
     "choices": [
       "before",
@@ -83,7 +83,7 @@
     "id": "j1-P02-03-002",
     "unit": "P02",
     "type": "word_ja_to_en_input",
-    "question": "〜の前に",
+    "question": "～の前に",
     "answer": "before",
     "choices": [],
     "alts": [],
@@ -374,16 +374,16 @@
     "unit": "P02",
     "type": "word_en_to_ja_choice",
     "question": "during",
-    "answer": "〜の間に",
+    "answer": "～の間に",
     "choices": [
-      "〜の間に",
-      "〜の前に",
-      "〜の後に",
-      "〜から"
+      "～の間に",
+      "～の前に",
+      "～の後に",
+      "～から"
     ],
     "alts": [
-      "〜のあいだに",
-      "〜の間"
+      "～のあいだに",
+      "～の間"
     ],
     "note": "during lunch break で「昼休みの間に」です。",
     "enabled": true
@@ -392,7 +392,7 @@
     "id": "j1-P02-02-009",
     "unit": "P02",
     "type": "word_ja_to_en_choice",
-    "question": "〜の間に",
+    "question": "～の間に",
     "answer": "during",
     "choices": [
       "during",
@@ -408,7 +408,7 @@
     "id": "j1-P02-03-009",
     "unit": "P02",
     "type": "word_ja_to_en_input",
-    "question": "〜の間に",
+    "question": "～の間に",
     "answer": "during",
     "choices": [],
     "alts": [],
@@ -525,7 +525,7 @@
       "何か",
       "どんな"
     ],
-    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。",
+    "note": "疑問文や否定文で「いくつかの～」を表すときによく使います。",
     "enabled": true
   },
   {
@@ -541,7 +541,7 @@
       "some"
     ],
     "alts": [],
-    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。",
+    "note": "疑問文や否定文で「いくつかの～」を表すときによく使います。",
     "enabled": true
   },
   {
@@ -552,7 +552,7 @@
     "answer": "any",
     "choices": [],
     "alts": [],
-    "note": "疑問文や否定文で「いくつかの〜」を表すときによく使います。",
+    "note": "疑問文や否定文で「いくつかの～」を表すときによく使います。",
     "enabled": true
   },
   {
@@ -1222,7 +1222,7 @@
       "ほうかごに",
       "放課後"
     ],
-    "note": "after（〜の後）＋ school（学校）で「放課後」です。",
+    "note": "after（～の後）＋ school（学校）で「放課後」です。",
     "enabled": true
   },
   {
@@ -1238,7 +1238,7 @@
       "before dinner"
     ],
     "alts": [],
-    "note": "after（〜の後）＋ school（学校）で「放課後」です。",
+    "note": "after（～の後）＋ school（学校）で「放課後」です。",
     "enabled": true
   },
   {
@@ -1249,7 +1249,7 @@
     "answer": "after school",
     "choices": [],
     "alts": [],
-    "note": "after（〜の後）＋ school（学校）で「放課後」です。",
+    "note": "after（～の後）＋ school（学校）で「放課後」です。",
     "enabled": true
   },
   {
@@ -1303,16 +1303,16 @@
     "unit": "P02",
     "type": "idiom_en_to_ja_choice",
     "question": "look at",
-    "answer": "〜を見る",
+    "answer": "～を見る",
     "choices": [
-      "〜を見る",
-      "〜を読む",
-      "〜を歩く",
-      "〜を使う"
+      "～を見る",
+      "～を読む",
+      "～を歩く",
+      "～を使う"
     ],
     "alts": [
-      "〜をみる",
-      "〜に目を向ける"
+      "～をみる",
+      "～に目を向ける"
     ],
     "note": "Look at my notebooks! で「私のノートを見て！」です。",
     "enabled": true
@@ -1321,7 +1321,7 @@
     "id": "j1-P02-08-005",
     "unit": "P02",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜を見る",
+    "question": "～を見る",
     "answer": "look at",
     "choices": [
       "look at",
@@ -1337,7 +1337,7 @@
     "id": "j1-P02-09-005",
     "unit": "P02",
     "type": "idiom_ja_to_en_input",
-    "question": "〜を見る",
+    "question": "～を見る",
     "answer": "look at",
     "choices": [],
     "alts": [],
@@ -1677,7 +1677,7 @@
       "私はかえるが好きではありません。",
       "私はかえるが好きです。",
       "私はかえるを飼っていません。",
-      "あなたはかえるが好きですか。"
+      "あなたはかえるが好きですか？"
     ],
     "alts": [
       "わたしはかえるが好きではありません。",
@@ -1722,16 +1722,16 @@
     "unit": "P02",
     "type": "sentence_en_to_ja_choice",
     "question": "Do you walk your dog every day?",
-    "answer": "あなたは毎日犬の散歩をしますか。",
+    "answer": "あなたは毎日犬の散歩をしますか？",
     "choices": [
-      "あなたは毎日犬の散歩をしますか。",
-      "あなたはいつ犬の散歩をしますか。",
-      "あなたは毎日犬を洗いますか。",
-      "あなたは週末に犬の散歩をしますか。"
+      "あなたは毎日犬の散歩をしますか？",
+      "あなたはいつ犬の散歩をしますか？",
+      "あなたは毎日犬を洗いますか？",
+      "あなたは週末に犬の散歩をしますか？"
     ],
     "alts": [
-      "毎日犬の散歩をしますか。",
-      "あなたは毎日犬を散歩させますか。"
+      "毎日犬の散歩をしますか？",
+      "あなたは毎日犬を散歩させますか？"
     ],
     "note": "一般動詞の疑問文は文の最初に Do を置きます。",
     "enabled": true
@@ -1740,7 +1740,7 @@
     "id": "j1-P02-05-004",
     "unit": "P02",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは毎日犬の散歩をしますか。",
+    "question": "あなたは毎日犬の散歩をしますか？",
     "answer": "Do you walk your dog every day?",
     "choices": [
       "Do you walk your dog every day?",
@@ -1756,7 +1756,7 @@
     "id": "j1-P02-06-004",
     "unit": "P02",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは毎日犬の散歩をしますか。",
+    "question": "あなたは毎日犬の散歩をしますか？",
     "answer": "Do you walk your dog every day?",
     "choices": [],
     "alts": [],
@@ -1779,7 +1779,7 @@
       "いいえ、ちがいます。",
       "いいえ、しません"
     ],
-    "note": "Do you 〜? の疑問文には do / don't を使って答えます。",
+    "note": "Do you ~? の疑問文には do / don't を使って答えます。",
     "enabled": true
   },
   {
@@ -1797,7 +1797,7 @@
     "alts": [
       "No, I do not."
     ],
-    "note": "Do you 〜? の疑問文には do / don't を使って答えます。",
+    "note": "Do you ~? の疑問文には do / don't を使って答えます。",
     "enabled": true
   },
   {
@@ -1810,7 +1810,7 @@
     "alts": [
       "No, I do not."
     ],
-    "note": "Do you 〜? の疑問文には do / don't を使って答えます。",
+    "note": "Do you ~? の疑問文には do / don't を使って答えます。",
     "enabled": true
   },
   {
@@ -1818,24 +1818,24 @@
     "unit": "P02",
     "type": "sentence_en_to_ja_choice",
     "question": "When do you walk your dog?",
-    "answer": "あなたはいつ犬の散歩をしますか。",
+    "answer": "あなたはいつ犬の散歩をしますか？",
     "choices": [
-      "あなたはいつ犬の散歩をしますか。",
-      "あなたはどこで犬の散歩をしますか。",
-      "あなたは毎日犬の散歩をしますか。",
-      "あなたはいつ野球をしますか。"
+      "あなたはいつ犬の散歩をしますか？",
+      "あなたはどこで犬の散歩をしますか？",
+      "あなたは毎日犬の散歩をしますか？",
+      "あなたはいつ野球をしますか？"
     ],
     "alts": [
-      "いつ犬の散歩をしますか。"
+      "いつ犬の散歩をしますか？"
     ],
-    "note": "When の後ろは Do you 〜? の疑問文の語順にします。",
+    "note": "When の後ろは Do you ~? の疑問文の語順にします。",
     "enabled": true
   },
   {
     "id": "j1-P02-05-006",
     "unit": "P02",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたはいつ犬の散歩をしますか。",
+    "question": "あなたはいつ犬の散歩をしますか？",
     "answer": "When do you walk your dog?",
     "choices": [
       "When do you walk your dog?",
@@ -1844,18 +1844,18 @@
       "When do you play baseball?"
     ],
     "alts": [],
-    "note": "When の後ろは Do you 〜? の疑問文の語順にします。",
+    "note": "When の後ろは Do you ~? の疑問文の語順にします。",
     "enabled": true
   },
   {
     "id": "j1-P02-06-006",
     "unit": "P02",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたはいつ犬の散歩をしますか。",
+    "question": "あなたはいつ犬の散歩をしますか？",
     "answer": "When do you walk your dog?",
     "choices": [],
     "alts": [],
-    "note": "When の後ろは Do you 〜? の疑問文の語順にします。",
+    "note": "When の後ろは Do you ~? の疑問文の語順にします。",
     "enabled": true
   },
   {
@@ -2006,7 +2006,7 @@
       "私は絵を描きません。",
       "私は絵を描きます。",
       "私は本を読みません。",
-      "あなたは絵を描きますか。"
+      "あなたは絵を描きますか？"
     ],
     "alts": [
       "わたしは絵を描きません。",
@@ -2062,7 +2062,7 @@
       "私のノートを見て！",
       "ぼくのノートを見てください。"
     ],
-    "note": "Look at 〜 で「〜を見る」の命令文になります。",
+    "note": "Look at ~ で「～を見る」の命令文になります。",
     "enabled": true
   },
   {
@@ -2080,7 +2080,7 @@
     "alts": [
       "Look at my notebooks."
     ],
-    "note": "Look at 〜 で「〜を見る」の命令文になります。",
+    "note": "Look at ~ で「～を見る」の命令文になります。",
     "enabled": true
   },
   {
@@ -2093,7 +2093,7 @@
     "alts": [
       "Look at my notebooks."
     ],
-    "note": "Look at 〜 で「〜を見る」の命令文になります。",
+    "note": "Look at ~ で「～を見る」の命令文になります。",
     "enabled": true
   },
   {
@@ -2106,7 +2106,7 @@
       "あなたに質問があります。",
       "あなたに本があります。",
       "私は質問に答えます。",
-      "あなたは何の質問がありますか。"
+      "あなたは何の質問がありますか？"
     ],
     "alts": [
       "あなたに質問があるのですが。",
@@ -2147,16 +2147,16 @@
     "unit": "P02",
     "type": "sentence_en_to_ja_choice",
     "question": "Do you like baseball?",
-    "answer": "あなたは野球が好きですか。",
+    "answer": "あなたは野球が好きですか？",
     "choices": [
-      "あなたは野球が好きですか。",
-      "あなたは野球をしますか。",
-      "あなたはバドミントンが好きですか。",
+      "あなたは野球が好きですか？",
+      "あなたは野球をしますか？",
+      "あなたはバドミントンが好きですか？",
       "私は野球が好きです。"
     ],
     "alts": [
-      "野球は好きですか。",
-      "君は野球が好きですか。"
+      "野球は好きですか？",
+      "君は野球が好きですか？"
     ],
     "note": "Yes, I do. / No, I don't. で答えます。",
     "enabled": true
@@ -2165,7 +2165,7 @@
     "id": "j1-P02-05-013",
     "unit": "P02",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは野球が好きですか。",
+    "question": "あなたは野球が好きですか？",
     "answer": "Do you like baseball?",
     "choices": [
       "Do you like baseball?",
@@ -2181,7 +2181,7 @@
     "id": "j1-P02-06-013",
     "unit": "P02",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは野球が好きですか。",
+    "question": "あなたは野球が好きですか？",
     "answer": "Do you like baseball?",
     "choices": [],
     "alts": [],
@@ -2193,15 +2193,15 @@
     "unit": "P02",
     "type": "sentence_en_to_ja_choice",
     "question": "When do you play badminton?",
-    "answer": "あなたはいつバドミントンをしますか。",
+    "answer": "あなたはいつバドミントンをしますか？",
     "choices": [
-      "あなたはいつバドミントンをしますか。",
-      "あなたはいつ野球をしますか。",
-      "あなたはどこでバドミントンをしますか。",
-      "あなたはバドミントンをしますか。"
+      "あなたはいつバドミントンをしますか？",
+      "あなたはいつ野球をしますか？",
+      "あなたはどこでバドミントンをしますか？",
+      "あなたはバドミントンをしますか？"
     ],
     "alts": [
-      "いつバドミントンをしますか。"
+      "いつバドミントンをしますか？"
     ],
     "note": "During lunch break.（昼休み中です）のように答えます。",
     "enabled": true
@@ -2210,7 +2210,7 @@
     "id": "j1-P02-05-014",
     "unit": "P02",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたはいつバドミントンをしますか。",
+    "question": "あなたはいつバドミントンをしますか？",
     "answer": "When do you play badminton?",
     "choices": [
       "When do you play badminton?",
@@ -2226,7 +2226,7 @@
     "id": "j1-P02-06-014",
     "unit": "P02",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたはいつバドミントンをしますか。",
+    "question": "あなたはいつバドミントンをしますか？",
     "answer": "When do you play badminton?",
     "choices": [],
     "alts": [],
@@ -2275,7 +2275,9 @@
     "question": "明日いっしょに遊びましょう。",
     "answer": "Let's play together tomorrow.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Let us play together tomorrow."
+    ],
     "note": "Yes, let's.（はい、そうしましょう）で返事できます。",
     "enabled": true
   },
@@ -2284,16 +2286,16 @@
     "unit": "P02",
     "type": "sentence_en_to_ja_choice",
     "question": "How many pencils do you see?",
-    "answer": "えんぴつが何本見えますか。",
+    "answer": "えんぴつが何本見えますか？",
     "choices": [
-      "えんぴつが何本見えますか。",
-      "えんぴつが何本ありますか。",
-      "花は何本見えますか。",
-      "えんぴつは好きですか。"
+      "えんぴつが何本見えますか？",
+      "えんぴつが何本ありますか？",
+      "花は何本見えますか？",
+      "えんぴつは好きですか？"
     ],
     "alts": [
-      "何本のえんぴつが見えますか。",
-      "えんぴつがいくつ見えますか。"
+      "何本のえんぴつが見えますか？",
+      "えんぴつがいくつ見えますか？"
     ],
     "note": "How many ＋複数名詞＋do you see? で数をたずねます。",
     "enabled": true
@@ -2302,7 +2304,7 @@
     "id": "j1-P02-05-016",
     "unit": "P02",
     "type": "sentence_ja_to_en_choice",
-    "question": "えんぴつが何本見えますか。",
+    "question": "えんぴつが何本見えますか？",
     "answer": "How many pencils do you see?",
     "choices": [
       "How many pencils do you see?",
@@ -2318,7 +2320,7 @@
     "id": "j1-P02-06-016",
     "unit": "P02",
     "type": "sentence_ja_to_en_input",
-    "question": "えんぴつが何本見えますか。",
+    "question": "えんぴつが何本見えますか？",
     "answer": "How many pencils do you see?",
     "choices": [],
     "alts": [],

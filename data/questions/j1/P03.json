@@ -4,12 +4,12 @@
     "unit": "P03",
     "type": "word_en_to_ja_choice",
     "question": "can't",
-    "answer": "〜できない",
+    "answer": "～できない",
     "choices": [
-      "〜できない",
-      "〜できる",
-      "〜しない",
-      "〜ではない"
+      "～できない",
+      "～できる",
+      "～しない",
+      "～ではない"
     ],
     "alts": [
       "できない",
@@ -22,7 +22,7 @@
     "id": "j1-P03-02-001",
     "unit": "P03",
     "type": "word_ja_to_en_choice",
-    "question": "〜できない",
+    "question": "～できない",
     "answer": "can't",
     "choices": [
       "can't",
@@ -40,7 +40,7 @@
     "id": "j1-P03-03-001",
     "unit": "P03",
     "type": "word_ja_to_en_input",
-    "question": "〜できない",
+    "question": "～できない",
     "answer": "can't",
     "choices": [],
     "alts": [
@@ -1156,7 +1156,9 @@
     "question": "がんばって！・幸運を祈るよ！",
     "answer": "Good luck!",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Good luck"
+    ],
     "note": "これから本番にのぞむ相手を応援する表現です。",
     "enabled": true
   },
@@ -1588,7 +1590,7 @@
       "すしを作ることができます。",
       "私は寿司を作れます。"
     ],
-    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "note": "can＋動詞の原形で「～できる」を表します。",
     "enabled": true
   },
   {
@@ -1604,7 +1606,7 @@
       "I love sushi."
     ],
     "alts": [],
-    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "note": "can＋動詞の原形で「～できる」を表します。",
     "enabled": true
   },
   {
@@ -1615,7 +1617,7 @@
     "answer": "I can make sushi.",
     "choices": [],
     "alts": [],
-    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "note": "can＋動詞の原形で「～できる」を表します。",
     "enabled": true
   },
   {
@@ -1673,16 +1675,16 @@
     "unit": "P03",
     "type": "sentence_en_to_ja_choice",
     "question": "Can you cook Japanese food?",
-    "answer": "あなたは日本食を料理できますか。",
+    "answer": "あなたは日本食を料理できますか？",
     "choices": [
-      "あなたは日本食を料理できますか。",
-      "あなたは日本食が好きですか。",
-      "あなたは毎日料理しますか。",
-      "あなたは何を作れますか。"
+      "あなたは日本食を料理できますか？",
+      "あなたは日本食が好きですか？",
+      "あなたは毎日料理しますか？",
+      "あなたは何を作れますか？"
     ],
     "alts": [
-      "日本食を料理できますか。",
-      "和食を作れますか。"
+      "日本食を料理できますか？",
+      "和食を作れますか？"
     ],
     "note": "can を主語の前に出すと疑問文になります。",
     "enabled": true
@@ -1691,7 +1693,7 @@
     "id": "j1-P03-05-003",
     "unit": "P03",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは日本食を料理できますか。",
+    "question": "あなたは日本食を料理できますか？",
     "answer": "Can you cook Japanese food?",
     "choices": [
       "Can you cook Japanese food?",
@@ -1707,7 +1709,7 @@
     "id": "j1-P03-06-003",
     "unit": "P03",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは日本食を料理できますか。",
+    "question": "あなたは日本食を料理できますか？",
     "answer": "Can you cook Japanese food?",
     "choices": [],
     "alts": [],
@@ -1729,7 +1731,7 @@
     "alts": [
       "はい、できます"
     ],
-    "note": "Can you 〜? と聞かれたら can / can't で答えます。",
+    "note": "Can you ~? と聞かれたら can / can't で答えます。",
     "enabled": true
   },
   {
@@ -1745,7 +1747,7 @@
       "Yes, I am."
     ],
     "alts": [],
-    "note": "Can you 〜? と聞かれたら can / can't で答えます。",
+    "note": "Can you ~? と聞かれたら can / can't で答えます。",
     "enabled": true
   },
   {
@@ -1756,7 +1758,7 @@
     "answer": "Yes, I can.",
     "choices": [],
     "alts": [],
-    "note": "Can you 〜? と聞かれたら can / can't で答えます。",
+    "note": "Can you ~? と聞かれたら can / can't で答えます。",
     "enabled": true
   },
   {
@@ -1764,25 +1766,25 @@
     "unit": "P03",
     "type": "sentence_en_to_ja_choice",
     "question": "What can you make?",
-    "answer": "あなたは何を作ることができますか。",
+    "answer": "あなたは何を作ることができますか？",
     "choices": [
-      "あなたは何を作ることができますか。",
-      "あなたは何を食べたいですか。",
-      "あなたは何が好きですか。",
-      "あなたは料理ができますか。"
+      "あなたは何を作ることができますか？",
+      "あなたは何を食べたいですか？",
+      "あなたは何が好きですか？",
+      "あなたは料理ができますか？"
     ],
     "alts": [
-      "何を作ることができますか。",
-      "あなたは何を作れますか。"
+      "何を作ることができますか？",
+      "あなたは何を作れますか？"
     ],
-    "note": "What の後ろに Can you 〜? の語順を続けます。",
+    "note": "What の後ろに Can you ~? の語順を続けます。",
     "enabled": true
   },
   {
     "id": "j1-P03-05-005",
     "unit": "P03",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは何を作ることができますか。",
+    "question": "あなたは何を作ることができますか？",
     "answer": "What can you make?",
     "choices": [
       "What can you make?",
@@ -1791,18 +1793,18 @@
       "Can you cook?"
     ],
     "alts": [],
-    "note": "What の後ろに Can you 〜? の語順を続けます。",
+    "note": "What の後ろに Can you ~? の語順を続けます。",
     "enabled": true
   },
   {
     "id": "j1-P03-06-005",
     "unit": "P03",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは何を作ることができますか。",
+    "question": "あなたは何を作ることができますか？",
     "answer": "What can you make?",
     "choices": [],
     "alts": [],
-    "note": "What の後ろに Can you 〜? の語順を続けます。",
+    "note": "What の後ろに Can you ~? の語順を続けます。",
     "enabled": true
   },
   {
@@ -1820,7 +1822,7 @@
     "alts": [
       "タレントショーを開催しましょう。"
     ],
-    "note": "have a 〜 show で「〜ショーを開く」という意味です。",
+    "note": "have a ~ show で「～ショーを開く」という意味です。",
     "enabled": true
   },
   {
@@ -1836,7 +1838,7 @@
       "Let's sing together."
     ],
     "alts": [],
-    "note": "have a 〜 show で「〜ショーを開く」という意味です。",
+    "note": "have a ~ show で「～ショーを開く」という意味です。",
     "enabled": true
   },
   {
@@ -1846,8 +1848,10 @@
     "question": "タレントショーを開きましょう。",
     "answer": "Let's have a talent show.",
     "choices": [],
-    "alts": [],
-    "note": "have a 〜 show で「〜ショーを開く」という意味です。",
+    "alts": [
+      "Let us have a talent show."
+    ],
+    "note": "have a ~ show で「～ショーを開く」という意味です。",
     "enabled": true
   },
   {
@@ -1906,7 +1910,7 @@
       "私はギターを弾くことができません。",
       "私はギターを弾くことができます。",
       "私はギターを弾きません。",
-      "あなたはギターを弾けますか。"
+      "あなたはギターを弾けますか？"
     ],
     "alts": [
       "私はギターを弾けません。",
@@ -1955,7 +1959,7 @@
     "choices": [
       "でもあなたは上手に歌えますよ。",
       "でも私は上手に歌えます。",
-      "あなたは上手に踊れますか。",
+      "あなたは上手に踊れますか？",
       "でもあなたは歌えません。"
     ],
     "alts": [
@@ -2034,7 +2038,9 @@
     "question": "曲を選びましょう。",
     "answer": "Let's choose a song.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Let us choose a song."
+    ],
     "note": "choose a song で「曲を選ぶ」です。",
     "enabled": true
   },
@@ -2088,16 +2094,16 @@
     "unit": "P03",
     "type": "sentence_en_to_ja_choice",
     "question": "Can you dance?",
-    "answer": "あなたは踊ることができますか。",
+    "answer": "あなたは踊ることができますか？",
     "choices": [
-      "あなたは踊ることができますか。",
-      "あなたは踊ることが好きですか。",
-      "あなたは毎日踊りますか。",
-      "あなたは歌うことができますか。"
+      "あなたは踊ることができますか？",
+      "あなたは踊ることが好きですか？",
+      "あなたは毎日踊りますか？",
+      "あなたは歌うことができますか？"
     ],
     "alts": [
-      "踊れますか。",
-      "ダンスができますか。"
+      "踊れますか？",
+      "ダンスができますか？"
     ],
     "note": "Yes, I can. / No, I can't. で答えます。",
     "enabled": true
@@ -2106,7 +2112,7 @@
     "id": "j1-P03-05-012",
     "unit": "P03",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは踊ることができますか。",
+    "question": "あなたは踊ることができますか？",
     "answer": "Can you dance?",
     "choices": [
       "Can you dance?",
@@ -2122,7 +2128,7 @@
     "id": "j1-P03-06-012",
     "unit": "P03",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは踊ることができますか。",
+    "question": "あなたは踊ることができますか？",
     "answer": "Can you dance?",
     "choices": [],
     "alts": [],
@@ -2170,7 +2176,9 @@
     "question": "私たちのタレントショーで踊りましょう。",
     "answer": "Let's dance at our talent show.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Let us dance at our talent show."
+    ],
     "note": "行事などの場所は at を使って表します。",
     "enabled": true
   },

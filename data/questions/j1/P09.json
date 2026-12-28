@@ -1830,15 +1830,15 @@
     "unit": "P09",
     "type": "sentence_en_to_ja_choice",
     "question": "Did you enjoy your trip to Finland?",
-    "answer": "フィンランドへの旅行を楽しみましたか。",
+    "answer": "フィンランドへの旅行を楽しみましたか？",
     "choices": [
-      "フィンランドへの旅行を楽しみましたか。",
-      "フィンランドで何を楽しみましたか。",
-      "フィンランドへの旅行に行きますか。",
-      "フィンランドはサウナで有名ですか。"
+      "フィンランドへの旅行を楽しみましたか？",
+      "フィンランドで何を楽しみましたか？",
+      "フィンランドへの旅行に行きますか？",
+      "フィンランドはサウナで有名ですか？"
     ],
     "alts": [
-      "フィンランド旅行は楽しかったですか。",
+      "フィンランド旅行は楽しかったですか？",
       "フィンランドへの旅行は楽しかった？"
     ],
     "note": "一般動詞の過去の疑問文は Did ＋主語＋動詞の原形～? です。",
@@ -1848,7 +1848,7 @@
     "id": "j1-P09-05-005",
     "unit": "P09",
     "type": "sentence_ja_to_en_choice",
-    "question": "フィンランドへの旅行を楽しみましたか。",
+    "question": "フィンランドへの旅行を楽しみましたか？",
     "answer": "Did you enjoy your trip to Finland?",
     "choices": [
       "Did you enjoy your trip to Finland?",
@@ -1864,7 +1864,7 @@
     "id": "j1-P09-06-005",
     "unit": "P09",
     "type": "sentence_ja_to_en_input",
-    "question": "フィンランドへの旅行を楽しみましたか。",
+    "question": "フィンランドへの旅行を楽しみましたか？",
     "answer": "Did you enjoy your trip to Finland?",
     "choices": [],
     "alts": [],
@@ -1977,7 +1977,7 @@
       "フィンランドはサウナで有名です。",
       "フィンランドは湖で有名です。",
       "フィンランドの人々はサウナを発明しました。",
-      "フィンランドではどんな食べ物が有名ですか。"
+      "フィンランドではどんな食べ物が有名ですか？"
     ],
     "alts": [
       "フィンランドはサウナが有名です。"
@@ -2244,16 +2244,16 @@
     "unit": "P09",
     "type": "sentence_en_to_ja_choice",
     "question": "Did you have any other experiences?",
-    "answer": "ほかに何か経験をしましたか。",
+    "answer": "ほかに何か経験をしましたか？",
     "choices": [
-      "ほかに何か経験をしましたか。",
-      "ほかにおみやげを買いましたか。",
-      "そこでオーロラを見ましたか。",
-      "昨日どんな経験をしましたか。"
+      "ほかに何か経験をしましたか？",
+      "ほかにおみやげを買いましたか？",
+      "そこでオーロラを見ましたか？",
+      "昨日どんな経験をしましたか？"
     ],
     "alts": [
-      "ほかに何か体験はありましたか。",
-      "ほかに何か経験はありましたか。"
+      "ほかに何か体験はありましたか？",
+      "ほかに何か経験はありましたか？"
     ],
     "note": "過去の疑問文なので Did ＋主語＋原形 have を使います。",
     "enabled": true
@@ -2262,7 +2262,7 @@
     "id": "j1-P09-05-014",
     "unit": "P09",
     "type": "sentence_ja_to_en_choice",
-    "question": "ほかに何か経験をしましたか。",
+    "question": "ほかに何か経験をしましたか？",
     "answer": "Did you have any other experiences?",
     "choices": [
       "Did you have any other experiences?",
@@ -2278,7 +2278,7 @@
     "id": "j1-P09-06-014",
     "unit": "P09",
     "type": "sentence_ja_to_en_input",
-    "question": "ほかに何か経験をしましたか。",
+    "question": "ほかに何か経験をしましたか？",
     "answer": "Did you have any other experiences?",
     "choices": [],
     "alts": [],
@@ -2378,7 +2378,8 @@
     "choices": [],
     "alts": [
       "The sun did not rise until 11 a.m.",
-      "The sun didn't rise until eleven a.m."
+      "The sun didn't rise until eleven a.m.",
+      "The sun did not rise until eleven a.m."
     ],
     "note": "didn't ＋原形 rise ＋ until ~ で「～まで昇らなかった」。",
     "enabled": true
@@ -2388,15 +2389,15 @@
     "unit": "P09",
     "type": "sentence_en_to_ja_choice",
     "question": "What time did the sun set?",
-    "answer": "太陽は何時に沈みましたか。",
+    "answer": "太陽は何時に沈みましたか？",
     "choices": [
-      "太陽は何時に沈みましたか。",
-      "太陽は何時に昇りましたか。",
-      "昨日何時に寝ましたか。",
-      "あなたは何時に家に帰りましたか。"
+      "太陽は何時に沈みましたか？",
+      "太陽は何時に昇りましたか？",
+      "昨日何時に寝ましたか？",
+      "あなたは何時に家に帰りましたか？"
     ],
     "alts": [
-      "日は何時に沈みましたか。",
+      "日は何時に沈みましたか？",
       "太陽は何時に沈んだの？"
     ],
     "note": "What time did ＋主語＋動詞の原形? で過去の時刻をたずねます。",
@@ -2406,7 +2407,7 @@
     "id": "j1-P09-05-017",
     "unit": "P09",
     "type": "sentence_ja_to_en_choice",
-    "question": "太陽は何時に沈みましたか。",
+    "question": "太陽は何時に沈みましたか？",
     "answer": "What time did the sun set?",
     "choices": [
       "What time did the sun set?",
@@ -2422,7 +2423,7 @@
     "id": "j1-P09-06-017",
     "unit": "P09",
     "type": "sentence_ja_to_en_input",
-    "question": "太陽は何時に沈みましたか。",
+    "question": "太陽は何時に沈みましたか？",
     "answer": "What time did the sun set?",
     "choices": [],
     "alts": [],

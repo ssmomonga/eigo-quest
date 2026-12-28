@@ -1,0 +1,86 @@
+[
+  {
+    "unit": "GR",
+    "code": "GR",
+    "title": "中学英語スタート（基本表現）",
+    "description": "身近な単語やあいさつ、What/When/Where や Do/Can を使った基本表現",
+    "order": 0
+  },
+  {
+    "unit": "P01",
+    "code": "P01",
+    "title": "PROGRAM 1（自己紹介とbe動詞）",
+    "description": "I am / You are の肯定・否定・疑問文と、性格・出身・得意なことの表現",
+    "order": 1
+  },
+  {
+    "unit": "P02",
+    "code": "P02",
+    "title": "PROGRAM 2（一般動詞と日常の習慣）",
+    "description": "一般動詞の現在形（肯定・否定・疑問）、When / How many、命令文の表現",
+    "order": 2
+  },
+  {
+    "unit": "P03",
+    "code": "P03",
+    "title": "PROGRAM 3（できることとcanの表現）",
+    "description": "can を使った肯定・否定・疑問文と、特技やできることに関する表現",
+    "order": 3
+  },
+  {
+    "unit": "P04",
+    "code": "P04",
+    "title": "PROGRAM 4（人やものの紹介）",
+    "description": "This / That や He / She・Who を使って身近な人や料理を紹介する表現",
+    "order": 4
+  },
+  {
+    "unit": "P05",
+    "code": "P05",
+    "title": "PROGRAM 5（三人称単数と持ち主）",
+    "description": "三人称単数現在（Does / doesn't）や Which / Whose・所有代名詞",
+    "order": 5
+  },
+  {
+    "unit": "P06",
+    "code": "P06",
+    "title": "PROGRAM 6（理由をたずねる・代名詞）",
+    "description": "Why ~? / Because ~ の理由表現と目的格の代名詞（him / her / us / them）",
+    "order": 6
+  },
+  {
+    "unit": "P07",
+    "code": "P07",
+    "title": "PROGRAM 7（場所の説明と道案内）",
+    "description": "There is / There are による存在表現と手段（How）・道案内の言い回し",
+    "order": 7
+  },
+  {
+    "unit": "P08",
+    "code": "P08",
+    "title": "PROGRAM 8（今していること）",
+    "description": "現在進行形（be動詞＋-ing）の肯定・否定・疑問文と、買い物などで使う表現",
+    "order": 8
+  },
+  {
+    "unit": "P09",
+    "code": "P09",
+    "title": "PROGRAM 9（過去の出来事）",
+    "description": "一般動詞の過去形（規則・不規則変化）と否定文・疑問文で休日や体験を伝える表現",
+    "order": 9
+  },
+  {
+    "unit": "P10",
+    "code": "P10",
+    "title": "PROGRAM 10（過去のようすと進行形）",
+    "description": "be動詞の過去形（was / were）と過去進行形で、当時の状態や出来事を説明する表現",
+    "order": 10
+  },
+  {
+    "unit": "WM",
+    "code": "WM",
+    "title": "テーマ別単語・熟語",
+    "description": "日常・季節・頻度・学校生活などでよく使う基本語彙と重要熟語の総まとめ",
+    "order": 11
+  }
+]

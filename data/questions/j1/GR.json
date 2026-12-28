@@ -1195,25 +1195,24 @@
     "unit": "GR",
     "type": "idiom_en_to_ja_choice",
     "question": "want to",
-    "answer": "〜したい",
+    "answer": "～したい",
     "choices": [
-      "〜したい",
-      "〜が好きだ",
-      "〜ができる",
-      "〜を持っている"
+      "～したい",
+      "～が好きだ",
+      "～ができる",
+      "～を持っている"
     ],
     "alts": [
-      "～したい",
       "したい"
     ],
-    "note": "後ろに動詞の原形を続けて「〜したい」を表します。",
+    "note": "後ろに動詞の原形を続けて「～したい」を表します。",
     "enabled": true
   },
   {
     "id": "j1-GR-08-005",
     "unit": "GR",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜したい",
+    "question": "～したい",
     "answer": "want to",
     "choices": [
       "want to",
@@ -1222,18 +1221,18 @@
       "have to"
     ],
     "alts": [],
-    "note": "後ろに動詞の原形を続けて「〜したい」を表します。",
+    "note": "後ろに動詞の原形を続けて「～したい」を表します。",
     "enabled": true
   },
   {
     "id": "j1-GR-09-005",
     "unit": "GR",
     "type": "idiom_ja_to_en_input",
-    "question": "〜したい",
+    "question": "～したい",
     "answer": "want to",
     "choices": [],
     "alts": [],
-    "note": "後ろに動詞の原形を続けて「〜したい」を表します。",
+    "note": "後ろに動詞の原形を続けて「～したい」を表します。",
     "enabled": true
   },
   {
@@ -1241,17 +1240,16 @@
     "unit": "GR",
     "type": "idiom_en_to_ja_choice",
     "question": "be from",
-    "answer": "〜出身である",
+    "answer": "～出身である",
     "choices": [
-      "〜出身である",
-      "〜に住んでいる",
-      "〜へ行く",
-      "〜が好きである"
+      "～出身である",
+      "～に住んでいる",
+      "～へ行く",
+      "～が好きである"
     ],
     "alts": [
-      "～出身である",
-      "〜の出身である",
-      "〜出身だ"
+      "～の出身である",
+      "～出身だ"
     ],
     "note": "Where are you from? で出身地をたずねます。",
     "enabled": true
@@ -1260,7 +1258,7 @@
     "id": "j1-GR-08-006",
     "unit": "GR",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜出身である",
+    "question": "～出身である",
     "answer": "be from",
     "choices": [
       "be from",
@@ -1276,7 +1274,7 @@
     "id": "j1-GR-09-006",
     "unit": "GR",
     "type": "idiom_ja_to_en_input",
-    "question": "〜出身である",
+    "question": "～出身である",
     "answer": "be from",
     "choices": [],
     "alts": [],
@@ -1476,16 +1474,16 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "What can you do?",
-    "answer": "あなたは何ができますか。",
+    "answer": "あなたは何ができますか？",
     "choices": [
-      "あなたは何ができますか。",
-      "あなたは何がしたいですか。",
-      "あなたは何が好きですか。",
-      "あなたは何を持っていますか。"
+      "あなたは何ができますか？",
+      "あなたは何がしたいですか？",
+      "あなたは何が好きですか？",
+      "あなたは何を持っていますか？"
     ],
     "alts": [
-      "何ができますか。",
-      "君は何ができますか。"
+      "何ができますか？",
+      "君は何ができますか？"
     ],
     "note": "相手の特技やできることをたずねる表現です。",
     "enabled": true
@@ -1494,7 +1492,7 @@
     "id": "j1-GR-05-001",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは何ができますか。",
+    "question": "あなたは何ができますか？",
     "answer": "What can you do?",
     "choices": [
       "What can you do?",
@@ -1510,7 +1508,7 @@
     "id": "j1-GR-06-001",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは何ができますか。",
+    "question": "あなたは何ができますか？",
     "answer": "What can you do?",
     "choices": [],
     "alts": [],
@@ -1522,16 +1520,16 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "When is your birthday?",
-    "answer": "あなたの誕生日はいつですか。",
+    "answer": "あなたの誕生日はいつですか？",
     "choices": [
-      "あなたの誕生日はいつですか。",
-      "あなたの出身地はどこですか。",
-      "あなたの名前は何ですか。",
-      "あなたの好きな教科は何ですか。"
+      "あなたの誕生日はいつですか？",
+      "あなたの出身地はどこですか？",
+      "あなたの名前は何ですか？",
+      "あなたの好きな教科は何ですか？"
     ],
     "alts": [
-      "誕生日はいつですか。",
-      "君の誕生日はいつですか。"
+      "誕生日はいつですか？",
+      "君の誕生日はいつですか？"
     ],
     "note": "「いつ」をたずねるときは When を使います。",
     "enabled": true
@@ -1540,7 +1538,7 @@
     "id": "j1-GR-05-002",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたの誕生日はいつですか。",
+    "question": "あなたの誕生日はいつですか？",
     "answer": "When is your birthday?",
     "choices": [
       "When is your birthday?",
@@ -1558,7 +1556,7 @@
     "id": "j1-GR-06-002",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたの誕生日はいつですか。",
+    "question": "あなたの誕生日はいつですか？",
     "answer": "When is your birthday?",
     "choices": [],
     "alts": [
@@ -1572,16 +1570,16 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "Where are you from?",
-    "answer": "あなたの出身地はどこですか。",
+    "answer": "あなたの出身地はどこですか？",
     "choices": [
-      "あなたの出身地はどこですか。",
-      "あなたはどこに住んでいますか。",
-      "あなたの誕生日はいつですか。",
-      "あなたは何時に起きますか。"
+      "あなたの出身地はどこですか？",
+      "あなたはどこに住んでいますか？",
+      "あなたの誕生日はいつですか？",
+      "あなたは何時に起きますか？"
     ],
     "alts": [
-      "あなたはどこの出身ですか。",
-      "出身はどこですか。"
+      "あなたはどこの出身ですか？",
+      "出身はどこですか？"
     ],
     "note": "Where（どこ）＋ be from（出身である）の組み合わせです。",
     "enabled": true
@@ -1590,7 +1588,7 @@
     "id": "j1-GR-05-003",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたの出身地はどこですか。",
+    "question": "あなたの出身地はどこですか？",
     "answer": "Where are you from?",
     "choices": [
       "Where are you from?",
@@ -1606,7 +1604,7 @@
     "id": "j1-GR-06-003",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたの出身地はどこですか。",
+    "question": "あなたの出身地はどこですか？",
     "answer": "Where are you from?",
     "choices": [],
     "alts": [],
@@ -1618,16 +1616,16 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "What subject do you like?",
-    "answer": "あなたはどの教科が好きですか。",
+    "answer": "あなたはどの教科が好きですか？",
     "choices": [
-      "あなたはどの教科が好きですか。",
-      "あなたはどの食べ物が好きですか。",
-      "あなたはどの動物が好きですか。",
-      "あなたは何のスポーツが好きですか。"
+      "あなたはどの教科が好きですか？",
+      "あなたはどの食べ物が好きですか？",
+      "あなたはどの動物が好きですか？",
+      "あなたは何のスポーツが好きですか？"
     ],
     "alts": [
-      "あなたは何の教科が好きですか。",
-      "好きな教科は何ですか。"
+      "あなたは何の教科が好きですか？",
+      "好きな教科は何ですか？"
     ],
     "note": "What の直後に subject（教科）を置いて種類をたずねます。",
     "enabled": true
@@ -1636,7 +1634,7 @@
     "id": "j1-GR-05-004",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたはどの教科が好きですか。",
+    "question": "あなたはどの教科が好きですか？",
     "answer": "What subject do you like?",
     "choices": [
       "What subject do you like?",
@@ -1652,7 +1650,7 @@
     "id": "j1-GR-06-004",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたはどの教科が好きですか。",
+    "question": "あなたはどの教科が好きですか？",
     "answer": "What subject do you like?",
     "choices": [],
     "alts": [],
@@ -1664,25 +1662,25 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "What do you want to be?",
-    "answer": "あなたは何になりたいですか。",
+    "answer": "あなたは何になりたいですか？",
     "choices": [
-      "あなたは何になりたいですか。",
-      "あなたは何が食べたいですか。",
-      "あなたは何ができますか。",
-      "あなたはどこへ行きたいですか。"
+      "あなたは何になりたいですか？",
+      "あなたは何が食べたいですか？",
+      "あなたは何ができますか？",
+      "あなたはどこへ行きたいですか？"
     ],
     "alts": [
-      "将来の夢は何ですか。",
-      "何になりたいですか。"
+      "将来の夢は何ですか？",
+      "何になりたいですか？"
     ],
-    "note": "want to be 〜 で「〜になりたい」を表します。",
+    "note": "want to be ~ で「～になりたい」を表します。",
     "enabled": true
   },
   {
     "id": "j1-GR-05-005",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは何になりたいですか。",
+    "question": "あなたは何になりたいですか？",
     "answer": "What do you want to be?",
     "choices": [
       "What do you want to be?",
@@ -1691,18 +1689,18 @@
       "Where do you want to go?"
     ],
     "alts": [],
-    "note": "want to be 〜 で「〜になりたい」を表します。",
+    "note": "want to be ~ で「～になりたい」を表します。",
     "enabled": true
   },
   {
     "id": "j1-GR-06-005",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは何になりたいですか。",
+    "question": "あなたは何になりたいですか？",
     "answer": "What do you want to be?",
     "choices": [],
     "alts": [],
-    "note": "want to be 〜 で「〜になりたい」を表します。",
+    "note": "want to be ~ で「～になりたい」を表します。",
     "enabled": true
   },
   {
@@ -1710,25 +1708,25 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "What food do you like?",
-    "answer": "あなたは何の食べ物が好きですか。",
+    "answer": "あなたは何の食べ物が好きですか？",
     "choices": [
-      "あなたは何の食べ物が好きですか。",
-      "あなたは何の教科が好きですか。",
-      "あなたは何時に起きますか。",
-      "あなたは料理ができますか。"
+      "あなたは何の食べ物が好きですか？",
+      "あなたは何の教科が好きですか？",
+      "あなたは何時に起きますか？",
+      "あなたは料理ができますか？"
     ],
     "alts": [
-      "あなたはどんな食べ物が好きですか。",
-      "好きな食べ物は何ですか。"
+      "あなたはどんな食べ物が好きですか？",
+      "好きな食べ物は何ですか？"
     ],
-    "note": "What food 〜? で好きな食べ物をたずねます。",
+    "note": "What food ~? で好きな食べ物をたずねます。",
     "enabled": true
   },
   {
     "id": "j1-GR-05-006",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは何の食べ物が好きですか。",
+    "question": "あなたは何の食べ物が好きですか？",
     "answer": "What food do you like?",
     "choices": [
       "What food do you like?",
@@ -1737,18 +1735,18 @@
       "Can you cook?"
     ],
     "alts": [],
-    "note": "What food 〜? で好きな食べ物をたずねます。",
+    "note": "What food ~? で好きな食べ物をたずねます。",
     "enabled": true
   },
   {
     "id": "j1-GR-06-006",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは何の食べ物が好きですか。",
+    "question": "あなたは何の食べ物が好きですか？",
     "answer": "What food do you like?",
     "choices": [],
     "alts": [],
-    "note": "What food 〜? で好きな食べ物をたずねます。",
+    "note": "What food ~? で好きな食べ物をたずねます。",
     "enabled": true
   },
   {
@@ -1756,16 +1754,16 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "What time do you get up?",
-    "answer": "あなたは何時に起きますか。",
+    "answer": "あなたは何時に起きますか？",
     "choices": [
-      "あなたは何時に起きますか。",
-      "今何時ですか。",
-      "あなたは何時に寝ますか。",
-      "あなたの誕生日はいつですか。"
+      "あなたは何時に起きますか？",
+      "今何時ですか？",
+      "あなたは何時に寝ますか？",
+      "あなたの誕生日はいつですか？"
     ],
     "alts": [
-      "何時に起きますか。",
-      "ふだん何時に起きますか。"
+      "何時に起きますか？",
+      "ふだん何時に起きますか？"
     ],
     "note": "What time で「何時に」という意味になります。",
     "enabled": true
@@ -1774,7 +1772,7 @@
     "id": "j1-GR-05-007",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは何時に起きますか。",
+    "question": "あなたは何時に起きますか？",
     "answer": "What time do you get up?",
     "choices": [
       "What time do you get up?",
@@ -1790,7 +1788,7 @@
     "id": "j1-GR-06-007",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは何時に起きますか。",
+    "question": "あなたは何時に起きますか？",
     "answer": "What time do you get up?",
     "choices": [],
     "alts": [],
@@ -1802,25 +1800,25 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "Do you like sports?",
-    "answer": "あなたはスポーツが好きですか。",
+    "answer": "あなたはスポーツが好きですか？",
     "choices": [
-      "あなたはスポーツが好きですか。",
-      "あなたは自然が好きですか。",
-      "あなたは料理ができますか。",
-      "あなたはスポーツをしますか。"
+      "あなたはスポーツが好きですか？",
+      "あなたは自然が好きですか？",
+      "あなたは料理ができますか？",
+      "あなたはスポーツをしますか？"
     ],
     "alts": [
-      "スポーツは好きですか。",
-      "君はスポーツが好きですか。"
+      "スポーツは好きですか？",
+      "君はスポーツが好きですか？"
     ],
-    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。",
+    "note": "ふだんの好みや習慣をたずねるときは Do you ~? を使います。",
     "enabled": true
   },
   {
     "id": "j1-GR-05-008",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたはスポーツが好きですか。",
+    "question": "あなたはスポーツが好きですか？",
     "answer": "Do you like sports?",
     "choices": [
       "Do you like sports?",
@@ -1829,18 +1827,18 @@
       "Do you play sports?"
     ],
     "alts": [],
-    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。",
+    "note": "ふだんの好みや習慣をたずねるときは Do you ~? を使います。",
     "enabled": true
   },
   {
     "id": "j1-GR-06-008",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたはスポーツが好きですか。",
+    "question": "あなたはスポーツが好きですか？",
     "answer": "Do you like sports?",
     "choices": [],
     "alts": [],
-    "note": "ふだんの好みや習慣をたずねるときは Do you 〜? を使います。",
+    "note": "ふだんの好みや習慣をたずねるときは Do you ~? を使います。",
     "enabled": true
   },
   {
@@ -1905,7 +1903,7 @@
       "体育館に集まりましょう。",
       "体育館で待ち合わせましょう。"
     ],
-    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。",
+    "note": "Let's ~. で「～しましょう」と相手をさそいます。",
     "enabled": true
   },
   {
@@ -1921,7 +1919,7 @@
       "Let's play music together."
     ],
     "alts": [],
-    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。",
+    "note": "Let's ~. で「～しましょう」と相手をさそいます。",
     "enabled": true
   },
   {
@@ -1931,8 +1929,10 @@
     "question": "体育館で会いましょう。",
     "answer": "Let's meet in the gym.",
     "choices": [],
-    "alts": [],
-    "note": "Let's 〜. で「〜しましょう」と相手をさそいます。",
+    "alts": [
+      "Let us meet in the gym."
+    ],
+    "note": "Let's ~. で「～しましょう」と相手をさそいます。",
     "enabled": true
   },
   {
@@ -1940,25 +1940,25 @@
     "unit": "GR",
     "type": "sentence_en_to_ja_choice",
     "question": "Can you cook?",
-    "answer": "あなたは料理ができますか。",
+    "answer": "あなたは料理ができますか？",
     "choices": [
-      "あなたは料理ができますか。",
-      "あなたは料理が好きですか。",
-      "あなたは泳ぐことができますか。",
-      "あなたは毎日料理しますか。"
+      "あなたは料理ができますか？",
+      "あなたは料理が好きですか？",
+      "あなたは泳ぐことができますか？",
+      "あなたは毎日料理しますか？"
     ],
     "alts": [
-      "料理はできますか。",
-      "料理ができますか。"
+      "料理はできますか？",
+      "料理ができますか？"
     ],
-    "note": "Can you 〜? で「〜できますか」とたずねます。",
+    "note": "Can you ~? で「～できますか」とたずねます。",
     "enabled": true
   },
   {
     "id": "j1-GR-05-011",
     "unit": "GR",
     "type": "sentence_ja_to_en_choice",
-    "question": "あなたは料理ができますか。",
+    "question": "あなたは料理ができますか？",
     "answer": "Can you cook?",
     "choices": [
       "Can you cook?",
@@ -1967,18 +1967,18 @@
       "Do you cook every day?"
     ],
     "alts": [],
-    "note": "Can you 〜? で「〜できますか」とたずねます。",
+    "note": "Can you ~? で「～できますか」とたずねます。",
     "enabled": true
   },
   {
     "id": "j1-GR-06-011",
     "unit": "GR",
     "type": "sentence_ja_to_en_input",
-    "question": "あなたは料理ができますか。",
+    "question": "あなたは料理ができますか？",
     "answer": "Can you cook?",
     "choices": [],
     "alts": [],
-    "note": "Can you 〜? で「〜できますか」とたずねます。",
+    "note": "Can you ~? で「～できますか」とたずねます。",
     "enabled": true
   },
   {
@@ -2023,7 +2023,9 @@
     "question": "いっしょに音楽を演奏しましょう。",
     "answer": "Let's play music together.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Let us play music together."
+    ],
     "note": "together は「いっしょに」という意味です。",
     "enabled": true
   },
@@ -2043,7 +2045,7 @@
       "わたしはバスケットボール部に入りたいです。",
       "私はバスケ部に入りたいです。"
     ],
-    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。",
+    "note": "join ~ で「～に参加する・（部活に）入る」という意味です。",
     "enabled": true
   },
   {
@@ -2059,7 +2061,7 @@
       "I can play basketball."
     ],
     "alts": [],
-    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。",
+    "note": "join ~ で「～に参加する・（部活に）入る」という意味です。",
     "enabled": true
   },
   {
@@ -2070,7 +2072,7 @@
     "answer": "I want to join the basketball team.",
     "choices": [],
     "alts": [],
-    "note": "join 〜 で「〜に参加する・（部活に）入る」という意味です。",
+    "note": "join ~ で「～に参加する・（部活に）入る」という意味です。",
     "enabled": true
   },
   {
@@ -2090,7 +2092,7 @@
       "私は高く跳べます。",
       "わたしは高く跳ぶことができます。"
     ],
-    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "note": "can＋動詞の原形で「～できる」を表します。",
     "enabled": true
   },
   {
@@ -2106,7 +2108,7 @@
       "I jump every day."
     ],
     "alts": [],
-    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "note": "can＋動詞の原形で「～できる」を表します。",
     "enabled": true
   },
   {
@@ -2117,7 +2119,7 @@
     "answer": "I can jump high.",
     "choices": [],
     "alts": [],
-    "note": "can＋動詞の原形で「〜できる」を表します。",
+    "note": "can＋動詞の原形で「～できる」を表します。",
     "enabled": true
   },
   {

@@ -1,6 +1,6 @@
 # Task #46: 教科書画像から問題データ（JSON）を作成する
 
-- **ステータス**: `【計画済み】`
+- **ステータス**: `【PR作成済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -153,22 +153,27 @@
 
 ## 3. 品質保証結果（Code Review ＆ Test）— Step 4 (`qa-agent` / `tasklist-test`)
 ### コードレビュー記録（Step 4 入口）
-- 指摘（Critical / Major / Minor の件数と要旨）：
-- `code-agent` 差し戻し・対応内容・未採用 Minor の理由：
-- 人へ判断を仰いだ論点：
+- **指摘（Critical / Major / Minor の件数と要旨）**：**Critical: 0 件 / Major: 0 件 / Minor: 0 件**
+  - **データ不変性検証（機械検証）**：`origin/main` と比較し、12 ファイル・1,884 問すべての `id` / `unit` / `type` / `enabled` の変更・欠落 **0 件**（修正内訳：`question` 196 件 / `answer` 98 件 / `choices` 122 件 / `alts` 126 件 / `note` 270 件）。
+  - **`data/questions/j1/_units.json` 検証**：12 単元、`GR` → `P01`〜`P10` → `WM`（`order: 0..11`）、オリジナル文法・テーマ表記（著作権・個人情報問題なし）、`data/questions-bundle.js` の `units` と完全一致。
+  - **無変更・安全確認**：`js/*.js`, `index.html`, `styles.css`, `css/*`, `data/chapters.js`, `.agent/` は無変更、`sw.js` は `data/questions-bundle.js` 更新に伴う `CACHE_NAME` バンプ（`eigo-quest-v36` → `eigo-quest-v37`）のみ、ファイル削除 0 件。
+- **`code-agent` 差し戻し・対応内容・未採用 Minor の理由**：差し戻しなし（0 往復）。
+- **人へ判断を仰いだ論点**：なし（Plan 確定事項どおり）。
 
 ### 実施項目・コマンド・結果
-- 静的・構文チェック（`node test/check-static.mjs`）：
-- ロジック単体検証（`node test/test-unit.mjs`）：
-- ブラウザ・レスポンシブ確認（`python3 test/test-e2e.py`）：
-- セキュリティテスト：
+- 問題データ検証（`node scripts/questions-cli.mjs validate --grade j1`）：**PASS**（12 ファイル・1,884 問、`enabled=1884, disabled=0`、エラー 0 件・XSS 警告 0 件）
+- リリース前点検（`node scripts/check-release.mjs`）：**PASS**（`4 PASS / 0 WARN / 0 FAIL`：秘密情報・個人パスなし、不要ファイルなし、削除 0 件、`sw.js` `v36`→`v37` 確認）
+- 静的・構文チェック（`node test/check-all.mjs` / `check-static.mjs`）：**PASS**（2.00s）
+- ロジック単体検証（`node test/check-all.mjs` / `test-unit.mjs`）：**PASS**（`70 PASS / 0 FAIL`、2.84s）
+- ブラウザ・レスポンシブ確認（`node test/check-all.mjs` / `test-e2e.py`）：**PASS**（`27 PASS / 0 FAIL`、84.85s、総計 89.69s）
+- セキュリティテスト（正規表現全件スキャン）：**PASS**（12 ファイル・1,884 問＋`_units.json` に対し `<script` / `on*=` / `javascript:` / `<iframe|svg|img|object|embed>` / メールアドレス / 電話番号 / 個人情報キーワード **0 件**）
 
 ### 不具合・再発防止メモ（PDCA・`rule-agent` 連携／該当時のみ）
-- 
+- 該当なし（全件初回 PASS）。
 
 ---
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
-- **変更ファイル**:
-- **PR URL**:
-- **備考**:
+- **変更ファイル**: `data/questions/j1/_units.json`（新規・12単元ラベル定義）、`data/questions/j1/*.json`（12ファイル・1,884問を3バッチ並列レビュー修正）、`data/questions-bundle.js`（最新ビルド）、`sw.js`（`eigo-quest-v36` → `eigo-quest-v37`）、`TaskList.md`、`docs/tasks/46-create-question-json.md`
+- **PR URL**: （PR 作成後に Step 6 で記録）
+- **備考**: アプリ本体コード（`js/*.js`, `index.html`, `css/*`, `data/chapters.js`）無変更・ファイル削除 0 件・既存 1,884 ID／`enabled: true` 完全不変。

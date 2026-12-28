@@ -4,12 +4,12 @@
     "unit": "P04",
     "type": "word_en_to_ja_choice",
     "question": "isn't",
-    "answer": "〜ではない",
+    "answer": "～ではない",
     "choices": [
-      "〜ではない",
-      "〜できない",
-      "〜しない",
-      "〜である"
+      "～ではない",
+      "～できない",
+      "～しない",
+      "～である"
     ],
     "alts": [
       "ではない",
@@ -22,7 +22,7 @@
     "id": "j1-P04-02-001",
     "unit": "P04",
     "type": "word_ja_to_en_choice",
-    "question": "〜ではない",
+    "question": "～ではない",
     "answer": "isn't",
     "choices": [
       "isn't",
@@ -40,7 +40,7 @@
     "id": "j1-P04-03-001",
     "unit": "P04",
     "type": "word_ja_to_en_input",
-    "question": "〜ではない",
+    "question": "～ではない",
     "answer": "isn't",
     "choices": [],
     "alts": [
@@ -334,7 +334,7 @@
       "男性",
       "女性",
       "男の子",
-      "少年"
+      "ランナー"
     ],
     "alts": [
       "だんせい",
@@ -1197,16 +1197,16 @@
     "unit": "P04",
     "type": "idiom_en_to_ja_choice",
     "question": "Would you like",
-    "answer": "〜はいかがですか",
+    "answer": "～はいかがですか",
     "choices": [
-      "〜はいかがですか",
-      "〜は好きですか",
-      "〜ができますか",
-      "〜はどこですか"
+      "～はいかがですか",
+      "～は好きですか",
+      "～ができますか",
+      "～はどこですか"
     ],
     "alts": [
       "いかがですか",
-      "〜を飲みませんか"
+      "～を飲みませんか"
     ],
     "note": "相手に飲み物などをていねいにすすめるときに使います。",
     "enabled": true
@@ -1215,7 +1215,7 @@
     "id": "j1-P04-08-003",
     "unit": "P04",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜はいかがですか",
+    "question": "～はいかがですか",
     "answer": "Would you like",
     "choices": [
       "Would you like",
@@ -1231,7 +1231,7 @@
     "id": "j1-P04-09-003",
     "unit": "P04",
     "type": "idiom_ja_to_en_input",
-    "question": "〜はいかがですか",
+    "question": "～はいかがですか",
     "answer": "Would you like",
     "choices": [],
     "alts": [],
@@ -1373,7 +1373,9 @@
     "question": "その通りです。",
     "answer": "That's right.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "That is right."
+    ],
     "note": "相手の答えが正しいときの返事です。",
     "enabled": true
   },
@@ -1420,7 +1422,9 @@
     "question": "心配しないで。",
     "answer": "Don't worry.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Do not worry."
+    ],
     "note": "相手を安心させるときの表現です。",
     "enabled": true
   },
@@ -1429,12 +1433,12 @@
     "unit": "P04",
     "type": "idiom_en_to_ja_choice",
     "question": "years old",
-    "answer": "〜歳",
+    "answer": "～歳",
     "choices": [
-      "〜歳",
-      "〜時",
-      "〜人",
-      "〜個"
+      "～歳",
+      "～時",
+      "～人",
+      "～個"
     ],
     "alts": [
       "歳",
@@ -1447,7 +1451,7 @@
     "id": "j1-P04-08-008",
     "unit": "P04",
     "type": "idiom_ja_to_en_choice",
-    "question": "〜歳",
+    "question": "～歳",
     "answer": "years old",
     "choices": [
       "years old",
@@ -1463,7 +1467,7 @@
     "id": "j1-P04-09-008",
     "unit": "P04",
     "type": "idiom_ja_to_en_input",
-    "question": "〜歳",
+    "question": "～歳",
     "answer": "years old",
     "choices": [],
     "alts": [],
@@ -1572,12 +1576,12 @@
       "これはようかんです。",
       "あれはようかんです。",
       "これはようかんではありません。",
-      "あれはようかんですか。"
+      "あれはようかんですか？"
     ],
     "alts": [
       "これは羊羹です。"
     ],
-    "note": "近くにある1つのものを紹介するときは This is 〜. を使います。",
+    "note": "近くにある1つのものを紹介するときは This is ~. を使います。",
     "enabled": true
   },
   {
@@ -1593,7 +1597,7 @@
       "Is that yokan?"
     ],
     "alts": [],
-    "note": "近くにある1つのものを紹介するときは This is 〜. を使います。",
+    "note": "近くにある1つのものを紹介するときは This is ~. を使います。",
     "enabled": true
   },
   {
@@ -1604,7 +1608,7 @@
     "answer": "This is yokan.",
     "choices": [],
     "alts": [],
-    "note": "近くにある1つのものを紹介するときは This is 〜. を使います。",
+    "note": "近くにある1つのものを紹介するときは This is ~. を使います。",
     "enabled": true
   },
   {
@@ -1612,15 +1616,15 @@
     "unit": "P04",
     "type": "sentence_en_to_ja_choice",
     "question": "Is that yokan too?",
-    "answer": "あれもようかんですか。",
+    "answer": "あれもようかんですか？",
     "choices": [
-      "あれもようかんですか。",
-      "これもようかんですか。",
+      "あれもようかんですか？",
+      "これもようかんですか？",
       "あれはようかんです。",
-      "あれはゼリーですか。"
+      "あれはゼリーですか？"
     ],
     "alts": [
-      "あれも羊羹ですか。"
+      "あれも羊羹ですか？"
     ],
     "note": "遠くにある1つのものを指すときは that を使います。",
     "enabled": true
@@ -1629,7 +1633,7 @@
     "id": "j1-P04-05-002",
     "unit": "P04",
     "type": "sentence_ja_to_en_choice",
-    "question": "あれもようかんですか。",
+    "question": "あれもようかんですか？",
     "answer": "Is that yokan too?",
     "choices": [
       "Is that yokan too?",
@@ -1645,10 +1649,12 @@
     "id": "j1-P04-06-002",
     "unit": "P04",
     "type": "sentence_ja_to_en_input",
-    "question": "あれもようかんですか。",
+    "question": "あれもようかんですか？",
     "answer": "Is that yokan too?",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Is that yokan, too?"
+    ],
     "note": "遠くにある1つのものを指すときは that を使います。",
     "enabled": true
   },
@@ -1668,7 +1674,7 @@
       "いいえ、ちがいます。",
       "いいえ、そうではありません。"
     ],
-    "note": "Is this [that] 〜? には it を使って答えます。",
+    "note": "Is this [that] ~? には it を使って答えます。",
     "enabled": true
   },
   {
@@ -1686,7 +1692,7 @@
     "alts": [
       "No, it is not."
     ],
-    "note": "Is this [that] 〜? には it を使って答えます。",
+    "note": "Is this [that] ~? には it を使って答えます。",
     "enabled": true
   },
   {
@@ -1697,9 +1703,10 @@
     "answer": "No, it isn't.",
     "choices": [],
     "alts": [
-      "No, it is not."
+      "No, it is not.",
+      "No, it's not."
     ],
-    "note": "Is this [that] 〜? には it を使って答えます。",
+    "note": "Is this [that] ~? には it を使って答えます。",
     "enabled": true
   },
   {
@@ -1743,7 +1750,9 @@
     "question": "クッキーをいくつか買いましょう。",
     "answer": "Let's buy some cookies.",
     "choices": [],
-    "alts": [],
+    "alts": [
+      "Let us buy some cookies."
+    ],
     "note": "buy は「買う」という意味です。",
     "enabled": true
   },
@@ -1752,15 +1761,15 @@
     "unit": "P04",
     "type": "sentence_en_to_ja_choice",
     "question": "Who is this woman?",
-    "answer": "この女性はだれですか。",
+    "answer": "この女性はだれですか？",
     "choices": [
-      "この女性はだれですか。",
-      "あの女性はだれですか。",
-      "この男性はだれですか。",
-      "彼女はだれですか。"
+      "この女性はだれですか？",
+      "あの女性はだれですか？",
+      "この男性はだれですか？",
+      "彼女はだれですか？"
     ],
     "alts": [
-      "この女の人はだれですか。"
+      "この女の人はだれですか？"
     ],
     "note": "「だれ」をたずねるときは文の最初に Who を置きます。",
     "enabled": true
@@ -1769,7 +1778,7 @@
     "id": "j1-P04-05-005",
     "unit": "P04",
     "type": "sentence_ja_to_en_choice",
-    "question": "この女性はだれですか。",
+    "question": "この女性はだれですか？",
     "answer": "Who is this woman?",
     "choices": [
       "Who is this woman?",
@@ -1787,7 +1796,7 @@
     "id": "j1-P04-06-005",
     "unit": "P04",
     "type": "sentence_ja_to_en_input",
-    "question": "この女性はだれですか。",
+    "question": "この女性はだれですか？",
     "answer": "Who is this woman?",
     "choices": [],
     "alts": [
@@ -1850,15 +1859,15 @@
     "unit": "P04",
     "type": "sentence_en_to_ja_choice",
     "question": "Is this a dog?",
-    "answer": "これは犬ですか。",
+    "answer": "これは犬ですか？",
     "choices": [
-      "これは犬ですか。",
-      "あれは犬ですか。",
-      "これはうまですか。",
+      "これは犬ですか？",
+      "あれは犬ですか？",
+      "これはうまですか？",
       "これは犬です。"
     ],
     "alts": [
-      "これはいぬですか。"
+      "これはいぬですか？"
     ],
     "note": "be動詞の is を主語の前に出して疑問文にします。",
     "enabled": true
@@ -1867,7 +1876,7 @@
     "id": "j1-P04-05-007",
     "unit": "P04",
     "type": "sentence_ja_to_en_choice",
-    "question": "これは犬ですか。",
+    "question": "これは犬ですか？",
     "answer": "Is this a dog?",
     "choices": [
       "Is this a dog?",
@@ -1883,7 +1892,7 @@
     "id": "j1-P04-06-007",
     "unit": "P04",
     "type": "sentence_ja_to_en_input",
-    "question": "これは犬ですか。",
+    "question": "これは犬ですか？",
     "answer": "Is this a dog?",
     "choices": [],
     "alts": [],
@@ -1986,16 +1995,16 @@
     "unit": "P04",
     "type": "sentence_en_to_ja_choice",
     "question": "Would you like some tea?",
-    "answer": "お茶はいかがですか。",
+    "answer": "お茶はいかがですか？",
     "choices": [
-      "お茶はいかがですか。",
-      "お茶は好きですか。",
-      "お茶を飲みますか。",
-      "お茶を持っていますか。"
+      "お茶はいかがですか？",
+      "お茶は好きですか？",
+      "お茶を飲みますか？",
+      "お茶を持っていますか？"
     ],
     "alts": [
-      "お茶をいかがですか。",
-      "紅茶はいかがですか。"
+      "お茶をいかがですか？",
+      "紅茶はいかがですか？"
     ],
     "note": "肯定の返事は Yes, please. などです。",
     "enabled": true
@@ -2004,7 +2013,7 @@
     "id": "j1-P04-05-010",
     "unit": "P04",
     "type": "sentence_ja_to_en_choice",
-    "question": "お茶はいかがですか。",
+    "question": "お茶はいかがですか？",
     "answer": "Would you like some tea?",
     "choices": [
       "Would you like some tea?",
@@ -2020,7 +2029,7 @@
     "id": "j1-P04-06-010",
     "unit": "P04",
     "type": "sentence_ja_to_en_input",
-    "question": "お茶はいかがですか。",
+    "question": "お茶はいかがですか？",
     "answer": "Would you like some tea?",
     "choices": [],
     "alts": [],
@@ -2032,16 +2041,16 @@
     "unit": "P04",
     "type": "sentence_en_to_ja_choice",
     "question": "Who's this lady?",
-    "answer": "このご婦人はだれですか。",
+    "answer": "このご婦人はだれですか？",
     "choices": [
-      "このご婦人はだれですか。",
-      "この男性はだれですか。",
-      "あの女性はだれですか。",
-      "この女性は先生ですか。"
+      "このご婦人はだれですか？",
+      "この男性はだれですか？",
+      "あの女性はだれですか？",
+      "この女性は先生ですか？"
     ],
     "alts": [
-      "この女性はだれですか。",
-      "この女の人はだれですか。"
+      "この女性はだれですか？",
+      "この女の人はだれですか？"
     ],
     "note": "Who's は Who is の短縮形です。lady は woman よりていねいな言い方です。",
     "enabled": true
@@ -2050,7 +2059,7 @@
     "id": "j1-P04-05-011",
     "unit": "P04",
     "type": "sentence_ja_to_en_choice",
-    "question": "このご婦人はだれですか。",
+    "question": "このご婦人はだれですか？",
     "answer": "Who's this lady?",
     "choices": [
       "Who's this lady?",
@@ -2068,7 +2077,7 @@
     "id": "j1-P04-06-011",
     "unit": "P04",
     "type": "sentence_ja_to_en_input",
-    "question": "このご婦人はだれですか。",
+    "question": "このご婦人はだれですか？",
     "answer": "Who's this lady?",
     "choices": [],
     "alts": [
@@ -2230,15 +2239,15 @@
     "unit": "P04",
     "type": "sentence_en_to_ja_choice",
     "question": "Is chawan-mushi sweet?",
-    "answer": "茶わんむしは甘いですか。",
+    "answer": "茶わんむしは甘いですか？",
     "choices": [
-      "茶わんむしは甘いですか。",
-      "茶わんむしはおいしいですか。",
-      "茶わんむしはすっぱいですか。",
-      "茶わんむしは日本の料理ですか。"
+      "茶わんむしは甘いですか？",
+      "茶わんむしはおいしいですか？",
+      "茶わんむしはすっぱいですか？",
+      "茶わんむしは日本の料理ですか？"
     ],
     "alts": [
-      "茶碗蒸しは甘いですか。"
+      "茶碗蒸しは甘いですか？"
     ],
     "note": "形容詞 sweet を文末に置いて性質をたずねています。",
     "enabled": true
@@ -2247,7 +2256,7 @@
     "id": "j1-P04-05-015",
     "unit": "P04",
     "type": "sentence_ja_to_en_choice",
-    "question": "茶わんむしは甘いですか。",
+    "question": "茶わんむしは甘いですか？",
     "answer": "Is chawan-mushi sweet?",
     "choices": [
       "Is chawan-mushi sweet?",
@@ -2263,7 +2272,7 @@
     "id": "j1-P04-06-015",
     "unit": "P04",
     "type": "sentence_ja_to_en_input",
-    "question": "茶わんむしは甘いですか。",
+    "question": "茶わんむしは甘いですか？",
     "answer": "Is chawan-mushi sweet?",
     "choices": [],
     "alts": [],
