@@ -5,6 +5,7 @@
  * 使い方:
  *   node scripts/questions-cli.mjs validate [--grade j1]
  *   node scripts/questions-cli.mjs init-enabled [--grade j1]
+ *   node scripts/questions-cli.mjs init-difficulty [--grade j1] [--force]
  *   node scripts/questions-cli.mjs disable --id <ID>
  *   node scripts/questions-cli.mjs --delete <ID>
  *   node scripts/questions-cli.mjs enable --id <ID>
@@ -55,7 +56,71 @@ const REQUIRED_KEYS = [
   'alts',
   'note',
   'enabled',
+  'difficulty',
 ];
+
+export function isValidDifficulty(val) {
+  return typeof val === 'number' && Number.isInteger(val) && val >= 1 && val <= 3;
+}
+
+function computeContentScore(type, { alphaLen, wordCount, hasApostrophe, hasTilde, isLate, isVeryLate }) {
+  if (type.startsWith('word_')) {
+    const base = alphaLen <= 4 ? 0 : Math.min(4, alphaLen - 4);
+    return base + (hasApostrophe || (isVeryLate && alphaLen >= 6) ? 1 : 0);
+  }
+  if (type.startsWith('idiom_')) {
+    let base;
+    if (wordCount <= 2 && alphaLen <= 7) base = 0;
+    else if (wordCount <= 2 && alphaLen <= 10) base = 2;
+    else if ((wordCount === 3 && alphaLen <= 11) || (wordCount <= 2 && alphaLen >= 11)) base = 3;
+    else base = 4;
+    return base + (hasTilde || hasApostrophe ? 1 : 0);
+  }
+  if (type.startsWith('sentence_')) {
+    const base = wordCount <= 4 ? 1 : Math.min(4, wordCount - 3);
+    return base + (isLate ? 1 : 0) + (wordCount >= 8 ? 1 : 0);
+  }
+  return null;
+}
+
+/**
+ * 問題の素材スコア（語彙・スペル・文構造・単元進行）＋出題形式スコアから
+ * 3段階の難易度（1: かんたん / 2: ふつう / 3: むずかしい）を決定論的に算出する。
+ */
+export function computeDifficulty(record) {
+  if (!record || typeof record !== 'object') return 2;
+  const type = typeof record.type === 'string' ? record.type : '';
+  if (!(type in TYPE_TO_PATTERN_CODE)) return 2;
+
+  const formatScore = type.endsWith('_en_to_ja_choice')
+    ? 0
+    : type.endsWith('_ja_to_en_choice')
+      ? 1
+      : type.endsWith('_ja_to_en_input')
+        ? 2
+        : null;
+  if (formatScore === null) return 2;
+
+  const en = String(formatScore === 0 ? record.question || '' : record.answer || '');
+  const alphaLen = (en.match(/[A-Za-z]/g) || []).length;
+  const wordCount = en.replace(/[~～〜]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+  const unitMatch = /^P(\d+)$/.exec(String(record.unit || ''));
+  const unitNum = unitMatch ? Number.parseInt(unitMatch[1], 10) : 0;
+
+  const contentScore = computeContentScore(type, {
+    alphaLen,
+    wordCount,
+    hasApostrophe: /['’]/.test(en),
+    hasTilde: /[~～〜]/.test(en),
+    isLate: unitNum >= 5,
+    isVeryLate: unitNum >= 8,
+  });
+  if (contentScore === null) return 2;
+
+  const total = contentScore + formatScore;
+  if (total <= 2) return 1;
+  return total <= 4 ? 2 : 3;
+}
 
 const XSS_WARNING_PATTERNS = [
   /<script\b/i,
@@ -247,6 +312,9 @@ function validateRecord(rec, ctx) {
   if (typeof rec.enabled !== 'boolean') {
     errors.push(`${label}: enabled が boolean ではありません (${typeof rec.enabled})`);
   }
+  if (!isValidDifficulty(rec.difficulty)) {
+    errors.push(`${label}: difficulty が 1〜3 の整数ではありません (${String(rec.difficulty)})`);
+  }
 
   if (!Array.isArray(rec.alts) || !rec.alts.every((a) => typeof a === 'string')) {
     errors.push(`${label}: alts が文字列配列ではありません`);
@@ -332,7 +400,7 @@ export function validateGrade({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' }
   };
 }
 
-export function initEnabled({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } = {}) {
+function updateGradeRecords({ baseDir, grade }, transformRecord) {
   const unitFiles = listGradeUnitFiles(baseDir, grade);
   let updatedFiles = 0;
   let updatedRecords = 0;
@@ -342,16 +410,17 @@ export function initEnabled({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } =
     const records = readJsonArrayFile(uf.filePath);
     let fileChanged = false;
     const nextRecords = records.map((rec) => {
-      if (rec && typeof rec === 'object' && !Array.isArray(rec)) {
-        if (typeof rec.enabled === 'boolean') {
-          skippedRecords += 1;
-          return rec;
-        }
-        fileChanged = true;
-        updatedRecords += 1;
-        return { ...rec, enabled: true };
+      if (!rec || typeof rec !== 'object' || Array.isArray(rec)) {
+        return rec;
       }
-      return rec;
+      const next = transformRecord(rec);
+      if (next === null) {
+        skippedRecords += 1;
+        return rec;
+      }
+      fileChanged = true;
+      updatedRecords += 1;
+      return next;
     });
     if (fileChanged) {
       fs.writeFileSync(uf.filePath, `${JSON.stringify(nextRecords, null, 2)}\n`, 'utf8');
@@ -360,6 +429,24 @@ export function initEnabled({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } =
   }
 
   return { grade, fileCount: unitFiles.length, updatedFiles, updatedRecords, skippedRecords };
+}
+
+export function initEnabled({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } = {}) {
+  return updateGradeRecords({ baseDir, grade }, (rec) =>
+    typeof rec.enabled === 'boolean' ? null : { ...rec, enabled: true }
+  );
+}
+
+export function initDifficulty({
+  baseDir = DEFAULT_QUESTIONS_ROOT,
+  grade = 'j1',
+  force = false,
+} = {}) {
+  return updateGradeRecords({ baseDir, grade }, (rec) => {
+    if (!force && isValidDifficulty(rec.difficulty)) return null;
+    const nextDiff = computeDifficulty(rec);
+    return rec.difficulty === nextDiff ? null : { ...rec, difficulty: nextDiff };
+  });
 }
 
 export function setRecordEnabled({ baseDir = DEFAULT_QUESTIONS_ROOT, id, enabled }) {
@@ -448,6 +535,7 @@ export function buildBundle({
         alts: rec.alts,
         note: rec.note,
         enabled: rec.enabled,
+        difficulty: rec.difficulty,
       });
     }
   }
@@ -494,6 +582,7 @@ export function computeStats({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } 
   const unitFiles = listGradeUnitFiles(baseDir, grade);
   const byUnit = {};
   const byType = {};
+  const byDifficulty = { 1: 0, 2: 0, 3: 0 };
   let total = 0;
   let enabled = 0;
   let disabled = 0;
@@ -502,7 +591,12 @@ export function computeStats({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } 
 
   for (const uf of unitFiles) {
     const records = readJsonArrayFile(uf.filePath);
-    byUnit[uf.unitCode] = { total: 0, enabled: 0, disabled: 0 };
+    byUnit[uf.unitCode] = {
+      total: 0,
+      enabled: 0,
+      disabled: 0,
+      byDifficulty: { 1: 0, 2: 0, 3: 0 },
+    };
     for (const rec of records) {
       total += 1;
       byUnit[uf.unitCode].total += 1;
@@ -512,6 +606,10 @@ export function computeStats({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } 
       } else {
         enabled += 1;
         byUnit[uf.unitCode].enabled += 1;
+      }
+      if (isValidDifficulty(rec.difficulty)) {
+        byDifficulty[rec.difficulty] += 1;
+        byUnit[uf.unitCode].byDifficulty[rec.difficulty] += 1;
       }
       byType[rec.type] = (byType[rec.type] || 0) + 1;
       if (Array.isArray(rec.alts) && rec.alts.length === 0) emptyAlts += 1;
@@ -524,7 +622,18 @@ export function computeStats({ baseDir = DEFAULT_QUESTIONS_ROOT, grade = 'j1' } 
     }
   }
 
-  return { grade, fileCount: unitFiles.length, total, enabled, disabled, emptyAlts, tildeCount, byUnit, byType };
+  return {
+    grade,
+    fileCount: unitFiles.length,
+    total,
+    enabled,
+    disabled,
+    emptyAlts,
+    tildeCount,
+    byDifficulty,
+    byUnit,
+    byType,
+  };
 }
 
 function parseCliArgs(argv) {
@@ -534,11 +643,16 @@ function parseCliArgs(argv) {
   let id = null;
   let outPath = DEFAULT_BUNDLE_OUT;
   let baseDir = DEFAULT_QUESTIONS_ROOT;
+  let force = false;
 
   for (let i = 0; i < args.length; i += 1) {
     const a = args[i];
     if (a === '--help' || a === '-h') {
       return { command: 'help' };
+    }
+    if (a === '--force') {
+      force = true;
+      continue;
     }
     if (a === '--delete' || a === '--disable') {
       command = 'disable';
@@ -578,13 +692,14 @@ function parseCliArgs(argv) {
   }
 
   if (command === 'delete') command = 'disable';
-  return { command, grade, id, outPath, baseDir };
+  return { command, grade, id, outPath, baseDir, force };
 }
 
 function printHelp() {
   console.log(`使い方:
   node scripts/questions-cli.mjs validate [--grade j1]
   node scripts/questions-cli.mjs init-enabled [--grade j1]
+  node scripts/questions-cli.mjs init-difficulty [--grade j1] [--force]
   node scripts/questions-cli.mjs disable --id <ID>
   node scripts/questions-cli.mjs --delete <ID>
   node scripts/questions-cli.mjs enable --id <ID>
@@ -633,6 +748,18 @@ function main() {
       return;
     }
 
+    if (opts.command === 'init-difficulty') {
+      const res = initDifficulty({
+        baseDir: opts.baseDir,
+        grade: opts.grade,
+        force: opts.force,
+      });
+      console.log(
+        `[init-difficulty] grade=${res.grade} files=${res.fileCount} updatedFiles=${res.updatedFiles} updatedRecords=${res.updatedRecords} skipped=${res.skippedRecords}`
+      );
+      return;
+    }
+
     if (opts.command === 'disable' || opts.command === 'enable') {
       if (!opts.id) {
         console.error(`[ERROR] --id <ID> を指定してください`);
@@ -667,12 +794,19 @@ function main() {
 
     if (opts.command === 'stats') {
       const res = computeStats({ baseDir: opts.baseDir, grade: opts.grade });
+      const pct = (n) => (res.total > 0 ? `${((n / res.total) * 100).toFixed(1)}%` : '0.0%');
       console.log(
         `[stats] grade=${res.grade} files=${res.fileCount} total=${res.total} (enabled=${res.enabled}, disabled=${res.disabled}) emptyAlts=${res.emptyAlts} tilde=${res.tildeCount}`
       );
+      console.log(
+        `  難易度別: ★かんたん=${res.byDifficulty[1]} (${pct(res.byDifficulty[1])}) / ★★ふつう=${res.byDifficulty[2]} (${pct(res.byDifficulty[2])}) / ★★★むずかしい=${res.byDifficulty[3]} (${pct(res.byDifficulty[3])})`
+      );
       console.log('  単元別:');
       for (const [u, c] of Object.entries(res.byUnit)) {
-        console.log(`    ${u}: total=${c.total} (enabled=${c.enabled}, disabled=${c.disabled})`);
+        const d = c.byDifficulty;
+        console.log(
+          `    ${u}: total=${c.total} (enabled=${c.enabled}, disabled=${c.disabled}) [★1=${d[1]}, ★2=${d[2]}, ★3=${d[3]}]`
+        );
       }
       console.log('  パターン別:');
       for (const [t, c] of Object.entries(res.byType).sort((a, b) => a[0].localeCompare(b[0]))) {

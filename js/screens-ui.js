@@ -96,7 +96,12 @@
   function collectElements() {
     const doc = global.document;
     if (!doc || typeof doc.getElementById !== 'function') {
-      els = { setupFlagBtns: {}, setupFlagCounts: {} };
+      els = {
+        setupFlagBtns: {},
+        setupFlagCounts: {},
+        setupDifficultyBtns: {},
+        setupDifficultyCounts: {},
+      };
       return els;
     }
     const byId = (id) => doc.getElementById(id);
@@ -131,6 +136,18 @@
         2: byId('setup-flag-level-2-count'),
         3: byId('setup-flag-level-3-count'),
       },
+      difficultyFilterList: byId('difficulty-filter-list'),
+      difficultyFilterSelectAll: byId('difficulty-filter-select-all'),
+      setupDifficultyBtns: {
+        1: byId('setup-difficulty-1-btn'),
+        2: byId('setup-difficulty-2-btn'),
+        3: byId('setup-difficulty-3-btn'),
+      },
+      setupDifficultyCounts: {
+        1: byId('setup-difficulty-1-count'),
+        2: byId('setup-difficulty-2-count'),
+        3: byId('setup-difficulty-3-count'),
+      },
       setupMatchSummary: byId('setup-match-summary'),
       setupMatchHint: byId('setup-match-hint'),
       startQuizBtn: byId('start-quiz-btn'),
@@ -164,6 +181,7 @@
       filterChapter: byId('filter-chapter'),
       filterPattern: byId('filter-pattern'),
       filterFlag: byId('filter-flag'),
+      filterDifficulty: byId('filter-difficulty'),
       filterStatusGroup: byId('filter-status-group'),
       recordsPracticeWeakBtn: byId('records-practice-weak-btn'),
       recordsList: byId('records-list'),
@@ -329,24 +347,56 @@
     }).join('');
   }
 
+  function updateFilterCardDom(btn, countEl, isSelected, count) {
+    setToggleState(btn, 'aria-pressed', isSelected);
+    if (countEl) {
+      countEl.textContent = `該当：${count}問`;
+    }
+  }
+
+  function formatSelectedLevelsText(levels, selectedSet, labels, allLabel) {
+    if (selectedSet.size === levels.length) return allLabel;
+    return `${levels
+      .filter((lv) => selectedSet.has(lv))
+      .map((lv) => labels[lv])
+      .join('・')}のみ`;
+  }
+
   function renderFlagFilterCards(el, st, rawPool) {
     const storage = getStorage();
     if (!storage) return;
     const flagCounts = [0, 0, 0, 0];
+    const diffSet = st.includedDifficulties;
     for (const q of rawPool) {
+      if (diffSet && !diffSet.has(storage.normalizeDifficulty(q.difficulty))) continue;
       flagCounts[storage.getFlagLevel(q.key)] += 1;
     }
     storage.FLAG_LEVELS.forEach((lv) => {
-      const btn = el.setupFlagBtns && el.setupFlagBtns[lv];
-      const countEl = el.setupFlagCounts && el.setupFlagCounts[lv];
-      const isSelected = st.includedFlagLevels.has(lv);
-      if (btn) {
-        btn.classList.toggle('is-selected', isSelected);
-        btn.setAttribute('aria-pressed', String(isSelected));
-      }
-      if (countEl) {
-        countEl.textContent = `該当：${flagCounts[lv]}問`;
-      }
+      updateFilterCardDom(
+        el.setupFlagBtns && el.setupFlagBtns[lv],
+        el.setupFlagCounts && el.setupFlagCounts[lv],
+        st.includedFlagLevels.has(lv),
+        flagCounts[lv]
+      );
+    });
+  }
+
+  function renderDifficultyFilterCards(el, st, rawPool) {
+    const storage = getStorage();
+    if (!storage) return;
+    const diffCounts = { 1: 0, 2: 0, 3: 0 };
+    const flagSet = st.includedFlagLevels;
+    for (const q of rawPool) {
+      if (flagSet && !flagSet.has(storage.getFlagLevel(q.key))) continue;
+      diffCounts[storage.normalizeDifficulty(q.difficulty)] += 1;
+    }
+    storage.DIFFICULTY_LEVELS.forEach((lv) => {
+      updateFilterCardDom(
+        el.setupDifficultyBtns && el.setupDifficultyBtns[lv],
+        el.setupDifficultyCounts && el.setupDifficultyCounts[lv],
+        Boolean(st.includedDifficulties && st.includedDifficulties.has(lv)),
+        diffCounts[lv]
+      );
     });
   }
 
@@ -379,12 +429,14 @@
         : '和訳問題は選択式のみ対応しています。「選択式」をONにするか、英訳パターンを選択してください';
     } else if (st.includedFlagLevels.size === 0) {
       hint = '「フラグなし」「フラグ1」「フラグ2」「フラグ3」から1つ以上選択してください';
+    } else if (!st.includedDifficulties || st.includedDifficulties.size === 0) {
+      hint = '「★ かんたん」「★★ ふつう」「★★★ むずかしい」から1つ以上選択してください';
     } else if (activePool.length === 0) {
       summary = st.studyMode === 'weak' ? '苦手問題：0問' : '出題候補：0問';
       hint =
         st.studyMode === 'weak'
-          ? '選択中の条件に合う苦手問題はありません。通常モードやフラグ条件を確認してください。'
-          : '選択中の条件に合う問題がありません。フラグ条件を確認してください。';
+          ? '選択中の条件に合う苦手問題はありません。通常モードやフラグ・難易度の条件を確認してください。'
+          : '選択中の条件に合う問題がありません。フラグや難易度の条件を確認してください。';
     } else {
       const modeText = st.studyMode === 'weak' ? '苦手復習' : '通常';
       const inputText =
@@ -393,14 +445,20 @@
           : st.selectedInputModes.has('typing')
             ? '文字入力式（英訳のみ）'
             : '選択式';
-      const flagText =
-        st.includedFlagLevels.size === storage.FLAG_LEVELS.length
-          ? 'フラグすべて'
-          : `${storage.FLAG_LEVELS.filter((lv) => st.includedFlagLevels.has(lv))
-              .map((lv) => storage.FLAG_LABELS[lv])
-              .join('・')}のみ`;
+      const flagText = formatSelectedLevelsText(
+        storage.FLAG_LEVELS,
+        st.includedFlagLevels,
+        storage.FLAG_LABELS,
+        'フラグすべて'
+      );
+      const difficultyText = formatSelectedLevelsText(
+        storage.DIFFICULTY_LEVELS,
+        st.includedDifficulties,
+        storage.DIFFICULTY_LABELS,
+        '難易度すべて'
+      );
       summary = `${limitNum}問を出題（候補 ${activePool.length}問）`;
-      hint = `${modeText}モード・${inputText}・${st.selectedChapterIds.size}章 / ${st.selectedPatternIds.size}パターン / ${flagText}`;
+      hint = `${modeText}モード・${inputText}・${st.selectedChapterIds.size}章 / ${st.selectedPatternIds.size}パターン / ${flagText} / ${difficultyText}`;
       canStart = true;
     }
 
@@ -430,6 +488,7 @@
 
     const rawPool = qs && typeof qs.getRawSelectedPool === 'function' ? qs.getRawSelectedPool(st) : [];
     renderFlagFilterCards(el, st, rawPool);
+    renderDifficultyFilterCards(el, st, rawPool);
     renderLaunchSummary(el, st, rawPool);
   }
 
@@ -496,10 +555,18 @@
 
   function renderRecordRowHtml({ q, stats, prefixHtml, showPos, answerLabel, accText }) {
     const fx = getEffectsUI();
+    const storage = getStorage();
     const flagHtml = fx && typeof fx.renderFlagGroupHtml === 'function' ? fx.renderFlagGroupHtml(q.key) : '';
     const statusLabel = fx && typeof fx.getStatusLabel === 'function' ? fx.getStatusLabel(stats.status) : stats.status;
     const histHtml = fx && typeof fx.renderHistoryStripHtml === 'function' ? fx.renderHistoryStripHtml(stats.history) : '';
     const posTag = showPos && q.pos ? `<span class="tag tag-pos">${escapeHtml(q.pos)}</span>` : '';
+    const diffLevel =
+      storage && typeof storage.normalizeDifficulty === 'function'
+        ? storage.normalizeDifficulty(q.difficulty)
+        : 2;
+    const diffLabel =
+      (storage && storage.DIFFICULTY_LABELS && storage.DIFFICULTY_LABELS[diffLevel]) || '★★ ふつう';
+    const diffTag = `<span class="tag tag-difficulty is-difficulty-${diffLevel}">${escapeHtml(diffLabel)}</span>`;
     return `
       <div class="record-row">
         <div class="record-main">
@@ -507,6 +574,7 @@
             ${prefixHtml || ''}
             <span class="tag tag-chapter">${escapeHtml(q.chapterCode)}</span>
             <span class="tag tag-pattern">${escapeHtml(q.pattern.shortLabel)}</span>
+            ${diffTag}
             ${posTag}
             ${flagHtml}
           </div>
@@ -604,6 +672,10 @@
     if (el.filterFlag) {
       el.filterFlag.value = st.recordsFilter.flag;
     }
+
+    if (el.filterDifficulty) {
+      el.filterDifficulty.value = st.recordsFilter.difficulty || 'all';
+    }
   }
 
   function matchesRecordsFilter(q, stats, flagLevel) {
@@ -614,6 +686,7 @@
     if (f.chapterId !== 'all' && q.chapterId !== f.chapterId) return false;
     if (f.patternId !== 'all' && q.patternId !== f.patternId) return false;
     if (!storage.matchesFlagFilter(flagLevel, f.flag)) return false;
+    if (!storage.matchesDifficultyFilter(q.difficulty, f.difficulty)) return false;
     if (f.status !== 'all' && stats.status !== f.status) return false;
     return true;
   }
@@ -650,7 +723,7 @@
 
   function getRecordsFilterKey(st) {
     const f = (st && st.recordsFilter) || {};
-    return `${f.chapterId || 'all'}|${f.patternId || 'all'}|${f.flag || 'all'}|${f.status || 'all'}`;
+    return `${f.chapterId || 'all'}|${f.patternId || 'all'}|${f.flag || 'all'}|${f.difficulty || 'all'}|${f.status || 'all'}`;
   }
 
   function formatRecordsRowHtml({ q, stats }) {
@@ -847,6 +920,26 @@
         updateSetup();
       });
     }
+    if (el.difficultyFilterList) {
+      el.difficultyFilterList.addEventListener('click', (e) => {
+        const card = closestTarget(e, '[data-difficulty]');
+        const st = getAppState();
+        if (!card || !st || !st.includedDifficulties) return;
+        const lv = Number(card.dataset.difficulty);
+        if (Number.isInteger(lv) && lv >= 1 && lv <= 3) {
+          toggleSetMember(st.includedDifficulties, lv);
+        }
+      });
+    }
+    if (el.difficultyFilterSelectAll) {
+      el.difficultyFilterSelectAll.addEventListener('click', () => {
+        const st = getAppState();
+        const storage = getStorage();
+        if (!st || !storage) return;
+        st.includedDifficulties = new Set(storage.DIFFICULTY_LEVELS);
+        updateSetup();
+      });
+    }
   }
 
   function bindSetupEvents(el) {
@@ -1004,6 +1097,7 @@
       [el.filterChapter, 'chapterId'],
       [el.filterPattern, 'patternId'],
       [el.filterFlag, 'flag'],
+      [el.filterDifficulty, 'difficulty'],
     ].forEach(([selectEl, key]) => {
       if (!selectEl) return;
       selectEl.addEventListener('change', () => {

@@ -45,6 +45,7 @@
       studyMode: src.studyMode === 'weak' ? 'weak' : 'normal',
       selectedInputModes: new Set(inputModes.length > 0 ? inputModes : ['choice', 'typing']),
       includedFlagLevels: new Set(Storage.normalizeIncludedFlagLevels(src)),
+      includedDifficulties: new Set(Storage.normalizeIncludedDifficulties(src)),
     };
   }
 
@@ -58,6 +59,7 @@
     studyMode: initialSynced.studyMode,
     selectedInputModes: initialSynced.selectedInputModes,
     includedFlagLevels: initialSynced.includedFlagLevels,
+    includedDifficulties: initialSynced.includedDifficulties,
     soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
     theme: Theme
       ? Theme.getMode()
@@ -78,6 +80,7 @@
       chapterId: 'all',
       patternId: 'all',
       flag: 'all',
+      difficulty: 'all',
       status: 'all',
     },
   };
@@ -89,6 +92,9 @@
       studyMode: state.studyMode,
       selectedInputModes: Array.from(state.selectedInputModes),
       includedFlagLevels: Storage.FLAG_LEVELS.filter((lv) => state.includedFlagLevels.has(lv)),
+      includedDifficulties: Storage.DIFFICULTY_LEVELS.filter((lv) =>
+        state.includedDifficulties.has(lv)
+      ),
       soundEnabled: state.soundEnabled,
       theme: state.theme,
     });
@@ -372,6 +378,7 @@
     state.studyMode = synced.studyMode;
     state.selectedInputModes = synced.selectedInputModes;
     state.includedFlagLevels = synced.includedFlagLevels;
+    state.includedDifficulties = synced.includedDifficulties;
     // 効果音ON/OFF・テーマ設定は端末ローカル専用のため上書きせず保持
     callScreensUI('updateThemeButton');
 

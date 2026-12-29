@@ -24,14 +24,14 @@ description: Eigo Quest の教科書画像・テキストからルール準拠�
    - 単元境界で重複撮影したページを確認し、二重問題化を防ぐ。
    - 画像内の手書き生徒名・出席番号・学校名などの個人情報は必ず除外し、問題・解説・ログに一切含めない。
 
-3. **共通ビルダー経由で JSON 生成**
-   - `question-authoring-rules.md` の必須9キー（新規問題は `"enabled": true` で作成、削除は物理削除せず `"enabled": false` で管理）・ID体系（パターン間通番揃え・削除ID非再利用）・9種パターンコード・日本語自然さ基準に従って生成する。
+3. **共通ビルダー経由で JSON 生成・難易度付与**
+   - `question-authoring-rules.md` の必須10キー（`enabled`・`difficulty` 含む：新規問題は `"enabled": true` で作成し、削除は物理削除せず `"enabled": false` で管理）・ID体系（パターン間通番揃え・削除ID非再利用）・9種パターンコード・日本語自然さ基準に従って生成する。
    - 複数単元をまとめて作成する場合は、`question-maker` サブエージェントへ単元ごとに分割して並行作成させる（出力前に既存ファイルと ID 衝突しないことを確認する）。
-   - 共通ビルダーを用いて `choices` の固定4択・`alts`（短縮形・表記ゆれ）・簡潔な `note` を整え、`data/questions/j{1,2,3}/<UNIT>.json` へ書き出す。
+   - 共通ビルダーを用いて `choices` の固定4択・`alts`（短縮形・表記ゆれ）・簡潔な `note` を整えて `data/questions/j{1,2,3}/<UNIT>.json` へ書き出し、`node scripts/questions-cli.mjs init-difficulty --grade <j1|j2|j3>` で未付与の `difficulty`（`1 | 2 | 3`）を付与する（必要に応じて個別調整）。
 
 4. **総合バリデーション**
-   - 全対象ファイルに対して以下を自動検証し、エラー 0 件を確認する：
-     - JSON 構文・必須9キー・各キーの型（`typeof enabled === 'boolean'` を含む）
+   - `node scripts/questions-cli.mjs validate --grade <j1|j2|j3>` を実行し、全対象ファイルに対して以下を自動検証してエラー 0 件を確認する：
+     - JSON 構文・必須10キー・各キーの型（`typeof enabled === 'boolean'`・`difficulty` が整数 `1 | 2 | 3` であることを含む）
      - ID 正規表現・`type` とパターンコードの整合・`unit` とファイル名の一致
      - ファイル横断の ID 一意性
      - 選択式：`choices` が4件ユニークかつ `answer` を含む

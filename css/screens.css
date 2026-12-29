@@ -590,6 +590,91 @@
   color: #991b1b;
 }
 
+/* Difficulty Filter Cards & Tags (Task #47: Emerald / Indigo / Violet) */
+.difficulty-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.difficulty-filter-card {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.difficulty-stars {
+  display: inline-block;
+  margin-right: 2px;
+  letter-spacing: -0.02em;
+}
+
+.difficulty-filter-card.is-difficulty-1.is-selected {
+  border-color: #059669;
+  background: #ecfdf5;
+}
+
+.difficulty-filter-card.is-difficulty-1.is-selected .pattern-title,
+.difficulty-filter-card.is-difficulty-1 .difficulty-stars {
+  color: #065f46;
+}
+
+.difficulty-filter-card.is-difficulty-1.is-selected .check-box {
+  background: #047857;
+  border-color: #047857;
+}
+
+.difficulty-filter-card.is-difficulty-2.is-selected {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+.difficulty-filter-card.is-difficulty-2.is-selected .pattern-title,
+.difficulty-filter-card.is-difficulty-2 .difficulty-stars {
+  color: #3730a3;
+}
+
+.difficulty-filter-card.is-difficulty-2.is-selected .check-box {
+  background: #4338ca;
+  border-color: #4338ca;
+}
+
+.difficulty-filter-card.is-difficulty-3.is-selected {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+}
+
+.difficulty-filter-card.is-difficulty-3.is-selected .pattern-title,
+.difficulty-filter-card.is-difficulty-3 .difficulty-stars {
+  color: #5b21b6;
+}
+
+.difficulty-filter-card.is-difficulty-3.is-selected .check-box {
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+
+.tag-difficulty {
+  border: 1px solid transparent;
+}
+
+.tag-difficulty.is-difficulty-1 {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+.tag-difficulty.is-difficulty-2 {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: rgba(79, 70, 229, 0.32);
+}
+
+.tag-difficulty.is-difficulty-3 {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border-color: rgba(124, 58, 237, 0.32);
+}
+
 .pattern-title {
   font-size: 0.95rem;
   font-weight: 700;
@@ -998,6 +1083,10 @@
 @media (max-width: 680px) {
   .flag-filter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .difficulty-filter-grid {
+    grid-template-columns: 1fr;
   }
 }
 

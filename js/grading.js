@@ -101,6 +101,14 @@
     return seen.has(answer);
   }
 
+  function normalizeDifficulty(val) {
+    const bank = global.EigoQuestionBank;
+    if (bank && typeof bank.normalizeDifficulty === 'function') {
+      return bank.normalizeDifficulty(val);
+    }
+    return typeof val === 'number' && Number.isInteger(val) && val >= 1 && val <= 3 ? val : 2;
+  }
+
   // 英語の短縮形を標準形に正規化して、短縮形・非短縮形のどちらも正解扱いにする
   const CONTRACTION_REPLACEMENTS = [
     [/\bi'm\b/g, 'i am'],
@@ -208,6 +216,7 @@
       pos: item.pos || null,
       note: item.note || null,
       enabled: item.enabled !== false,
+      difficulty: normalizeDifficulty(item.difficulty),
       fixedChoices,
       pairChoices,
       lockedInputMode,

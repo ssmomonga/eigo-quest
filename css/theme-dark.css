@@ -297,6 +297,73 @@ html[data-theme="light"] {
     color: #fca5a5;
   }
 
+  /* 3-Level Difficulty Filter Cards & Tags (Task #47) */
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-1.is-selected {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #34d399;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-1.is-selected .pattern-title,
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-1 .difficulty-stars {
+    color: #6ee7b7;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-1.is-selected .check-box {
+    background: #047857;
+    border-color: #047857;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-2.is-selected {
+    background: rgba(99, 102, 241, 0.18);
+    border-color: #818cf8;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-2.is-selected .pattern-title,
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-2 .difficulty-stars {
+    color: #c7d2fe;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-2.is-selected .check-box {
+    background: #4338ca;
+    border-color: #4338ca;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-3.is-selected {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: #a78bfa;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-3.is-selected .pattern-title,
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-3 .difficulty-stars {
+    color: #ddd6fe;
+  }
+
+  html[data-theme="dark"] .difficulty-filter-card.is-difficulty-3.is-selected .check-box {
+    background: #6d28d9;
+    border-color: #6d28d9;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .tag-difficulty.is-difficulty-1 {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  html[data-theme="dark"] .tag-difficulty.is-difficulty-2 {
+    background: rgba(99, 102, 241, 0.24);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.45);
+  }
+
+  html[data-theme="dark"] .tag-difficulty.is-difficulty-3 {
+    background: rgba(139, 92, 246, 0.24);
+    color: #ddd6fe;
+    border-color: rgba(167, 139, 250, 0.45);
+  }
+
   /* Low HP Vignette & Badge (Task #40) */
   html[data-theme="dark"] .low-hp-vignette.is-warn {
     background: radial-gradient(

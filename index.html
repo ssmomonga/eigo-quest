@@ -290,6 +290,63 @@
         </div>
       </section>
 
+      <!-- Difficulty Filter Multi-select (Task #47: 3 levels 1..3) -->
+      <section class="panel" aria-labelledby="difficulty-filter-section-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="difficulty-filter-section-title" class="panel-title">5. 難易度で絞り込み</h2>
+            <p class="panel-subtitle">複数選択できます（デフォルトはすべてON）</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="text-btn" id="difficulty-filter-select-all">すべてON</button>
+          </div>
+        </div>
+
+        <div class="difficulty-filter-grid" id="difficulty-filter-list">
+          <button
+            type="button"
+            class="select-card difficulty-filter-card is-difficulty-1 is-selected"
+            id="setup-difficulty-1-btn"
+            data-difficulty="1"
+            aria-pressed="true"
+          >
+            <div class="select-card-top">
+              <span class="pattern-title"><span class="difficulty-stars" aria-hidden="true">★</span> かんたん</span>
+              <span class="check-box" aria-hidden="true">✓</span>
+            </div>
+            <span class="pattern-desc" id="setup-difficulty-1-count">該当：0問</span>
+          </button>
+
+          <button
+            type="button"
+            class="select-card difficulty-filter-card is-difficulty-2 is-selected"
+            id="setup-difficulty-2-btn"
+            data-difficulty="2"
+            aria-pressed="true"
+          >
+            <div class="select-card-top">
+              <span class="pattern-title"><span class="difficulty-stars" aria-hidden="true">★★</span> ふつう</span>
+              <span class="check-box" aria-hidden="true">✓</span>
+            </div>
+            <span class="pattern-desc" id="setup-difficulty-2-count">該当：0問</span>
+          </button>
+
+          <button
+            type="button"
+            class="select-card difficulty-filter-card is-difficulty-3 is-selected"
+            id="setup-difficulty-3-btn"
+            data-difficulty="3"
+            aria-pressed="true"
+          >
+            <div class="select-card-top">
+              <span class="pattern-title"><span class="difficulty-stars" aria-hidden="true">★★★</span> むずかしい</span>
+              <span class="check-box" aria-hidden="true">✓</span>
+            </div>
+            <span class="pattern-desc" id="setup-difficulty-3-count">該当：0問</span>
+          </button>
+        </div>
+      </section>
+
       <!-- Launch Bar -->
       <div class="launch-bar" id="setup-launch-bar">
         <div class="launch-summary">
@@ -887,6 +944,15 @@
                   <option value="any">フラグあり（1〜3）</option>
                 </select>
               </label>
+              <label class="filter-field">
+                <span class="filter-label">難易度</span>
+                <select id="filter-difficulty" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="1">★ かんたん</option>
+                  <option value="2">★★ ふつう</option>
+                  <option value="3">★★★ むずかしい</option>
+                </select>
+              </label>
             </div>
 
             <div class="filter-status-row">
@@ -1031,8 +1097,9 @@
         </details>
 
         <details class="help-section">
-          <summary>5. フラグ・過去10回成績・苦手判定</summary>
+          <summary>5. 難易度・フラグ・過去10回成績・苦手判定</summary>
           <ul>
+            <li>各問題には3段階の難易度（<strong>★ かんたん</strong> ／ <strong>★★ ふつう</strong> ／ <strong>★★★ むずかしい</strong>）が設定されており、街画面の「5. 難易度で絞り込み」や戦績の問題一覧から自由に組み合わせて絞り込めます。</li>
             <li>問題右上の3つの <strong>⚑（青＝フラグ1 ／ 黄＝フラグ2 ／ 赤＝フラグ3）</strong> で重要度を切り替えられます。選択中のフラグをもう一度押すと <strong>フラグなし</strong> に戻ります（初期値はフラグ3）。街画面や問題一覧から段階ごとに絞り込めます。</li>
             <li>過去10回の成績は <strong>○（正解）／ ●（不正解）</strong> で右ほど新しく表示されます。</li>
             <li><strong>苦手判定</strong>：過去10回の正答率が 70%未満、または直近が不正解の問題が対象になります。</li>

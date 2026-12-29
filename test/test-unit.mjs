@@ -4809,6 +4809,7 @@ function createDefaultAppState(sb) {
     studyMode: 'normal',
     selectedInputModes: new Set(['choice', 'typing']),
     includedFlagLevels: new Set(sb.EigoStorage.FLAG_LEVELS),
+    includedDifficulties: new Set(sb.EigoStorage.DIFFICULTY_LEVELS),
     soundEnabled: true,
     theme: 'system',
     buffs: {
@@ -4821,7 +4822,13 @@ function createDefaultAppState(sb) {
     pendingReviveInfo: null,
     recordsReturnView: 'setup',
     session: null,
-    recordsFilter: { chapterId: 'all', patternId: 'all', flag: 'all', status: 'all' },
+    recordsFilter: {
+      chapterId: 'all',
+      patternId: 'all',
+      flag: 'all',
+      difficulty: 'all',
+      status: 'all',
+    },
   };
 }
 
@@ -6012,11 +6019,11 @@ test('EigoQuizUI: ボスHP3報酬保留＆撃破×2一括加算・遅延ドロ�
 });
 
 // ---------------------------------------------------------------------------
-// 17. Task #45: js/storage-schema.js / js/storage.js 責務分離・69 API 契約・異常データ回帰テスト
+// 17. Task #45: js/storage-schema.js / js/storage.js 責務分離・75 API 契約・異常データ回帰テスト
 // ---------------------------------------------------------------------------
-console.log('\n[17] Task #45: EigoStorageSchema 純粋層 ＆ EigoStorage 69 API 契約・異常データ回帰テスト');
+console.log('\n[17] Task #45: EigoStorageSchema 純粋層 ＆ EigoStorage 75 API 契約・異常データ回帰テスト');
 
-test('Task #45: EigoStorage 全 69 プロパティ契約・freeze 契約・EigoStorageSchema 未ロード Fail Fast', () => {
+test('Task #45: EigoStorage 全 75 プロパティ契約・freeze 契約・EigoStorageSchema 未ロード Fail Fast', () => {
   const sb = createSandbox();
   const st = sb.EigoStorage;
   const schema = sb.EigoStorageSchema;
@@ -6035,6 +6042,9 @@ test('Task #45: EigoStorage 全 69 プロパティ契約・freeze 契約・EigoS
     'FLAG_LEVELS',
     'DEFAULT_FLAG_LEVEL',
     'FLAG_LABELS',
+    'DIFFICULTY_LEVELS',
+    'DEFAULT_DIFFICULTY',
+    'DIFFICULTY_LABELS',
   ];
   const EXPECTED_FUNCTIONS = [
     'makeQuestionKey',
@@ -6053,6 +6063,9 @@ test('Task #45: EigoStorage 全 69 プロパティ契約・freeze 契約・EigoS
     'isFlagged',
     'setFlag',
     'toggleFlag',
+    'normalizeDifficulty',
+    'normalizeIncludedDifficulties',
+    'matchesDifficultyFilter',
     'getTotalExp',
     'getLevelInfo',
     'addExp',
@@ -6097,7 +6110,7 @@ test('Task #45: EigoStorage 全 69 プロパティ契約・freeze 契約・EigoS
 
   const expectedAll = [...EXPECTED_CONSTANTS, ...EXPECTED_FUNCTIONS].sort();
   const actualAll = Object.keys(st).sort();
-  assert.equal(actualAll.length, 69, 'EigoStorage は全 69 プロパティを公開すること');
+  assert.equal(actualAll.length, 75, 'EigoStorage は全 75 プロパティを公開すること');
   assert.deepEqual(actualAll, expectedAll, 'EigoStorage の公開キー一覧が完全一致すること');
 
   for (const key of EXPECTED_CONSTANTS) {
@@ -6108,9 +6121,11 @@ test('Task #45: EigoStorage 全 69 プロパティ契約・freeze 契約・EigoS
     assert.equal(typeof st[key], 'function', `関数 ${key} が function であること`);
   }
 
-  // freeze 契約：FLAG_LEVELS / FLAG_LABELS / STORAGE_KEYS のみ freeze、本体は非 freeze（スパイ差し替え互換）
+  // freeze 契約：FLAG_* / DIFFICULTY_* / STORAGE_KEYS のみ freeze、本体は非 freeze（スパイ差し替え互換）
   assert.equal(Object.isFrozen(st.FLAG_LEVELS), true);
   assert.equal(Object.isFrozen(st.FLAG_LABELS), true);
+  assert.equal(Object.isFrozen(st.DIFFICULTY_LEVELS), true);
+  assert.equal(Object.isFrozen(st.DIFFICULTY_LABELS), true);
   assert.equal(Object.isFrozen(schema.STORAGE_KEYS), true);
   assert.equal(Object.isFrozen(st), false, 'EigoStorage 本体は非 freeze（テスト差し替え互換）');
   assert.equal(Object.isFrozen(schema), false, 'EigoStorageSchema 本体は非 freeze');
@@ -6536,6 +6551,7 @@ test('Task #14: questions-cli.mjs の validate / init-enabled / disable(--delete
         choices: ['はずかしがり屋の', '元気な', 'やさしい', '静かな'],
         alts: [],
         note: '形容詞',
+        difficulty: 1,
       },
       {
         id: 'j1-P01-02-001',
@@ -6546,6 +6562,7 @@ test('Task #14: questions-cli.mjs の validate / init-enabled / disable(--delete
         choices: ['shy', 'active', 'kind', 'quiet'],
         alts: [],
         note: '形容詞',
+        difficulty: 1,
       },
       {
         id: 'j1-P01-03-001',
@@ -6556,6 +6573,7 @@ test('Task #14: questions-cli.mjs の validate / init-enabled / disable(--delete
         choices: [],
         alts: [],
         note: '形容詞',
+        difficulty: 1,
       },
     ];
     const p01Path = path.join(j1Dir, 'P01.json');
@@ -6954,6 +6972,519 @@ test('Task #10: 戦績タブ④「問題一覧」の50件段階描画・絞り�
   assert.equal(wmRowCount, 50, '絞り込み変更後も先頭 50 件表示であること');
   assert.ok(wmHtml.includes('表示中：50 / 180問（全1884問中）'), '絞り込み件数と全体件数が表示されること');
   assert.ok(wmHtml.includes('さらに 50 件を表示（残り 130 問）'));
+});
+
+// ---------------------------------------------------------------------------
+// 20. Task #47: 3段階難易度（CLI算出/検証・データ層・ストレージ同期・プール/ボス・UI/タブ④）
+// ---------------------------------------------------------------------------
+console.log('\n[20] Task #47: 3段階難易度（CLI・QuestionBank・Storage・QuizSession・ScreensUI）');
+
+const questionsCliModule = await import('../scripts/questions-cli.mjs');
+
+test('Task #47: questions-cli.mjs computeDifficulty 境界値・init-difficulty 冪等性 & --force・validate 不正拒否・実データ1,884問分布と単調増加', () => {
+  const { computeDifficulty, computeStats } = questionsCliModule;
+  const cliPath = path.join(ROOT, 'scripts/questions-cli.mjs');
+
+  // 1. computeDifficulty 境界値テスト
+  // 単語: alphaLen 4/5/6/7/8 + apostrophe + isVeryLate(P08~) + format(0/1/2)
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'word_en_to_ja_choice', question: 'bear', answer: 'くま' }), 1); // 0+0=0
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'word_ja_to_en_input', question: 'くま', answer: 'bear' }), 1); // 0+2=2
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'word_ja_to_en_input', question: 'りんご', answer: 'apple' }), 2); // 1+2=3
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'word_en_to_ja_choice', question: 'friend', answer: '友達' }), 1); // 2+0=2
+  assert.equal(computeDifficulty({ unit: 'P08', type: 'word_en_to_ja_choice', question: 'friend', answer: '友達' }), 2); // (2+1)+0=3
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'word_en_to_ja_choice', question: "o'clock", answer: '〜時' }), 2); // (2+1)+0=3
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'word_ja_to_en_input', question: '生徒', answer: 'student' }), 3); // 3+2=5
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'word_ja_to_en_choice', question: 'バスケットボール', answer: 'basketball' }), 3); // 4+1=5
+
+  // 熟語: 語数/文字数/tilde/apostrophe
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_en_to_ja_choice', question: 'get up', answer: '起きる' }), 1); // 0+0=0
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_ja_to_en_input', question: '起きる', answer: 'get up' }), 1); // 0+2=2
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_en_to_ja_choice', question: 'look after', answer: '世話をする' }), 1); // 2+0=2
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_ja_to_en_choice', question: '世話をする', answer: 'look after' }), 2); // 2+1=3
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_en_to_ja_choice', question: 'listen to ~', answer: '〜を聴く' }), 2); // (2+1)+0=3
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_ja_to_en_input', question: '〜を聴く', answer: 'listen to ~' }), 3); // (2+1)+2=5
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_en_to_ja_choice', question: 'in front of ~', answer: '〜の前に' }), 2); // (3+1)+0=4
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_ja_to_en_choice', question: '〜の前に', answer: 'in front of ~' }), 3); // (3+1)+1=5
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'idiom_en_to_ja_choice', question: 'take a picture of ~', answer: '〜の写真を撮る' }), 3); // (4+1)+0=5
+
+  // 英文: 語数 4/5/6/7/8 + isLate(P05~)
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'sentence_en_to_ja_choice', question: 'I am a student.', answer: '私は生徒です。' }), 1); // 1+0=1
+  assert.equal(computeDifficulty({ unit: 'P05', type: 'sentence_en_to_ja_choice', question: 'I am a student.', answer: '私は生徒です。' }), 1); // (1+1)+0=2
+  assert.equal(computeDifficulty({ unit: 'P05', type: 'sentence_ja_to_en_choice', question: '私は生徒です。', answer: 'I am a student.' }), 2); // (1+1)+1=3
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'sentence_ja_to_en_input', question: 'これは私のペンです。', answer: 'This is my new pen.' }), 2); // 2+2=4
+  assert.equal(computeDifficulty({ unit: 'P05', type: 'sentence_ja_to_en_input', question: 'これは私のペンです。', answer: 'This is my new pen.' }), 3); // (2+1)+2=5
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'sentence_en_to_ja_choice', question: 'One two three four five six seven eight.', answer: '文' }), 3); // (4+1)+0=5
+  assert.equal(computeDifficulty({ unit: 'P01', type: 'unknown_type', question: 'a', answer: 'b' }), 2, '未知タイプは2へフォールバック');
+
+  // 2. 実データ 1,884 問の分布・単元最低件数・同一語句3パターン単調増加検証
+  const realStats = computeStats({ grade: 'j1' });
+  assert.equal(realStats.total, 1884);
+  assert.deepEqual(realStats.byDifficulty, { 1: 700, 2: 724, 3: 460 }, '実データ難易度分布が 700/724/460 であること');
+  for (const [unit, info] of Object.entries(realStats.byUnit)) {
+    for (const lv of [1, 2, 3]) {
+      assert.ok(info.byDifficulty[lv] >= 18, `${unit} の難易度 ${lv} が 18 問以上であること (${info.byDifficulty[lv]})`);
+    }
+  }
+
+  const sb = createTask14Sandbox();
+  const bundleQs = sb.EIGO_QUEST_QUESTIONS_BUNDLE.questions;
+  const byId = new Map(bundleQs.map((q) => [q.id, q]));
+  const tripletGroups = [
+    ['01', '02', '03'],
+    ['04', '05', '06'],
+    ['07', '08', '09'],
+  ];
+  let checkedTriplets = 0;
+  for (const q of bundleQs) {
+    const parts = q.id.split('-');
+    for (const [c1, c2, c3] of tripletGroups) {
+      if (parts[2] !== c1) continue;
+      const q2 = byId.get(`${parts[0]}-${parts[1]}-${c2}-${parts[3]}`);
+      const q3 = byId.get(`${parts[0]}-${parts[1]}-${c3}-${parts[3]}`);
+      assert.ok(q2 && q3, `3パターン対が存在すること: ${q.id}`);
+      assert.ok(
+        q.difficulty <= q2.difficulty && q2.difficulty <= q3.difficulty,
+        `単調増加違反 (${q.id}): ${q.difficulty} <= ${q2.difficulty} <= ${q3.difficulty}`
+      );
+      checkedTriplets += 1;
+    }
+  }
+  assert.equal(checkedTriplets, 628, '全628語句・文の3パターン対で単調増加を検証');
+
+  // 3. CLI init-difficulty 冪等性・手動変更保護・--force・不正値 validate 拒否・build 決定論性
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eigo-quest-t47-'));
+  try {
+    const j1Dir = path.join(tmpDir, 'j1');
+    fs.mkdirSync(j1Dir, { recursive: true });
+    const baseRecs = [
+      {
+        id: 'j1-P01-01-001',
+        unit: 'P01',
+        type: 'word_en_to_ja_choice',
+        question: 'student',
+        answer: '生徒',
+        choices: ['生徒', '先生', '友達', '学校'],
+        alts: [],
+        note: '名詞',
+        enabled: true,
+      },
+      {
+        id: 'j1-P01-02-001',
+        unit: 'P01',
+        type: 'word_ja_to_en_choice',
+        question: '生徒',
+        answer: 'student',
+        choices: ['student', 'teacher', 'friend', 'school'],
+        alts: [],
+        note: '名詞',
+        enabled: true,
+      },
+      {
+        id: 'j1-P01-03-001',
+        unit: 'P01',
+        type: 'word_ja_to_en_input',
+        question: '生徒',
+        answer: 'student',
+        choices: [],
+        alts: [],
+        note: '名詞',
+        enabled: true,
+      },
+    ];
+    const p01Path = path.join(j1Dir, 'P01.json');
+    fs.writeFileSync(p01Path, `${JSON.stringify(baseRecs, null, 2)}\n`, 'utf8');
+
+    // difficulty 欠落時は validate 失敗
+    assert.throws(() => {
+      execFileSync(process.execPath, [cliPath, 'validate', '--grade', 'j1', '--base-dir', tmpDir], { stdio: 'pipe' });
+    }, 'difficulty 欠落時は validate 失敗');
+
+    // 不正値（0, 4, 1.5, '1', null, true）はいずれも validate 失敗
+    for (const badDiff of [0, 4, 1.5, '1', null, true]) {
+      const broken = baseRecs.map((r, i) => ({ ...r, difficulty: i === 0 ? badDiff : 1 }));
+      fs.writeFileSync(p01Path, `${JSON.stringify(broken, null, 2)}\n`, 'utf8');
+      assert.throws(() => {
+        execFileSync(process.execPath, [cliPath, 'validate', '--grade', 'j1', '--base-dir', tmpDir], { stdio: 'pipe' });
+      }, `不正 difficulty (${String(badDiff)}) は validate 失敗`);
+    }
+
+    // 欠落状態へ戻して init-difficulty 実行
+    fs.writeFileSync(p01Path, `${JSON.stringify(baseRecs, null, 2)}\n`, 'utf8');
+    const init1 = execFileSync(
+      process.execPath,
+      [cliPath, 'init-difficulty', '--grade', 'j1', '--base-dir', tmpDir],
+      { encoding: 'utf8' }
+    );
+    assert.match(init1, /updatedRecords=3/);
+    const afterInit = JSON.parse(fs.readFileSync(p01Path, 'utf8'));
+    assert.deepEqual(afterInit.map((r) => r.difficulty), [2, 2, 3]);
+
+    // 手動調整を保護する冪等性
+    afterInit[0].difficulty = 1;
+    fs.writeFileSync(p01Path, `${JSON.stringify(afterInit, null, 2)}\n`, 'utf8');
+    const init2 = execFileSync(
+      process.execPath,
+      [cliPath, 'init-difficulty', '--grade', 'j1', '--base-dir', tmpDir],
+      { encoding: 'utf8' }
+    );
+    assert.match(init2, /updatedRecords=0/);
+    assert.equal(JSON.parse(fs.readFileSync(p01Path, 'utf8'))[0].difficulty, 1, '通常実行では手動値を上書きしない');
+
+    // --force で再計算上書き
+    const initForce = execFileSync(
+      process.execPath,
+      [cliPath, 'init-difficulty', '--grade', 'j1', '--base-dir', tmpDir, '--force'],
+      { encoding: 'utf8' }
+    );
+    assert.match(initForce, /updatedRecords=1/);
+    assert.equal(JSON.parse(fs.readFileSync(p01Path, 'utf8'))[0].difficulty, 2, '--force で算出値へ再計算');
+
+    // build に difficulty が含まれ、stats に難易度内訳が出力される
+    const outBundle = path.join(tmpDir, 'bundle.js');
+    execFileSync(
+      process.execPath,
+      [cliPath, 'build', '--grade', 'j1', '--base-dir', tmpDir, '--out', outBundle],
+      { stdio: 'pipe' }
+    );
+    const bundleContent = fs.readFileSync(outBundle, 'utf8');
+    assert.ok(bundleContent.includes('"difficulty":2') && bundleContent.includes('"difficulty":3'));
+
+    const statsOut = execFileSync(
+      process.execPath,
+      [cliPath, 'stats', '--grade', 'j1', '--base-dir', tmpDir],
+      { encoding: 'utf8' }
+    );
+    assert.match(statsOut, /難易度別:.*★かんたん=0.*★★ふつう=2.*★★★むずかしい=1/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Task #47: EigoQuestionBank & EigoGrading の difficulty 正規化・フォールバック・spell_rewrite 難易度一貫性', () => {
+  const sb = createTask14Sandbox();
+  const bank = sb.EigoQuestionBank;
+  const g = sb.EigoGrading;
+  const bundle = sb.EIGO_QUEST_QUESTIONS_BUNDLE;
+
+  assert.equal(bank.normalizeDifficulty(1), 1);
+  assert.equal(bank.normalizeDifficulty(2), 2);
+  assert.equal(bank.normalizeDifficulty(3), 3);
+  for (const invalid of [undefined, null, 0, 4, -1, 1.5, '1', NaN, true, {}]) {
+    assert.equal(bank.normalizeDifficulty(invalid), 2, `不正値 ${String(invalid)} は 2 へフォールバック`);
+  }
+
+  // 全1,884問に difficulty ∈ {1,2,3} が設定されている
+  const chapters = bank.getChapters();
+  const allQs = g.buildQuestionPool(chapters, chapters.map((c) => c.id), g.PATTERN_ORDER);
+  assert.equal(allQs.length, 1884);
+  assert.ok(allQs.every((q) => q.difficulty === 1 || q.difficulty === 2 || q.difficulty === 3));
+
+  // レガシー項目・欠損データでも buildQuestion が difficulty: 2 を保証
+  const legacyQs = g.buildQuestionPool(
+    [{ id: 'u1', code: 'U1', title: 'Legacy', words: [{ id: 'w1', en: 'cat', ja: 'ねこ' }], sentences: [] }],
+    ['u1'],
+    ['en_to_ja_word']
+  );
+  assert.equal(legacyQs[0].difficulty, 2);
+
+  // spell_rewrite ペア参照時も入力式問題自身の difficulty を維持（ペア選択式と難易度が異なる実問題で検証）
+  const byId = new Map(bundle.questions.map((r) => [r.id, r]));
+  const diffPairInput = allQs.find((q) => {
+    if (q.lockedInputMode !== 'typing' || !Array.isArray(q.pairChoices)) return false;
+    const pairId = bank.getPairChoiceId(q.key);
+    const pairRec = byId.get(pairId);
+    return pairRec && pairRec.difficulty !== q.difficulty;
+  });
+  assert.ok(diffPairInput, 'ペア選択式と難易度が異なる入力式問題が存在すること');
+  assert.equal(diffPairInput.difficulty, byId.get(diffPairInput.key).difficulty, '入力式問題自身の difficulty を維持');
+  assert.equal(diffPairInput.pairChoices.length, 4, 'pairChoices も同時に保持');
+});
+
+test('Task #47: EigoStorageSchema / EigoStorage の includedDifficulties 正規化・クラウド同期・リセット保持・危険キー防御', () => {
+  const toPlain = (v) => JSON.parse(JSON.stringify(v));
+  const sb = createSandbox();
+  const st = sb.EigoStorage;
+  const schema = sb.EigoStorageSchema;
+
+  assert.deepEqual(Array.from(st.DIFFICULTY_LEVELS), [1, 2, 3]);
+  assert.equal(st.DEFAULT_DIFFICULTY, 2);
+  assert.equal(st.DIFFICULTY_LABELS[1], '★ かんたん');
+  assert.equal(st.DIFFICULTY_LABELS[2], '★★ ふつう');
+  assert.equal(st.DIFFICULTY_LABELS[3], '★★★ むずかしい');
+
+  // normalizeDifficulty
+  assert.equal(st.normalizeDifficulty(1), 1);
+  assert.equal(st.normalizeDifficulty(3), 3);
+  assert.equal(st.normalizeDifficulty(0), 2);
+  assert.equal(st.normalizeDifficulty(4), 2);
+  assert.equal(st.normalizeDifficulty('2'), 2);
+  assert.equal(st.normalizeDifficulty(null), 2);
+
+  // normalizeIncludedDifficulties
+  assert.deepEqual(toPlain(st.normalizeIncludedDifficulties(null)), [1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedDifficulties({})), [1, 2, 3], 'キー未存在は全ON補完');
+  assert.deepEqual(toPlain(st.normalizeIncludedDifficulties({ includedDifficulties: [] })), [], '意図的な全OFF [] を保持');
+  assert.deepEqual(toPlain(st.normalizeIncludedDifficulties({ includedDifficulties: 'bad' })), [1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedDifficulties({ includedDifficulties: [0, 4, '1', null] })), [1, 2, 3]);
+  assert.deepEqual(toPlain(st.normalizeIncludedDifficulties({ includedDifficulties: [3, 1, 3, 99, '__proto__'] })), [1, 3]);
+
+  // matchesDifficultyFilter
+  assert.equal(st.matchesDifficultyFilter(1, 'all'), true);
+  assert.equal(st.matchesDifficultyFilter(1, undefined), true);
+  assert.equal(st.matchesDifficultyFilter(1, null), true);
+  assert.equal(st.matchesDifficultyFilter(1, '1'), true);
+  assert.equal(st.matchesDifficultyFilter(1, '2'), false);
+  assert.equal(st.matchesDifficultyFilter(undefined, '2'), true, '欠損は2扱いで2に一致');
+  assert.equal(st.matchesDifficultyFilter(3, 'unknown'), true);
+
+  // クラウド同期: includedDifficulties は同期対象（theme / soundEnabled はローカル隔離維持）
+  const reasons = [];
+  st.onChange((r) => reasons.push(r));
+  st.saveSettings({
+    includedDifficulties: [1, 3],
+    soundEnabled: false,
+    theme: 'dark',
+  });
+  const snap = st.exportCloudSnapshot();
+  assert.deepEqual(toPlain(snap.settings.includedDifficulties), [1, 3]);
+  assert.equal('soundEnabled' in snap.settings, false);
+  assert.equal('theme' in snap.settings, false);
+
+  // テーマのみ変更しても settings onChange は発火しないが includedDifficulties 変更は発火する
+  reasons.length = 0;
+  st.saveSettings({ includedDifficulties: [1, 3], soundEnabled: true, theme: 'light' });
+  assert.equal(reasons.length, 0, 'ローカル専用設定変更のみでは onChange 非発火');
+  st.saveSettings({ includedDifficulties: [2], soundEnabled: true, theme: 'light' });
+  assert.deepEqual(reasons, ['settings'], 'includedDifficulties 変更でクラウド同期通知が発火');
+
+  // クラウドインポート: [] 保持・逆順/重複正規化・破損フォールバック・旧クラウド互換・危険キー防御
+  const sb2 = createSandbox();
+  const st2 = sb2.EigoStorage;
+  st2.saveSettings({ soundEnabled: false, theme: 'dark' });
+
+  st2.importCloudSnapshot({ settings: { includedDifficulties: [3, 1, 1, 99] } });
+  assert.deepEqual(toPlain(st2.loadSettings().includedDifficulties), [1, 3]);
+  assert.equal(st2.loadSettings().theme, 'dark', 'ローカル theme 保持');
+  assert.equal(st2.loadSettings().soundEnabled, false, 'ローカル soundEnabled 保持');
+
+  st2.importCloudSnapshot({ settings: { includedDifficulties: [] } });
+  assert.deepEqual(toPlain(st2.loadSettings().includedDifficulties), [], 'クラウドの [] 全OFF を保持');
+
+  st2.importCloudSnapshot({ settings: { includedDifficulties: 'corrupt' } });
+  assert.deepEqual(toPlain(st2.loadSettings().includedDifficulties), [1, 2, 3], '破損クラウド値は [1,2,3] へフォールバック');
+
+  // 旧クラウドスナップショット（includedDifficulties キー未存在）取込時に勝手にキーを足さない
+  const mergedLegacy = schema.mergeImportedSettings({ studyMode: 'normal' }, { theme: 'dark' });
+  assert.equal(Object.prototype.hasOwnProperty.call(mergedLegacy, 'includedDifficulties'), false);
+
+  // プロトタイプ汚染防御
+  const malicious = JSON.parse('{"settings":{"__proto__":{"polluted47":true},"includedDifficulties":[1,"__proto__"]}}');
+  st2.importCloudSnapshot(malicious);
+  assert.equal(({}).polluted47, undefined, 'プロトタイプ汚染が発生しないこと');
+  assert.deepEqual(toPlain(st2.loadSettings().includedDifficulties), [1]);
+
+  // 成績リセット・戦績リセット時に includedDifficulties が保持されること
+  st2.saveSettings({ includedDifficulties: [1, 2], soundEnabled: true, theme: 'light' });
+  st2.clearAllHistory();
+  assert.deepEqual(toPlain(st2.loadSettings().includedDifficulties), [1, 2], '成績リセット後も難易度設定を保持');
+  st2.resetBattleRecord();
+  assert.deepEqual(toPlain(st2.loadSettings().includedDifficulties), [1, 2], '戦績リセット後も難易度設定を保持');
+});
+
+test('Task #47: EigoQuizSession 難易度×フラグ AND 絞り込み・全OFF 0問・ボス追問の空プール安全フォールバック', () => {
+  const { sb } = loadAppModulesSandbox(['js/quiz-session.js'], { forbidAllHtml: true });
+  const qs = sb.EigoQuizSession;
+  const storage = sb.EigoStorage;
+  const st = createDefaultAppState(sb);
+  qs.init({ getState: () => st });
+
+  assert.equal(qs.getSelectedPool(st).length, 1884);
+
+  // 難易度単体絞り込み
+  st.includedDifficulties = new Set([1]);
+  const d1Pool = qs.getSelectedPool(st);
+  assert.equal(d1Pool.length, 700);
+  assert.ok(d1Pool.every((q) => q.difficulty === 1));
+
+  // フラグ × 難易度 AND 絞り込み
+  storage.setFlagLevel(d1Pool[0].key, 1);
+  st.includedFlagLevels = new Set([1]);
+  st.includedDifficulties = new Set([1]);
+  const andPool = qs.getSelectedPool(st);
+  assert.equal(andPool.length, 1);
+  assert.equal(andPool[0].key, d1Pool[0].key);
+
+  // 難易度全 OFF -> 0 問
+  st.includedFlagLevels = new Set(storage.FLAG_LEVELS);
+  st.includedDifficulties = new Set();
+  assert.equal(qs.getSelectedPool(st).length, 0);
+
+  // ボス戦追問のプール空時安全フォールバック:
+  // 1) includedDifficulties = [] で getSelectedPool() 空 -> getRawSelectedPool() から安全に追問
+  st.includedDifficulties = new Set([1, 2, 3]);
+  const created = qs.createSession(null, 'normal');
+  assert.ok(created && created.session.questions.length === 10);
+  const sess = created.session;
+  sess.currentIndex = 9; // 10問目（ボス戦）
+  sess.bossHp = 2;
+
+  st.includedDifficulties = new Set();
+  assert.equal(qs.getSelectedPool(st).length, 0);
+  assert.equal(qs.appendNextBossQuestion(sess), true, '難易度全OFFでプール空でも getRawSelectedPool へフォールバック');
+  assert.equal(sess.questions.length, 11);
+
+  // 2) 章も全解除で getRawSelectedPool() すら空 -> sess.questions へフォールバック
+  sess.currentIndex = 10;
+  st.selectedChapterIds = new Set();
+  assert.equal(qs.getRawSelectedPool(st).length, 0);
+  assert.equal(qs.appendNextBossQuestion(sess), true, 'rawPool すら空でも sess.questions へフォールバック');
+  assert.equal(sess.questions.length, 12);
+});
+
+test('Task #47: EigoScreensUI 街画面クロスフィルタ・全OFFガード・ヒント同期・結果/タブ④バッジ＆50件リセット', () => {
+  const env = loadAppModulesSandbox(['js/quiz-session.js', 'js/effects-ui.js', 'js/screens-ui.js'], {
+    elementIds: [
+      'mode-normal-btn',
+      'mode-weak-btn',
+      'setup-weak-count',
+      'input-choice-btn',
+      'input-typing-btn',
+      'chapter-list',
+      'pattern-list',
+      'flag-filter-list',
+      'flag-filter-select-all',
+      'setup-flag-level-0-btn',
+      'setup-flag-level-1-btn',
+      'setup-flag-level-2-btn',
+      'setup-flag-level-3-btn',
+      'setup-flag-level-0-count',
+      'setup-flag-level-1-count',
+      'setup-flag-level-2-count',
+      'setup-flag-level-3-count',
+      'difficulty-filter-list',
+      'difficulty-filter-select-all',
+      'setup-difficulty-1-btn',
+      'setup-difficulty-2-btn',
+      'setup-difficulty-3-btn',
+      'setup-difficulty-1-count',
+      'setup-difficulty-2-count',
+      'setup-difficulty-3-count',
+      'setup-match-summary',
+      'setup-match-hint',
+      'start-quiz-btn',
+      'result-ring',
+      'result-percent',
+      'result-heading',
+      'result-subtitle',
+      'result-exp-summary',
+      'result-streak-preview',
+      'result-retry-wrong-btn',
+      'result-item-list',
+      'stat-attempted',
+      'stat-accuracy',
+      'stat-weak',
+      'stat-mastered',
+      'filter-chapter',
+      'filter-pattern',
+      'filter-flag',
+      'filter-difficulty',
+      'filter-status-group',
+      'records-practice-weak-btn',
+      'records-list',
+    ],
+  });
+  const { sb, el } = env;
+  const st = createDefaultAppState(sb);
+  const storage = sb.EigoStorage;
+  let persistedCount = 0;
+  sb.EigoQuizSession.init({ getState: () => st });
+  sb.EigoScreensUI.init({
+    getState: () => st,
+    onPersistSettings: () => {
+      persistedCount += 1;
+    },
+    onSwitchView: () => {},
+  });
+
+  // 初期状態: 700 / 724 / 460 & ヒントに「難易度すべて」
+  sb.EigoScreensUI.renderSetupView();
+  assert.equal(el('setup-difficulty-1-count').textContent, '該当：700問');
+  assert.equal(el('setup-difficulty-2-count').textContent, '該当：724問');
+  assert.equal(el('setup-difficulty-3-count').textContent, '該当：460問');
+  assert.equal(el('setup-flag-level-3-count').textContent, '該当：1884問');
+  assert.equal(el('start-quiz-btn').disabled, false);
+  assert.ok(el('setup-match-hint').textContent.includes('難易度すべて'));
+
+  // 部分ON（★1・★★★3 のみ）: クロスフィルタによりフラグ3件数は 700+460=1160問、非選択の★★2カード件数は 724問を維持
+  el('difficulty-filter-list').dispatchEvent({
+    type: 'click',
+    target: createRichMockElement('d2', { dataset: { difficulty: '2' } }),
+  });
+  assert.equal(persistedCount, 1);
+  assert.equal(el('setup-difficulty-2-btn').getAttribute('aria-pressed'), 'false');
+  assert.equal(el('setup-difficulty-2-count').textContent, '該当：724問', '非選択カードもONにしたら増える件数を維持');
+  assert.equal(el('setup-flag-level-3-count').textContent, '該当：1160問', 'フラグ件数が選択中難易度に連動');
+  assert.ok(el('setup-match-hint').textContent.includes('★ かんたん・★★★ むずかしいのみ'));
+
+  // 難易度全OFF: 出発無効・専用案内文・フラグ件数 0問
+  st.includedDifficulties.clear();
+  sb.EigoScreensUI.renderSetupView();
+  assert.equal(el('start-quiz-btn').disabled, true);
+  assert.equal(
+    el('setup-match-hint').textContent,
+    '「★ かんたん」「★★ ふつう」「★★★ むずかしい」から1つ以上選択してください'
+  );
+  assert.equal(el('setup-flag-level-3-count').textContent, '該当：0問', '難易度全OFF時はフラグ件数も0問');
+
+  // すべてON ボタンで全復帰
+  el('difficulty-filter-select-all').dispatchEvent({ type: 'click' });
+  assert.deepEqual(Array.from(st.includedDifficulties).sort(), [1, 2, 3]);
+  assert.equal(el('start-quiz-btn').disabled, false);
+
+  // 組み合わせ0問ガード（文字入力式のみ＋英文英訳のみ＋★かんたんのみ）
+  st.selectedInputModes = new Set(['typing']);
+  st.selectedPatternIds = new Set(['ja_to_en_sentence']);
+  st.includedDifficulties = new Set([1]);
+  sb.EigoScreensUI.renderSetupView();
+  assert.equal(el('start-quiz-btn').disabled, true);
+  assert.equal(el('setup-match-summary').textContent, '出題候補：0問');
+  assert.ok(el('setup-match-hint').textContent.includes('フラグや難易度の条件を確認してください'));
+
+  // 結果画面の難易度バッジ描画
+  const allQs = sb.EigoQuizSession.getAllQuestions();
+  const sampleD1 = allQs.find((q) => q.difficulty === 1);
+  const sampleD3 = allQs.find((q) => q.difficulty === 3);
+  st.session = {
+    results: [
+      { question: sampleD1, isCorrect: true, userAnswer: sampleD1.answer, gainedExp: 2, damageTaken: 0 },
+      { question: sampleD3, isCorrect: false, userAnswer: 'wrong', gainedExp: 0, damageTaken: 1 },
+    ],
+    recordHistory: true,
+    totalGainedExp: 2,
+    dungeonStreak: 1,
+  };
+  sb.EigoScreensUI.renderResultView();
+  const resultHtml = el('result-item-list').innerHTML;
+  assert.ok(resultHtml.includes('tag-difficulty is-difficulty-1'), '結果画面に難易度1バッジが描画されること');
+  assert.ok(resultHtml.includes('★ かんたん'));
+  assert.ok(resultHtml.includes('tag-difficulty is-difficulty-3'), '結果画面に難易度3バッジが描画されること');
+  assert.ok(resultHtml.includes('★★★ むずかしい'));
+
+  // 戦績タブ④: #filter-difficulty と matchesRecordsFilter 統一・50件リセット
+  storage.recordResult(sampleD1.key, false);
+  storage.recordResult(sampleD3.key, false);
+  st.recordsFilter.difficulty = 'all';
+  sb.EigoScreensUI.renderRecordsView();
+  assert.equal(el('records-practice-weak-btn').dataset.weakCount, '2');
+
+  el('filter-difficulty').value = '1';
+  el('filter-difficulty').dispatchEvent({ type: 'change' });
+  assert.equal(st.recordsFilter.difficulty, '1');
+  assert.equal(el('records-practice-weak-btn').dataset.weakCount, '1', '苦手復習件数が難易度1に一致');
+  const d1RecordsHtml = el('records-list').innerHTML;
+  assert.ok(d1RecordsHtml.includes('表示中：50 / 700問（全1884問中）'), '難易度1絞り込み件数が700問であること');
+  assert.ok(d1RecordsHtml.includes('tag-difficulty is-difficulty-1'));
+  assert.equal(d1RecordsHtml.includes('tag-difficulty is-difficulty-3'), false, '難易度3が混入しないこと');
 });
 
 // ---------------------------------------------------------------------------

@@ -35,6 +35,14 @@
     3: 'フラグ3',
   });
 
+  const DIFFICULTY_LEVELS = Object.freeze([1, 2, 3]);
+  const DEFAULT_DIFFICULTY = 2;
+  const DIFFICULTY_LABELS = Object.freeze({
+    1: '★ かんたん',
+    2: '★★ ふつう',
+    3: '★★★ むずかしい',
+  });
+
   // Lv 1〜50 の累計必要経験値（index 0 = Lv1, index 49 = Lv50 / 1セット3分・約50時間基準・案B）
   const LEVEL_THRESHOLDS = [
     0, 20, 50, 90, 140, 200, 280, 380, 500, 650,
@@ -350,6 +358,37 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 3段階難易度（1: かんたん / 2: ふつう / 3: むずかしい）＆ 絞り込み
+  // ---------------------------------------------------------------------------
+  function isValidDifficulty(val) {
+    return typeof val === 'number' && Number.isInteger(val) && val >= 1 && val <= 3;
+  }
+
+  function normalizeDifficulty(val) {
+    return isValidDifficulty(val) ? val : DEFAULT_DIFFICULTY;
+  }
+
+  function normalizeIncludedDifficulties(settings) {
+    if (!isPlainObject(settings)) return DIFFICULTY_LEVELS.slice();
+    if (!hasOwn(settings, 'includedDifficulties')) return DIFFICULTY_LEVELS.slice();
+    const raw = settings.includedDifficulties;
+    if (!Array.isArray(raw)) return DIFFICULTY_LEVELS.slice();
+    if (raw.length === 0) return [];
+    const validSet = new Set(raw.filter(isValidDifficulty));
+    return validSet.size === 0
+      ? DIFFICULTY_LEVELS.slice()
+      : DIFFICULTY_LEVELS.filter((lv) => validSet.has(lv));
+  }
+
+  function matchesDifficultyFilter(difficulty, filterValue) {
+    const lv = normalizeDifficulty(difficulty);
+    const fv = filterValue === undefined || filterValue === null ? 'all' : String(filterValue);
+    if (fv === 'all') return true;
+    if (fv === '1' || fv === '2' || fv === '3') return lv === Number(fv);
+    return true;
+  }
+
+  // ---------------------------------------------------------------------------
   // 端末ローカル専用設定の隔離・キー順非依存シリアライズ・インポートマージ
   // ---------------------------------------------------------------------------
   function stripLocalOnlySettings(settings) {
@@ -380,6 +419,9 @@
       merged.includedFlagLevels = normalizeIncludedFlagLevels(rawCloudSettings);
       delete merged.includeFlagged;
       delete merged.includeUnflagged;
+    }
+    if (hasOwn(rawCloudSettings, 'includedDifficulties')) {
+      merged.includedDifficulties = normalizeIncludedDifficulties(rawCloudSettings);
     }
     if (isPlainObject(currentLocalSettings)) {
       if (typeof currentLocalSettings.soundEnabled === 'boolean') {
@@ -615,6 +657,9 @@
     FLAG_LEVELS,
     DEFAULT_FLAG_LEVEL,
     FLAG_LABELS,
+    DIFFICULTY_LEVELS,
+    DEFAULT_DIFFICULTY,
+    DIFFICULTY_LABELS,
     LEVEL_THRESHOLDS,
     LEVEL_TITLES,
     MAX_HP,
@@ -637,6 +682,9 @@
     sanitizeFlagsMap,
     normalizeIncludedFlagLevels,
     matchesFlagFilter,
+    normalizeDifficulty,
+    normalizeIncludedDifficulties,
+    matchesDifficultyFilter,
     stripLocalOnlySettings,
     toCloudSettingsJson,
     mergeImportedSettings,
