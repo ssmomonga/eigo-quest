@@ -1,6 +1,6 @@
 # Task #47: 問題に難易度をつける
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -350,5 +350,5 @@
   - アプリ本体：`js/question-bank.js`, `js/grading.js`, `js/storage-schema.js`, `js/storage.js`, `js/quiz-session.js`, `js/screens-ui.js`, `js/app.js`, `index.html`, `css/screens.css`, `css/theme-dark.css`, `sw.js`（`CACHE_NAME`: `eigo-quest-v38 → v39`）
   - テスト：`test/check-static.mjs`, `test/test-unit.mjs`, `test/test-e2e.py`
   - ルール・スキル・正本ドキュメント：`.agent/rules/question-authoring-rules.md`（承認後 `rule-agent` 改定）, `.agent/skills/question-create/SKILL.md`（承認後 `rule-agent` 改定・カスタムスキル同期済み）, `.agent/rules/eigo-quest-spec.md`（Step 5 仕様同期）, `TaskList.md`, `docs/tasks/47-question-difficulty.md`
-- **PR URL**: （PR 作成後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/56
 - **備考**: 既存ファイル削除 0 件、`firestore.rules` 無変更、クイズ画面 `#view-quiz`・既存 EXP/HP/制限時間/ボス仕様無変更。全試験（静的 74 / 単体 79 / E2E 29 / CLI 検証＆統計 / QA 追加独立検証）PASS、Critical・Major 指摘 0 件。
