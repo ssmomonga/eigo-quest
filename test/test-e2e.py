@@ -2983,6 +2983,341 @@ def main() -> int:
                     test_task10_production_dataset_migration_and_pagination,
                 )
 
+                def test_task47_question_difficulty():
+                    t47_context = browser.new_context(viewport={"width": 1280, "height": 900})
+                    t47_page = t47_context.new_page()
+                    t47_errors = []
+                    t47_page.on("pageerror", lambda err: (t47_errors.append(str(err)), page_errors.append(str(err))))
+                    t47_page.on(
+                        "request",
+                        lambda req: (
+                            unexpected_requests.append(req.url)
+                            if not is_allowed_request_url(req.url)
+                            else None
+                        ),
+                    )
+                    try:
+                        # 1. セキュリティ: 破損・危険キー・XSS ペイロード注入 → フォールバック＆汚染ゼロ
+                        t47_page.goto(base_url, wait_until="domcontentloaded", timeout=15000)
+                        t47_page.evaluate(
+                            """() => {
+                                localStorage.clear();
+                                window.__xss47 = undefined;
+                                localStorage.setItem(
+                                    'eigo_quest_settings_v1',
+                                    '{"__proto__":{"polluted47":true},"includedDifficulties":"bad"}'
+                                );
+                            }"""
+                        )
+                        t47_page.reload(wait_until="domcontentloaded", timeout=15000)
+                        t47_page.wait_for_selector("#difficulty-filter-list", state="visible", timeout=5000)
+                        sec1 = t47_page.evaluate(
+                            """() => ({
+                                polluted: ({}).polluted47,
+                                xss: window.__xss47,
+                                pressed: [1, 2, 3].map((lv) => document.getElementById(`setup-difficulty-${lv}-btn`).getAttribute('aria-pressed')),
+                            })"""
+                        )
+                        assert sec1["polluted"] is None and sec1["xss"] is None, f"汚染/XSS検出: {sec1}"
+                        assert sec1["pressed"] == ["true", "true", "true"], f"破損フォールバック失敗: {sec1}"
+
+                        # 無効配列要素 + XSS 文字列注入も [1,2,3] へフォールバック
+                        t47_page.evaluate(
+                            """() => {
+                                localStorage.setItem(
+                                    'eigo_quest_settings_v1',
+                                    JSON.stringify({ includedDifficulties: [0, 99, '__proto__', '<img src=x onerror=window.__xss47=1>'] })
+                                );
+                            }"""
+                        )
+                        t47_page.reload(wait_until="domcontentloaded", timeout=15000)
+                        t47_page.wait_for_selector("#difficulty-filter-list", state="visible", timeout=5000)
+                        assert t47_page.evaluate("() => window.__xss47") is None
+                        for lv in (1, 2, 3):
+                            assert t47_page.get_attribute(f"#setup-difficulty-{lv}-btn", "aria-pressed") == "true"
+
+                        # 2. 街画面デフォルト件数（700/724/460）・クロスフィルタ・複数選択・全OFF永続・すべてON復帰
+                        counts_init = [
+                            t47_page.locator(f"#setup-difficulty-{lv}-count").inner_text().strip()
+                            for lv in (1, 2, 3)
+                        ]
+                        assert counts_init == ["該当：700問", "該当：724問", "該当：460問"], f"初期難易度件数不一致: {counts_init}"
+                        assert t47_page.locator("#setup-flag-level-3-count").inner_text().strip() == "該当：1884問"
+                        assert "難易度すべて" in t47_page.locator("#setup-match-hint").inner_text()
+
+                        # ★★ ふつう を OFF（★ かんたん＋★★★ むずかしい の複数選択）
+                        t47_page.click("#setup-difficulty-2-btn")
+                        assert t47_page.get_attribute("#setup-difficulty-2-btn", "aria-pressed") == "false"
+                        assert t47_page.locator("#setup-difficulty-2-count").inner_text().strip() == "該当：724問"
+                        assert t47_page.locator("#setup-flag-level-3-count").inner_text().strip() == "該当：1160問"
+                        assert "★ かんたん・★★★ むずかしいのみ" in t47_page.locator("#setup-match-hint").inner_text()
+
+                        # 残り 2 カードも OFF → 全 OFF で出発無効＋専用案内文＋リロード後も [] 保持
+                        t47_page.click("#setup-difficulty-1-btn")
+                        t47_page.click("#setup-difficulty-3-btn")
+                        assert t47_page.locator("#start-quiz-btn").is_disabled()
+                        assert "「★ かんたん」「★★ ふつう」「★★★ むずかしい」から1つ以上選択してください" in t47_page.locator("#setup-match-hint").inner_text()
+                        assert t47_page.locator("#setup-flag-level-3-count").inner_text().strip() == "該当：0問"
+
+                        t47_page.reload(wait_until="domcontentloaded", timeout=15000)
+                        t47_page.wait_for_selector("#difficulty-filter-list", state="visible", timeout=5000)
+                        assert t47_page.locator("#start-quiz-btn").is_disabled(), "リロード後に難易度全OFF [] が保持されていません"
+                        for lv in (1, 2, 3):
+                            assert t47_page.get_attribute(f"#setup-difficulty-{lv}-btn", "aria-pressed") == "false"
+
+                        # すべてON 復帰
+                        t47_page.click("#difficulty-filter-select-all")
+                        assert not t47_page.locator("#start-quiz-btn").is_disabled()
+                        for lv in (1, 2, 3):
+                            assert t47_page.get_attribute(f"#setup-difficulty-{lv}-btn", "aria-pressed") == "true"
+
+                        # 3. 組み合わせ 0 問ガード（文字入力式のみ＋英文英訳のみ＋★かんたんのみ）
+                        t47_page.click("#input-choice-btn")  # typing のみにする
+                        for pid in ("en_to_ja_sentence", "en_to_ja_word", "ja_to_en_word", "en_to_ja_idiom", "ja_to_en_idiom"):
+                            t47_page.click(f'#pattern-list [data-pattern-id="{pid}"]')
+                        t47_page.click("#setup-difficulty-2-btn")
+                        t47_page.click("#setup-difficulty-3-btn")
+                        assert t47_page.locator("#start-quiz-btn").is_disabled()
+                        assert "0問" in t47_page.locator("#setup-match-summary").inner_text()
+                        assert "フラグや難易度" in t47_page.locator("#setup-match-hint").inner_text()
+
+                        # 4. ★ かんたん のみ（選択式）で出発 → クイズ画面難易度UI非混入・全問 difficulty===1・攻略中タブ④ロック・結果画面バッジ表示
+                        t47_page.click("#input-choice-btn")  # choice ON
+                        t47_page.click("#input-typing-btn")  # typing OFF (choice only)
+                        t47_page.click("#patterns-select-all")
+                        assert not t47_page.locator("#start-quiz-btn").is_disabled()
+                        t47_page.click("#start-quiz-btn")
+                        t47_page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+
+                        quiz_check = t47_page.evaluate(
+                            """() => {
+                                const quizEl = document.getElementById('view-quiz');
+                                const leaked = quizEl.querySelectorAll('.difficulty-filter-card, .tag-difficulty, [data-difficulty]').length;
+                                const saved = window.EigoStorage.loadAutosave();
+                                const map = new Map(window.EIGO_QUEST_QUESTIONS_BUNDLE.questions.map((q) => [q.id, q]));
+                                const diffs = (saved && Array.isArray(saved.questionKeys) ? saved.questionKeys : []).map((k) => {
+                                    const rec = map.get(k);
+                                    return rec ? rec.difficulty : null;
+                                });
+                                return { leaked, count: diffs.length, allEasy: diffs.length === 10 && diffs.every((d) => d === 1) };
+                            }"""
+                        )
+                        assert quiz_check["leaked"] == 0, f"#view-quiz に難易度UI混入: {quiz_check}"
+                        assert quiz_check["allEasy"] is True, f"出題問題に difficulty!==1 が混入: {quiz_check}"
+
+                        # 攻略中の戦績画面閲覧（#37）でタブ④ロック＋#filter-difficulty 非表示
+                        t47_page.click("#quiz-records-btn")
+                        t47_page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert t47_page.locator("#br-tab-questions").is_disabled()
+                        assert not t47_page.locator("#filter-difficulty").is_visible()
+                        t47_page.click("#records-back-setup-btn")
+                        t47_page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+
+                        # 全問正解して結果画面へ到達（ボス体力3のため最大12問）
+                        for _ in range(15):
+                            if t47_page.locator("#view-result").is_visible():
+                                break
+                            t47_page.wait_for_selector("#quiz-choices-area .choice-btn", state="visible", timeout=5000)
+                            t47_page.evaluate(
+                                """() => {
+                                    const saved = window.EigoStorage.loadAutosave();
+                                    const key = saved.questionKeys[saved.currentIndex];
+                                    const rec = window.EIGO_QUEST_QUESTIONS_BUNDLE.questions.find((q) => q.id === key);
+                                    const btns = Array.from(document.querySelectorAll('#quiz-choices-area .choice-btn'));
+                                    const target = btns.find((b) => {
+                                        const spans = b.querySelectorAll('span');
+                                        const text = (spans.length >= 2 ? spans[1].textContent : b.textContent).trim();
+                                        return text === rec.answer;
+                                    });
+                                    if (!target) throw new Error('correct choice not found for ' + key);
+                                    target.click();
+                                }"""
+                            )
+                            t47_page.wait_for_selector("#quiz-next-btn", state="visible", timeout=5000)
+                            t47_page.click("#quiz-next-btn")
+                            t47_page.wait_for_timeout(80)
+
+                        t47_page.wait_for_selector("#view-result", state="visible", timeout=5000)
+                        res_badges = t47_page.evaluate(
+                            """() => {
+                                const rows = Array.from(document.querySelectorAll('#result-item-list .record-row'));
+                                const easyBadges = document.querySelectorAll('#result-item-list .tag-difficulty.is-difficulty-1').length;
+                                const otherBadges = document.querySelectorAll('#result-item-list .tag-difficulty.is-difficulty-2, #result-item-list .tag-difficulty.is-difficulty-3').length;
+                                return { rowCount: rows.length, easyBadges, otherBadges };
+                            }"""
+                        )
+                        assert res_badges["rowCount"] >= 10 and res_badges["easyBadges"] == res_badges["rowCount"] and res_badges["otherBadges"] == 0, f"結果画面の難易度バッジ不一致: {res_badges}"
+
+                        # 5. 戦績タブ④ #filter-difficulty 4択切替・50件段階描画リセット・苦手復習一致
+                        t47_page.evaluate(
+                            """() => {
+                                localStorage.clear();
+                                const qs = window.EIGO_QUEST_QUESTIONS_BUNDLE.questions;
+                                const q1 = qs.find((q) => q.difficulty === 1);
+                                const q2 = qs.find((q) => q.difficulty === 2);
+                                const q3 = qs.find((q) => q.difficulty === 3);
+                                const hist = {};
+                                hist[q1.id] = [false];
+                                hist[q2.id] = [false];
+                                hist[q3.id] = [false];
+                                localStorage.setItem('eigo_quest_history_v1', JSON.stringify(hist));
+                            }"""
+                        )
+                        t47_page.reload(wait_until="domcontentloaded", timeout=15000)
+                        t47_page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+                        t47_page.click("#records-open-btn")
+                        t47_page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        t47_page.click("#br-tab-questions")
+                        t47_page.wait_for_selector("#filter-difficulty", state="visible", timeout=5000)
+
+                        assert t47_page.evaluate("() => document.querySelectorAll('#filter-difficulty option').length") == 4
+                        t47_page.click("#records-load-more-btn")
+                        assert t47_page.evaluate("() => document.querySelectorAll('#records-list .record-row').length") == 100
+
+                        for opt, exp_total, exp_weak in (("1", 700, 1), ("2", 724, 1), ("3", 460, 1), ("all", 1884, 3)):
+                            t47_page.select_option("#filter-difficulty", opt)
+                            rec_state = t47_page.evaluate(
+                                """() => ({
+                                    rows: document.querySelectorAll('#records-list .record-row').length,
+                                    meta: document.getElementById('records-list-meta')?.textContent || '',
+                                    weakCount: Number(document.getElementById('records-practice-weak-btn')?.dataset.weakCount || 0),
+                                    badgeClasses: Array.from(document.querySelectorAll('#records-list .tag-difficulty')).map((el) => el.className),
+                                })"""
+                            )
+                            assert rec_state["rows"] == 50, f"#filter-difficulty={opt} で50件リセット失敗: {rec_state}"
+                            assert f"/ {exp_total}問" in rec_state["meta"], f"#filter-difficulty={opt} 件数不一致: {rec_state['meta']}"
+                            assert rec_state["weakCount"] == exp_weak, f"#filter-difficulty={opt} 苦手件数不一致: {rec_state['weakCount']}"
+                            if opt != "all":
+                                assert len(rec_state["badgeClasses"]) == 50 and all(f"is-difficulty-{opt}" in c for c in rec_state["badgeClasses"])
+
+                        # 6. レスポンシブ（375/768/1280px）× ライト/ダーク × タップ領域 ≥ 44px × WCAG AA ≥ 4.5:1
+                        contrast_script = """(selectors) => {
+                            const parseRgba = (s) => {
+                                const m = String(s || '').match(/rgba?\\(\\s*([\\d.]+)\\s*,\\s*([\\d.]+)\\s*,\\s*([\\d.]+)(?:\\s*,\\s*([\\d.]+))?\\s*\\)/);
+                                return m ? [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])] : [0, 0, 0, 0];
+                            };
+                            const blend = (fg, bg) => {
+                                const a = fg[3];
+                                return [
+                                    fg[0] * a + bg[0] * (1 - a),
+                                    fg[1] * a + bg[1] * (1 - a),
+                                    fg[2] * a + bg[2] * (1 - a),
+                                    1,
+                                ];
+                            };
+                            const effectiveBg = (el) => {
+                                const stack = [];
+                                let cur = el;
+                                while (cur && cur.nodeType === 1) {
+                                    const bg = parseRgba(getComputedStyle(cur).backgroundColor);
+                                    if (bg[3] > 0) stack.push(bg);
+                                    cur = cur.parentElement;
+                                }
+                                let acc = [255, 255, 255, 1];
+                                for (let i = stack.length - 1; i >= 0; i -= 1) {
+                                    acc = blend(stack[i], acc);
+                                }
+                                return acc;
+                            };
+                            const lum = ([r, g, b]) => {
+                                const c = [r, g, b].map((v) => {
+                                    const x = v / 255;
+                                    return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+                                });
+                                return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+                            };
+                            const ratio = (fg, bg) => {
+                                const l1 = lum(fg);
+                                const l2 = lum(bg);
+                                return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                            };
+                            return selectors.map((sel) => {
+                                const el = document.querySelector(sel);
+                                if (!el) return { sel, missing: true, ratio: 0 };
+                                const bg = effectiveBg(el);
+                                const fg = blend(parseRgba(getComputedStyle(el).color), bg);
+                                return { sel, missing: false, ratio: ratio(fg, bg) };
+                            });
+                        }"""
+
+                        # 戦績タブ④の難易度バッジコントラスト＆横スクロール確認（ライト・ダーク）
+                        for theme_mode in ("light", "dark"):
+                            t47_page.evaluate("(m) => { if (window.EigoTheme) window.EigoTheme.setMode(m); }", theme_mode)
+                            t47_page.wait_for_timeout(280)
+                            tag_ratios = t47_page.evaluate(
+                                contrast_script,
+                                [
+                                    "#records-list .tag-difficulty.is-difficulty-1",
+                                    "#records-list .tag-difficulty.is-difficulty-2",
+                                    "#records-list .tag-difficulty.is-difficulty-3",
+                                ],
+                            )
+                            for r in tag_ratios:
+                                assert not r["missing"] and r["ratio"] >= 4.5, f"問題一覧バッジコントラスト不足 ({theme_mode}): {r}"
+                            for w, h in ((375, 812), (768, 1024), (1280, 900)):
+                                t47_page.set_viewport_size({"width": w, "height": h})
+                                overflow = t47_page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                                assert overflow <= 1, f"Task #47 問題一覧横スクロール ({theme_mode} {w}px): +{overflow}px"
+
+                        # 街画面へ戻り 3カード高さ ≥ 44px・コントラスト ≥ 4.5:1・横スクロールなし・ヘルプ確認
+                        t47_page.set_viewport_size({"width": 1280, "height": 900})
+                        t47_page.click("#records-back-setup-btn")
+                        t47_page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+
+                        for theme_mode in ("light", "dark"):
+                            t47_page.evaluate("(m) => { if (window.EigoTheme) window.EigoTheme.setMode(m); }", theme_mode)
+                            t47_page.wait_for_timeout(280)
+                            card_ratios = t47_page.evaluate(
+                                contrast_script,
+                                [
+                                    "#setup-difficulty-1-btn .pattern-title",
+                                    "#setup-difficulty-1-btn .difficulty-stars",
+                                    "#setup-difficulty-1-btn .pattern-desc",
+                                    "#setup-difficulty-1-btn .check-box",
+                                    "#setup-difficulty-2-btn .pattern-title",
+                                    "#setup-difficulty-2-btn .difficulty-stars",
+                                    "#setup-difficulty-2-btn .pattern-desc",
+                                    "#setup-difficulty-2-btn .check-box",
+                                    "#setup-difficulty-3-btn .pattern-title",
+                                    "#setup-difficulty-3-btn .difficulty-stars",
+                                    "#setup-difficulty-3-btn .pattern-desc",
+                                    "#setup-difficulty-3-btn .check-box",
+                                ],
+                            )
+                            for r in card_ratios:
+                                assert not r["missing"] and r["ratio"] >= 4.5, f"難易度カードコントラスト不足 ({theme_mode}): {r}"
+                            for w, h in ((375, 812), (768, 1024), (1280, 900)):
+                                t47_page.set_viewport_size({"width": w, "height": h})
+                                overflow = t47_page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                                assert overflow <= 1, f"Task #47 街画面横スクロール ({theme_mode} {w}px): +{overflow}px"
+                                for lv in (1, 2, 3):
+                                    box = t47_page.locator(f"#setup-difficulty-{lv}-btn").bounding_box()
+                                    assert box and box["height"] >= 44, f"難易度カード{lv}高さ不足 ({theme_mode} {w}px): {box}"
+
+                        # ヘルプモーダルに難易度記載あり・レア度表記なし
+                        t47_page.evaluate("() => { if (window.EigoTheme) window.EigoTheme.setMode('light'); }")
+                        t47_page.click("#help-open-btn")
+                        t47_page.wait_for_selector("#help-modal", state="visible", timeout=5000)
+                        t47_page.locator("#help-modal .help-section summary").nth(4).click()
+                        help_visible_text = t47_page.locator("#help-modal").inner_text()
+                        help_all_text = t47_page.locator("#help-modal").text_content() or ""
+                        assert (
+                            "★ かんたん" in help_visible_text
+                            and "★★ ふつう" in help_visible_text
+                            and "★★★ むずかしい" in help_visible_text
+                        ), f"ヘルプモーダル第5節に難易度記載なし: {help_visible_text}"
+                        assert "レア度" not in help_all_text and "コモン" not in help_all_text, "ヘルプモーダルにレア度表記が混入"
+                        t47_page.click("#help-close-btn")
+
+                        assert len(t47_errors) == 0, f"Task #47 E2E 中に pageerror 発生: {t47_errors}"
+                    finally:
+                        t47_context.close()
+
+                runner.check(
+                    "Task #47: 難易度3カード複数選択・クロスフィルタ・全OFF永続・出題＆結果バッジ・タブ④50件リセット・WCAG AA・レスポンシブ・XSS耐性",
+                    test_task47_question_difficulty,
+                )
+
                 # -----------------------------------------------------------
                 # 8. 意図しない外部通信・pageerror 0 件確認
                 # -----------------------------------------------------------

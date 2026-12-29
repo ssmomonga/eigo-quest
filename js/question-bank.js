@@ -122,6 +122,10 @@
     return alts.filter((a) => typeof a === 'string' && a.trim().length > 0);
   }
 
+  function normalizeDifficulty(val) {
+    return typeof val === 'number' && Number.isInteger(val) && val >= 1 && val <= 3 ? val : 2;
+  }
+
   function buildEnabledChoiceMap(questions) {
     const map = new Map();
     if (!Array.isArray(questions)) return map;
@@ -166,6 +170,7 @@
       type: rec.type,
       source: 'bundle',
       enabled: rec.enabled !== false,
+      difficulty: normalizeDifficulty(rec.difficulty),
       kind: meta.kind,
       patternId: meta.patternId,
       inputMode: meta.inputMode,
@@ -272,6 +277,7 @@
     isJsonQuestionId,
     getPairChoiceId,
     isValidFixedChoices,
+    normalizeDifficulty,
     normalizeBundleToChapters,
     getChapters,
     getBundleChapters,

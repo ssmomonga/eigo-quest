@@ -16,7 +16,8 @@
       "ではありません"
     ],
     "note": "is not の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-001",
@@ -34,7 +35,8 @@
       "is not"
     ],
     "note": "is not の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-001",
@@ -47,7 +49,8 @@
       "is not"
     ],
     "note": "is not の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-002",
@@ -65,7 +68,8 @@
       "ぜりー"
     ],
     "note": "coffee jelly で「コーヒーゼリー」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-002",
@@ -81,7 +85,8 @@
     ],
     "alts": [],
     "note": "coffee jelly で「コーヒーゼリー」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-002",
@@ -92,7 +97,8 @@
     "choices": [],
     "alts": [],
     "note": "coffee jelly で「コーヒーゼリー」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-003",
@@ -112,7 +118,8 @@
       "蝶"
     ],
     "note": "butter ＋ fly の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-02-003",
@@ -128,7 +135,8 @@
     ],
     "alts": [],
     "note": "butter ＋ fly の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-03-003",
@@ -139,7 +147,8 @@
     "choices": [],
     "alts": [],
     "note": "butter ＋ fly の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-01-004",
@@ -158,7 +167,8 @@
       "縞馬"
     ],
     "note": "z で始まる動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-004",
@@ -174,7 +184,8 @@
     ],
     "alts": [],
     "note": "z で始まる動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-004",
@@ -185,7 +196,8 @@
     "choices": [],
     "alts": [],
     "note": "z で始まる動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-005",
@@ -203,7 +215,8 @@
       "くっきー"
     ],
     "note": "複数形は cookies です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-005",
@@ -219,7 +232,8 @@
     ],
     "alts": [],
     "note": "複数形は cookies です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-03-005",
@@ -230,7 +244,8 @@
     "choices": [],
     "alts": [],
     "note": "複数形は cookies です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-006",
@@ -249,7 +264,8 @@
       "メーカー"
     ],
     "note": "I like this brand. で「このブランドが好きです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-006",
@@ -265,7 +281,8 @@
     ],
     "alts": [],
     "note": "I like this brand. で「このブランドが好きです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-006",
@@ -276,7 +293,8 @@
     "choices": [],
     "alts": [],
     "note": "I like this brand. で「このブランドが好きです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-007",
@@ -295,7 +313,8 @@
       "女の人"
     ],
     "note": "単数形は woman（ウーマン）、複数形は women です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-007",
@@ -311,7 +330,8 @@
     ],
     "alts": [],
     "note": "単数形は woman（ウーマン）、複数形は women です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-007",
@@ -322,7 +342,8 @@
     "choices": [],
     "alts": [],
     "note": "単数形は woman（ウーマン）、複数形は women です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-008",
@@ -341,7 +362,8 @@
       "男の人"
     ],
     "note": "単数形は man、複数形は men です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-008",
@@ -357,7 +379,8 @@
     ],
     "alts": [],
     "note": "単数形は man、複数形は men です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-008",
@@ -368,7 +391,8 @@
     "choices": [],
     "alts": [],
     "note": "単数形は man、複数形は men です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-01-009",
@@ -386,7 +410,8 @@
       "たおる"
     ],
     "note": "w の発音に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-009",
@@ -402,7 +427,8 @@
     ],
     "alts": [],
     "note": "w の発音に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-009",
@@ -413,7 +439,8 @@
     "choices": [],
     "alts": [],
     "note": "w の発音に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-010",
@@ -432,7 +459,8 @@
       "走る人"
     ],
     "note": "run ＋ n ＋ er で「走る人」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-010",
@@ -448,7 +476,8 @@
     ],
     "alts": [],
     "note": "run ＋ n ＋ er で「走る人」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-03-010",
@@ -459,7 +488,8 @@
     "choices": [],
     "alts": [],
     "note": "run ＋ n ＋ er で「走る人」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-011",
@@ -478,7 +508,8 @@
       "少年"
     ],
     "note": "複数形は s をつけて boys です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-011",
@@ -494,7 +525,8 @@
     ],
     "alts": [],
     "note": "複数形は s をつけて boys です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-011",
@@ -505,7 +537,8 @@
     "choices": [],
     "alts": [],
     "note": "複数形は s をつけて boys です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-01-012",
@@ -524,7 +557,8 @@
       "同級生"
     ],
     "note": "class ＋ mate（仲間）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-02-012",
@@ -540,7 +574,8 @@
     ],
     "alts": [],
     "note": "class ＋ mate（仲間）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-03-012",
@@ -551,7 +586,8 @@
     "choices": [],
     "alts": [],
     "note": "class ＋ mate（仲間）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-01-013",
@@ -570,7 +606,8 @@
       "できている"
     ],
     "note": "Lunch is ready. で「昼食の準備ができました」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-013",
@@ -586,7 +623,8 @@
     ],
     "alts": [],
     "note": "Lunch is ready. で「昼食の準備ができました」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-013",
@@ -597,7 +635,8 @@
     "choices": [],
     "alts": [],
     "note": "Lunch is ready. で「昼食の準備ができました」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-014",
@@ -616,7 +655,8 @@
       "お肉"
     ],
     "note": "ea は「イー」と長く発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-014",
@@ -632,7 +672,8 @@
     ],
     "alts": [],
     "note": "ea は「イー」と長く発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-014",
@@ -643,7 +684,8 @@
     "choices": [],
     "alts": [],
     "note": "ea は「イー」と長く発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-01-015",
@@ -662,7 +704,8 @@
       "不安に思う"
     ],
     "note": "Don't worry. で「心配しないで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-015",
@@ -678,7 +721,8 @@
     ],
     "alts": [],
     "note": "Don't worry. で「心配しないで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-015",
@@ -689,7 +733,8 @@
     "choices": [],
     "alts": [],
     "note": "Don't worry. で「心配しないで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-016",
@@ -708,7 +753,8 @@
       "言い伝え"
     ],
     "note": "in Japanese legend で「日本の伝説では」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-016",
@@ -724,7 +770,8 @@
     ],
     "alts": [],
     "note": "in Japanese legend で「日本の伝説では」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-03-016",
@@ -735,7 +782,8 @@
     "choices": [],
     "alts": [],
     "note": "in Japanese legend で「日本の伝説では」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-017",
@@ -755,7 +803,8 @@
       "レディー"
     ],
     "note": "woman よりていねいな言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-017",
@@ -771,7 +820,8 @@
     ],
     "alts": [],
     "note": "woman よりていねいな言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-017",
@@ -782,7 +832,8 @@
     "choices": [],
     "alts": [],
     "note": "woman よりていねいな言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-01-018",
@@ -800,7 +851,8 @@
       "でんとうてきな"
     ],
     "note": "a Japanese traditional dish で「日本の伝統料理」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-02-018",
@@ -816,7 +868,8 @@
     ],
     "alts": [],
     "note": "a Japanese traditional dish で「日本の伝統料理」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-03-018",
@@ -827,7 +880,8 @@
     "choices": [],
     "alts": [],
     "note": "a Japanese traditional dish で「日本の伝統料理」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-01-019",
@@ -845,7 +899,8 @@
       "ゆうめいな"
     ],
     "note": "a famous cook で「有名な料理人」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-019",
@@ -861,7 +916,8 @@
     ],
     "alts": [],
     "note": "a famous cook で「有名な料理人」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-03-019",
@@ -872,7 +928,8 @@
     "choices": [],
     "alts": [],
     "note": "a famous cook で「有名な料理人」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-020",
@@ -890,7 +947,8 @@
       "あまい"
     ],
     "note": "反対の味は sour（すっぱい）などです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-020",
@@ -906,7 +964,8 @@
     ],
     "alts": [],
     "note": "反対の味は sour（すっぱい）などです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-020",
@@ -917,7 +976,8 @@
     "choices": [],
     "alts": [],
     "note": "反対の味は sour（すっぱい）などです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-021",
@@ -935,7 +995,8 @@
       "酸っぱい"
     ],
     "note": "レモンなどの味を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-021",
@@ -951,7 +1012,8 @@
     ],
     "alts": [],
     "note": "レモンなどの味を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-021",
@@ -962,7 +1024,8 @@
     "choices": [],
     "alts": [],
     "note": "レモンなどの味を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-01-022",
@@ -981,7 +1044,8 @@
       "回答"
     ],
     "note": "w は発音しません（アンサー）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-022",
@@ -997,7 +1061,8 @@
     ],
     "alts": [],
     "note": "w は発音しません（アンサー）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-03-022",
@@ -1008,7 +1073,8 @@
     "choices": [],
     "alts": [],
     "note": "w は発音しません（アンサー）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-023",
@@ -1026,7 +1092,8 @@
       "まるい"
     ],
     "note": "It's round. で「それは丸いです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-02-023",
@@ -1042,7 +1109,8 @@
     ],
     "alts": [],
     "note": "It's round. で「それは丸いです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-03-023",
@@ -1053,7 +1121,8 @@
     "choices": [],
     "alts": [],
     "note": "It's round. で「それは丸いです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-01-024",
@@ -1071,7 +1140,8 @@
       "プログラムを作る人"
     ],
     "note": "m が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-02-024",
@@ -1087,7 +1157,8 @@
     ],
     "alts": [],
     "note": "m が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-03-024",
@@ -1098,7 +1169,8 @@
     "choices": [],
     "alts": [],
     "note": "m が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-07-001",
@@ -1117,7 +1189,8 @@
       "陸上"
     ],
     "note": "トラックとフィールドの競技のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-08-001",
@@ -1133,7 +1206,8 @@
     ],
     "alts": [],
     "note": "トラックとフィールドの競技のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-09-001",
@@ -1144,7 +1218,8 @@
     "choices": [],
     "alts": [],
     "note": "トラックとフィールドの競技のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-07-002",
@@ -1163,7 +1238,8 @@
       "あげた"
     ],
     "note": "deep-fried tofu で「油揚げ」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-08-002",
@@ -1179,7 +1255,8 @@
     ],
     "alts": [],
     "note": "deep-fried tofu で「油揚げ」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-002",
@@ -1190,7 +1267,8 @@
     "choices": [],
     "alts": [],
     "note": "deep-fried tofu で「油揚げ」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-07-003",
@@ -1209,7 +1287,8 @@
       "～を飲みませんか"
     ],
     "note": "相手に飲み物などをていねいにすすめるときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-08-003",
@@ -1225,7 +1304,8 @@
     ],
     "alts": [],
     "note": "相手に飲み物などをていねいにすすめるときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-09-003",
@@ -1236,7 +1316,8 @@
     "choices": [],
     "alts": [],
     "note": "相手に飲み物などをていねいにすすめるときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-07-004",
@@ -1255,7 +1336,8 @@
       "高等学校"
     ],
     "note": "high school student で「高校生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-08-004",
@@ -1271,7 +1353,8 @@
     ],
     "alts": [],
     "note": "high school student で「高校生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-004",
@@ -1282,7 +1365,8 @@
     "choices": [],
     "alts": [],
     "note": "high school student で「高校生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-07-005",
@@ -1301,7 +1385,8 @@
       "わかりました"
     ],
     "note": "クイズの答えなどを思いついたときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-08-005",
@@ -1317,7 +1402,8 @@
     ],
     "alts": [],
     "note": "クイズの答えなどを思いついたときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-005",
@@ -1328,7 +1414,8 @@
     "choices": [],
     "alts": [],
     "note": "クイズの答えなどを思いついたときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-07-006",
@@ -1348,7 +1435,8 @@
       "合っています"
     ],
     "note": "相手の答えが正しいときの返事です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-08-006",
@@ -1364,7 +1452,8 @@
     ],
     "alts": [],
     "note": "相手の答えが正しいときの返事です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-006",
@@ -1377,7 +1466,8 @@
       "That is right."
     ],
     "note": "相手の答えが正しいときの返事です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-07-007",
@@ -1397,7 +1487,8 @@
       "大丈夫だよ"
     ],
     "note": "相手を安心させるときの表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-08-007",
@@ -1413,7 +1504,8 @@
     ],
     "alts": [],
     "note": "相手を安心させるときの表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-007",
@@ -1426,7 +1518,8 @@
       "Do not worry."
     ],
     "note": "相手を安心させるときの表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-07-008",
@@ -1445,7 +1538,8 @@
       "さい"
     ],
     "note": "12 years old で「12歳」です。1歳のときは year old。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-08-008",
@@ -1461,7 +1555,8 @@
     ],
     "alts": [],
     "note": "12 years old で「12歳」です。1歳のときは year old。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-008",
@@ -1472,7 +1567,8 @@
     "choices": [],
     "alts": [],
     "note": "12 years old で「12歳」です。1歳のときは year old。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-07-009",
@@ -1491,7 +1587,8 @@
       "ぷりん"
     ],
     "note": "茶わんむしを英語で説明するときに例として出てきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-08-009",
@@ -1507,7 +1604,8 @@
     ],
     "alts": [],
     "note": "茶わんむしを英語で説明するときに例として出てきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-009",
@@ -1518,7 +1616,8 @@
     "choices": [],
     "alts": [],
     "note": "茶わんむしを英語で説明するときに例として出てきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-07-010",
@@ -1537,7 +1636,8 @@
       "好物"
     ],
     "note": "favorite は「一番好きな」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-08-010",
@@ -1553,7 +1653,8 @@
     ],
     "alts": [],
     "note": "favorite は「一番好きな」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-09-010",
@@ -1564,7 +1665,8 @@
     "choices": [],
     "alts": [],
     "note": "favorite は「一番好きな」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-04-001",
@@ -1582,7 +1684,8 @@
       "これは羊羹です。"
     ],
     "note": "近くにある1つのものを紹介するときは This is ~. を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-001",
@@ -1598,7 +1701,8 @@
     ],
     "alts": [],
     "note": "近くにある1つのものを紹介するときは This is ~. を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-001",
@@ -1609,7 +1713,8 @@
     "choices": [],
     "alts": [],
     "note": "近くにある1つのものを紹介するときは This is ~. を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-002",
@@ -1627,7 +1732,8 @@
       "あれも羊羹ですか？"
     ],
     "note": "遠くにある1つのものを指すときは that を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-002",
@@ -1643,7 +1749,8 @@
     ],
     "alts": [],
     "note": "遠くにある1つのものを指すときは that を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-002",
@@ -1656,7 +1763,8 @@
       "Is that yokan, too?"
     ],
     "note": "遠くにある1つのものを指すときは that を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-003",
@@ -1675,7 +1783,8 @@
       "いいえ、そうではありません。"
     ],
     "note": "Is this [that] ~? には it を使って答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-003",
@@ -1693,7 +1802,8 @@
       "No, it is not."
     ],
     "note": "Is this [that] ~? には it を使って答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-003",
@@ -1707,7 +1817,8 @@
       "No, it's not."
     ],
     "note": "Is this [that] ~? には it を使って答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-004",
@@ -1725,7 +1836,8 @@
       "クッキーを買いましょう。"
     ],
     "note": "buy は「買う」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-004",
@@ -1741,7 +1853,8 @@
     ],
     "alts": [],
     "note": "buy は「買う」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-004",
@@ -1754,7 +1867,8 @@
       "Let us buy some cookies."
     ],
     "note": "buy は「買う」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-005",
@@ -1772,7 +1886,8 @@
       "この女の人はだれですか？"
     ],
     "note": "「だれ」をたずねるときは文の最初に Who を置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-005",
@@ -1790,7 +1905,8 @@
       "Who's this woman?"
     ],
     "note": "「だれ」をたずねるときは文の最初に Who を置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-005",
@@ -1803,7 +1919,8 @@
       "Who's this woman?"
     ],
     "note": "「だれ」をたずねるときは文の最初に Who を置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-006",
@@ -1821,7 +1938,8 @@
       "彼女は有名なコックのラミです。"
     ],
     "note": "コンマ（,）で人名に説明をつけ加えています。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-05-006",
@@ -1839,7 +1957,8 @@
       "She's Rami, a famous cook."
     ],
     "note": "コンマ（,）で人名に説明をつけ加えています。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-06-006",
@@ -1852,7 +1971,8 @@
       "She's Rami, a famous cook."
     ],
     "note": "コンマ（,）で人名に説明をつけ加えています。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P04-04-007",
@@ -1870,7 +1990,8 @@
       "これはいぬですか？"
     ],
     "note": "be動詞の is を主語の前に出して疑問文にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-007",
@@ -1886,7 +2007,8 @@
     ],
     "alts": [],
     "note": "be動詞の is を主語の前に出して疑問文にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-007",
@@ -1897,7 +2019,8 @@
     "choices": [],
     "alts": [],
     "note": "be動詞の is を主語の前に出して疑問文にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-008",
@@ -1916,7 +2039,8 @@
       "ランチができました。"
     ],
     "note": "食事の用意ができたときの決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-008",
@@ -1932,7 +2056,8 @@
     ],
     "alts": [],
     "note": "食事の用意ができたときの決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-008",
@@ -1943,7 +2068,8 @@
     "choices": [],
     "alts": [],
     "note": "食事の用意ができたときの決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-009",
@@ -1961,7 +2087,8 @@
       "これは油で揚げた豆腐です。"
     ],
     "note": "日本の食べ物を英語で説明するときに便利な言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-009",
@@ -1977,7 +2104,8 @@
     ],
     "alts": [],
     "note": "日本の食べ物を英語で説明するときに便利な言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-009",
@@ -1988,7 +2116,8 @@
     "choices": [],
     "alts": [],
     "note": "日本の食べ物を英語で説明するときに便利な言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-010",
@@ -2007,7 +2136,8 @@
       "紅茶はいかがですか？"
     ],
     "note": "肯定の返事は Yes, please. などです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-010",
@@ -2023,7 +2153,8 @@
     ],
     "alts": [],
     "note": "肯定の返事は Yes, please. などです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-06-010",
@@ -2034,7 +2165,8 @@
     "choices": [],
     "alts": [],
     "note": "肯定の返事は Yes, please. などです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-011",
@@ -2053,7 +2185,8 @@
       "この女の人はだれですか？"
     ],
     "note": "Who's は Who is の短縮形です。lady は woman よりていねいな言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-011",
@@ -2071,7 +2204,8 @@
       "Who is this lady?"
     ],
     "note": "Who's は Who is の短縮形です。lady は woman よりていねいな言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-011",
@@ -2084,7 +2218,8 @@
       "Who is this lady?"
     ],
     "note": "Who's は Who is の短縮形です。lady は woman よりていねいな言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-012",
@@ -2103,7 +2238,8 @@
       "彼女は私の姉のアキです。"
     ],
     "note": "sister は姉にも妹にも使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-012",
@@ -2121,7 +2257,8 @@
       "She is my sister Aki."
     ],
     "note": "sister は姉にも妹にも使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-012",
@@ -2134,7 +2271,8 @@
       "She is my sister Aki."
     ],
     "note": "sister は姉にも妹にも使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-013",
@@ -2152,7 +2290,8 @@
       "彼女はテキサスにいるシェフです。"
     ],
     "note": "職業の前には a / an をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-013",
@@ -2170,7 +2309,8 @@
       "She is a chef in Texas."
     ],
     "note": "職業の前には a / an をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-06-013",
@@ -2183,7 +2323,8 @@
       "She is a chef in Texas."
     ],
     "note": "職業の前には a / an をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-014",
@@ -2201,7 +2342,8 @@
       "これは日本の伝統料理です。"
     ],
     "note": "dish は「料理」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-014",
@@ -2219,7 +2361,8 @@
       "It is a Japanese traditional dish."
     ],
     "note": "dish は「料理」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-06-014",
@@ -2232,7 +2375,8 @@
       "It is a Japanese traditional dish."
     ],
     "note": "dish は「料理」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-015",
@@ -2250,7 +2394,8 @@
       "茶碗蒸しは甘いですか？"
     ],
     "note": "形容詞 sweet を文末に置いて性質をたずねています。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-015",
@@ -2266,7 +2411,8 @@
     ],
     "alts": [],
     "note": "形容詞 sweet を文末に置いて性質をたずねています。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-015",
@@ -2277,7 +2423,8 @@
     "choices": [],
     "alts": [],
     "note": "形容詞 sweet を文末に置いて性質をたずねています。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-016",
@@ -2296,7 +2443,8 @@
       "違います、でもおいしいですよ。"
     ],
     "note": "but（でも）で反対の意味の文をつないでいます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-016",
@@ -2314,7 +2462,8 @@
       "No, but it is delicious."
     ],
     "note": "but（でも）で反対の意味の文をつないでいます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-016",
@@ -2327,7 +2476,8 @@
       "No, but it is delicious."
     ],
     "note": "but（でも）で反対の意味の文をつないでいます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-017",
@@ -2345,7 +2495,8 @@
       "彼はプログラマーだ。"
     ],
     "note": "男性1人を受ける代名詞は he です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-05-017",
@@ -2363,7 +2514,8 @@
       "He's a programmer."
     ],
     "note": "男性1人を受ける代名詞は he です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P04-06-017",
@@ -2376,7 +2528,8 @@
       "He's a programmer."
     ],
     "note": "男性1人を受ける代名詞は he です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-04-018",
@@ -2394,7 +2547,8 @@
       "彼女は高校の生徒です。"
     ],
     "note": "女性1人を受ける代名詞は she です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-05-018",
@@ -2412,7 +2566,8 @@
       "She's a high school student."
     ],
     "note": "女性1人を受ける代名詞は she です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P04-06-018",
@@ -2425,6 +2580,7 @@
       "She's a high school student."
     ],
     "note": "女性1人を受ける代名詞は she です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   }
 ]

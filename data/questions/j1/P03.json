@@ -16,7 +16,8 @@
       "することができない"
     ],
     "note": "cannot の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-001",
@@ -34,7 +35,8 @@
       "cannot"
     ],
     "note": "cannot の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-001",
@@ -47,7 +49,8 @@
       "cannot"
     ],
     "note": "cannot の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-002",
@@ -67,7 +70,8 @@
       "そのとき"
     ],
     "note": "会話で「それなら」と話を続けるときにも使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-002",
@@ -83,7 +87,8 @@
     ],
     "alts": [],
     "note": "会話で「それなら」と話を続けるときにも使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-002",
@@ -94,7 +99,8 @@
     "choices": [],
     "alts": [],
     "note": "会話で「それなら」と話を続けるときにも使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-01-003",
@@ -113,7 +119,8 @@
       "わかる"
     ],
     "note": "最初の k は発音しません（ノウ）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-003",
@@ -129,7 +136,8 @@
     ],
     "alts": [],
     "note": "最初の k は発音しません（ノウ）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-003",
@@ -140,7 +148,8 @@
     "choices": [],
     "alts": [],
     "note": "最初の k は発音しません（ノウ）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-01-004",
@@ -158,7 +167,8 @@
       "スキー"
     ],
     "note": "I can ski. で「スキーができます」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-004",
@@ -174,7 +184,8 @@
     ],
     "alts": [],
     "note": "I can ski. で「スキーができます」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-004",
@@ -185,7 +196,8 @@
     "choices": [],
     "alts": [],
     "note": "I can ski. で「スキーができます」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-01-005",
@@ -205,7 +217,8 @@
       "伯父"
     ],
     "note": "父または母の兄弟のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-005",
@@ -221,7 +234,8 @@
     ],
     "alts": [],
     "note": "父または母の兄弟のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-005",
@@ -232,7 +246,8 @@
     "choices": [],
     "alts": [],
     "note": "父または母の兄弟のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-006",
@@ -252,7 +267,8 @@
       "伯母"
     ],
     "note": "父または母の姉妹のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-006",
@@ -268,7 +284,8 @@
     ],
     "alts": [],
     "note": "父または母の姉妹のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-006",
@@ -279,7 +296,8 @@
     "choices": [],
     "alts": [],
     "note": "父または母の姉妹のことです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-01-007",
@@ -298,7 +316,8 @@
       "従姉妹"
     ],
     "note": "男女どちらのいとこにも cousin を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-007",
@@ -314,7 +333,8 @@
     ],
     "alts": [],
     "note": "男女どちらのいとこにも cousin を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-007",
@@ -325,7 +345,8 @@
     "choices": [],
     "alts": [],
     "note": "男女どちらのいとこにも cousin を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-008",
@@ -344,7 +365,8 @@
       "フランスの"
     ],
     "note": "言語名の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-008",
@@ -360,7 +382,8 @@
     ],
     "alts": [],
     "note": "言語名の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-008",
@@ -371,7 +394,8 @@
     "choices": [],
     "alts": [],
     "note": "言語名の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-009",
@@ -391,7 +415,8 @@
       "マジック"
     ],
     "note": "magic tricks で「手品」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-009",
@@ -407,7 +432,8 @@
     ],
     "alts": [],
     "note": "magic tricks で「手品」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-009",
@@ -418,7 +444,8 @@
     "choices": [],
     "alts": [],
     "note": "magic tricks で「手品」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-010",
@@ -438,7 +465,8 @@
       "タレント"
     ],
     "note": "talent show は「特技を発表するショー」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-010",
@@ -454,7 +482,8 @@
     ],
     "alts": [],
     "note": "talent show は「特技を発表するショー」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-010",
@@ -465,7 +494,8 @@
     "choices": [],
     "alts": [],
     "note": "talent show は「特技を発表するショー」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-011",
@@ -485,7 +515,8 @@
       "見せる"
     ],
     "note": "talent show や TV show でよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-011",
@@ -501,7 +532,8 @@
     ],
     "alts": [],
     "note": "talent show や TV show でよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-011",
@@ -512,7 +544,8 @@
     "choices": [],
     "alts": [],
     "note": "talent show や TV show でよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-01-012",
@@ -532,7 +565,8 @@
       "パフォーマンスする"
     ],
     "note": "人前で歌や演奏などを披露することです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-02-012",
@@ -548,7 +582,8 @@
     ],
     "alts": [],
     "note": "人前で歌や演奏などを披露することです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-012",
@@ -559,7 +594,8 @@
     "choices": [],
     "alts": [],
     "note": "人前で歌や演奏などを披露することです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-01-013",
@@ -578,7 +614,8 @@
       "選択する"
     ],
     "note": "Let's choose a song. で「曲を選びましょう」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-013",
@@ -594,7 +631,8 @@
     ],
     "alts": [],
     "note": "Let's choose a song. で「曲を選びましょう」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-013",
@@ -605,7 +643,8 @@
     "choices": [],
     "alts": [],
     "note": "Let's choose a song. で「曲を選びましょう」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-014",
@@ -625,7 +664,8 @@
       "楽しみな"
     ],
     "note": "I'm so excited! で「とてもわくわくしています」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-02-014",
@@ -641,7 +681,8 @@
     ],
     "alts": [],
     "note": "I'm so excited! で「とてもわくわくしています」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-014",
@@ -652,7 +693,8 @@
     "choices": [],
     "alts": [],
     "note": "I'm so excited! で「とてもわくわくしています」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-01-015",
@@ -671,7 +713,8 @@
       "しばしば"
     ],
     "note": "一般動詞の前に置いて頻度を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-015",
@@ -687,7 +730,8 @@
     ],
     "alts": [],
     "note": "一般動詞の前に置いて頻度を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-015",
@@ -698,7 +742,8 @@
     "choices": [],
     "alts": [],
     "note": "一般動詞の前に置いて頻度を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-016",
@@ -716,7 +761,8 @@
       "ネット"
     ],
     "note": "on the internet で「インターネットで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-02-016",
@@ -732,7 +778,8 @@
     ],
     "alts": [],
     "note": "on the internet で「インターネットで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-03-016",
@@ -743,7 +790,8 @@
     "choices": [],
     "alts": [],
     "note": "on the internet で「インターネットで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-01-017",
@@ -762,7 +810,8 @@
       "僕たちの"
     ],
     "note": "at our talent show で「私たちのタレントショーで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-017",
@@ -778,7 +827,8 @@
     ],
     "alts": [],
     "note": "at our talent show で「私たちのタレントショーで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-017",
@@ -789,7 +839,8 @@
     "choices": [],
     "alts": [],
     "note": "at our talent show で「私たちのタレントショーで」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-01-018",
@@ -807,7 +858,8 @@
       "ろぼっと"
     ],
     "note": "rescue robot は「救助ロボット」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-018",
@@ -823,7 +875,8 @@
     ],
     "alts": [],
     "note": "rescue robot は「救助ロボット」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-018",
@@ -834,7 +887,8 @@
     "choices": [],
     "alts": [],
     "note": "rescue robot は「救助ロボット」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-019",
@@ -854,7 +908,8 @@
       "レスキュー"
     ],
     "note": "人や動物を助けることです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-019",
@@ -870,7 +925,8 @@
     ],
     "alts": [],
     "note": "人や動物を助けることです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-019",
@@ -881,7 +937,8 @@
     "choices": [],
     "alts": [],
     "note": "人や動物を助けることです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-020",
@@ -900,7 +957,8 @@
       "持つ"
     ],
     "note": "carry heavy things で「重いものを運ぶ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-020",
@@ -916,7 +974,8 @@
     ],
     "alts": [],
     "note": "carry heavy things で「重いものを運ぶ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-020",
@@ -927,7 +986,8 @@
     "choices": [],
     "alts": [],
     "note": "carry heavy things で「重いものを運ぶ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-021",
@@ -945,7 +1005,8 @@
       "おもい"
     ],
     "note": "反対語は light（軽い）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-021",
@@ -961,7 +1022,8 @@
     ],
     "alts": [],
     "note": "反対語は light（軽い）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-021",
@@ -972,7 +1034,8 @@
     "choices": [],
     "alts": [],
     "note": "反対語は light（軽い）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-022",
@@ -991,7 +1054,8 @@
       "探す"
     ],
     "note": "find my key で「かぎを見つける」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-022",
@@ -1007,7 +1071,8 @@
     ],
     "alts": [],
     "note": "find my key で「かぎを見つける」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-022",
@@ -1018,7 +1083,8 @@
     "choices": [],
     "alts": [],
     "note": "find my key で「かぎを見つける」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-01-023",
@@ -1038,7 +1104,8 @@
       "それらの"
     ],
     "note": "they（彼ら・それら）の所有格です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-02-023",
@@ -1054,7 +1121,8 @@
     ],
     "alts": [],
     "note": "they（彼ら・それら）の所有格です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-03-023",
@@ -1065,7 +1133,8 @@
     "choices": [],
     "alts": [],
     "note": "they（彼ら・それら）の所有格です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-01-024",
@@ -1084,7 +1153,8 @@
       "ライブ"
     ],
     "note": "go to her concerts で「彼女のコンサートに行く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-02-024",
@@ -1100,7 +1170,8 @@
     ],
     "alts": [],
     "note": "go to her concerts で「彼女のコンサートに行く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-03-024",
@@ -1111,7 +1182,8 @@
     "choices": [],
     "alts": [],
     "note": "go to her concerts で「彼女のコンサートに行く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-07-001",
@@ -1131,7 +1203,8 @@
       "うまくいくといいね"
     ],
     "note": "これから本番にのぞむ相手を応援する表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-08-001",
@@ -1147,7 +1220,8 @@
     ],
     "alts": [],
     "note": "これから本番にのぞむ相手を応援する表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-09-001",
@@ -1160,7 +1234,8 @@
       "Good luck"
     ],
     "note": "これから本番にのぞむ相手を応援する表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-07-002",
@@ -1179,7 +1254,8 @@
       "インターネット上で"
     ],
     "note": "internet の前には on the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-08-002",
@@ -1195,7 +1271,8 @@
     ],
     "alts": [],
     "note": "internet の前には on the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-09-002",
@@ -1206,7 +1283,8 @@
     "choices": [],
     "alts": [],
     "note": "internet の前には on the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-07-003",
@@ -1225,7 +1303,8 @@
       "TVで"
     ],
     "note": "watch their games on TV で「テレビで試合を見る」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-08-003",
@@ -1241,7 +1320,8 @@
     ],
     "alts": [],
     "note": "watch their games on TV で「テレビで試合を見る」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-09-003",
@@ -1252,7 +1332,8 @@
     "choices": [],
     "alts": [],
     "note": "watch their games on TV で「テレビで試合を見る」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-07-004",
@@ -1271,7 +1352,8 @@
       "ギターを演奏する"
     ],
     "note": "楽器の前には the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-08-004",
@@ -1287,7 +1369,8 @@
     ],
     "alts": [],
     "note": "楽器の前には the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-09-004",
@@ -1298,7 +1381,8 @@
     "choices": [],
     "alts": [],
     "note": "楽器の前には the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-07-005",
@@ -1317,7 +1401,8 @@
       "手品を披露する"
     ],
     "note": "magic trick で「手品」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-08-005",
@@ -1333,7 +1418,8 @@
     ],
     "alts": [],
     "note": "magic trick で「手品」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-09-005",
@@ -1344,7 +1430,8 @@
     "choices": [],
     "alts": [],
     "note": "magic trick で「手品」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-07-006",
@@ -1362,7 +1449,8 @@
       "フランス語をしゃべる"
     ],
     "note": "言語を話すときは speak を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-08-006",
@@ -1378,7 +1466,8 @@
     ],
     "alts": [],
     "note": "言語を話すときは speak を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-09-006",
@@ -1389,7 +1478,8 @@
     "choices": [],
     "alts": [],
     "note": "言語を話すときは speak を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-07-007",
@@ -1407,7 +1497,8 @@
       "水上を歩く"
     ],
     "note": "接触の on を使って「水の上」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-08-007",
@@ -1423,7 +1514,8 @@
     ],
     "alts": [],
     "note": "接触の on を使って「水の上」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-09-007",
@@ -1434,7 +1526,8 @@
     "choices": [],
     "alts": [],
     "note": "接触の on を使って「水の上」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-07-008",
@@ -1453,7 +1546,8 @@
       "空中を飛ぶ"
     ],
     "note": "「空で・空を」は in the sky と表現します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-08-008",
@@ -1469,7 +1563,8 @@
     ],
     "alts": [],
     "note": "「空で・空を」は in the sky と表現します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-09-008",
@@ -1480,7 +1575,8 @@
     "choices": [],
     "alts": [],
     "note": "「空で・空を」は in the sky と表現します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-07-009",
@@ -1499,7 +1595,8 @@
       "木登りをする"
     ],
     "note": "climb の最後の b は発音しません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-08-009",
@@ -1515,7 +1612,8 @@
     ],
     "alts": [],
     "note": "climb の最後の b は発音しません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-09-009",
@@ -1526,7 +1624,8 @@
     "choices": [],
     "alts": [],
     "note": "climb の最後の b は発音しません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-07-010",
@@ -1545,7 +1644,8 @@
       "重い物を運ぶ"
     ],
     "note": "thing は「もの・こと」の意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-08-010",
@@ -1561,7 +1661,8 @@
     ],
     "alts": [],
     "note": "thing は「もの・こと」の意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-09-010",
@@ -1572,7 +1673,8 @@
     "choices": [],
     "alts": [],
     "note": "thing は「もの・こと」の意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-04-001",
@@ -1591,7 +1693,8 @@
       "私は寿司を作れます。"
     ],
     "note": "can＋動詞の原形で「～できる」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-001",
@@ -1607,7 +1710,8 @@
     ],
     "alts": [],
     "note": "can＋動詞の原形で「～できる」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-001",
@@ -1618,7 +1722,8 @@
     "choices": [],
     "alts": [],
     "note": "can＋動詞の原形で「～できる」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-002",
@@ -1637,7 +1742,8 @@
       "私は魚を食べられません。"
     ],
     "note": "can't は cannot の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-002",
@@ -1655,7 +1761,8 @@
       "I cannot eat fish."
     ],
     "note": "can't は cannot の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-002",
@@ -1668,7 +1775,8 @@
       "I cannot eat fish."
     ],
     "note": "can't は cannot の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-003",
@@ -1687,7 +1795,8 @@
       "和食を作れますか？"
     ],
     "note": "can を主語の前に出すと疑問文になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-003",
@@ -1703,7 +1812,8 @@
     ],
     "alts": [],
     "note": "can を主語の前に出すと疑問文になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-06-003",
@@ -1714,7 +1824,8 @@
     "choices": [],
     "alts": [],
     "note": "can を主語の前に出すと疑問文になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-004",
@@ -1732,7 +1843,8 @@
       "はい、できます"
     ],
     "note": "Can you ~? と聞かれたら can / can't で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-004",
@@ -1748,7 +1860,8 @@
     ],
     "alts": [],
     "note": "Can you ~? と聞かれたら can / can't で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-004",
@@ -1759,7 +1872,8 @@
     "choices": [],
     "alts": [],
     "note": "Can you ~? と聞かれたら can / can't で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-005",
@@ -1778,7 +1892,8 @@
       "あなたは何を作れますか？"
     ],
     "note": "What の後ろに Can you ~? の語順を続けます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-005",
@@ -1794,7 +1909,8 @@
     ],
     "alts": [],
     "note": "What の後ろに Can you ~? の語順を続けます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-005",
@@ -1805,7 +1921,8 @@
     "choices": [],
     "alts": [],
     "note": "What の後ろに Can you ~? の語順を続けます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-006",
@@ -1823,7 +1940,8 @@
       "タレントショーを開催しましょう。"
     ],
     "note": "have a ~ show で「～ショーを開く」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-006",
@@ -1839,7 +1957,8 @@
     ],
     "alts": [],
     "note": "have a ~ show で「～ショーを開く」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-06-006",
@@ -1852,7 +1971,8 @@
       "Let us have a talent show."
     ],
     "note": "have a ~ show で「～ショーを開く」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-007",
@@ -1871,7 +1991,8 @@
       "ギターが弾けます。"
     ],
     "note": "楽器を演奏するときは play the ＋楽器名 にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-007",
@@ -1887,7 +2008,8 @@
     ],
     "alts": [],
     "note": "楽器を演奏するときは play the ＋楽器名 にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-06-007",
@@ -1898,7 +2020,8 @@
     "choices": [],
     "alts": [],
     "note": "楽器を演奏するときは play the ＋楽器名 にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-008",
@@ -1917,7 +2040,8 @@
       "ギターが弾けません。"
     ],
     "note": "can't は少し強くはっきり発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-008",
@@ -1935,7 +2059,8 @@
       "I cannot play the guitar."
     ],
     "note": "can't は少し強くはっきり発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-06-008",
@@ -1948,7 +2073,8 @@
       "I cannot play the guitar."
     ],
     "note": "can't は少し強くはっきり発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-009",
@@ -1967,7 +2093,8 @@
       "でもあなたはうまく歌うことができます。"
     ],
     "note": "well は「上手に」という意味の副詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-009",
@@ -1983,7 +2110,8 @@
     ],
     "alts": [],
     "note": "well は「上手に」という意味の副詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-06-009",
@@ -1994,7 +2122,8 @@
     "choices": [],
     "alts": [],
     "note": "well は「上手に」という意味の副詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-010",
@@ -2013,7 +2142,8 @@
       "1曲選びましょう。"
     ],
     "note": "choose a song で「曲を選ぶ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-010",
@@ -2029,7 +2159,8 @@
     ],
     "alts": [],
     "note": "choose a song で「曲を選ぶ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-010",
@@ -2042,7 +2173,8 @@
       "Let us choose a song."
     ],
     "note": "choose a song で「曲を選ぶ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-011",
@@ -2060,7 +2192,8 @@
       "よくネットでタレントショーを見ます。"
     ],
     "note": "often は一般動詞の前に置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-05-011",
@@ -2076,7 +2209,8 @@
     ],
     "alts": [],
     "note": "often は一般動詞の前に置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-06-011",
@@ -2087,7 +2221,8 @@
     "choices": [],
     "alts": [],
     "note": "often は一般動詞の前に置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-04-012",
@@ -2106,7 +2241,8 @@
       "ダンスができますか？"
     ],
     "note": "Yes, I can. / No, I can't. で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-012",
@@ -2122,7 +2258,8 @@
     ],
     "alts": [],
     "note": "Yes, I can. / No, I can't. で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-012",
@@ -2133,7 +2270,8 @@
     "choices": [],
     "alts": [],
     "note": "Yes, I can. / No, I can't. で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-013",
@@ -2151,7 +2289,8 @@
       "私たちのタレントショーでダンスしましょう。"
     ],
     "note": "行事などの場所は at を使って表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-05-013",
@@ -2167,7 +2306,8 @@
     ],
     "alts": [],
     "note": "行事などの場所は at を使って表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-06-013",
@@ -2180,7 +2320,8 @@
       "Let us dance at our talent show."
     ],
     "note": "行事などの場所は at を使って表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-04-014",
@@ -2199,7 +2340,8 @@
       "サイゾウは水の上を歩けます。"
     ],
     "note": "can は主語が I/you 以外でも形は変わりません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-014",
@@ -2215,7 +2357,8 @@
     ],
     "alts": [],
     "note": "can は主語が I/you 以外でも形は変わりません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-06-014",
@@ -2226,7 +2369,8 @@
     "choices": [],
     "alts": [],
     "note": "can は主語が I/you 以外でも形は変わりません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-015",
@@ -2245,7 +2389,8 @@
       "サイゾウは木登りができます。"
     ],
     "note": "一般的な木について言うので複数形 trees を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-015",
@@ -2261,7 +2406,8 @@
     ],
     "alts": [],
     "note": "一般的な木について言うので複数形 trees を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-015",
@@ -2272,7 +2418,8 @@
     "choices": [],
     "alts": [],
     "note": "一般的な木について言うので複数形 trees を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-016",
@@ -2291,7 +2438,8 @@
       "フランス語は話せません。"
     ],
     "note": "言語名は必ず大文字で始めます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-016",
@@ -2309,7 +2457,8 @@
       "I cannot speak French."
     ],
     "note": "言語名は必ず大文字で始めます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-016",
@@ -2322,7 +2471,8 @@
       "I cannot speak French."
     ],
     "note": "言語名は必ず大文字で始めます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-017",
@@ -2341,7 +2491,8 @@
       "その子たちはかわいい犬です。"
     ],
     "note": "they は複数の人やものを指すときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-05-017",
@@ -2359,7 +2510,8 @@
       "They're cute dogs."
     ],
     "note": "they は複数の人やものを指すときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P03-06-017",
@@ -2372,7 +2524,8 @@
       "They're cute dogs."
     ],
     "note": "they は複数の人やものを指すときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P03-04-018",
@@ -2391,7 +2544,8 @@
       "私はお父さんと彼女のコンサートに行きます。"
     ],
     "note": "with my father で「父といっしょに」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-05-018",
@@ -2407,7 +2561,8 @@
     ],
     "alts": [],
     "note": "with my father で「父といっしょに」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P03-06-018",
@@ -2418,6 +2573,7 @@
     "choices": [],
     "alts": [],
     "note": "with my father で「父といっしょに」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   }
 ]

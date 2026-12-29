@@ -16,7 +16,8 @@
       "シャイな"
     ],
     "note": "性格を表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-001",
@@ -32,7 +33,8 @@
     ],
     "alts": [],
     "note": "性格を表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-001",
@@ -43,7 +45,8 @@
     "choices": [],
     "alts": [],
     "note": "性格を表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-01-002",
@@ -62,7 +65,8 @@
       "もう一度言ってください"
     ],
     "note": "Pardon me? の形でよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-002",
@@ -78,7 +82,8 @@
     ],
     "alts": [],
     "note": "Pardon me? の形でよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-002",
@@ -89,7 +94,8 @@
     "choices": [],
     "alts": [],
     "note": "Pardon me? の形でよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-003",
@@ -109,7 +115,8 @@
       "街"
     ],
     "note": "from this city で「この市の出身」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-003",
@@ -125,7 +132,8 @@
     ],
     "alts": [],
     "note": "from this city で「この市の出身」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-003",
@@ -136,7 +144,8 @@
     "choices": [],
     "alts": [],
     "note": "from this city で「この市の出身」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-01-004",
@@ -155,7 +164,8 @@
       "まさに"
     ],
     "note": "just like me で「ちょうど私と同じ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-004",
@@ -171,7 +181,8 @@
     ],
     "alts": [],
     "note": "just like me で「ちょうど私と同じ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-004",
@@ -182,7 +193,8 @@
     "choices": [],
     "alts": [],
     "note": "just like me で「ちょうど私と同じ」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-01-005",
@@ -201,7 +213,8 @@
       "困りごと"
     ],
     "note": "No problem. は「大丈夫ですよ」の決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-005",
@@ -217,7 +230,8 @@
     ],
     "alts": [],
     "note": "No problem. は「大丈夫ですよ」の決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-005",
@@ -228,7 +242,8 @@
     "choices": [],
     "alts": [],
     "note": "No problem. は「大丈夫ですよ」の決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-006",
@@ -247,7 +262,8 @@
       "おとなしい"
     ],
     "note": "q の後ろは必ず u が続きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-006",
@@ -263,7 +279,8 @@
     ],
     "alts": [],
     "note": "q の後ろは必ず u が続きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-006",
@@ -274,7 +291,8 @@
     "choices": [],
     "alts": [],
     "note": "q の後ろは必ず u が続きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-007",
@@ -293,7 +311,8 @@
       "ていねいな"
     ],
     "note": "ていねいで行儀のよい様子を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-007",
@@ -309,7 +328,8 @@
     ],
     "alts": [],
     "note": "ていねいで行儀のよい様子を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-007",
@@ -320,7 +340,8 @@
     "choices": [],
     "alts": [],
     "note": "ていねいで行儀のよい様子を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-008",
@@ -340,7 +361,8 @@
       "元気な"
     ],
     "note": "cheer（元気づける）＋ ful（～に満ちた）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-008",
@@ -356,7 +378,8 @@
     ],
     "alts": [],
     "note": "cheer（元気づける）＋ ful（～に満ちた）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-03-008",
@@ -367,7 +390,8 @@
     "choices": [],
     "alts": [],
     "note": "cheer（元気づける）＋ ful（～に満ちた）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-009",
@@ -385,7 +409,8 @@
       "しょうじきな"
     ],
     "note": "最初の h は発音しません（オネスト）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-009",
@@ -401,7 +426,8 @@
     ],
     "alts": [],
     "note": "最初の h は発音しません（オネスト）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-009",
@@ -412,7 +438,8 @@
     "choices": [],
     "alts": [],
     "note": "最初の h は発音しません（オネスト）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-010",
@@ -431,7 +458,8 @@
       "気をつける"
     ],
     "note": "care（気をつける）＋ ful の形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-010",
@@ -447,7 +475,8 @@
     ],
     "alts": [],
     "note": "care（気をつける）＋ ful の形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-010",
@@ -458,7 +487,8 @@
     "choices": [],
     "alts": [],
     "note": "care（気をつける）＋ ful の形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-011",
@@ -477,7 +507,8 @@
       "勇気のある"
     ],
     "note": "勇気があることを表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-011",
@@ -493,7 +524,8 @@
     ],
     "alts": [],
     "note": "勇気があることを表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-011",
@@ -504,7 +536,8 @@
     "choices": [],
     "alts": [],
     "note": "勇気があることを表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-012",
@@ -524,7 +557,8 @@
       "元気な"
     ],
     "note": "アクティブに動く様子を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-012",
@@ -540,7 +574,8 @@
     ],
     "alts": [],
     "note": "アクティブに動く様子を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-012",
@@ -551,7 +586,8 @@
     "choices": [],
     "alts": [],
     "note": "アクティブに動く様子を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-013",
@@ -570,7 +606,8 @@
       "おかしい"
     ],
     "note": "n が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-013",
@@ -586,7 +623,8 @@
     ],
     "alts": [],
     "note": "n が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-013",
@@ -597,7 +635,8 @@
     "choices": [],
     "alts": [],
     "note": "n が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-014",
@@ -616,7 +655,8 @@
       "やさしい"
     ],
     "note": "人への思いやりがある性格です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-014",
@@ -632,7 +672,8 @@
     ],
     "alts": [],
     "note": "人への思いやりがある性格です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-014",
@@ -643,7 +684,8 @@
     "choices": [],
     "alts": [],
     "note": "人への思いやりがある性格です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-01-015",
@@ -662,7 +704,8 @@
       "フレンドリーな"
     ],
     "note": "friend（友だち）＋ ly で形容詞になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-015",
@@ -678,7 +721,8 @@
     ],
     "alts": [],
     "note": "friend（友だち）＋ ly で形容詞になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-03-015",
@@ -689,7 +733,8 @@
     "choices": [],
     "alts": [],
     "note": "friend（友だち）＋ ly で形容詞になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-016",
@@ -708,7 +753,8 @@
       "学生"
     ],
     "note": "a new student で「転校生／新入生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-016",
@@ -724,7 +770,8 @@
     ],
     "alts": [],
     "note": "a new student で「転校生／新入生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-016",
@@ -735,7 +782,8 @@
     "choices": [],
     "alts": [],
     "note": "a new student で「転校生／新入生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-017",
@@ -754,7 +802,8 @@
       "教師"
     ],
     "note": "teach（教える）＋ er（人）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-017",
@@ -770,7 +819,8 @@
     ],
     "alts": [],
     "note": "teach（教える）＋ er（人）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-017",
@@ -781,7 +831,8 @@
     "choices": [],
     "alts": [],
     "note": "teach（教える）＋ er（人）です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-018",
@@ -799,7 +850,8 @@
       "あたらしい"
     ],
     "note": "a new student で「新しい生徒」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-018",
@@ -815,7 +867,8 @@
     ],
     "alts": [],
     "note": "a new student で「新しい生徒」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-018",
@@ -826,7 +879,8 @@
     "choices": [],
     "alts": [],
     "note": "a new student で「新しい生徒」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-01-019",
@@ -846,7 +900,8 @@
       "授業"
     ],
     "note": "in my class で「私のクラスに」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-019",
@@ -862,7 +917,8 @@
     ],
     "alts": [],
     "note": "in my class で「私のクラスに」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-019",
@@ -873,7 +929,8 @@
     "choices": [],
     "alts": [],
     "note": "in my class で「私のクラスに」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-020",
@@ -892,7 +949,8 @@
       "申し訳ない"
     ],
     "note": "r が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-020",
@@ -908,7 +966,8 @@
     ],
     "alts": [],
     "note": "r が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-020",
@@ -919,7 +978,8 @@
     "choices": [],
     "alts": [],
     "note": "r が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-01-021",
@@ -938,7 +998,8 @@
       "またね"
     ],
     "note": "別れるときのあいさつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-021",
@@ -954,7 +1015,8 @@
     ],
     "alts": [],
     "note": "別れるときのあいさつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-021",
@@ -965,7 +1027,8 @@
     "choices": [],
     "alts": [],
     "note": "別れるときのあいさつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-022",
@@ -983,7 +1046,8 @@
       "一緒に"
     ],
     "note": "Let's go together. で「いっしょに行きましょう」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-022",
@@ -999,7 +1063,8 @@
     ],
     "alts": [],
     "note": "Let's go together. で「いっしょに行きましょう」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-03-022",
@@ -1010,7 +1075,8 @@
     "choices": [],
     "alts": [],
     "note": "Let's go together. で「いっしょに行きましょう」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-01-023",
@@ -1030,7 +1096,8 @@
       "すうがく"
     ],
     "note": "mathematics の短い言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-02-023",
@@ -1046,7 +1113,8 @@
     ],
     "alts": [],
     "note": "mathematics の短い言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-03-023",
@@ -1057,7 +1125,8 @@
     "choices": [],
     "alts": [],
     "note": "mathematics の短い言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-01-024",
@@ -1077,7 +1146,8 @@
       "りか"
     ],
     "note": "sc と c のつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-02-024",
@@ -1093,7 +1163,8 @@
     ],
     "alts": [],
     "note": "sc と c のつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-03-024",
@@ -1104,7 +1175,8 @@
     "choices": [],
     "alts": [],
     "note": "sc と c のつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-07-001",
@@ -1123,7 +1195,8 @@
       "ごめんね。"
     ],
     "note": "あやまるときの定番の表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-08-001",
@@ -1141,7 +1214,8 @@
       "I am sorry."
     ],
     "note": "あやまるときの定番の表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-09-001",
@@ -1154,7 +1228,8 @@
       "I am sorry."
     ],
     "note": "あやまるときの定番の表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-07-002",
@@ -1173,7 +1248,8 @@
       "もう一回言ってください。"
     ],
     "note": "相手の話を聞き返したいときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-08-002",
@@ -1189,7 +1265,8 @@
     ],
     "alts": [],
     "note": "相手の話を聞き返したいときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-09-002",
@@ -1200,7 +1277,8 @@
     "choices": [],
     "alts": [],
     "note": "相手の話を聞き返したいときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-07-003",
@@ -1219,7 +1297,8 @@
       "よろしく。"
     ],
     "note": "初対面のあいさつです。返すときは最後に too をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-08-003",
@@ -1235,7 +1314,8 @@
     ],
     "alts": [],
     "note": "初対面のあいさつです。返すときは最後に too をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-09-003",
@@ -1246,7 +1326,8 @@
     "choices": [],
     "alts": [],
     "note": "初対面のあいさつです。返すときは最後に too をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-07-004",
@@ -1266,7 +1347,8 @@
       "いいですよ。"
     ],
     "note": "お礼を言われたときの返しにもよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-08-004",
@@ -1282,7 +1364,8 @@
     ],
     "alts": [],
     "note": "お礼を言われたときの返しにもよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-09-004",
@@ -1293,7 +1376,8 @@
     "choices": [],
     "alts": [],
     "note": "お礼を言われたときの返しにもよく使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-07-005",
@@ -1312,7 +1396,8 @@
       "～が上手である"
     ],
     "note": "I'm good at P.E. で「私は体育が得意です」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-08-005",
@@ -1328,7 +1413,8 @@
     ],
     "alts": [],
     "note": "I'm good at P.E. で「私は体育が得意です」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-09-005",
@@ -1339,7 +1425,8 @@
     "choices": [],
     "alts": [],
     "note": "I'm good at P.E. で「私は体育が得意です」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-07-006",
@@ -1358,7 +1445,8 @@
       "～のファンだ"
     ],
     "note": "I'm a fan of baseball. で「野球のファンです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-08-006",
@@ -1374,7 +1462,8 @@
     ],
     "alts": [],
     "note": "I'm a fan of baseball. で「野球のファンです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-09-006",
@@ -1385,7 +1474,8 @@
     "choices": [],
     "alts": [],
     "note": "I'm a fan of baseball. で「野球のファンです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-07-007",
@@ -1404,7 +1494,8 @@
       "しゃかい"
     ],
     "note": "studies は複数形になる点に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-08-007",
@@ -1420,7 +1511,8 @@
     ],
     "alts": [],
     "note": "studies は複数形になる点に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-09-007",
@@ -1431,7 +1523,8 @@
     "choices": [],
     "alts": [],
     "note": "studies は複数形になる点に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-07-008",
@@ -1451,7 +1544,8 @@
       "米国"
     ],
     "note": "the U.S. には the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-08-008",
@@ -1469,7 +1563,8 @@
       "the US"
     ],
     "note": "the U.S. には the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-09-008",
@@ -1482,7 +1577,8 @@
       "the US"
     ],
     "note": "the U.S. には the をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-07-009",
@@ -1501,7 +1597,8 @@
       "連合王国"
     ],
     "note": "the U.K. も the をつけて表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-08-009",
@@ -1519,7 +1616,8 @@
       "the UK"
     ],
     "note": "the U.K. も the をつけて表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-09-009",
@@ -1532,7 +1630,8 @@
       "the UK"
     ],
     "note": "the U.K. も the をつけて表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-07-010",
@@ -1551,7 +1650,8 @@
       "まるで私みたい"
     ],
     "note": "like は「～のような／～と同じ」の意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-08-010",
@@ -1567,7 +1667,8 @@
     ],
     "alts": [],
     "note": "like は「～のような／～と同じ」の意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-09-010",
@@ -1578,7 +1679,8 @@
     "choices": [],
     "alts": [],
     "note": "like は「～のような／～と同じ」の意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-04-001",
@@ -1597,7 +1699,8 @@
       "こんにちは、真央です。"
     ],
     "note": "I'm は I am の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-001",
@@ -1615,7 +1718,8 @@
       "Hi, I am Mao."
     ],
     "note": "I'm は I am の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-001",
@@ -1628,7 +1732,8 @@
       "Hi, I am Mao."
     ],
     "note": "I'm は I am の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-002",
@@ -1647,7 +1752,8 @@
       "ごめん、真央じゃないよ。"
     ],
     "note": "be動詞の否定文は be動詞の後ろに not を置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-002",
@@ -1665,7 +1771,8 @@
       "Sorry, I am not Mao."
     ],
     "note": "be動詞の否定文は be動詞の後ろに not を置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-002",
@@ -1678,7 +1785,8 @@
       "Sorry, I am not Mao."
     ],
     "note": "be動詞の否定文は be動詞の後ろに not を置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-003",
@@ -1697,7 +1805,8 @@
       "へえ、あなたが真央なんですね。"
     ],
     "note": "you are は「あなたは～です」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-003",
@@ -1715,7 +1824,8 @@
       "Oh, you're Mao."
     ],
     "note": "you are は「あなたは～です」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-003",
@@ -1728,7 +1838,8 @@
       "Oh, you're Mao."
     ],
     "note": "you are は「あなたは～です」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-004",
@@ -1747,7 +1858,8 @@
       "あなたはオーストラリアの出身ですか？"
     ],
     "note": "Are you ~? の疑問文は語順をひっくり返します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-004",
@@ -1763,7 +1875,8 @@
     ],
     "alts": [],
     "note": "Are you ~? の疑問文は語順をひっくり返します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-004",
@@ -1774,7 +1887,8 @@
     "choices": [],
     "alts": [],
     "note": "Are you ~? の疑問文は語順をひっくり返します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-005",
@@ -1793,7 +1907,8 @@
       "ブラジル出身です。"
     ],
     "note": "国名の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-005",
@@ -1811,7 +1926,8 @@
       "I am from Brazil."
     ],
     "note": "国名の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-005",
@@ -1824,7 +1940,8 @@
       "I am from Brazil."
     ],
     "note": "国名の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-006",
@@ -1843,7 +1960,8 @@
       "1年B組です。"
     ],
     "note": "所属するクラスは in ~ で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-006",
@@ -1861,7 +1979,8 @@
       "I am in 1-B."
     ],
     "note": "所属するクラスは in ~ で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-006",
@@ -1874,7 +1993,8 @@
       "I am in 1-B."
     ],
     "note": "所属するクラスは in ~ で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-007",
@@ -1892,7 +2012,8 @@
       "わたしはニューヨーク出身です。"
     ],
     "note": "New York のように2語の都市名もそれぞれ大文字で始めます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-007",
@@ -1910,7 +2031,8 @@
       "I am from New York."
     ],
     "note": "New York のように2語の都市名もそれぞれ大文字で始めます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-007",
@@ -1923,7 +2045,8 @@
       "I am from New York."
     ],
     "note": "New York のように2語の都市名もそれぞれ大文字で始めます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-008",
@@ -1942,7 +2065,8 @@
       "この市の出身ではないのですね。"
     ],
     "note": "You're not ~ は You are not ~ の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-008",
@@ -1961,7 +2085,8 @@
       "You aren't from this city."
     ],
     "note": "You're not ~ は You are not ~ の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-06-008",
@@ -1975,7 +2100,8 @@
       "You aren't from this city."
     ],
     "note": "You're not ~ は You are not ~ の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-009",
@@ -1994,7 +2120,8 @@
       "ちょうど私と同じですね。"
     ],
     "note": "be動詞＋just like me で「ちょうど私と同じ」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-009",
@@ -2012,7 +2139,8 @@
       "You are just like me."
     ],
     "note": "be動詞＋just like me で「ちょうど私と同じ」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-009",
@@ -2025,7 +2153,8 @@
       "You are just like me."
     ],
     "note": "be動詞＋just like me で「ちょうど私と同じ」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-010",
@@ -2044,7 +2173,8 @@
       "あなたは転校生ですか？"
     ],
     "note": "Yes/No で答えられる疑問文は、文末を上げて発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-010",
@@ -2060,7 +2190,8 @@
     ],
     "alts": [],
     "note": "Yes/No で答えられる疑問文は、文末を上げて発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-06-010",
@@ -2071,7 +2202,8 @@
     "choices": [],
     "alts": [],
     "note": "Yes/No で答えられる疑問文は、文末を上げて発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-011",
@@ -2089,7 +2221,8 @@
       "はい、そうです"
     ],
     "note": "Are you ~? と聞かれたときの肯定の答え方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-011",
@@ -2105,7 +2238,8 @@
     ],
     "alts": [],
     "note": "Are you ~? と聞かれたときの肯定の答え方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-011",
@@ -2116,7 +2250,8 @@
     "choices": [],
     "alts": [],
     "note": "Are you ~? と聞かれたときの肯定の答え方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-012",
@@ -2135,7 +2270,8 @@
       "私のクラスにいるんですね。"
     ],
     "note": "in my class で「私のクラスに所属している」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-012",
@@ -2154,7 +2290,8 @@
       "You are in my class."
     ],
     "note": "in my class で「私のクラスに所属している」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-06-012",
@@ -2169,7 +2306,8 @@
       "You're in my class."
     ],
     "note": "in my class で「私のクラスに所属している」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-013",
@@ -2188,7 +2326,8 @@
       "わたしは体育館に行きたいです。"
     ],
     "note": "want to go to ~ で「～へ行きたい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-05-013",
@@ -2204,7 +2343,8 @@
     ],
     "alts": [],
     "note": "want to go to ~ で「～へ行きたい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-06-013",
@@ -2215,7 +2355,8 @@
     "choices": [],
     "alts": [],
     "note": "want to go to ~ で「～へ行きたい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P01-04-014",
@@ -2234,7 +2375,8 @@
       "いっしょに行こう。"
     ],
     "note": "相手をさそうときの便利な表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-014",
@@ -2250,7 +2392,8 @@
     ],
     "alts": [],
     "note": "相手をさそうときの便利な表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-014",
@@ -2263,7 +2406,8 @@
       "Let us go together."
     ],
     "note": "相手をさそうときの便利な表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-015",
@@ -2282,7 +2426,8 @@
       "体育が得意です。"
     ],
     "note": "P.E. は体育（Physical Education）の略です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-015",
@@ -2300,7 +2445,8 @@
       "I am good at P.E."
     ],
     "note": "P.E. は体育（Physical Education）の略です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-015",
@@ -2313,7 +2459,8 @@
       "I am good at P.E."
     ],
     "note": "P.E. は体育（Physical Education）の略です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-016",
@@ -2332,7 +2479,8 @@
       "わたしは野球のファンです。"
     ],
     "note": "a fan of ~ で「～のファン」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-016",
@@ -2350,7 +2498,8 @@
       "I am a fan of baseball."
     ],
     "note": "a fan of ~ で「～のファン」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-06-016",
@@ -2363,7 +2512,8 @@
       "I am a fan of baseball."
     ],
     "note": "a fan of ~ で「～のファン」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-017",
@@ -2382,7 +2532,8 @@
       "君はジュンですか？"
     ],
     "note": "Are you ~? の疑問文です。文末に ? をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-017",
@@ -2398,7 +2549,8 @@
     ],
     "alts": [],
     "note": "Are you ~? の疑問文です。文末に ? をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-017",
@@ -2409,7 +2561,8 @@
     "choices": [],
     "alts": [],
     "note": "Are you ~? の疑問文です。文末に ? をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P01-04-018",
@@ -2428,7 +2581,8 @@
       "いいえ、そうではありません。"
     ],
     "note": "Are you ~? に対する否定の答え方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-05-018",
@@ -2446,7 +2600,8 @@
       "No, I am not."
     ],
     "note": "Are you ~? に対する否定の答え方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P01-06-018",
@@ -2459,6 +2614,7 @@
       "No, I am not."
     ],
     "note": "Are you ~? に対する否定の答え方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   }
 ]

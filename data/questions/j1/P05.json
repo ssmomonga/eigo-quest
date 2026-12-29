@@ -16,7 +16,8 @@
       "設計"
     ],
     "note": "s は「ザ」の音に近い発音です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-001",
@@ -32,7 +33,8 @@
     ],
     "alts": [],
     "note": "s は「ザ」の音に近い発音です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-001",
@@ -43,7 +45,8 @@
     "choices": [],
     "alts": [],
     "note": "s は「ザ」の音に近い発音です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-002",
@@ -61,7 +64,8 @@
       "縫う"
     ],
     "note": "He sews very well. で「彼はぬうのがとても上手です」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-002",
@@ -77,7 +81,8 @@
     ],
     "alts": [],
     "note": "He sews very well. で「彼はぬうのがとても上手です」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-002",
@@ -88,7 +93,8 @@
     "choices": [],
     "alts": [],
     "note": "He sews very well. で「彼はぬうのがとても上手です」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-003",
@@ -106,7 +112,8 @@
       "～しない"
     ],
     "note": "does not の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-02-003",
@@ -124,7 +131,8 @@
       "does not"
     ],
     "note": "does not の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-003",
@@ -137,7 +145,8 @@
       "does not"
     ],
     "note": "does not の短縮形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-01-004",
@@ -156,7 +165,8 @@
       "彼のもの"
     ],
     "note": "he の所有格・所有代名詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-004",
@@ -172,7 +182,8 @@
     ],
     "alts": [],
     "note": "he の所有格・所有代名詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-004",
@@ -183,7 +194,8 @@
     "choices": [],
     "alts": [],
     "note": "he の所有格・所有代名詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-005",
@@ -203,7 +215,8 @@
       "洋服"
     ],
     "note": "いつも複数形で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-02-005",
@@ -219,7 +232,8 @@
     ],
     "alts": [],
     "note": "いつも複数形で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-005",
@@ -230,7 +244,8 @@
     "choices": [],
     "alts": [],
     "note": "いつも複数形で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-01-006",
@@ -248,7 +263,8 @@
       "ぱじゃま"
     ],
     "note": "上下セットなので in pajamas のように複数形で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-006",
@@ -264,7 +280,8 @@
     ],
     "alts": [],
     "note": "上下セットなので in pajamas のように複数形で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-006",
@@ -275,7 +292,8 @@
     "choices": [],
     "alts": [],
     "note": "上下セットなので in pajamas のように複数形で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-007",
@@ -295,7 +313,8 @@
       "よくある"
     ],
     "note": "Is that common in the U.S.? で「アメリカではよくあることですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-007",
@@ -311,7 +330,8 @@
     ],
     "alts": [],
     "note": "Is that common in the U.S.? で「アメリカではよくあることですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-007",
@@ -322,7 +342,8 @@
     "choices": [],
     "alts": [],
     "note": "Is that common in the U.S.? で「アメリカではよくあることですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-008",
@@ -342,7 +363,8 @@
       "費やす"
     ],
     "note": "spend the day in pajamas で「一日をパジャマで過ごす」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-008",
@@ -358,7 +380,8 @@
     ],
     "alts": [],
     "note": "spend the day in pajamas で「一日をパジャマで過ごす」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-008",
@@ -369,7 +392,8 @@
     "choices": [],
     "alts": [],
     "note": "spend the day in pajamas で「一日をパジャマで過ごす」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-009",
@@ -389,7 +413,8 @@
       "唯一の"
     ],
     "note": "only for schools で「学校だけのもの」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-009",
@@ -405,7 +430,8 @@
     ],
     "alts": [],
     "note": "only for schools で「学校だけのもの」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-009",
@@ -416,7 +442,8 @@
     "choices": [],
     "alts": [],
     "note": "only for schools で「学校だけのもの」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-010",
@@ -435,7 +462,8 @@
       "企業"
     ],
     "note": "複数形は y を i に変えて companies です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-02-010",
@@ -451,7 +479,8 @@
     ],
     "alts": [],
     "note": "複数形は y を i に変えて companies です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-010",
@@ -462,7 +491,8 @@
     "choices": [],
     "alts": [],
     "note": "複数形は y を i に変えて companies です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-01-011",
@@ -481,7 +511,8 @@
       "仕事をする"
     ],
     "note": "work in pajamas で「パジャマで働く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-011",
@@ -497,7 +528,8 @@
     ],
     "alts": [],
     "note": "work in pajamas で「パジャマで働く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-011",
@@ -508,7 +540,8 @@
     "choices": [],
     "alts": [],
     "note": "work in pajamas で「パジャマで働く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-012",
@@ -528,7 +561,8 @@
       "ずっと"
     ],
     "note": "all day で「一日中」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-012",
@@ -544,7 +578,8 @@
     ],
     "alts": [],
     "note": "all day で「一日中」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-012",
@@ -555,7 +590,8 @@
     "choices": [],
     "alts": [],
     "note": "all day で「一日中」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-013",
@@ -574,7 +610,8 @@
       "自慢に思う"
     ],
     "note": "be proud of ~ で「～を誇りに思っている」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-013",
@@ -590,7 +627,8 @@
     ],
     "alts": [],
     "note": "be proud of ~ で「～を誇りに思っている」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-013",
@@ -601,7 +639,8 @@
     "choices": [],
     "alts": [],
     "note": "be proud of ~ で「～を誇りに思っている」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-014",
@@ -620,7 +659,8 @@
       "つもりである"
     ],
     "note": "What do you mean? で「どういう意味ですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-014",
@@ -636,7 +676,8 @@
     ],
     "alts": [],
     "note": "What do you mean? で「どういう意味ですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-014",
@@ -647,7 +688,8 @@
     "choices": [],
     "alts": [],
     "note": "What do you mean? で「どういう意味ですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-015",
@@ -667,7 +709,8 @@
       "募金活動"
     ],
     "note": "for charity で「チャリティーのために」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-02-015",
@@ -683,7 +726,8 @@
     ],
     "alts": [],
     "note": "for charity で「チャリティーのために」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-015",
@@ -694,7 +738,8 @@
     "choices": [],
     "alts": [],
     "note": "for charity で「チャリティーのために」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-01-016",
@@ -714,7 +759,8 @@
       "サポートする"
     ],
     "note": "support sick children で「病気の子どもたちを支援する」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-02-016",
@@ -730,7 +776,8 @@
     ],
     "alts": [],
     "note": "support sick children で「病気の子どもたちを支援する」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-03-016",
@@ -741,7 +788,8 @@
     "choices": [],
     "alts": [],
     "note": "support sick children で「病気の子どもたちを支援する」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-01-017",
@@ -760,7 +808,8 @@
       "行事"
     ],
     "note": "school event で「学校行事」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-017",
@@ -776,7 +825,8 @@
     ],
     "alts": [],
     "note": "school event で「学校行事」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-017",
@@ -787,7 +837,8 @@
     "choices": [],
     "alts": [],
     "note": "school event で「学校行事」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-018",
@@ -807,7 +858,8 @@
       "どの"
     ],
     "note": "2つ以上の中から選ぶときに使う疑問詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-018",
@@ -823,7 +875,8 @@
     ],
     "alts": [],
     "note": "2つ以上の中から選ぶときに使う疑問詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-018",
@@ -834,7 +887,8 @@
     "choices": [],
     "alts": [],
     "note": "2つ以上の中から選ぶときに使う疑問詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-019",
@@ -852,7 +906,8 @@
       "誰の"
     ],
     "note": "持ち主をたずねるときに使う疑問詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-019",
@@ -868,7 +923,8 @@
     ],
     "alts": [],
     "note": "持ち主をたずねるときに使う疑問詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-019",
@@ -879,7 +935,8 @@
     "choices": [],
     "alts": [],
     "note": "持ち主をたずねるときに使う疑問詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-020",
@@ -898,7 +955,8 @@
       "ぼくのもの"
     ],
     "note": "my＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-020",
@@ -914,7 +972,8 @@
     ],
     "alts": [],
     "note": "my＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-020",
@@ -925,7 +984,8 @@
     "choices": [],
     "alts": [],
     "note": "my＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-021",
@@ -944,7 +1004,8 @@
       "あなたたちのもの"
     ],
     "note": "s はつきますがアポストロフィーはつけません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-021",
@@ -960,7 +1021,8 @@
     ],
     "alts": [],
     "note": "s はつきますがアポストロフィーはつけません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-021",
@@ -971,7 +1033,8 @@
     "choices": [],
     "alts": [],
     "note": "s はつきますがアポストロフィーはつけません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-01-022",
@@ -989,7 +1052,8 @@
       "かのじょのもの"
     ],
     "note": "her＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-022",
@@ -1005,7 +1069,8 @@
     ],
     "alts": [],
     "note": "her＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-022",
@@ -1016,7 +1081,8 @@
     "choices": [],
     "alts": [],
     "note": "her＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-023",
@@ -1034,7 +1100,8 @@
       "わたしたちのもの"
     ],
     "note": "our＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-023",
@@ -1050,7 +1117,8 @@
     ],
     "alts": [],
     "note": "our＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-023",
@@ -1061,7 +1129,8 @@
     "choices": [],
     "alts": [],
     "note": "our＋名詞 を1語で表す語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-01-024",
@@ -1080,7 +1149,8 @@
       "バイク"
     ],
     "note": "bicycle の短い言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-02-024",
@@ -1096,7 +1166,8 @@
     ],
     "alts": [],
     "note": "bicycle の短い言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-03-024",
@@ -1107,7 +1178,8 @@
     "choices": [],
     "alts": [],
     "note": "bicycle の短い言い方です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-07-001",
@@ -1126,7 +1198,8 @@
       "家庭"
     ],
     "note": "教科名のひとつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-08-001",
@@ -1142,7 +1215,8 @@
     ],
     "alts": [],
     "note": "教科名のひとつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-001",
@@ -1153,7 +1227,8 @@
     "choices": [],
     "alts": [],
     "note": "教科名のひとつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-07-002",
@@ -1171,7 +1246,8 @@
       "かれーらいす"
     ],
     "note": "英語では and を入れて表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-08-002",
@@ -1187,7 +1263,8 @@
     ],
     "alts": [],
     "note": "英語では and を入れて表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-09-002",
@@ -1198,7 +1275,8 @@
     "choices": [],
     "alts": [],
     "note": "英語では and を入れて表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-07-003",
@@ -1216,7 +1294,8 @@
       "あいすほっけー"
     ],
     "note": "氷の上でするホッケーです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-08-003",
@@ -1232,7 +1311,8 @@
     ],
     "alts": [],
     "note": "氷の上でするホッケーです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-003",
@@ -1243,7 +1323,8 @@
     "choices": [],
     "alts": [],
     "note": "氷の上でするホッケーです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-07-004",
@@ -1263,7 +1344,8 @@
       "うそだよ"
     ],
     "note": "軽く冗談を言った後にすぐつけ加える表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-08-004",
@@ -1279,7 +1361,8 @@
     ],
     "alts": [],
     "note": "軽く冗談を言った後にすぐつけ加える表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-004",
@@ -1290,7 +1373,8 @@
     "choices": [],
     "alts": [],
     "note": "軽く冗談を言った後にすぐつけ加える表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-07-005",
@@ -1309,7 +1393,8 @@
       "丸一日"
     ],
     "note": "work in pajamas all day で「一日中パジャマで働く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-08-005",
@@ -1325,7 +1410,8 @@
     ],
     "alts": [],
     "note": "work in pajamas all day で「一日中パジャマで働く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-09-005",
@@ -1336,7 +1422,8 @@
     "choices": [],
     "alts": [],
     "note": "work in pajamas all day で「一日中パジャマで働く」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-07-006",
@@ -1355,7 +1442,8 @@
       "～を自慢に思う"
     ],
     "note": "He's proud of that. で「彼はそれを誇りに思っています」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-08-006",
@@ -1371,7 +1459,8 @@
     ],
     "alts": [],
     "note": "He's proud of that. で「彼はそれを誇りに思っています」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-006",
@@ -1382,7 +1471,8 @@
     "choices": [],
     "alts": [],
     "note": "He's proud of that. で「彼はそれを誇りに思っています」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-07-007",
@@ -1401,7 +1491,8 @@
       "募金のために"
     ],
     "note": "目的を表す前置詞 for を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-08-007",
@@ -1417,7 +1508,8 @@
     ],
     "alts": [],
     "note": "目的を表す前置詞 for を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-007",
@@ -1428,7 +1520,8 @@
     "choices": [],
     "alts": [],
     "note": "目的を表す前置詞 for を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-07-008",
@@ -1447,7 +1540,8 @@
       "～したいと思います"
     ],
     "note": "I'd like to talk about ~ で「～について話したいです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-08-008",
@@ -1463,7 +1557,8 @@
     ],
     "alts": [],
     "note": "I'd like to talk about ~ で「～について話したいです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-008",
@@ -1474,7 +1569,8 @@
     "choices": [],
     "alts": [],
     "note": "I'd like to talk about ~ で「～について話したいです」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-07-009",
@@ -1492,7 +1588,8 @@
       "しょうがっこう"
     ],
     "note": "an elementary school student で「小学生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-08-009",
@@ -1508,7 +1605,8 @@
     ],
     "alts": [],
     "note": "an elementary school student で「小学生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-009",
@@ -1519,7 +1617,8 @@
     "choices": [],
     "alts": [],
     "note": "an elementary school student で「小学生」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-07-010",
@@ -1538,7 +1637,8 @@
       "はいどうぞ"
     ],
     "note": "物を相手に手渡すときの定番表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-08-010",
@@ -1554,7 +1654,8 @@
     ],
     "alts": [],
     "note": "物を相手に手渡すときの定番表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-09-010",
@@ -1565,7 +1666,8 @@
     "choices": [],
     "alts": [],
     "note": "物を相手に手渡すときの定番表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-001",
@@ -1584,7 +1686,8 @@
       "私の弟は家庭科が好きです。"
     ],
     "note": "主語が三人称単数の現在形なので like に s をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-05-001",
@@ -1600,7 +1703,8 @@
     ],
     "alts": [],
     "note": "主語が三人称単数の現在形なので like に s をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-001",
@@ -1611,7 +1715,8 @@
     "choices": [],
     "alts": [],
     "note": "主語が三人称単数の現在形なので like に s をつけます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-002",
@@ -1629,7 +1734,8 @@
       "彼はぬうのがとても上手です。"
     ],
     "note": "主語が he なので sew に s がつきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-002",
@@ -1645,7 +1751,8 @@
     ],
     "alts": [],
     "note": "主語が he なので sew に s がつきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-002",
@@ -1656,7 +1763,8 @@
     "choices": [],
     "alts": [],
     "note": "主語が he なので sew に s がつきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-04-003",
@@ -1674,7 +1782,8 @@
       "しかし彼は料理をしません。"
     ],
     "note": "doesn't の後ろの動詞は原形にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-003",
@@ -1692,7 +1801,8 @@
       "But he does not cook."
     ],
     "note": "doesn't の後ろの動詞は原形にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-003",
@@ -1705,7 +1815,8 @@
       "But he does not cook."
     ],
     "note": "doesn't の後ろの動詞は原形にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-04-004",
@@ -1724,7 +1835,8 @@
       "あなたの弟は服を作りますか？"
     ],
     "note": "三人称単数の疑問文は文頭に Does を置き、動詞は原形にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-05-004",
@@ -1740,7 +1852,8 @@
     ],
     "alts": [],
     "note": "三人称単数の疑問文は文頭に Does を置き、動詞は原形にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-004",
@@ -1751,7 +1864,8 @@
     "choices": [],
     "alts": [],
     "note": "三人称単数の疑問文は文頭に Does を置き、動詞は原形にします。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-005",
@@ -1770,7 +1884,8 @@
       "はい、します。"
     ],
     "note": "Does he ~? には does / doesn't で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-005",
@@ -1786,7 +1901,8 @@
     ],
     "alts": [],
     "note": "Does he ~? には does / doesn't で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-005",
@@ -1797,7 +1913,8 @@
     "choices": [],
     "alts": [],
     "note": "Does he ~? には does / doesn't で答えます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-04-006",
@@ -1815,7 +1932,8 @@
       "彼はパジャマを作る。"
     ],
     "note": "pajamas は複数形で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-006",
@@ -1831,7 +1949,8 @@
     ],
     "alts": [],
     "note": "pajamas は複数形で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-006",
@@ -1842,7 +1961,8 @@
     "choices": [],
     "alts": [],
     "note": "pajamas は複数形で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-04-007",
@@ -1860,7 +1980,8 @@
       "彼女はニューヨークにすんでいます。"
     ],
     "note": "主語が she なので live に s がつきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-05-007",
@@ -1876,7 +1997,8 @@
     ],
     "alts": [],
     "note": "主語が she なので live に s がつきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-007",
@@ -1887,7 +2009,8 @@
     "choices": [],
     "alts": [],
     "note": "主語が she なので live に s がつきます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-008",
@@ -1905,7 +2028,8 @@
       "彼女は自分の制服が好きではありません。"
     ],
     "note": "「彼女の」は her を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-05-008",
@@ -1923,7 +2047,8 @@
       "She does not like her school uniform."
     ],
     "note": "「彼女の」は her を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-06-008",
@@ -1936,7 +2061,8 @@
       "She does not like her school uniform."
     ],
     "note": "「彼女の」は her を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-009",
@@ -1954,7 +2080,8 @@
       "それはアメリカでは一般的ですか？"
     ],
     "note": "common は「よくある・一般的な」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-05-009",
@@ -1972,7 +2099,8 @@
       "Is that common in the US?"
     ],
     "note": "common は「よくある・一般的な」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-06-009",
@@ -1985,7 +2113,8 @@
       "Is that common in the US?"
     ],
     "note": "common は「よくある・一般的な」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-010",
@@ -2003,7 +2132,8 @@
       "生徒と先生はパジャマで一日を過ごします。"
     ],
     "note": "主語が複数なので spend に s はつきません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-05-010",
@@ -2019,7 +2149,8 @@
     ],
     "alts": [],
     "note": "主語が複数なので spend に s はつきません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-06-010",
@@ -2030,7 +2161,8 @@
     "choices": [],
     "alts": [],
     "note": "主語が複数なので spend に s はつきません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-011",
@@ -2048,7 +2180,8 @@
       "彼は一日中パジャマ姿で働くのですか？"
     ],
     "note": "Does が前にあるので work は原形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-05-011",
@@ -2064,7 +2197,8 @@
     ],
     "alts": [],
     "note": "Does が前にあるので work は原形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-06-011",
@@ -2075,7 +2209,8 @@
     "choices": [],
     "alts": [],
     "note": "Does が前にあるので work は原形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-012",
@@ -2093,7 +2228,8 @@
       "彼はそれを自慢に思っています。"
     ],
     "note": "be proud of ~ で「～を誇りに思う」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-012",
@@ -2111,7 +2247,8 @@
       "He is proud of that."
     ],
     "note": "be proud of ~ で「～を誇りに思う」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-012",
@@ -2124,7 +2261,8 @@
       "He is proud of that."
     ],
     "note": "be proud of ~ で「～を誇りに思う」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-04-013",
@@ -2143,7 +2281,8 @@
       "何を意味していますか？"
     ],
     "note": "相手の発言の意図をたずねるときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-013",
@@ -2159,7 +2298,8 @@
     ],
     "alts": [],
     "note": "相手の発言の意図をたずねるときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-013",
@@ -2170,7 +2310,8 @@
     "choices": [],
     "alts": [],
     "note": "相手の発言の意図をたずねるときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-04-014",
@@ -2188,7 +2329,8 @@
       "彼らは病院にいる病気の子どもたちを支えています。"
     ],
     "note": "children は child（子ども）の複数形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-05-014",
@@ -2204,7 +2346,8 @@
     ],
     "alts": [],
     "note": "children は child（子ども）の複数形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-06-014",
@@ -2215,7 +2358,8 @@
     "choices": [],
     "alts": [],
     "note": "children は child（子ども）の複数形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-015",
@@ -2233,7 +2377,8 @@
       "いとこのジェニーについてお話ししたいです。"
     ],
     "note": "I'd like to ~ は I want to ~ よりていねいな表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-05-015",
@@ -2251,7 +2396,8 @@
       "I would like to talk about my cousin Jenny."
     ],
     "note": "I'd like to ~ は I want to ~ よりていねいな表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-06-015",
@@ -2264,7 +2410,8 @@
       "I would like to talk about my cousin Jenny."
     ],
     "note": "I'd like to ~ は I want to ~ よりていねいな表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-016",
@@ -2282,7 +2429,8 @@
       "どのかさがあなたのものですか？"
     ],
     "note": "Which ＋名詞 で「どちらの～」をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-016",
@@ -2298,7 +2446,8 @@
     ],
     "alts": [],
     "note": "Which ＋名詞 で「どちらの～」をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-016",
@@ -2309,7 +2458,8 @@
     "choices": [],
     "alts": [],
     "note": "Which ＋名詞 で「どちらの～」をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-04-017",
@@ -2328,7 +2478,8 @@
       "黄色のものが私のです。"
     ],
     "note": "one は前に出てきた名詞（umbrella）のくり返しを避けます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-05-017",
@@ -2344,7 +2495,8 @@
     ],
     "alts": [],
     "note": "one は前に出てきた名詞（umbrella）のくり返しを避けます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-017",
@@ -2355,7 +2507,8 @@
     "choices": [],
     "alts": [],
     "note": "one は前に出てきた名詞（umbrella）のくり返しを避けます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P05-04-018",
@@ -2373,7 +2526,8 @@
       "このペンはだれのものですか？"
     ],
     "note": "Whose ＋名詞 の語順で持ち主をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P05-05-018",
@@ -2389,7 +2543,8 @@
     ],
     "alts": [],
     "note": "Whose ＋名詞 の語順で持ち主をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P05-06-018",
@@ -2400,6 +2555,7 @@
     "choices": [],
     "alts": [],
     "note": "Whose ＋名詞 の語順で持ち主をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   }
 ]

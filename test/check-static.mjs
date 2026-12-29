@@ -335,6 +335,14 @@ const REQUIRED_IDS = [
   'input-typing-btn',
   'chapter-list',
   'pattern-list',
+  'difficulty-filter-list',
+  'difficulty-filter-select-all',
+  'setup-difficulty-1-btn',
+  'setup-difficulty-2-btn',
+  'setup-difficulty-3-btn',
+  'setup-difficulty-1-count',
+  'setup-difficulty-2-count',
+  'setup-difficulty-3-count',
   'start-quiz-btn',
   // クイズ画面
   'quiz-dungeon-pill',
@@ -361,6 +369,7 @@ const REQUIRED_IDS = [
   'result-percent',
   'result-retry-same-btn',
   'result-back-setup-btn',
+  'filter-difficulty',
   'records-list',
   'br-ranking-mode-group',
   'br-ranking-global-bar',
@@ -718,6 +727,12 @@ if (setupStartIdx !== -1 && quizStartIdx !== -1 && resultStartIdx !== -1) {
     pass('theme-toggle-btn は #view-setup に配置され #view-quiz には非設置');
   } else {
     fail('theme-toggle-btn の配置が仕様外（#view-setup のみ設置すること）');
+  }
+  const quizDifficultyHits = quizHtml.match(/difficulty-filter|tag-difficulty|quiz-difficulty|data-difficulty/i);
+  if (!quizDifficultyHits) {
+    pass('#view-quiz に難易度UI・バッジの混入なし（Task #1 シンプル化方針維持）');
+  } else {
+    fail('#view-quiz に難易度UI・バッジが混入しています', quizDifficultyHits[0]);
   }
 } else {
   fail('index.html から #view-setup / #view-quiz / #view-result 領域を抽出できませんでした');

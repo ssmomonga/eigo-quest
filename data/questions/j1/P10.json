@@ -13,7 +13,8 @@
     ],
     "alts": [],
     "note": "are の過去形。主語が you / we / they や複数のときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-001",
@@ -29,7 +30,8 @@
     ],
     "alts": [],
     "note": "are の過去形。主語が you / we / they や複数のときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-001",
@@ -40,7 +42,8 @@
     "choices": [],
     "alts": [],
     "note": "are の過去形。主語が you / we / they や複数のときに使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-01-002",
@@ -56,7 +59,8 @@
     ],
     "alts": [],
     "note": "was not の短縮形。主語が I / he / she / it や単数のときの過去否定文で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-002",
@@ -74,7 +78,8 @@
       "was not"
     ],
     "note": "was not の短縮形。主語が I / he / she / it や単数のときの過去否定文で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-03-002",
@@ -87,7 +92,8 @@
       "was not"
     ],
     "note": "was not の短縮形。主語が I / he / she / it や単数のときの過去否定文で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-003",
@@ -103,7 +109,8 @@
     ],
     "alts": [],
     "note": "were not の短縮形。主語が you / we / they や複数のときの過去否定文で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-02-003",
@@ -121,7 +128,8 @@
       "were not"
     ],
     "note": "were not の短縮形。主語が you / we / they や複数のときの過去否定文で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-03-003",
@@ -134,7 +142,8 @@
       "were not"
     ],
     "note": "were not の短縮形。主語が you / we / they や複数のときの過去否定文で使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-004",
@@ -150,7 +159,8 @@
     ],
     "alts": [],
     "note": "名詞「物語、話」。複数形は stories。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-004",
@@ -166,7 +176,8 @@
     ],
     "alts": [],
     "note": "名詞「物語、話」。複数形は stories。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-004",
@@ -177,7 +188,8 @@
     "choices": [],
     "alts": [],
     "note": "名詞「物語、話」。複数形は stories。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-005",
@@ -193,7 +205,8 @@
     ],
     "alts": [],
     "note": "形容詞「若い、幼い」。反対語は old。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-005",
@@ -209,7 +222,8 @@
     ],
     "alts": [],
     "note": "形容詞「若い、幼い」。反対語は old。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-005",
@@ -220,7 +234,8 @@
     "choices": [],
     "alts": [],
     "note": "形容詞「若い、幼い」。反対語は old。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-006",
@@ -236,7 +251,8 @@
     ],
     "alts": [],
     "note": "cold よりもさらに強く「凍えそうなほど寒い」を表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-02-006",
@@ -252,7 +268,8 @@
     ],
     "alts": [],
     "note": "cold よりもさらに強く「凍えそうなほど寒い」を表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-03-006",
@@ -263,7 +280,8 @@
     "choices": [],
     "alts": [],
     "note": "cold よりもさらに強く「凍えそうなほど寒い」を表す形容詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-007",
@@ -279,7 +297,8 @@
     ],
     "alts": [],
     "note": "bed（ベッド）＋ room（部屋）で「寝室」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-02-007",
@@ -295,7 +314,8 @@
     ],
     "alts": [],
     "note": "bed（ベッド）＋ room（部屋）で「寝室」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-03-007",
@@ -306,7 +326,8 @@
     "choices": [],
     "alts": [],
     "note": "bed（ベッド）＋ room（部屋）で「寝室」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-008",
@@ -325,7 +346,8 @@
       "ついて行く"
     ],
     "note": "動詞「～について行く、～のあとにつく」。過去形は followed。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-02-008",
@@ -341,7 +363,8 @@
     ],
     "alts": [],
     "note": "動詞「～について行く、～のあとにつく」。過去形は followed。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-03-008",
@@ -352,7 +375,8 @@
     "choices": [],
     "alts": [],
     "note": "動詞「～について行く、～のあとにつく」。過去形は followed。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-009",
@@ -368,7 +392,8 @@
     ],
     "alts": [],
     "note": "不規則動詞 break（壊れる・壊す）の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-009",
@@ -384,7 +409,8 @@
     ],
     "alts": [],
     "note": "不規則動詞 break（壊れる・壊す）の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-009",
@@ -395,7 +421,8 @@
     "choices": [],
     "alts": [],
     "note": "不規則動詞 break（壊れる・壊す）の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-010",
@@ -414,7 +441,8 @@
       "恐ろしい"
     ],
     "note": "形容詞「ひどい、ものすごい、恐ろしい」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-02-010",
@@ -430,7 +458,8 @@
     ],
     "alts": [],
     "note": "形容詞「ひどい、ものすごい、恐ろしい」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-03-010",
@@ -441,7 +470,8 @@
     "choices": [],
     "alts": [],
     "note": "形容詞「ひどい、ものすごい、恐ろしい」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-011",
@@ -457,7 +487,8 @@
     ],
     "alts": [],
     "note": "名詞「音」。動詞では「～のように聞こえる」という意味もあります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-011",
@@ -473,7 +504,8 @@
     ],
     "alts": [],
     "note": "名詞「音」。動詞では「～のように聞こえる」という意味もあります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-011",
@@ -484,7 +516,8 @@
     "choices": [],
     "alts": [],
     "note": "名詞「音」。動詞では「～のように聞こえる」という意味もあります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-012",
@@ -500,7 +533,8 @@
     ],
     "alts": [],
     "note": "strong enough（十分に丈夫な）のように、形容詞のうしろに置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-02-012",
@@ -516,7 +550,8 @@
     ],
     "alts": [],
     "note": "strong enough（十分に丈夫な）のように、形容詞のうしろに置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-03-012",
@@ -527,7 +562,8 @@
     "choices": [],
     "alts": [],
     "note": "strong enough（十分に丈夫な）のように、形容詞のうしろに置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-013",
@@ -543,7 +579,8 @@
     ],
     "alts": [],
     "note": "形容詞「悪い、よくない」。反対語は good。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-013",
@@ -559,7 +596,8 @@
     ],
     "alts": [],
     "note": "形容詞「悪い、よくない」。反対語は good。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-013",
@@ -570,7 +608,8 @@
     "choices": [],
     "alts": [],
     "note": "形容詞「悪い、よくない」。反対語は good。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-01-014",
@@ -586,7 +625,8 @@
     ],
     "alts": [],
     "note": "雪の上をすべる「そり」。gh は発音しません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-02-014",
@@ -602,7 +642,8 @@
     ],
     "alts": [],
     "note": "雪の上をすべる「そり」。gh は発音しません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-03-014",
@@ -613,7 +654,8 @@
     "choices": [],
     "alts": [],
     "note": "雪の上をすべる「そり」。gh は発音しません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-015",
@@ -629,7 +671,8 @@
     ],
     "alts": [],
     "note": "mountain（山）よりもなだらかで低い「丘」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-015",
@@ -645,7 +688,8 @@
     ],
     "alts": [],
     "note": "mountain（山）よりもなだらかで低い「丘」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-015",
@@ -656,7 +700,8 @@
     "choices": [],
     "alts": [],
     "note": "mountain（山）よりもなだらかで低い「丘」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-01-016",
@@ -675,7 +720,8 @@
       "持つ"
     ],
     "note": "動詞「つかむ、握る、保つ」。過去形は held。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-016",
@@ -691,7 +737,8 @@
     ],
     "alts": [],
     "note": "動詞「つかむ、握る、保つ」。過去形は held。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-016",
@@ -702,7 +749,8 @@
     "choices": [],
     "alts": [],
     "note": "動詞「つかむ、握る、保つ」。過去形は held。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-01-017",
@@ -721,7 +769,8 @@
       "坂"
     ],
     "note": "名詞「斜面、スロープ、坂」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-017",
@@ -737,7 +786,8 @@
     ],
     "alts": [],
     "note": "名詞「斜面、スロープ、坂」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-017",
@@ -748,7 +798,8 @@
     "choices": [],
     "alts": [],
     "note": "名詞「斜面、スロープ、坂」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-018",
@@ -768,7 +819,8 @@
       "上がる"
     ],
     "note": "increase speed で「スピードが上がる（増す）」。過去形は increased。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-02-018",
@@ -784,7 +836,8 @@
     ],
     "alts": [],
     "note": "increase speed で「スピードが上がる（増す）」。過去形は increased。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-03-018",
@@ -795,7 +848,8 @@
     "choices": [],
     "alts": [],
     "note": "increase speed で「スピードが上がる（増す）」。過去形は increased。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-019",
@@ -815,7 +869,8 @@
       "速度"
     ],
     "note": "名詞「速さ、速度」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-019",
@@ -831,7 +886,8 @@
     ],
     "alts": [],
     "note": "名詞「速さ、速度」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-019",
@@ -842,7 +898,8 @@
     "choices": [],
     "alts": [],
     "note": "名詞「速さ、速度」。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-020",
@@ -861,7 +918,8 @@
       "端"
     ],
     "note": "名詞「終わり、最後、端」。反対語は start / beginning。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-020",
@@ -877,7 +935,8 @@
     ],
     "alts": [],
     "note": "名詞「終わり、最後、端」。反対語は start / beginning。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-020",
@@ -888,7 +947,8 @@
     "choices": [],
     "alts": [],
     "note": "名詞「終わり、最後、端」。反対語は start / beginning。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-01-021",
@@ -907,7 +967,8 @@
       "引っ張る"
     ],
     "note": "動詞「引く、引っ張る」。反対語は push（押す）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-021",
@@ -923,7 +984,8 @@
     ],
     "alts": [],
     "note": "動詞「引く、引っ張る」。反対語は push（押す）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-021",
@@ -934,7 +996,8 @@
     "choices": [],
     "alts": [],
     "note": "動詞「引く、引っ張る」。反対語は push（押す）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-01-022",
@@ -954,7 +1017,8 @@
       "とうとう"
     ],
     "note": "長い時間や努力のあとに「ついに、ようやく」を表す副詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-02-022",
@@ -970,7 +1034,8 @@
     ],
     "alts": [],
     "note": "長い時間や努力のあとに「ついに、ようやく」を表す副詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-03-022",
@@ -981,7 +1046,8 @@
     "choices": [],
     "alts": [],
     "note": "長い時間や努力のあとに「ついに、ようやく」を表す副詞です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-01-023",
@@ -1000,7 +1066,8 @@
       "到着する"
     ],
     "note": "後ろに to や at をつけずに、直接場所を続けて使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-023",
@@ -1016,7 +1083,8 @@
     ],
     "alts": [],
     "note": "後ろに to や at をつけずに、直接場所を続けて使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-023",
@@ -1027,7 +1095,8 @@
     "choices": [],
     "alts": [],
     "note": "後ろに to や at をつけずに、直接場所を続けて使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-01-024",
@@ -1046,7 +1115,8 @@
       "温める"
     ],
     "note": "形容詞では「暖かい」、動詞では「温める」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-02-024",
@@ -1062,7 +1132,8 @@
     ],
     "alts": [],
     "note": "形容詞では「暖かい」、動詞では「温める」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-03-024",
@@ -1073,7 +1144,8 @@
     "choices": [],
     "alts": [],
     "note": "形容詞では「暖かい」、動詞では「温める」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-07-001",
@@ -1092,7 +1164,8 @@
       "どうかしたの？"
     ],
     "note": "困っていたり元気がない相手を気づかうときの決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-08-001",
@@ -1110,7 +1183,8 @@
       "What is the matter?"
     ],
     "note": "困っていたり元気がない相手を気づかうときの決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-09-001",
@@ -1123,7 +1197,8 @@
       "What is the matter?"
     ],
     "note": "困っていたり元気がない相手を気づかうときの決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-07-002",
@@ -1142,7 +1217,8 @@
       "在宅して"
     ],
     "note": "「家に、家で」。home の前には通常 a や the をつけません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-08-002",
@@ -1158,7 +1234,8 @@
     ],
     "alts": [],
     "note": "「家に、家で」。home の前には通常 a や the をつけません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-09-002",
@@ -1169,7 +1246,8 @@
     "choices": [],
     "alts": [],
     "note": "「家に、家で」。home の前には通常 a や the をつけません。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-07-003",
@@ -1187,7 +1265,8 @@
       "～に入る"
     ],
     "note": "過去形は came into ~。例：came into her house（彼女の家に入った）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-08-003",
@@ -1203,7 +1282,8 @@
     ],
     "alts": [],
     "note": "過去形は came into ~。例：came into her house（彼女の家に入った）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-09-003",
@@ -1216,7 +1296,8 @@
       "come into"
     ],
     "note": "過去形は came into ~。例：came into her house（彼女の家に入った）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-07-004",
@@ -1234,7 +1315,8 @@
       "～を切り離す"
     ],
     "note": "off には「離れる、取れる」という意味があります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-08-004",
@@ -1250,7 +1332,8 @@
     ],
     "alts": [],
     "note": "off には「離れる、取れる」という意味があります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-09-004",
@@ -1261,7 +1344,8 @@
     "choices": [],
     "alts": [],
     "note": "off には「離れる、取れる」という意味があります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-07-005",
@@ -1277,7 +1361,8 @@
     ],
     "alts": [],
     "note": "そり・バス・電車などの乗り物に「乗る」。過去形は got on ~。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-08-005",
@@ -1293,7 +1378,8 @@
     ],
     "alts": [],
     "note": "そり・バス・電車などの乗り物に「乗る」。過去形は got on ~。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-09-005",
@@ -1306,7 +1392,8 @@
       "get on"
     ],
     "note": "そり・バス・電車などの乗り物に「乗る」。過去形は got on ~。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-07-006",
@@ -1324,7 +1411,8 @@
       "～につかまる"
     ],
     "note": "落ちないように「～にしっかりつかまる」という熟語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-08-006",
@@ -1340,7 +1428,8 @@
     ],
     "alts": [],
     "note": "落ちないように「～にしっかりつかまる」という熟語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-09-006",
@@ -1353,7 +1442,8 @@
       "hold on to"
     ],
     "note": "落ちないように「～にしっかりつかまる」という熟語です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-07-007",
@@ -1372,7 +1462,8 @@
       "～を降りる"
     ],
     "note": "坂や丘を「下る」。過去形は went down ~。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-08-007",
@@ -1388,7 +1479,8 @@
     ],
     "alts": [],
     "note": "坂や丘を「下る」。過去形は went down ~。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-09-007",
@@ -1401,7 +1493,8 @@
       "go down"
     ],
     "note": "坂や丘を「下る」。過去形は went down ~。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-07-008",
@@ -1420,7 +1513,8 @@
       "もどる"
     ],
     "note": "もとの場所へ「戻る、帰る」。過去形は went back。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-08-008",
@@ -1436,7 +1530,8 @@
     ],
     "alts": [],
     "note": "もとの場所へ「戻る、帰る」。過去形は went back。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-09-008",
@@ -1447,7 +1542,8 @@
     "choices": [],
     "alts": [],
     "note": "もとの場所へ「戻る、帰る」。過去形は went back。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-07-009",
@@ -1465,7 +1561,8 @@
       "インターネットをする"
     ],
     "note": "インターネットでいろいろなサイトを見てまわることです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-08-009",
@@ -1481,7 +1578,8 @@
     ],
     "alts": [],
     "note": "インターネットでいろいろなサイトを見てまわることです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-09-009",
@@ -1494,7 +1592,8 @@
       "surf the Internet"
     ],
     "note": "インターネットでいろいろなサイトを見てまわることです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-07-010",
@@ -1512,7 +1611,8 @@
       "当時"
     ],
     "note": "過去進行形（～していた）とよくいっしょに使われる表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-08-010",
@@ -1528,7 +1628,8 @@
     ],
     "alts": [],
     "note": "過去進行形（～していた）とよくいっしょに使われる表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-09-010",
@@ -1539,7 +1640,8 @@
     "choices": [],
     "alts": [],
     "note": "過去進行形（～していた）とよくいっしょに使われる表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-001",
@@ -1555,7 +1657,8 @@
     ],
     "alts": [],
     "note": "am の過去形は was。「30年前」は thirty years ago。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-05-001",
@@ -1571,7 +1674,8 @@
     ],
     "alts": [],
     "note": "am の過去形は was。「30年前」は thirty years ago。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-001",
@@ -1584,7 +1688,8 @@
       "I was a student 30 years ago."
     ],
     "note": "am の過去形は was。「30年前」は thirty years ago。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-002",
@@ -1600,7 +1705,8 @@
     ],
     "alts": [],
     "note": "相手の一日がどうだったか、過去形でたずねる決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-05-002",
@@ -1616,7 +1722,8 @@
     ],
     "alts": [],
     "note": "相手の一日がどうだったか、過去形でたずねる決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-002",
@@ -1627,7 +1734,8 @@
     "choices": [],
     "alts": [],
     "note": "相手の一日がどうだったか、過去形でたずねる決まり文句です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-04-003",
@@ -1643,7 +1751,8 @@
     ],
     "alts": [],
     "note": "be動詞の過去形の疑問文は Were を主語 you の前に置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-05-003",
@@ -1659,7 +1768,8 @@
     ],
     "alts": [],
     "note": "be動詞の過去形の疑問文は Were を主語 you の前に置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-003",
@@ -1670,7 +1780,8 @@
     "choices": [],
     "alts": [],
     "note": "be動詞の過去形の疑問文は Were を主語 you の前に置きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-04-004",
@@ -1686,7 +1797,8 @@
     ],
     "alts": [],
     "note": "not so ~ で「それほど～ではない」。wasn't は was not の短縮形。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-05-004",
@@ -1704,7 +1816,8 @@
       "No, I was not so busy today."
     ],
     "note": "not so ~ で「それほど～ではない」。wasn't は was not の短縮形。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-004",
@@ -1717,7 +1830,8 @@
       "No, I was not so busy today."
     ],
     "note": "not so ~ で「それほど～ではない」。wasn't は was not の短縮形。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-005",
@@ -1733,7 +1847,8 @@
     ],
     "alts": [],
     "note": "過去進行形の疑問文。「～していましたか」は were/was + 主語 + -ing。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-05-005",
@@ -1749,7 +1864,8 @@
     ],
     "alts": [],
     "note": "過去進行形の疑問文。「～していましたか」は were/was + 主語 + -ing。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-005",
@@ -1760,7 +1876,8 @@
     "choices": [],
     "alts": [],
     "note": "過去進行形の疑問文。「～していましたか」は were/was + 主語 + -ing。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-04-006",
@@ -1778,7 +1895,8 @@
       "この本を読んでいました。"
     ],
     "note": "過去進行形（was + 動詞の-ing形）で「読んでいました」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-05-006",
@@ -1794,7 +1912,8 @@
     ],
     "alts": [],
     "note": "過去進行形（was + 動詞の-ing形）で「読んでいました」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-006",
@@ -1805,7 +1924,8 @@
     "choices": [],
     "alts": [],
     "note": "過去進行形（was + 動詞の-ing形）で「読んでいました」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-007",
@@ -1821,7 +1941,8 @@
     ],
     "alts": [],
     "note": "天気や季節を過去形で述べるときは It was ~ を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-05-007",
@@ -1837,7 +1958,8 @@
     ],
     "alts": [],
     "note": "天気や季節を過去形で述べるときは It was ~ を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-007",
@@ -1848,7 +1970,8 @@
     "choices": [],
     "alts": [],
     "note": "天気や季節を過去形で述べるときは It was ~ を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-008",
@@ -1864,7 +1987,8 @@
     ],
     "alts": [],
     "note": "主語が All her friends と複数なので、were を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-05-008",
@@ -1880,7 +2004,8 @@
     ],
     "alts": [],
     "note": "主語が All her friends と複数なので、were を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-008",
@@ -1891,7 +2016,8 @@
     "choices": [],
     "alts": [],
     "note": "主語が All her friends と複数なので、were を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-009",
@@ -1907,7 +2033,8 @@
     ],
     "alts": [],
     "note": "followed と jumped はどちらも規則動詞の過去形（-ed）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-05-009",
@@ -1923,7 +2050,8 @@
     ],
     "alts": [],
     "note": "followed と jumped はどちらも規則動詞の過去形（-ed）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-009",
@@ -1934,7 +2062,8 @@
     "choices": [],
     "alts": [],
     "note": "followed と jumped はどちらも規則動詞の過去形（-ed）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-010",
@@ -1950,7 +2079,8 @@
     ],
     "alts": [],
     "note": "strong enough（十分に丈夫な）の語順に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-05-010",
@@ -1968,7 +2098,8 @@
       "It was not strong enough."
     ],
     "note": "strong enough（十分に丈夫な）の語順に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-010",
@@ -1981,7 +2112,8 @@
       "It was not strong enough."
     ],
     "note": "strong enough（十分に丈夫な）の語順に注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-04-011",
@@ -1997,7 +2129,8 @@
     ],
     "alts": [],
     "note": "主語 our idea は単数なので、疑問文の先頭は Was です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-05-011",
@@ -2013,7 +2146,8 @@
     ],
     "alts": [],
     "note": "主語 our idea は単数なので、疑問文の先頭は Was です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-011",
@@ -2024,7 +2158,8 @@
     "choices": [],
     "alts": [],
     "note": "主語 our idea は単数なので、疑問文の先頭は Was です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-04-012",
@@ -2040,7 +2175,8 @@
     ],
     "alts": [],
     "note": "got on ~ は get on ~（～に乗る）の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-05-012",
@@ -2056,7 +2192,8 @@
     ],
     "alts": [],
     "note": "got on ~ は get on ~（～に乗る）の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-012",
@@ -2067,7 +2204,8 @@
     "choices": [],
     "alts": [],
     "note": "got on ~ は get on ~（～に乗る）の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-013",
@@ -2083,7 +2221,8 @@
     ],
     "alts": [],
     "note": "楽しかった出来事を振り返るときによく使う表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-P10-05-013",
@@ -2099,7 +2238,8 @@
     ],
     "alts": [],
     "note": "楽しかった出来事を振り返るときによく使う表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-013",
@@ -2110,7 +2250,8 @@
     "choices": [],
     "alts": [],
     "note": "楽しかった出来事を振り返るときによく使う表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-04-014",
@@ -2126,7 +2267,8 @@
     ],
     "alts": [],
     "note": "reach は「～に着く」。後ろに to を入れないのがポイントです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-05-014",
@@ -2142,7 +2284,8 @@
     ],
     "alts": [],
     "note": "reach は「～に着く」。後ろに to を入れないのがポイントです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-014",
@@ -2153,7 +2296,8 @@
     "choices": [],
     "alts": [],
     "note": "reach は「～に着く」。後ろに to を入れないのがポイントです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-015",
@@ -2169,7 +2313,8 @@
     ],
     "alts": [],
     "note": "was sleeping は過去進行形。closet（押し入れ）、fluffy（ふわふわの）、quilt（掛け布団）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-05-015",
@@ -2185,7 +2330,8 @@
     ],
     "alts": [],
     "note": "was sleeping は過去進行形。closet（押し入れ）、fluffy（ふわふわの）、quilt（掛け布団）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-015",
@@ -2196,7 +2342,8 @@
     "choices": [],
     "alts": [],
     "note": "was sleeping は過去進行形。closet（押し入れ）、fluffy（ふわふわの）、quilt（掛け布団）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-016",
@@ -2212,7 +2359,8 @@
     ],
     "alts": [],
     "note": "「昨日の夜8時に」のような過去のある時点の動作は過去進行形で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-05-016",
@@ -2228,7 +2376,8 @@
     ],
     "alts": [],
     "note": "「昨日の夜8時に」のような過去のある時点の動作は過去進行形で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-016",
@@ -2241,7 +2390,8 @@
       "I was watching TV at 8 last night."
     ],
     "note": "「昨日の夜8時に」のような過去のある時点の動作は過去進行形で表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-017",
@@ -2257,7 +2407,8 @@
     ],
     "alts": [],
     "note": "過去進行形の否定文は be動詞のうしろに not を置きます（were not = weren't）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-05-017",
@@ -2275,7 +2426,8 @@
       "They weren't studying at that time."
     ],
     "note": "過去進行形の否定文は be動詞のうしろに not を置きます（were not = weren't）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-06-017",
@@ -2288,7 +2440,8 @@
       "They weren't studying at that time."
     ],
     "note": "過去進行形の否定文は be動詞のうしろに not を置きます（were not = weren't）。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-P10-04-018",
@@ -2304,7 +2457,8 @@
     ],
     "alts": [],
     "note": "主語が he なので Was で始めます。答えは Yes, he was. / No, he wasn't.",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-05-018",
@@ -2320,7 +2474,8 @@
     ],
     "alts": [],
     "note": "主語が he なので Was で始めます。答えは Yes, he was. / No, he wasn't.",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-P10-06-018",
@@ -2331,6 +2486,7 @@
     "choices": [],
     "alts": [],
     "note": "主語が he なので Was で始めます。答えは Yes, he was. / No, he wasn't.",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   }
 ]

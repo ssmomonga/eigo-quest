@@ -16,7 +16,8 @@
       "林檎"
     ],
     "note": "「a」から始まる果物の名前です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-001",
@@ -32,7 +33,8 @@
     ],
     "alts": [],
     "note": "「a」から始まる果物の名前です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-001",
@@ -43,7 +45,8 @@
     "choices": [],
     "alts": [],
     "note": "「a」から始まる果物の名前です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-002",
@@ -62,7 +65,8 @@
       "熊"
     ],
     "note": "森にすむ大きな動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-002",
@@ -78,7 +82,8 @@
     ],
     "alts": [],
     "note": "森にすむ大きな動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-002",
@@ -89,7 +94,8 @@
     "choices": [],
     "alts": [],
     "note": "森にすむ大きな動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-01-003",
@@ -108,7 +114,8 @@
       "お医者さん"
     ],
     "note": "病院で患者さんを診る職業です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-003",
@@ -124,7 +131,8 @@
     ],
     "alts": [],
     "note": "病院で患者さんを診る職業です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-003",
@@ -135,7 +143,8 @@
     "choices": [],
     "alts": [],
     "note": "病院で患者さんを診る職業です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-004",
@@ -155,7 +164,8 @@
       "晩"
     ],
     "note": "Good evening. は「こんばんは」のあいさつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-004",
@@ -171,7 +181,8 @@
     ],
     "alts": [],
     "note": "Good evening. は「こんばんは」のあいさつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-004",
@@ -182,7 +193,8 @@
     "choices": [],
     "alts": [],
     "note": "Good evening. は「こんばんは」のあいさつです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-005",
@@ -201,7 +213,8 @@
       "狐"
     ],
     "note": "しっぽがふさふさした動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-005",
@@ -217,7 +230,8 @@
     ],
     "alts": [],
     "note": "しっぽがふさふさした動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-005",
@@ -228,7 +242,8 @@
     "choices": [],
     "alts": [],
     "note": "しっぽがふさふさした動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-01-006",
@@ -247,7 +262,8 @@
       "海月"
     ],
     "note": "海の中をふわふわ泳ぐ生き物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-006",
@@ -263,7 +279,8 @@
     ],
     "alts": [],
     "note": "海の中をふわふわ泳ぐ生き物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-03-006",
@@ -274,7 +291,8 @@
     "choices": [],
     "alts": [],
     "note": "海の中をふわふわ泳ぐ生き物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-007",
@@ -293,7 +311,8 @@
       "看護婦"
     ],
     "note": "病院で医者といっしょに働く職業です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-007",
@@ -309,7 +328,8 @@
     ],
     "alts": [],
     "note": "病院で医者といっしょに働く職業です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-007",
@@ -320,7 +340,8 @@
     "choices": [],
     "alts": [],
     "note": "病院で医者といっしょに働く職業です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-008",
@@ -339,7 +360,8 @@
       "蛸"
     ],
     "note": "8本のあしを持つ海の生き物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-008",
@@ -355,7 +377,8 @@
     ],
     "alts": [],
     "note": "8本のあしを持つ海の生き物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-008",
@@ -366,7 +389,8 @@
     "choices": [],
     "alts": [],
     "note": "8本のあしを持つ海の生き物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-009",
@@ -384,7 +408,8 @@
       "じょおう"
     ],
     "note": "「q」の後ろにはほとんどの場合「u」が続きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-009",
@@ -400,7 +425,8 @@
     ],
     "alts": [],
     "note": "「q」の後ろにはほとんどの場合「u」が続きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-009",
@@ -411,7 +437,8 @@
     "choices": [],
     "alts": [],
     "note": "「q」の後ろにはほとんどの場合「u」が続きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-010",
@@ -430,7 +457,8 @@
       "兎"
     ],
     "note": "b が2つ重なるのでつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-010",
@@ -446,7 +474,8 @@
     ],
     "alts": [],
     "note": "b が2つ重なるのでつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-010",
@@ -457,7 +486,8 @@
     "choices": [],
     "alts": [],
     "note": "b が2つ重なるのでつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-011",
@@ -476,7 +506,8 @@
       "傘"
     ],
     "note": "雨の日に使うものです。l が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-011",
@@ -492,7 +523,8 @@
     ],
     "alts": [],
     "note": "雨の日に使うものです。l が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-03-011",
@@ -503,7 +535,8 @@
     "choices": [],
     "alts": [],
     "note": "雨の日に使うものです。l が2つ重なります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-012",
@@ -522,7 +555,8 @@
       "ユニフォーム"
     ],
     "note": "学校や部活で着るそろいの服です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-012",
@@ -538,7 +572,8 @@
     ],
     "alts": [],
     "note": "学校や部活で着るそろいの服です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-012",
@@ -549,7 +584,8 @@
     "choices": [],
     "alts": [],
     "note": "学校や部活で着るそろいの服です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-013",
@@ -567,7 +603,8 @@
       "ヴァイオリン"
     ],
     "note": "v で始まる弦楽器です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-013",
@@ -583,7 +620,8 @@
     ],
     "alts": [],
     "note": "v で始まる弦楽器です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-013",
@@ -594,7 +632,8 @@
     "choices": [],
     "alts": [],
     "note": "v で始まる弦楽器です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-014",
@@ -613,7 +652,8 @@
       "狼"
     ],
     "note": "犬に似た野生の動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-014",
@@ -629,7 +669,8 @@
     ],
     "alts": [],
     "note": "犬に似た野生の動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-014",
@@ -640,7 +681,8 @@
     "choices": [],
     "alts": [],
     "note": "犬に似た野生の動物です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-01-015",
@@ -658,7 +700,8 @@
       "しぜん"
     ],
     "note": "Do you like nature? で「自然は好きですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-015",
@@ -674,7 +717,8 @@
     ],
     "alts": [],
     "note": "Do you like nature? で「自然は好きですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-015",
@@ -685,7 +729,8 @@
     "choices": [],
     "alts": [],
     "note": "Do you like nature? で「自然は好きですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-016",
@@ -704,7 +749,8 @@
       "科目"
     ],
     "note": "What subject do you like? で「何の教科が好きですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-016",
@@ -720,7 +766,8 @@
     ],
     "alts": [],
     "note": "What subject do you like? で「何の教科が好きですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-016",
@@ -731,7 +778,8 @@
     "choices": [],
     "alts": [],
     "note": "What subject do you like? で「何の教科が好きですか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-017",
@@ -749,7 +797,8 @@
       "たんじょうび"
     ],
     "note": "birth（誕生）＋ day（日）の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-017",
@@ -765,7 +814,8 @@
     ],
     "alts": [],
     "note": "birth（誕生）＋ day（日）の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-03-017",
@@ -776,7 +826,8 @@
     "choices": [],
     "alts": [],
     "note": "birth（誕生）＋ day（日）の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-018",
@@ -794,7 +845,8 @@
       "たいいくかん"
     ],
     "note": "in the gym で「体育館で」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-018",
@@ -810,7 +862,8 @@
     ],
     "alts": [],
     "note": "in the gym で「体育館で」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-018",
@@ -821,7 +874,8 @@
     "choices": [],
     "alts": [],
     "note": "in the gym で「体育館で」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-01-019",
@@ -841,7 +895,8 @@
       "コーラス"
     ],
     "note": "ch を「ク（コ）」と発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-019",
@@ -857,7 +912,8 @@
     ],
     "alts": [],
     "note": "ch を「ク（コ）」と発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-03-019",
@@ -868,7 +924,8 @@
     "choices": [],
     "alts": [],
     "note": "ch を「ク（コ）」と発音します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-01-020",
@@ -888,7 +945,8 @@
       "興奮する"
     ],
     "note": "It's very exciting. で「とてもわくわくします」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-020",
@@ -904,7 +962,8 @@
     ],
     "alts": [],
     "note": "It's very exciting. で「とてもわくわくします」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-03-020",
@@ -915,7 +974,8 @@
     "choices": [],
     "alts": [],
     "note": "It's very exciting. で「とてもわくわくします」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-021",
@@ -933,7 +993,8 @@
       "れんしゅうする"
     ],
     "note": "We practice in the music room. で「音楽室で練習します」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-02-021",
@@ -949,7 +1010,8 @@
     ],
     "alts": [],
     "note": "We practice in the music room. で「音楽室で練習します」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-03-021",
@@ -960,7 +1022,8 @@
     "choices": [],
     "alts": [],
     "note": "We practice in the music room. で「音楽室で練習します」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-01-022",
@@ -978,7 +1041,8 @@
       "たのしむ"
     ],
     "note": "過去形は enjoyed（楽しんだ）になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-02-022",
@@ -994,7 +1058,8 @@
     ],
     "alts": [],
     "note": "過去形は enjoyed（楽しんだ）になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-03-022",
@@ -1005,7 +1070,8 @@
     "choices": [],
     "alts": [],
     "note": "過去形は enjoyed（楽しんだ）になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-07-001",
@@ -1024,7 +1090,8 @@
       "起床する"
     ],
     "note": "What time do you get up? で「何時に起きますか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-08-001",
@@ -1040,7 +1107,8 @@
     ],
     "alts": [],
     "note": "What time do you get up? で「何時に起きますか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-09-001",
@@ -1051,7 +1119,8 @@
     "choices": [],
     "alts": [],
     "note": "What time do you get up? で「何時に起きますか」です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-07-002",
@@ -1069,7 +1138,8 @@
       "まいにち"
     ],
     "note": "every と day の間にはスペースを入れます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-08-002",
@@ -1085,7 +1155,8 @@
     ],
     "alts": [],
     "note": "every と day の間にはスペースを入れます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-09-002",
@@ -1096,7 +1167,8 @@
     "choices": [],
     "alts": [],
     "note": "every と day の間にはスペースを入れます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-07-003",
@@ -1115,7 +1187,8 @@
       "毎週土曜"
     ],
     "note": "曜日の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-08-003",
@@ -1131,7 +1204,8 @@
     ],
     "alts": [],
     "note": "曜日の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-09-003",
@@ -1142,7 +1216,8 @@
     "choices": [],
     "alts": [],
     "note": "曜日の先頭は大文字で書きます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-07-004",
@@ -1161,7 +1236,8 @@
       "毎週水曜"
     ],
     "note": "Wednesday は読まない d があるのでつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-08-004",
@@ -1177,7 +1253,8 @@
     ],
     "alts": [],
     "note": "Wednesday は読まない d があるのでつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-09-004",
@@ -1188,7 +1265,8 @@
     "choices": [],
     "alts": [],
     "note": "Wednesday は読まない d があるのでつづりに注意しましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-07-005",
@@ -1206,7 +1284,8 @@
       "したい"
     ],
     "note": "後ろに動詞の原形を続けて「～したい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-08-005",
@@ -1222,7 +1301,8 @@
     ],
     "alts": [],
     "note": "後ろに動詞の原形を続けて「～したい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-09-005",
@@ -1233,7 +1313,8 @@
     "choices": [],
     "alts": [],
     "note": "後ろに動詞の原形を続けて「～したい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-07-006",
@@ -1252,7 +1333,8 @@
       "～出身だ"
     ],
     "note": "Where are you from? で出身地をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-08-006",
@@ -1268,7 +1350,8 @@
     ],
     "alts": [],
     "note": "Where are you from? で出身地をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-09-006",
@@ -1279,7 +1362,8 @@
     "choices": [],
     "alts": [],
     "note": "Where are you from? で出身地をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-07-007",
@@ -1297,7 +1381,8 @@
       "おんがくしつ"
     ],
     "note": "in the music room で「音楽室で」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-08-007",
@@ -1313,7 +1398,8 @@
     ],
     "alts": [],
     "note": "in the music room で「音楽室で」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-09-007",
@@ -1324,7 +1410,8 @@
     "choices": [],
     "alts": [],
     "note": "in the music room で「音楽室で」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-07-008",
@@ -1343,7 +1430,8 @@
       "ブラスバンド"
     ],
     "note": "トランペットやフルートなどを演奏する部活です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-08-008",
@@ -1359,7 +1447,8 @@
     ],
     "alts": [],
     "note": "トランペットやフルートなどを演奏する部活です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-09-008",
@@ -1370,7 +1459,8 @@
     "choices": [],
     "alts": [],
     "note": "トランペットやフルートなどを演奏する部活です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-07-009",
@@ -1389,7 +1479,8 @@
       "ピンポン"
     ],
     "note": "テーブルの上でするテニスなので table tennis です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-08-009",
@@ -1405,7 +1496,8 @@
     ],
     "alts": [],
     "note": "テーブルの上でするテニスなので table tennis です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-09-009",
@@ -1416,7 +1508,8 @@
     "choices": [],
     "alts": [],
     "note": "テーブルの上でするテニスなので table tennis です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-07-010",
@@ -1436,7 +1529,8 @@
       "わかりました"
     ],
     "note": "相手の話を聞いて理解したときのあいづちです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-08-010",
@@ -1454,7 +1548,8 @@
       "I see"
     ],
     "note": "相手の話を聞いて理解したときのあいづちです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-09-010",
@@ -1467,7 +1562,8 @@
       "I see"
     ],
     "note": "相手の話を聞いて理解したときのあいづちです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-04-001",
@@ -1486,7 +1582,8 @@
       "君は何ができますか？"
     ],
     "note": "相手の特技やできることをたずねる表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-001",
@@ -1502,7 +1599,8 @@
     ],
     "alts": [],
     "note": "相手の特技やできることをたずねる表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-001",
@@ -1513,7 +1611,8 @@
     "choices": [],
     "alts": [],
     "note": "相手の特技やできることをたずねる表現です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-002",
@@ -1532,7 +1631,8 @@
       "君の誕生日はいつですか？"
     ],
     "note": "「いつ」をたずねるときは When を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-002",
@@ -1550,7 +1650,8 @@
       "When's your birthday?"
     ],
     "note": "「いつ」をたずねるときは When を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-002",
@@ -1563,7 +1664,8 @@
       "When's your birthday?"
     ],
     "note": "「いつ」をたずねるときは When を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-003",
@@ -1582,7 +1684,8 @@
       "出身はどこですか？"
     ],
     "note": "Where（どこ）＋ be from（出身である）の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-003",
@@ -1598,7 +1701,8 @@
     ],
     "alts": [],
     "note": "Where（どこ）＋ be from（出身である）の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-003",
@@ -1609,7 +1713,8 @@
     "choices": [],
     "alts": [],
     "note": "Where（どこ）＋ be from（出身である）の組み合わせです。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-004",
@@ -1628,7 +1733,8 @@
       "好きな教科は何ですか？"
     ],
     "note": "What の直後に subject（教科）を置いて種類をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-004",
@@ -1644,7 +1750,8 @@
     ],
     "alts": [],
     "note": "What の直後に subject（教科）を置いて種類をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-06-004",
@@ -1655,7 +1762,8 @@
     "choices": [],
     "alts": [],
     "note": "What の直後に subject（教科）を置いて種類をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-005",
@@ -1674,7 +1782,8 @@
       "何になりたいですか？"
     ],
     "note": "want to be ~ で「～になりたい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-05-005",
@@ -1690,7 +1799,8 @@
     ],
     "alts": [],
     "note": "want to be ~ で「～になりたい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-06-005",
@@ -1701,7 +1811,8 @@
     "choices": [],
     "alts": [],
     "note": "want to be ~ で「～になりたい」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-04-006",
@@ -1720,7 +1831,8 @@
       "好きな食べ物は何ですか？"
     ],
     "note": "What food ~? で好きな食べ物をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-006",
@@ -1736,7 +1848,8 @@
     ],
     "alts": [],
     "note": "What food ~? で好きな食べ物をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-06-006",
@@ -1747,7 +1860,8 @@
     "choices": [],
     "alts": [],
     "note": "What food ~? で好きな食べ物をたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-007",
@@ -1766,7 +1880,8 @@
       "ふだん何時に起きますか？"
     ],
     "note": "What time で「何時に」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-05-007",
@@ -1782,7 +1897,8 @@
     ],
     "alts": [],
     "note": "What time で「何時に」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-06-007",
@@ -1793,7 +1909,8 @@
     "choices": [],
     "alts": [],
     "note": "What time で「何時に」という意味になります。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-04-008",
@@ -1812,7 +1929,8 @@
       "君はスポーツが好きですか？"
     ],
     "note": "ふだんの好みや習慣をたずねるときは Do you ~? を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-008",
@@ -1828,7 +1946,8 @@
     ],
     "alts": [],
     "note": "ふだんの好みや習慣をたずねるときは Do you ~? を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-008",
@@ -1839,7 +1958,8 @@
     "choices": [],
     "alts": [],
     "note": "ふだんの好みや習慣をたずねるときは Do you ~? を使います。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-009",
@@ -1858,7 +1978,8 @@
       "僕たちは毎日走ります。"
     ],
     "note": "we は「私たち（は）」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-009",
@@ -1874,7 +1995,8 @@
     ],
     "alts": [],
     "note": "we は「私たち（は）」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-009",
@@ -1885,7 +2007,8 @@
     "choices": [],
     "alts": [],
     "note": "we は「私たち（は）」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-010",
@@ -1904,7 +2027,8 @@
       "体育館で待ち合わせましょう。"
     ],
     "note": "Let's ~. で「～しましょう」と相手をさそいます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-010",
@@ -1920,7 +2044,8 @@
     ],
     "alts": [],
     "note": "Let's ~. で「～しましょう」と相手をさそいます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-06-010",
@@ -1933,7 +2058,8 @@
       "Let us meet in the gym."
     ],
     "note": "Let's ~. で「～しましょう」と相手をさそいます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-011",
@@ -1952,7 +2078,8 @@
       "料理ができますか？"
     ],
     "note": "Can you ~? で「～できますか」とたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-011",
@@ -1968,7 +2095,8 @@
     ],
     "alts": [],
     "note": "Can you ~? で「～できますか」とたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-011",
@@ -1979,7 +2107,8 @@
     "choices": [],
     "alts": [],
     "note": "Can you ~? で「～できますか」とたずねます。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-012",
@@ -1998,7 +2127,8 @@
       "いっしょに音楽をしましょう。"
     ],
     "note": "together は「いっしょに」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-012",
@@ -2014,7 +2144,8 @@
     ],
     "alts": [],
     "note": "together は「いっしょに」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-012",
@@ -2027,7 +2158,8 @@
       "Let us play music together."
     ],
     "note": "together は「いっしょに」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-013",
@@ -2046,7 +2178,8 @@
       "私はバスケ部に入りたいです。"
     ],
     "note": "join ~ で「～に参加する・（部活に）入る」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-05-013",
@@ -2062,7 +2195,8 @@
     ],
     "alts": [],
     "note": "join ~ で「～に参加する・（部活に）入る」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-06-013",
@@ -2073,7 +2207,8 @@
     "choices": [],
     "alts": [],
     "note": "join ~ で「～に参加する・（部活に）入る」という意味です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 3
   },
   {
     "id": "j1-GR-04-014",
@@ -2093,7 +2228,8 @@
       "わたしは高く跳ぶことができます。"
     ],
     "note": "can＋動詞の原形で「～できる」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-014",
@@ -2109,7 +2245,8 @@
     ],
     "alts": [],
     "note": "can＋動詞の原形で「～できる」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-014",
@@ -2120,7 +2257,8 @@
     "choices": [],
     "alts": [],
     "note": "can＋動詞の原形で「～できる」を表します。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-015",
@@ -2139,7 +2277,8 @@
       "私はキツネを見ました。"
     ],
     "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-015",
@@ -2155,7 +2294,8 @@
     ],
     "alts": [],
     "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-06-015",
@@ -2166,7 +2306,8 @@
     "choices": [],
     "alts": [],
     "note": "英語は「だれが → した → 何を」の語順になります。saw は see の過去形です。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-04-016",
@@ -2185,7 +2326,8 @@
       "僕は野球ファンです。"
     ],
     "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 1
   },
   {
     "id": "j1-GR-05-016",
@@ -2203,7 +2345,8 @@
       "I'm a baseball fan."
     ],
     "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   },
   {
     "id": "j1-GR-06-016",
@@ -2216,6 +2359,7 @@
       "I'm a baseball fan."
     ],
     "note": "I am は I'm と短縮できます。文の終わりにはピリオド（.）を忘れないようにしましょう。",
-    "enabled": true
+    "enabled": true,
+    "difficulty": 2
   }
 ]

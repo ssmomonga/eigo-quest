@@ -183,9 +183,11 @@
   function getSelectedPool(appState) {
     const st = appState || getAppState();
     const storage = getStorage();
-    if (!st || !storage || !st.includedFlagLevels) return [];
-    return getRawSelectedPool(st).filter((q) =>
-      st.includedFlagLevels.has(storage.getFlagLevel(q.key))
+    if (!st || !storage || !st.includedFlagLevels || !st.includedDifficulties) return [];
+    return getRawSelectedPool(st).filter(
+      (q) =>
+        st.includedFlagLevels.has(storage.getFlagLevel(q.key)) &&
+        st.includedDifficulties.has(storage.normalizeDifficulty(q.difficulty))
     );
   }
 
@@ -300,7 +302,13 @@
     if (!candidates || candidates.length === 0) {
       candidates = pool;
     }
-    if (!candidates || candidates.length === 0) return false;
+    if (!candidates || candidates.length === 0) {
+      candidates = getRawSelectedPool();
+    }
+    if (!candidates || candidates.length === 0) {
+      candidates = Array.isArray(sess.questions) ? sess.questions : [];
+    }
+    if (candidates.length === 0) return false;
 
     const recentKeys = new Set(
       sess.questions.slice(-Math.min(5, sess.questions.length)).map((q) => q.key)
