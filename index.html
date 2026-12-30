@@ -56,7 +56,7 @@
           >
             🌓 自動
           </button>
-          <button type="button" class="btn btn-ghost btn-sm records-trigger-btn" id="records-open-btn" aria-label="戦績画面を開く" title="戦績・ステータス・図鑑・問題一覧">
+          <button type="button" class="btn btn-ghost btn-sm records-trigger-btn" id="records-open-btn" aria-label="戦績画面を開く" title="戦績・学習記録・ステータス・図鑑">
             🏆 戦績
           </button>
           <button type="button" class="btn btn-ghost btn-sm help-trigger-btn" id="help-open-btn" aria-label="ヘルプを開く" title="遊び方・ルール">
@@ -636,10 +636,21 @@
         <button
           type="button"
           class="br-tab-btn is-active"
+          id="br-tab-questions"
+          data-br-tab="questions"
+          role="tab"
+          aria-selected="true"
+          aria-controls="br-panel-questions"
+        >
+          学習記録
+        </button>
+        <button
+          type="button"
+          class="br-tab-btn"
           id="br-tab-status"
           data-br-tab="status"
           role="tab"
-          aria-selected="true"
+          aria-selected="false"
           aria-controls="br-panel-status"
         >
           ステータス
@@ -666,25 +677,14 @@
         >
           図鑑
         </button>
-        <button
-          type="button"
-          class="br-tab-btn"
-          id="br-tab-questions"
-          data-br-tab="questions"
-          role="tab"
-          aria-selected="false"
-          aria-controls="br-panel-questions"
-        >
-          問題一覧
-        </button>
       </nav>
 
       <div class="br-dungeon-lock-banner" id="br-dungeon-lock-banner" role="note" hidden>
-        🔒 ダンジョン攻略中のため「問題一覧」とリセット・苦手復習はロックされています。
+        🔒 ダンジョン攻略中のため「学習記録」とリセット・苦手復習はロックされています。
       </div>
 
-      <!-- Tab 1: Status & Totals -->
-      <div class="br-tabpanel" id="br-panel-status" role="tabpanel" aria-labelledby="br-tab-status">
+      <!-- Tab 2: Status & Totals -->
+      <div class="br-tabpanel" id="br-panel-status" role="tabpanel" aria-labelledby="br-tab-status" hidden>
         <!-- Basic Status -->
         <section class="panel br-status-card" aria-label="基本ステータス">
           <div class="br-status-head">
@@ -880,15 +880,15 @@
         </section>
       </div>
 
-      <!-- Tab 4: Question List (Existing Records View) -->
-      <div class="br-tabpanel" id="br-panel-questions" role="tabpanel" aria-labelledby="br-tab-questions" hidden>
+      <!-- Tab 1: Study Log (Existing Records View) -->
+      <div class="br-tabpanel" id="br-panel-questions" role="tabpanel" aria-labelledby="br-tab-questions">
         <div class="br-locked-notice" id="br-questions-locked-notice" role="note" hidden>
-          🔒 ダンジョン攻略中のため、問題一覧は閲覧できません。ダンジョンをクリアまたは帰還した後に確認してください。
+          🔒 ダンジョン攻略中のため、学習記録は閲覧できません。ダンジョンをクリアまたは帰還した後に確認してください。
         </div>
         <div class="br-questions-content" id="br-questions-content">
         <div class="records-header">
           <div>
-            <h2 class="panel-title">学習記録・問題一覧</h2>
+            <h2 class="panel-title">学習記録</h2>
             <p class="page-lead">
               各問題（単語・熟語・文章 × 出題パターン）ごとの過去10回分の正誤を確認できます。
             </p>
@@ -1099,8 +1099,8 @@
         <details class="help-section">
           <summary>5. 難易度・フラグ・過去10回成績・苦手判定</summary>
           <ul>
-            <li>各問題には3段階の難易度（<strong>★ かんたん</strong> ／ <strong>★★ ふつう</strong> ／ <strong>★★★ むずかしい</strong>）が設定されており、街画面の「5. 難易度で絞り込み」や戦績の問題一覧から自由に組み合わせて絞り込めます。</li>
-            <li>問題右上の3つの <strong>⚑（青＝フラグ1 ／ 黄＝フラグ2 ／ 赤＝フラグ3）</strong> で重要度を切り替えられます。選択中のフラグをもう一度押すと <strong>フラグなし</strong> に戻ります（初期値はフラグ3）。街画面や問題一覧から段階ごとに絞り込めます。</li>
+            <li>各問題には3段階の難易度（<strong>★ かんたん</strong> ／ <strong>★★ ふつう</strong> ／ <strong>★★★ むずかしい</strong>）が設定されており、街画面の「5. 難易度で絞り込み」や戦績の学習記録から自由に組み合わせて絞り込めます。</li>
+            <li>問題右上の3つの <strong>⚑（青＝フラグ1 ／ 黄＝フラグ2 ／ 赤＝フラグ3）</strong> で重要度を切り替えられます。選択中のフラグをもう一度押すと <strong>フラグなし</strong> に戻ります（初期値はフラグ3）。街画面や学習記録から段階ごとに絞り込めます。</li>
             <li>過去10回の成績は <strong>○（正解）／ ●（不正解）</strong> で右ほど新しく表示されます。</li>
             <li><strong>苦手判定</strong>：過去10回の正答率が 70%未満、または直近が不正解の問題が対象になります。</li>
           </ul>

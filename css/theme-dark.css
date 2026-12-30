@@ -513,6 +513,14 @@ html[data-theme="light"] {
     border-color: var(--border-subtle);
   }
 
+  html[data-theme="dark"] .br-tab-btn.is-active.is-locked,
+  html[data-theme="dark"] .br-tab-btn.is-active:disabled {
+    color: var(--ink-secondary);
+    background: var(--bg-surface);
+    border: 1px dashed var(--border-strong);
+    opacity: 1;
+  }
+
   html[data-theme="dark"] .br-dungeon-lock-banner,
   html[data-theme="dark"] .br-locked-notice {
     background: var(--bg-subtle);

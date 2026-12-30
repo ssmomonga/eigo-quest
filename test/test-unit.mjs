@@ -7581,6 +7581,203 @@ test('Task #50: renderFlagGroupHtml / updateQuizFlagButtons の 0/1/2/3・3→2�
   }
 });
 
+test('Task #51: EigoBattleRecordUI デフォルトタブ「学習記録」・攻略中ロック維持・不正値フォールバック・解除後復帰', () => {
+  function makeClassList() {
+    const set = new Set();
+    return {
+      add: (c) => set.add(c),
+      remove: (c) => set.delete(c),
+      toggle: (c, force) => {
+        if (force === undefined) {
+          if (set.has(c)) {
+            set.delete(c);
+            return false;
+          }
+          set.add(c);
+          return true;
+        }
+        if (force) set.add(c);
+        else set.delete(c);
+        return Boolean(force);
+      },
+      contains: (c) => set.has(c),
+    };
+  }
+
+  function makeEl(id, extra = {}) {
+    const attrs = new Map();
+    const listeners = new Map();
+    return {
+      id,
+      hidden: false,
+      disabled: false,
+      textContent: '',
+      title: '',
+      innerHTML: '',
+      style: {},
+      dataset: extra.dataset || {},
+      classList: makeClassList(),
+      children: extra.children || [],
+      setAttribute: (k, v) => attrs.set(k, String(v)),
+      getAttribute: (k) => (attrs.has(k) ? attrs.get(k) : null),
+      addEventListener: (ev, fn) => listeners.set(ev, fn),
+      querySelectorAll: (sel) => {
+        if (sel === '[data-br-tab]') return extra.tabButtons || [];
+        return [];
+      },
+      closest: () => null,
+    };
+  }
+
+  const tabQuestions = makeEl('br-tab-questions', { dataset: { brTab: 'questions' } });
+  const tabStatus = makeEl('br-tab-status', { dataset: { brTab: 'status' } });
+  const tabDaily = makeEl('br-tab-daily', { dataset: { brTab: 'daily' } });
+  const tabDex = makeEl('br-tab-dex', { dataset: { brTab: 'dex' } });
+  const tabsEl = makeEl('br-tabs', { tabButtons: [tabQuestions, tabStatus, tabDaily, tabDex] });
+
+  const elMap = new Map([
+    ['br-tabs', tabsEl],
+    ['br-tab-questions', tabQuestions],
+    ['br-tab-status', tabStatus],
+    ['br-tab-daily', tabDaily],
+    ['br-tab-dex', tabDex],
+    ['br-dungeon-lock-banner', makeEl('br-dungeon-lock-banner')],
+    ['br-questions-locked-notice', makeEl('br-questions-locked-notice')],
+    ['br-questions-content', makeEl('br-questions-content')],
+    ['records-reset-level-btn', makeEl('records-reset-level-btn')],
+    ['records-reset-btn', makeEl('records-reset-btn')],
+    ['records-practice-weak-btn', makeEl('records-practice-weak-btn')],
+    ['br-panel-status', makeEl('br-panel-status')],
+    ['br-panel-daily', makeEl('br-panel-daily')],
+    ['br-panel-dex', makeEl('br-panel-dex')],
+    ['br-panel-questions', makeEl('br-panel-questions')],
+  ]);
+
+  const sandbox = {
+    document: {
+      getElementById: (id) => elMap.get(id) || null,
+    },
+    Date,
+    Math,
+    Object,
+    Array,
+    Boolean,
+    String,
+    Number,
+    console,
+    EigoStorage: {
+      getLevelInfo: () => ({ level: 1, title: '見習い', totalExp: 0, nextExp: 35, pct: 0 }),
+      getPlayerName: () => 'テスト',
+      getHp: () => 10,
+      getMaxHp: () => 10,
+      getItemCount: () => 0,
+      getHistory: () => ({}),
+    },
+    EigoBattleStats: {
+      getState: () => ({
+        totals: {},
+        daily: {},
+        ranking: [],
+        clearedDungeons: {},
+        defeatedBosses: {},
+      }),
+      getTotals: () => ({}),
+      getDailyRecord: () => null,
+      getClearedDungeons: () => ({}),
+      getDefeatedBosses: () => ({}),
+      getStreakRanking: () => [],
+    },
+    EigoGrading: {
+      getTodayJstKey: () => '2026-12-30',
+      escapeHtml: (s) => String(s),
+    },
+  };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  const code = fs.readFileSync(path.join(ROOT, 'js/battle-record-ui.js'), 'utf8');
+  vm.runInContext(code, sandbox, { filename: 'js/battle-record-ui.js' });
+
+  const br = sandbox.EigoBattleRecordUI;
+  let renderQuestionsCalls = 0;
+  br.init({
+    onRenderQuestionsTab: () => {
+      renderQuestionsCalls += 1;
+    },
+  });
+
+  // 1. 初期状態デフォルトタブは 'questions'
+  assert.strictEqual(br.getActiveTab(), 'questions');
+
+  // 2. 街画面から開く（dungeonLocked: false）
+  br.openDefaultTab({ dungeonLocked: false });
+  assert.strictEqual(br.getActiveTab(), 'questions');
+  assert.strictEqual(renderQuestionsCalls, 1);
+  assert.strictEqual(tabQuestions.textContent, '学習記録');
+  assert.strictEqual(tabQuestions.disabled, false);
+  assert.strictEqual(tabQuestions.getAttribute('aria-disabled'), 'false');
+  assert.strictEqual(tabQuestions.classList.contains('is-locked'), false);
+  assert.strictEqual(tabQuestions.classList.contains('is-active'), true);
+  assert.strictEqual(tabQuestions.getAttribute('aria-selected'), 'true');
+  assert.strictEqual(tabStatus.classList.contains('is-active'), false);
+  assert.strictEqual(tabStatus.getAttribute('aria-selected'), 'false');
+  assert.strictEqual(elMap.get('br-panel-questions').hidden, false);
+  assert.strictEqual(elMap.get('br-panel-status').hidden, true);
+  assert.strictEqual(elMap.get('br-questions-content').hidden, false);
+  assert.strictEqual(elMap.get('br-questions-locked-notice').hidden, true);
+  assert.strictEqual(elMap.get('br-dungeon-lock-banner').hidden, true);
+
+  // 3. 攻略中に開く（dungeonLocked: true）→ ロック案内付きで 'questions' を維持し、フックは呼ばない
+  renderQuestionsCalls = 0;
+  br.openDefaultTab({ dungeonLocked: true });
+  assert.strictEqual(br.getActiveTab(), 'questions');
+  assert.strictEqual(renderQuestionsCalls, 0);
+  assert.strictEqual(tabQuestions.textContent, '🔒 学習記録');
+  assert.strictEqual(tabQuestions.disabled, true);
+  assert.strictEqual(tabQuestions.getAttribute('aria-disabled'), 'true');
+  assert.strictEqual(tabQuestions.classList.contains('is-locked'), true);
+  assert.strictEqual(tabQuestions.classList.contains('is-active'), true);
+  assert.strictEqual(elMap.get('br-panel-questions').hidden, false);
+  assert.strictEqual(elMap.get('br-panel-status').hidden, true);
+  assert.strictEqual(elMap.get('br-dungeon-lock-banner').hidden, false);
+  assert.strictEqual(elMap.get('br-questions-locked-notice').hidden, false);
+  assert.strictEqual(elMap.get('br-questions-content').hidden, true);
+  assert.strictEqual(elMap.get('records-reset-level-btn').hidden, true);
+  assert.strictEqual(elMap.get('records-reset-level-btn').disabled, true);
+  assert.strictEqual(elMap.get('records-reset-btn').hidden, true);
+  assert.strictEqual(elMap.get('records-reset-btn').disabled, true);
+  assert.strictEqual(elMap.get('records-practice-weak-btn').hidden, true);
+  assert.strictEqual(elMap.get('records-practice-weak-btn').disabled, true);
+
+  // 4. 攻略中の setActiveTab('questions') 迂回時もロック案内維持・フック非呼び出し
+  br.setActiveTab('status');
+  assert.strictEqual(br.getActiveTab(), 'status');
+  br.setActiveTab('questions');
+  assert.strictEqual(br.getActiveTab(), 'questions');
+  assert.strictEqual(renderQuestionsCalls, 0);
+  assert.strictEqual(elMap.get('br-questions-content').hidden, true);
+  assert.strictEqual(elMap.get('br-questions-locked-notice').hidden, false);
+
+  // 5. 不正値フォールバック（攻略中も安全に 'questions' ロック案内へフォールバック）
+  for (const invalid of ['invalid', '', null, undefined, 123]) {
+    br.setActiveTab(invalid);
+    assert.strictEqual(br.getActiveTab(), 'questions');
+    assert.strictEqual(renderQuestionsCalls, 0);
+    assert.strictEqual(elMap.get('br-questions-content').hidden, true);
+    assert.strictEqual(elMap.get('br-questions-locked-notice').hidden, false);
+  }
+
+  // 6. ロック解除後は通常表示へ復帰しフックが呼ばれる
+  br.setDungeonLock(false);
+  br.renderActiveTab();
+  assert.strictEqual(br.getActiveTab(), 'questions');
+  assert.strictEqual(renderQuestionsCalls, 1);
+  assert.strictEqual(tabQuestions.textContent, '学習記録');
+  assert.strictEqual(tabQuestions.disabled, false);
+  assert.strictEqual(elMap.get('br-questions-content').hidden, false);
+  assert.strictEqual(elMap.get('br-questions-locked-notice').hidden, true);
+  assert.strictEqual(elMap.get('br-dungeon-lock-banner').hidden, true);
+});
+
 // ---------------------------------------------------------------------------
 // サマリー
 // ---------------------------------------------------------------------------

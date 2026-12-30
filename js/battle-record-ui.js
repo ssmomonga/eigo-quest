@@ -20,7 +20,7 @@
   const WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土'];
 
   const uiState = {
-    activeTab: 'status',
+    activeTab: 'questions',
     calYear: 2026,
     calMonth: 1, // 1..12
     selectedDateKey: null,
@@ -914,7 +914,7 @@
       els.tabQuestions.disabled = locked;
       els.tabQuestions.setAttribute('aria-disabled', String(locked));
       els.tabQuestions.classList.toggle('is-locked', locked);
-      els.tabQuestions.textContent = locked ? '🔒 問題一覧' : '問題一覧';
+      els.tabQuestions.textContent = locked ? '🔒 学習記録' : '学習記録';
       els.tabQuestions.title = locked ? 'ダンジョン攻略中は閲覧できません' : '';
     }
     if (els.dungeonLockBanner) {
@@ -946,16 +946,10 @@
 
   function setDungeonLock(locked) {
     uiState.dungeonLocked = Boolean(locked);
-    if (uiState.dungeonLocked && uiState.activeTab === 'questions') {
-      uiState.activeTab = 'status';
-    }
     applyDungeonLockUi();
   }
 
   function renderActiveTab() {
-    if (uiState.dungeonLocked && uiState.activeTab === 'questions') {
-      uiState.activeTab = 'status';
-    }
     applyDungeonLockUi();
     applyTabVisibility();
     if (uiState.activeTab === 'status') {
@@ -972,11 +966,8 @@
   }
 
   function setActiveTab(tabId) {
-    const valid = ['status', 'daily', 'dex', 'questions'];
-    let next = valid.includes(tabId) ? tabId : 'status';
-    if (uiState.dungeonLocked && next === 'questions') {
-      next = 'status';
-    }
+    const valid = ['questions', 'status', 'daily', 'dex'];
+    const next = valid.includes(tabId) ? tabId : 'questions';
     uiState.activeTab = next;
     renderActiveTab();
   }
@@ -992,7 +983,7 @@
       applyDungeonLockUi();
     }
     resetCalendarToToday();
-    uiState.activeTab = 'status';
+    uiState.activeTab = 'questions';
     renderActiveTab();
   }
 
