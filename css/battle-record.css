@@ -84,6 +84,18 @@
   color: var(--ink-muted);
 }
 
+.br-tab-btn.is-active.is-locked,
+.br-tab-btn.is-active:disabled,
+.br-tab-btn.is-active.is-locked:hover,
+.br-tab-btn.is-active:disabled:hover {
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  border: 1px dashed var(--border-strong);
+  opacity: 1;
+  box-shadow: var(--shadow-sm);
+  cursor: not-allowed;
+}
+
 .br-dungeon-lock-banner,
 .br-locked-notice {
   margin-bottom: 14px;
@@ -880,8 +892,8 @@
 
 @media (max-width: 480px) {
   .br-tab-btn {
-    font-size: 0.78rem;
-    padding: 6px 3px;
+    font-size: 0.74rem;
+    padding: 6px 2px;
   }
 
   .br-cal-cell {

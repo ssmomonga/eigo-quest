@@ -607,9 +607,15 @@ def main() -> int:
                         # 🏆 戦績 → 4タブ切替 → 制約確認 → ← 街に戻る
                         page.click("#records-open-btn")
                         page.wait_for_selector("#view-records", state="visible", timeout=5000)
-                        assert page.locator("#br-panel-status").is_visible(), "初期タブがステータスではありません"
+                        assert page.locator("#br-panel-questions").is_visible(), "初期タブが学習記録ではありません"
+                        tab_labels = page.locator("#br-tabs .br-tab-btn").all_inner_texts()
+                        assert [t.strip() for t in tab_labels] == ["学習記録", "ステータス", "日別・順位", "図鑑"], (
+                            f"戦績タブの並び順が不正です: {tab_labels}"
+                        )
 
-                        # タブ① ステータス：アイテムレア度非表示・次称号Lv非表示
+                        # タブ② ステータス：アイテムレア度非表示・次称号Lv非表示
+                        page.click("#br-tab-status")
+                        page.wait_for_selector("#br-panel-status", state="visible", timeout=5000)
                         items_text = page.locator("#br-items-grid").inner_text()
                         assert re.search(r"レア度|コモン|アンコモン|\bSSR\b|\bSR\b", items_text) is None, (
                             f"戦績アイテムにレア度表記を検出: {items_text}"
@@ -756,6 +762,8 @@ def main() -> int:
                         # 3. 戦績画面にすべて反映されていることを確認
                         page.click("#records-open-btn")
                         page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        page.click("#br-tab-status")
+                        page.wait_for_selector("#br-panel-status", state="visible", timeout=5000)
                         totals_text = page.locator("#br-totals-grid").inner_text()
                         assert "1階層" in totals_text, f"クリア階層数=1 が未反映: {totals_text}"
                         assert "2体" in totals_text, f"戦闘数=2（ボス1体重複なし+KO戦1体）が未反映: {totals_text}"
@@ -1669,9 +1677,13 @@ def main() -> int:
                         page.click("#quiz-records-btn")
                         page.wait_for_selector("#view-records", state="visible", timeout=5000)
                         assert page.locator("#hint-flash-popup").is_hidden(), "戦績画面で grimoire_flash ポップアップが残留"
-                        assert page.locator("#br-panel-status").is_visible(), "前回タブ④でもステータスへ切替されていません"
-                        assert page.locator("#br-tab-questions").is_disabled(), "攻略中にタブ④がロックされていません"
+                        assert page.locator("#br-panel-questions").is_visible(), "攻略中の初期タブが学習記録ではありません"
+                        assert page.locator("#br-questions-locked-notice").is_visible(), "ロック案内が非表示"
+                        assert not page.locator("#br-questions-content").is_visible(), "攻略中に問題一覧内容が可視"
+                        assert page.locator("#br-tab-questions").is_disabled(), "攻略中に学習記録タブがロックされていません"
+                        assert page.locator("#br-tab-questions").inner_text().strip() == "🔒 学習記録"
                         assert page.locator("#br-dungeon-lock-banner").is_visible(), "ロック案内バナー非表示"
+                        assert "学習記録" in page.locator("#br-dungeon-lock-banner").inner_text()
                         assert not page.locator("#records-reset-level-btn").is_visible()
                         assert not page.locator("#records-reset-btn").is_visible()
                         assert not page.locator("#records-practice-weak-btn").is_visible()
@@ -1679,10 +1691,11 @@ def main() -> int:
                         assert not page.locator("#low-hp-vignette").is_visible(), "戦績画面でビネットが残留"
                         assert not page.locator("#quiz-low-hp-badge").is_visible(), "戦績画面でバッジが残留"
 
-                        # プログラム迂回で setActiveTab('questions') を呼んでもロック維持
+                        # プログラム迂回で setActiveTab('questions') を呼んでもロック案内維持
                         active_tab = page.evaluate("() => { window.EigoBattleRecordUI.setActiveTab('questions'); return window.EigoBattleRecordUI.getActiveTab(); }")
-                        assert active_tab == "status", f"攻略中に questions タブへ迂回できました: {active_tab}"
+                        assert active_tab == "questions", f"攻略中の active_tab が不正です: {active_tab}"
                         assert not page.locator("#br-questions-content").is_visible()
+                        assert page.locator("#br-questions-locked-notice").is_visible()
 
                         # 1.1秒待機してもタイマーが停止していること
                         page.wait_for_timeout(1100)
@@ -2122,6 +2135,8 @@ def main() -> int:
                         # 戦績画面 #br-status-hp-hearts の .is-low は HP 1 で true
                         page.click("#quiz-records-btn")
                         page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        page.click("#br-tab-status")
+                        page.wait_for_selector("#br-panel-status", state="visible", timeout=5000)
                         assert page.evaluate("() => document.getElementById('br-status-hp-hearts').classList.contains('is-low')")
                         page.click("#records-back-setup-btn")
                         page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
@@ -2155,6 +2170,8 @@ def main() -> int:
                         page.wait_for_selector("#view-setup", state="visible", timeout=10000)
                         page.click("#records-open-btn")
                         page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        page.click("#br-tab-status")
+                        page.wait_for_selector("#br-panel-status", state="visible", timeout=5000)
                         assert not page.evaluate("() => document.getElementById('br-status-hp-hearts').classList.contains('is-low')"), "戦績画面 HP 2 で .is-low が true になっています"
                     finally:
                         page.emulate_media(color_scheme="no-preference", media="screen", reduced_motion="no-preference")
@@ -3456,6 +3473,98 @@ def main() -> int:
                 runner.check(
                     "Task #50: 3段階フラグ累積型ハイライト(クイズ/結果/タブ④・同色統一・降格/解除・ホバー非干渉・ライト/ダーク・印刷・375px)",
                     test_task50_cumulative_flag_highlight,
+                )
+
+                # Task #51: 学習記録タブ改称・左端デフォルト選択・攻略中ロック案内・375px ライト/ダーク
+                def test_task51_study_log_default_tab():
+                    t51_context = browser.new_context(viewport={"width": 375, "height": 812})
+                    t51_page = t51_context.new_page()
+                    t51_errors = []
+                    t51_page.on("pageerror", lambda err: t51_errors.append(str(err)))
+                    try:
+                        t51_page.goto(base_url, wait_until="domcontentloaded", timeout=15000)
+                        t51_page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+                        # 文言「学習記録」同期確認（#records-open-btn title, #help-modal）
+                        assert "学習記録" in (t51_page.locator("#records-open-btn").get_attribute("title") or "")
+                        help_html = t51_page.locator("#help-modal").inner_html()
+                        assert "学習記録" in help_html and "問題一覧" not in help_html
+
+                        # 街画面から戦績を開く → 左端「学習記録」デフォルト
+                        t51_page.click("#records-open-btn")
+                        t51_page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        labels = [t.strip() for t in t51_page.locator("#br-tabs .br-tab-btn").all_inner_texts()]
+                        assert labels == ["学習記録", "ステータス", "日別・順位", "図鑑"], f"タブ順不正: {labels}"
+                        assert t51_page.locator("#br-panel-questions").is_visible()
+                        assert t51_page.locator("#br-panel-questions h2.panel-title").inner_text().strip() == "学習記録"
+                        t51_page.click("#records-back-setup-btn")
+                        t51_page.wait_for_selector("#view-setup", state="visible", timeout=5000)
+
+                        # ダンジョン攻略中 → 初期「学習記録」（ロック案内）・切替＆再オープン・375px ライト/ダーク
+                        t51_page.click("#start-quiz-btn")
+                        t51_page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                        t51_page.click("#quiz-records-btn")
+                        t51_page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert t51_page.locator("#br-panel-questions").is_visible()
+                        assert t51_page.locator("#br-questions-locked-notice").is_visible()
+                        assert not t51_page.locator("#br-questions-content").is_visible()
+                        assert t51_page.locator("#br-tab-questions").is_disabled()
+                        assert t51_page.locator("#br-tab-questions").inner_text().strip() == "🔒 学習記録"
+
+                        # ライト/ダークで 375px 横スクロール・44px タップ領域・WCAG AA 4.5:1 確認
+                        for theme_mode in ("light", "dark"):
+                            t51_page.evaluate(f"() => document.documentElement.setAttribute('data-theme', '{theme_mode}')")
+                            t51_page.wait_for_timeout(120)
+                            metrics = t51_page.evaluate(
+                                """() => {
+                                    const parseRgb = (s) => {
+                                        const m = String(s || '').match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+                                        return m ? [+m[1], +m[2], +m[3]] : null;
+                                    };
+                                    const lum = ([r, g, b]) => {
+                                        const f = (c) => {
+                                            const x = c / 255;
+                                            return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+                                        };
+                                        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+                                    };
+                                    const ratio = (a, b) => {
+                                        const l1 = lum(a), l2 = lum(b);
+                                        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                                    };
+                                    const btns = [...document.querySelectorAll('#br-tabs .br-tab-btn')];
+                                    const heights = btns.map((b) => Math.round(b.getBoundingClientRect().height * 10) / 10);
+                                    const q = document.getElementById('br-tab-questions');
+                                    const cs = getComputedStyle(q);
+                                    const fg = parseRgb(cs.color);
+                                    const bg = parseRgb(cs.backgroundColor);
+                                    const cr = fg && bg ? ratio(fg, bg) : 0;
+                                    const overflow = document.documentElement.scrollWidth - window.innerWidth;
+                                    return { overflow, heights, contrast: Math.round(cr * 100) / 100, fg: cs.color, bg: cs.backgroundColor };
+                                }"""
+                            )
+                            assert metrics["overflow"] <= 1, f"Task #51 375px 横スクロール ({theme_mode}): {metrics}"
+                            assert all(h >= 44 for h in metrics["heights"]), f"Task #51 タップ高さ44px未満 ({theme_mode}): {metrics}"
+                            assert metrics["contrast"] >= 4.5, f"Task #51 🔒 学習記録 コントラスト4.5未満 ({theme_mode}): {metrics}"
+
+                        # 別タブ切替後は disabled で戻れないが、閉じて開き直すと再び学習記録（ロック案内）
+                        t51_page.click("#br-tab-status")
+                        t51_page.wait_for_selector("#br-panel-status", state="visible", timeout=5000)
+                        assert t51_page.locator("#br-tab-questions").is_disabled()
+                        t51_page.click("#records-back-setup-btn")
+                        t51_page.wait_for_selector("#view-quiz", state="visible", timeout=5000)
+                        t51_page.click("#quiz-records-btn")
+                        t51_page.wait_for_selector("#view-records", state="visible", timeout=5000)
+                        assert t51_page.locator("#br-panel-questions").is_visible()
+                        assert t51_page.locator("#br-questions-locked-notice").is_visible()
+                        assert not t51_page.locator("#br-questions-content").is_visible()
+
+                        assert len(t51_errors) == 0, f"Task #51 E2E 中に pageerror 発生: {t51_errors}"
+                    finally:
+                        t51_context.close()
+
+                runner.check(
+                    "Task #51: 学習記録タブ改称・左端デフォルト・攻略中ロック案内/再オープン・375pxライト/ダーク(44px/4.5:1)",
+                    test_task51_study_log_default_tab,
                 )
 
                 # -----------------------------------------------------------
