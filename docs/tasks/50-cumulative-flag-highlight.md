@@ -1,6 +1,6 @@
 # Task #50: 3段階フラグのハイライト表示を累積型に変更する
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -187,6 +187,6 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更ファイル**：`js/effects-ui.js`, `js/quiz-ui.js`, `styles.css`, `css/theme-dark.css`, `sw.js`（`eigo-quest-v39 → eigo-quest-v40`）, `test/test-unit.mjs`, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/50-cumulative-flag-highlight.md`
-- **PR URL**: （PR 作成直後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/57
 - **備考**: `localStorage` / Cloud Firestore / 街画面 4 カード無変更・ファイル削除 0 件。
 
