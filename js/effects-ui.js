@@ -253,18 +253,24 @@
 
   function renderFlagGroupHtml(key) {
     const storage = getStorage();
-    const activeLevel = storage ? storage.getFlagLevel(key) : 0;
+    const rawLevel = storage ? storage.getFlagLevel(key) : 0;
+    const activeLevel = rawLevel === 1 || rawLevel === 2 || rawLevel === 3 ? rawLevel : 0;
     const safeKey = escapeHtml(key);
     const btns = [1, 2, 3]
       .map((lv) => {
         const isActive = activeLevel === lv;
+        const isLit = activeLevel > 0 && lv <= activeLevel;
         const label = escapeHtml(getFlagAriaLabel(lv, isActive));
+        const classes = ['flag-level-btn', 'flag-level-btn-sm', `is-level-${lv}`];
+        if (isLit) classes.push('is-lit');
+        if (isActive) classes.push('is-active');
+        const litAttr = isLit ? ` data-lit-level="${activeLevel}"` : '';
         return `
           <button
             type="button"
-            class="flag-level-btn flag-level-btn-sm is-level-${lv}${isActive ? ' is-active' : ''}"
+            class="${classes.join(' ')}"
             data-flag-key="${safeKey}"
-            data-flag-level="${lv}"
+            data-flag-level="${lv}"${litAttr}
             aria-pressed="${isActive}"
             aria-label="${label}"
             title="${label}"

@@ -3318,6 +3318,146 @@ def main() -> int:
                     test_task47_question_difficulty,
                 )
 
+                def test_task50_cumulative_flag_highlight():
+                    t50_context = browser.new_context(viewport={"width": 375, "height": 812})
+                    t50_page = t50_context.new_page()
+                    t50_errors = []
+                    t50_page.on("pageerror", lambda err: t50_errors.append(str(err)))
+                    try:
+                        t50_page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                        t50_page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+
+                        # ヘルパー: 指定3ボタンの累積点灯状態・色・aria-pressedを検証
+                        def assert_flag_group(selector_prefix, is_quiz, expected_level, expected_colors, label):
+                            # .flag-level-btn の transition (180ms) 完了後の確定色を検証する
+                            t50_page.wait_for_timeout(260)
+                            states = t50_page.evaluate(
+                                """([prefix, isQuiz]) => {
+                                    return [1, 2, 3].map((lv) => {
+                                        const el = isQuiz
+                                            ? document.querySelector(`#quiz-flag-btn-${lv}`)
+                                            : document.querySelector(`${prefix} [data-flag-level="${lv}"]`);
+                                        if (!el) return null;
+                                        const cs = getComputedStyle(el);
+                                        return {
+                                            lv,
+                                            isLit: el.classList.contains('is-lit'),
+                                            isActive: el.classList.contains('is-active'),
+                                            litLevel: el.getAttribute('data-lit-level'),
+                                            ariaPressed: el.getAttribute('aria-pressed'),
+                                            bg: cs.backgroundColor,
+                                            border: cs.borderTopColor,
+                                            color: cs.color,
+                                        };
+                                    });
+                                }""",
+                                [selector_prefix, is_quiz],
+                            )
+                            for st in states:
+                                assert st is not None, f"{label}: ボタン要素なし"
+                                lv = st["lv"]
+                                exp_lit = expected_level > 0 and lv <= expected_level
+                                exp_active = expected_level == lv
+                                assert st["isLit"] == exp_lit, f"{label} lv={lv} is-lit: {st}"
+                                assert st["isActive"] == exp_active, f"{label} lv={lv} is-active: {st}"
+                                assert st["litLevel"] == (str(expected_level) if exp_lit else None), f"{label} lv={lv} data-lit-level: {st}"
+                                assert st["ariaPressed"] == ("true" if exp_active else "false"), f"{label} lv={lv} aria-pressed: {st}"
+                                exp_c = expected_colors[expected_level if exp_lit else 0]
+                                assert st["bg"] == exp_c["bg"], f"{label} lv={lv} bg mismatch: {st['bg']} != {exp_c['bg']}"
+                                assert st["border"] == exp_c["border"], f"{label} lv={lv} border mismatch: {st['border']} != {exp_c['border']}"
+                                assert st["color"] == exp_c["color"], f"{label} lv={lv} color mismatch: {st['color']} != {exp_c['color']}"
+
+                        expected_palette = {
+                            "light": {
+                                0: {"bg": "rgb(255, 255, 255)", "border": "rgb(184, 192, 204)", "color": "rgb(89, 101, 119)"},
+                                1: {"bg": "rgb(219, 234, 254)", "border": "rgb(29, 78, 216)", "color": "rgb(30, 64, 175)"},
+                                2: {"bg": "rgb(254, 243, 199)", "border": "rgb(217, 119, 6)", "color": "rgb(146, 64, 14)"},
+                                3: {"bg": "rgb(254, 226, 226)", "border": "rgb(185, 28, 28)", "color": "rgb(153, 27, 27)"},
+                            },
+                            "dark": {
+                                0: {"bg": "rgb(21, 31, 50)", "border": "rgb(71, 85, 105)", "color": "rgb(148, 163, 184)"},
+                                1: {"bg": "rgba(59, 130, 246, 0.24)", "border": "rgb(96, 165, 250)", "color": "rgb(147, 197, 253)"},
+                                2: {"bg": "rgba(245, 158, 11, 0.22)", "border": "rgb(251, 191, 36)", "color": "rgb(253, 224, 71)"},
+                                3: {"bg": "rgba(239, 68, 68, 0.24)", "border": "rgb(248, 113, 113)", "color": "rgb(252, 165, 165)"},
+                            },
+                        }
+
+                        # 1. クイズ画面（375px・横スクロールなし・ライト/ダーク・3->2->1->0遷移・ホバー非干渉・print配色）
+                        t50_page.click("#start-quiz-btn")
+                        t50_page.wait_for_selector("#quiz-flag-group", state="visible", timeout=5000)
+                        assert not t50_page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth"), "Task #50 375px クイズ横スクロール発生"
+
+                        for theme_mode in ("light", "dark"):
+                            t50_page.evaluate(f"() => window.EigoTheme.setMode('{theme_mode}')")
+                            t50_page.wait_for_timeout(120)
+                            # light 開始時はデフォルト 3、dark 開始時は UI 操作で 3 に戻す
+                            if t50_page.get_attribute("#quiz-flag-btn-3", "aria-pressed") != "true":
+                                t50_page.click("#quiz-flag-btn-3")
+                            assert_flag_group("#quiz-flag-group", True, 3, expected_palette[theme_mode], f"quiz-{theme_mode}-lv3")
+                            # 累積点灯中の非選択ボタン(1)へ hover しても色が維持されること
+                            t50_page.locator("#quiz-flag-btn-1").hover()
+                            t50_page.wait_for_timeout(200)
+                            assert_flag_group("#quiz-flag-group", True, 3, expected_palette[theme_mode], f"quiz-{theme_mode}-lv3-hover")
+                            # 3 -> 2 -> 1 -> 0 遷移
+                            t50_page.click("#quiz-flag-btn-2")
+                            assert_flag_group("#quiz-flag-group", True, 2, expected_palette[theme_mode], f"quiz-{theme_mode}-lv2")
+                            t50_page.click("#quiz-flag-btn-1")
+                            assert_flag_group("#quiz-flag-group", True, 1, expected_palette[theme_mode], f"quiz-{theme_mode}-lv1")
+                            t50_page.click("#quiz-flag-btn-1")
+                            t50_page.mouse.move(0, 0)
+                            assert_flag_group("#quiz-flag-group", True, 0, expected_palette[theme_mode], f"quiz-{theme_mode}-lv0")
+
+                        # ダークモード中に @media print ではライト配色になること
+                        t50_page.evaluate("() => window.EigoTheme.setMode('dark')")
+                        t50_page.click("#quiz-flag-btn-2")
+                        t50_page.emulate_media(media="print")
+                        t50_page.wait_for_timeout(150)
+                        assert_flag_group("#quiz-flag-group", True, 2, expected_palette["light"], "quiz-print-from-dark")
+                        t50_page.emulate_media(media="screen")
+
+                        # 2. 戦績タブ④（1280px・ライト/ダーク・降格＆解除）
+                        t50_page.set_viewport_size({"width": 1280, "height": 800})
+                        t50_page.evaluate("() => { localStorage.clear(); window.EigoTheme.setMode('light'); }")
+                        t50_page.goto(f"{base_url}/index.html", wait_until="domcontentloaded", timeout=20000)
+                        t50_page.wait_for_selector("#view-setup", state="visible", timeout=10000)
+                        t50_page.click("#records-open-btn")
+                        t50_page.click("#br-tab-questions")
+                        t50_page.wait_for_selector("#records-list .flag-group", state="visible", timeout=5000)
+                        assert_flag_group("#records-list .flag-group", False, 3, expected_palette["light"], "records-light-lv3")
+                        t50_page.locator('#records-list .flag-group [data-flag-level="2"]').first.click()
+                        assert_flag_group("#records-list .flag-group", False, 2, expected_palette["light"], "records-light-lv2")
+                        t50_page.evaluate("() => window.EigoTheme.setMode('dark')")
+                        t50_page.wait_for_timeout(150)
+                        assert_flag_group("#records-list .flag-group", False, 2, expected_palette["dark"], "records-dark-lv2")
+                        t50_page.locator('#records-list .flag-group [data-flag-level="2"]').first.click()
+                        t50_page.mouse.move(0, 0)
+                        assert_flag_group("#records-list .flag-group", False, 0, expected_palette["dark"], "records-dark-lv0")
+
+                        # 3. 結果画面（renderFlagGroupHtml 経由・累積点灯＆降格）
+                        t50_page.evaluate(
+                            """() => {
+                                const chs = window.EigoQuestionBank.getChapters();
+                                const pool = window.EigoGrading.buildQuestionPool(chs, chs.map(c => c.id), window.EigoGrading.PATTERN_ORDER);
+                                const q = pool[0];
+                                window.EigoStorage.setFlagLevel(q.key, 2);
+                                const host = document.createElement('div');
+                                host.id = 'task50-result-probe';
+                                host.innerHTML = window.EigoEffectsUI.renderFlagGroupHtml(q.key);
+                                document.body.appendChild(host);
+                            }"""
+                        )
+                        assert_flag_group("#task50-result-probe", False, 2, expected_palette["dark"], "result-probe-dark-lv2")
+                        t50_page.evaluate("() => { const p = document.getElementById('task50-result-probe'); if (p) p.remove(); }")
+
+                        assert len(t50_errors) == 0, f"Task #50 E2E 中に pageerror 発生: {t50_errors}"
+                    finally:
+                        t50_context.close()
+
+                runner.check(
+                    "Task #50: 3段階フラグ累積型ハイライト(クイズ/結果/タブ④・同色統一・降格/解除・ホバー非干渉・ライト/ダーク・印刷・375px)",
+                    test_task50_cumulative_flag_highlight,
+                )
+
                 # -----------------------------------------------------------
                 # 8. 意図しない外部通信・pageerror 0 件確認
                 # -----------------------------------------------------------
