@@ -211,7 +211,8 @@
     const el = ensureElements();
     const storage = getStorage();
     if (!storage) return;
-    const activeLevel = storage.getFlagLevel(key);
+    const rawLevel = storage.getFlagLevel(key);
+    const activeLevel = rawLevel === 1 || rawLevel === 2 || rawLevel === 3 ? rawLevel : 0;
     const buttons = [
       { lv: 1, el: el.quizFlagBtn1 },
       { lv: 2, el: el.quizFlagBtn2 },
@@ -220,8 +221,15 @@
     buttons.forEach(({ lv, el: btnEl }) => {
       if (!btnEl) return;
       const isActive = activeLevel === lv;
+      const isLit = activeLevel > 0 && lv <= activeLevel;
       const label = callEffectsUI('getFlagAriaLabel', lv, isActive) || `フラグ${lv}`;
       btnEl.classList.toggle('is-active', isActive);
+      btnEl.classList.toggle('is-lit', isLit);
+      if (isLit) {
+        btnEl.setAttribute('data-lit-level', String(activeLevel));
+      } else {
+        btnEl.removeAttribute('data-lit-level');
+      }
       btnEl.setAttribute('aria-pressed', String(isActive));
       btnEl.setAttribute('aria-label', label);
       btnEl.title = label;

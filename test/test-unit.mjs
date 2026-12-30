@@ -4644,6 +4644,9 @@ function createRichMockElement(id, opts = {}) {
     getAttribute(name) {
       return attrs.has(String(name)) ? attrs.get(String(name)) : null;
     },
+    removeAttribute(name) {
+      attrs.delete(String(name));
+    },
     addEventListener(type, fn) {
       if (!listeners.has(type)) listeners.set(type, []);
       listeners.get(type).push(fn);
@@ -7485,6 +7488,97 @@ test('Task #47: EigoScreensUI 街画面クロスフィルタ・全OFFガード�
   assert.ok(d1RecordsHtml.includes('表示中：50 / 700問（全1884問中）'), '難易度1絞り込み件数が700問であること');
   assert.ok(d1RecordsHtml.includes('tag-difficulty is-difficulty-1'));
   assert.equal(d1RecordsHtml.includes('tag-difficulty is-difficulty-3'), false, '難易度3が混入しないこと');
+});
+
+// ---------------------------------------------------------------------------
+// Task #50: 3段階フラグの累積型ハイライト表示 回帰テスト
+// ---------------------------------------------------------------------------
+console.log('\n[Task #50] 3段階フラグ累積型ハイライト（renderFlagGroupHtml / updateQuizFlagButtons）');
+
+test('Task #50: renderFlagGroupHtml / updateQuizFlagButtons の 0/1/2/3・3→2→1→0遷移・異常値フォールバック', () => {
+  const { sb, el, qui, fx } = createQuizUiSandbox();
+  const storage = sb.EigoStorage;
+  const origGetFlagLevel = storage.getFlagLevel;
+
+  function parseButtons(html) {
+    const matches = [...html.matchAll(/<button[\s\S]*?<\/button>/g)].map((m) => m[0]);
+    assert.equal(matches.length, 3, 'フラグボタンは3個');
+    return matches.map((tag, idx) => {
+      const classMatch = tag.match(/class="([^"]+)"/);
+      const classes = classMatch ? classMatch[1].split(/\s+/) : [];
+      const litMatch = tag.match(/data-lit-level="([^"]+)"/);
+      const pressedMatch = tag.match(/aria-pressed="([^"]+)"/);
+      return {
+        lv: idx + 1,
+        isLit: classes.includes('is-lit'),
+        isActive: classes.includes('is-active'),
+        litLevel: litMatch ? litMatch[1] : null,
+        ariaPressed: pressedMatch ? pressedMatch[1] : null,
+      };
+    });
+  }
+
+  function assertState(actual, expectedLevel, label) {
+    for (const lv of [1, 2, 3]) {
+      const btn = actual[lv - 1];
+      const expLit = expectedLevel > 0 && lv <= expectedLevel;
+      const expActive = expectedLevel === lv;
+      assert.equal(btn.isLit, expLit, `${label} lv=${lv} is-lit`);
+      assert.equal(btn.isActive, expActive, `${label} lv=${lv} is-active`);
+      assert.equal(btn.litLevel, expLit ? String(expectedLevel) : null, `${label} lv=${lv} data-lit-level`);
+      assert.equal(btn.ariaPressed, String(expActive), `${label} lv=${lv} aria-pressed`);
+    }
+  }
+
+  function readQuizButtons() {
+    return [1, 2, 3].map((lv) => {
+      const btn = el(`quiz-flag-btn-${lv}`);
+      return {
+        lv,
+        isLit: btn.classList.contains('is-lit'),
+        isActive: btn.classList.contains('is-active'),
+        litLevel: btn.getAttribute('data-lit-level'),
+        ariaPressed: btn.getAttribute('aria-pressed'),
+      };
+    });
+  }
+
+  try {
+    // 0 / 1 / 2 / 3 および 3 -> 2 -> 1 -> 0 遷移
+    const key = 'task50-test-key';
+    for (const lv of [0, 1, 2, 3, 2, 1, 0]) {
+      storage.setFlagLevel(key, lv);
+      assertState(parseButtons(fx.renderFlagGroupHtml(key)), lv, `renderFlagGroupHtml(${lv})`);
+      qui.updateQuizFlagButtons(key);
+      assertState(readQuizButtons(), lv, `updateQuizFlagButtons(${lv})`);
+    }
+
+    // 3 -> 1 直接降格時の残像ゼロ確認
+    storage.setFlagLevel(key, 3);
+    qui.updateQuizFlagButtons(key);
+    assertState(readQuizButtons(), 3, 'pre-downgrade 3');
+    storage.setFlagLevel(key, 1);
+    qui.updateQuizFlagButtons(key);
+    assertState(readQuizButtons(), 1, 'direct downgrade 3->1');
+
+    // 異常値フォールバック（0 扱い・全消灯）
+    for (const invalidVal of [99, -1, 4, NaN, null, undefined, '2']) {
+      storage.getFlagLevel = () => invalidVal;
+      const html = fx.renderFlagGroupHtml(key);
+      assertState(parseButtons(html), 0, `renderFlagGroupHtml invalid(${String(invalidVal)})`);
+      qui.updateQuizFlagButtons(key);
+      assertState(readQuizButtons(), 0, `updateQuizFlagButtons invalid(${String(invalidVal)})`);
+    }
+
+    // XSS エスケープ維持
+    storage.getFlagLevel = () => 2;
+    const xssHtml = fx.renderFlagGroupHtml('k" onclick="alert(1)');
+    assert.ok(!xssHtml.includes('onclick="alert(1)"'));
+    assert.ok(xssHtml.includes('&quot;'));
+    assertState(parseButtons(xssHtml), 2, 'xss key level 2');
+  } finally {
+    storage.getFlagLevel = origGetFlagLevel;
+  }
 });
 
 // ---------------------------------------------------------------------------

@@ -240,11 +240,12 @@ html[data-theme="light"] {
     border-color: #475569;
   }
 
-  html[data-theme="dark"] .flag-level-btn:hover:not(.is-active) {
+  html[data-theme="dark"] .flag-level-btn:hover:not(.is-lit):not(.is-active) {
     border-color: #94a3b8;
     background: var(--bg-hover);
   }
 
+  html[data-theme="dark"] .flag-level-btn.is-lit[data-lit-level="1"],
   html[data-theme="dark"] .flag-level-btn.is-level-1.is-active {
     color: #93c5fd;
     background: rgba(59, 130, 246, 0.24);
@@ -252,6 +253,7 @@ html[data-theme="light"] {
     box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
   }
 
+  html[data-theme="dark"] .flag-level-btn.is-lit[data-lit-level="2"],
   html[data-theme="dark"] .flag-level-btn.is-level-2.is-active {
     color: #fde047;
     background: rgba(245, 158, 11, 0.22);
@@ -259,6 +261,7 @@ html[data-theme="light"] {
     box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
   }
 
+  html[data-theme="dark"] .flag-level-btn.is-lit[data-lit-level="3"],
   html[data-theme="dark"] .flag-level-btn.is-level-3.is-active {
     color: #fca5a5;
     background: rgba(239, 68, 68, 0.24);
