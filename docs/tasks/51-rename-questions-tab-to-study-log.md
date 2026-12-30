@@ -1,6 +1,6 @@
 # Task #51: 戦績画面の「問題一覧」を「学習記録」に変更し、左端デフォルト選択にする
 
-- **ステータス**: `【PR作成済み】`
+- **ステータス**: `【リリース済み】`
 - **関連 TaskList**: [`TaskList.md`](../../TaskList.md)
 
 ---
@@ -165,6 +165,6 @@
 
 ## 4. 変更サマリー（Walkthrough）— Step 5 (進行役 / `tasklist-pr`)
 - **変更ファイル**：`index.html`, `js/battle-record-ui.js`, `css/battle-record.css`, `css/theme-dark.css`, `sw.js`（`eigo-quest-v40 → eigo-quest-v41`）, `test/test-unit.mjs`, `test/test-e2e.py`, `.agent/rules/eigo-quest-spec.md`, `TaskList.md`, `docs/tasks/51-rename-questions-tab-to-study-log.md`
-- **PR URL**: （PR 作成直後に追記）
+- **PR URL**: https://github.com/ssmomonga/eigo-quest/pull/58
 - **備考**: 既存 DOM ID（`#br-tab-questions`, `#br-panel-questions` 等）・`localStorage` / Cloud Firestore 無変更・ファイル削除 0 件。
 
